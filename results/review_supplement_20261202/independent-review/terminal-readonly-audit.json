@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-12-03T02:25:00.484653+00:00",
+  "scope": "Final small JSON/source/log/hash audit only; no experiment, simulation, synthesis, backend, model, or ODB load",
+  "hash_checks": 161,
+  "physical_observations": 43,
+  "tied_completed_stages": [
+    "cts",
+    "floorplan",
+    "grt",
+    "mapped",
+    "place"
+  ],
+  "tied_GRT_45ns": {
+    "setup_wns_ns": -27.418711,
+    "hold_worst_margin_ns": 0.081602,
+    "diagnostic_reg_min_period_ns": 72.42,
+    "reported_electrical_violations": 93
+  },
+  "route_terminal": {
+    "exit_code": 124,
+    "elapsed_seconds": 901.412230014801,
+    "timeout_marker": true,
+    "final_DRC": null,
+    "final_checkpoint": false,
+    "last_partial_iteration_violations": 21595,
+    "partial_count_is_not_final_DRC": true
+  },
+  "quire_all_model_metrics": {
+    "Q_minus_T": [
+      1.3709313491657969e-16,
+      8.105061760632637e-15
+    ],
+    "ordered_minus_Q": [
+      4.714648332099842e-08,
+      4.124603776745062e-06
+    ],
+    "ideal_minus_Q": [
+      2.6814771370358994e-09,
+      2.355734238790319e-07
+    ],
+    "ordered_minus_T": [
+      4.7146483320870496e-08,
+      4.124603776745062e-06
+    ],
+    "ideal_minus_T": [
+      2.681477136777281e-09,
+      2.355734238790319e-07
+    ],
+    "ideal_minus_ordered": [
+      4.711486024474411e-08,
+      4.291534423828125e-06
+    ]
+  },
+  "quire_counts": {
+    "improved": 4397,
+    "equal": 211,
+    "worse": 0
+  },
+  "original_six_format_output_hashes_unchanged": true,
+  "issues": [],
+  "report_sha256": "212828bc81ea4c83e731888cc7bcf587971163c8928630c5b57fb81e3b47f143"
+}

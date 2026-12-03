@@ -1,0 +1,11 @@
+routing-sat: 2 requests, 8 scalar results, 8 mismatches, protocol_errors=0; exact event counts and unique row/lane IDs verified
+first-add: 1 requests, 4 scalar results, 4 mismatches, protocol_errors=0; exact event counts and unique row/lane IDs verified
+first-mul: 1 requests, 4 scalar results, 4 mismatches, protocol_errors=0; exact event counts and unique row/lane IDs verified
+smoke-sat: 4 requests, 16 scalar results, 16 mismatches, protocol_errors=0; exact event counts and unique row/lane IDs verified
+g0-sat: 6004 requests, 24016 scalar results, 24016 mismatches, protocol_errors=0; exact event counts and unique row/lane IDs verified
+g0-gap: 6004 requests, 24016 scalar results, 24016 mismatches, protocol_errors=0; exact event counts and unique row/lane IDs verified
+g0-stall: 6004 requests, 24016 scalar results, 24016 mismatches, protocol_errors=0; exact event counts and unique row/lane IDs verified
+g0-random: 6004 requests, 24016 scalar results, 24016 mismatches, protocol_errors=0; exact event counts and unique row/lane IDs verified
+Clean native build: exit 0, no Verilator warnings/errors.
+Input hashes, frozen sources, all logged tuples and cross-calendar arithmetic identity verified.
+G0_FAIL is expected; all FPnew/performance-ratio work remains stopped.

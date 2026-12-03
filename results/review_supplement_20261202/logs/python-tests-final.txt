@@ -1,0 +1,158 @@
+FFEFFFFFFFFFFE........................E
+======================================================================
+ERROR: test_changed_manifest_refuses_reuse (tools.test_download_review_models.DownloadTests.test_changed_manifest_refuses_reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 252, in test_changed_manifest_refuses_reuse
+    manifest = next((self.output / ".download_parts").glob("*/manifest.json"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_wrong_length_completed_chunk_is_downloaded_again (tools.test_download_review_models.DownloadTests.test_wrong_length_completed_chunk_is_downloaded_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 240, in test_wrong_length_completed_chunk_is_downloaded_again
+    first = next((self.output / ".download_parts").glob("*/000000.part"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_export_qwen3_p32_trace (unittest.loader._FailedTest.test_export_qwen3_p32_trace)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_export_qwen3_p32_trace
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wuxinyu/research/DFPVU/tools/test_export_qwen3_p32_trace.py", line 7, in <module>
+    import export_llm_p32_trace as exporter
+ModuleNotFoundError: No module named 'export_llm_p32_trace'
+
+
+======================================================================
+FAIL: test_bad_git_blob_id_does_not_publish_json (tools.test_download_review_models.DownloadTests.test_bad_git_blob_id_does_not_publish_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 213, in test_bad_git_blob_id_does_not_publish_json
+    self.assertIsNotNone(downloader)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_bearer_token_is_not_attached_to_non_official_initial_url (tools.test_download_review_models.DownloadTests.test_bearer_token_is_not_attached_to_non_official_initial_url)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 232, in test_bearer_token_is_not_attached_to_non_official_initial_url
+    self.download(token="private-token-must-stay-local")
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 107, in download
+    self.assertIsNotNone(downloader, "Range downloader is not implemented")
+AssertionError: unexpectedly None : Range downloader is not implemented
+
+======================================================================
+FAIL: test_changed_revision_does_not_reuse_chunks (tools.test_download_review_models.DownloadTests.test_changed_revision_does_not_reuse_chunks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 162, in test_changed_revision_does_not_reuse_chunks
+    self.download(revision="b" * 40)
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 107, in download
+    self.assertIsNotNone(downloader, "Range downloader is not implemented")
+AssertionError: unexpectedly None : Range downloader is not implemented
+
+======================================================================
+FAIL: test_download_uses_ranges_and_validates_before_publication (tools.test_download_review_models.DownloadTests.test_download_uses_ranges_and_validates_before_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 124, in test_download_uses_ranges_and_validates_before_publication
+    path = self.download(workers=2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 107, in download
+    self.assertIsNotNone(downloader, "Range downloader is not implemented")
+AssertionError: unexpectedly None : Range downloader is not implemented
+
+======================================================================
+FAIL: test_environment_token_has_priority_over_cached_token (tools.test_download_review_models.DownloadTests.test_environment_token_has_priority_over_cached_token)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 225, in test_environment_token_has_priority_over_cached_token
+    self.assertIsNotNone(downloader)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_gated_http_error_is_sanitized (tools.test_download_review_models.DownloadTests.test_gated_http_error_is_sanitized)
+----------------------------------------------------------------------
+AssertionError: unexpectedly None : Range downloader is not implemented
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 173, in test_gated_http_error_is_sanitized
+    with self.assertRaisesRegex(Exception, "HTTPError.*model.safetensors.*401") as error:
+AssertionError: "HTTPError.*model.safetensors.*401" does not match "unexpectedly None : Range downloader is not implemented"
+
+======================================================================
+FAIL: test_hash_mismatch_does_not_replace_existing_file (tools.test_download_review_models.DownloadTests.test_hash_mismatch_does_not_replace_existing_file)
+----------------------------------------------------------------------
+AssertionError: unexpectedly None : Range downloader is not implemented
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 146, in test_hash_mismatch_does_not_replace_existing_file
+    with self.assertRaisesRegex(Exception, "HashMismatch.*model.safetensors"):
+AssertionError: "HashMismatch.*model.safetensors" does not match "unexpectedly None : Range downloader is not implemented"
+
+======================================================================
+FAIL: test_ignored_range_is_rejected (tools.test_download_review_models.DownloadTests.test_ignored_range_is_rejected)
+----------------------------------------------------------------------
+AssertionError: unexpectedly None : Range downloader is not implemented
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 152, in test_ignored_range_is_rejected
+    with self.assertRaisesRegex(Exception, "RangeMismatch.*model.safetensors"):
+AssertionError: "RangeMismatch.*model.safetensors" does not match "unexpectedly None : Range downloader is not implemented"
+
+======================================================================
+FAIL: test_non_lfs_json_is_checked_against_official_git_blob_id (tools.test_download_review_models.DownloadTests.test_non_lfs_json_is_checked_against_official_git_blob_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 198, in test_non_lfs_json_is_checked_against_official_git_blob_id
+    self.assertIsNotNone(downloader)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_repository_download_uses_pinned_api_metadata_and_excludes_python (tools.test_download_review_models.DownloadTests.test_repository_download_uses_pinned_api_metadata_and_excludes_python)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 180, in test_repository_download_uses_pinned_api_metadata_and_excludes_python
+    self.assertIsNotNone(downloader, "Repository downloader is not implemented")
+AssertionError: unexpectedly None : Repository downloader is not implemented
+
+======================================================================
+FAIL: test_resume_reuses_only_completed_chunks (tools.test_download_review_models.DownloadTests.test_resume_reuses_only_completed_chunks)
+----------------------------------------------------------------------
+AssertionError: unexpectedly None : Range downloader is not implemented
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 134, in test_resume_reuses_only_completed_chunks
+    with self.assertRaisesRegex(Exception, "HTTPError.*model.safetensors.*503"):
+AssertionError: "HTTPError.*model.safetensors.*503" does not match "unexpectedly None : Range downloader is not implemented"
+
+======================================================================
+FAIL: test_truncated_chunk_is_retried_from_its_start (tools.test_download_review_models.DownloadTests.test_truncated_chunk_is_retried_from_its_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 167, in test_truncated_chunk_is_retried_from_its_start
+    path = self.download(attempts=2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wuxinyu/research/DFPVU/tools/test_download_review_models.py", line 107, in download
+    self.assertIsNotNone(downloader, "Range downloader is not implemented")
+AssertionError: unexpectedly None : Range downloader is not implemented
+
+----------------------------------------------------------------------
+Ran 39 tests in 7.397s
+
+FAILED (failures=12, errors=3)

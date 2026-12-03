@@ -1,0 +1,32 @@
+[
+  {
+    "case": "legacy_virtual",
+    "exit_code": 1,
+    "expected_exit": 0,
+    "log": "logs/physical-guard-legacy_virtual.txt"
+  },
+  {
+    "case": "valid",
+    "exit_code": 1,
+    "expected_exit": 0,
+    "log": "logs/physical-guard-valid.txt"
+  },
+  {
+    "case": "virtual",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "log": "logs/physical-guard-virtual.txt"
+  },
+  {
+    "case": "unconstrained",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "log": "logs/physical-guard-unconstrained.txt"
+  },
+  {
+    "case": "no_reg_path",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "log": "logs/physical-guard-no_reg_path.txt"
+  }
+]

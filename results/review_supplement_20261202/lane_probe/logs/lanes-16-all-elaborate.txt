@@ -1,0 +1,88 @@
+$ make verilog
+find: ‘/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16-all/source/csrc’: No such file or directory
+find: ‘/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16-all/source/vsrc’: No such file or directory
+export JAVA_OPTS="-Xmx16G -Xms8G -XX:+UseG1GC -XX:G1HeapRegionSize=32M -XX:MaxGCPauseMillis=200 -XX:ParallelGCThreads=8" && \
+sbt -v -no-colors \
+	-J-Xmx16G -J-Xms8G \
+	-J-XX:+UseG1GC \
+	-J-XX:G1HeapRegionSize=32M \
+	-J-XX:MaxGCPauseMillis=200 \
+	-J-XX:ParallelGCThreads=8 \
+	-Dsbt.task.timings=true \
+	-Dsbt.ci=true \
+	-DmaxThreads=8 \
+	"runMain pvu.Elaborate"
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by net.openhft.hashing.UnsafeAccess (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/zero-allocation-hashing-0.16.jar)
+WARNING: Please consider reporting this to the maintainers of class net.openhft.hashing.UnsafeAccess
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/jna-5.12.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[info] welcome to sbt 1.10.6 (Ubuntu Java 25.0.3)
+[info] loading project definition from /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16-all/source/project
+[info] Total time: 632 ms
+[info]   source-build / update                                                   : 403 ms
+[info]   source-build / Compile / compileIncremental                             : 128 ms
+[info]   source-build / dependencyPositions                                      :  40 ms
+[info]   source-build / csrProject                                               :  24 ms
+[info]   source-build / Compile / scalacOptions                                  :  21 ms
+[info]   source-build / csrConfiguration                                         :  20 ms
+[info]   source-build / Compile / compile / compilerReporter                     :  18 ms
+[info]   streams-manager                                                         :  18 ms
+[info]   source-build / Runtime / unmanagedClasspath                             :  16 ms
+[info]   source-build / projectDescriptors                                       :  15 ms
+[info]   source-build / moduleSettings                                           :  15 ms
+[info]   source-build / Compile / unmanagedSources / allInputPathsAndAttributes  :  15 ms
+[info]   source-build / Compile / previousCompile                                :  11 ms
+[info]   source-build / Compile / incOptions                                     :  10 ms
+[info]   Global / csrLogger                                                      :  10 ms
+[info]   source-build / scalaCompilerBridgeScope / csrConfiguration              :   8 ms
+[info]   source-build / scalaInstance                                            :   5 ms
+[info]   source-build / Compile / copyResources                                  :   4 ms
+[info]   source-build / ivyModule                                                :   4 ms
+[info]   source-build / Compile / managedClasspath                               :   3 ms
+[info]   source-build / Compile / unmanagedResources / inputFileStamps           :   3 ms
+[info]   source-build / Runtime / managedClasspath                               :   2 ms
+[info]   source-build / csrFallbackDependencies                                  :   2 ms
+[info]   source-build / Compile / unmanagedJars                                  :   2 ms
+[info]   source-build / scalaCompilerBridgeScope / dependencyResolution          :   2 ms
+[info]   source-build / Runtime / exportedProducts                               :   2 ms
+[info]   source-build / csrInterProjectDependencies                              :   2 ms
+[info]   source-build / csrRecursiveResolvers                                    :   2 ms
+[info]   source-build / Compile / discoveredSbtPlugins                           :   2 ms
+[info]   source-build / Compile / unmanagedResources / allInputPathsAndAttributes:   2 ms
+[info]   source-build / Compile / internalDependencyClasspath                    :   2 ms
+[info]   source-build / Compile / compile / bspReporter                          :   2 ms
+[info]   source-build / ivyConfiguration                                         :   2 ms
+[info]   source-build / dependencyResolution                                     :   2 ms
+[info]   source-build / Runtime / unmanagedJars                                  :   1 ms
+[info]   state                                                                   :   1 ms
+[info]   source-build / Compile / earlyOutputPing                                :   1 ms
+[info]   source-build / Runtime / internalDependencyClasspath                    :   1 ms
+[info]   source-build / otherResolvers                                           :   1 ms
+[info]   source-build / Compile / compile / compileOptions                       :   1 ms
+[info]   source-build / csrResolvers                                             :   1 ms
+[info]   source-build / updateCacheName                                          :   1 ms
+[info]   source-build / allDependencies                                          :   1 ms
+[info]   source-build / Compile / exportedProducts                               :   1 ms
+[info]   source-build / Compile / dependencyVirtualClasspath                     :   1 ms
+[info]   source-build / Compile / unmanagedClasspath                             :   1 ms
+[info]   source-build / projectResolver                                          :   1 ms
+[info]   source-build / ivySbt                                                   :   1 ms
+[info]   source-build / externalResolvers                                        :   1 ms
+[info]   source-build / Compile / externalHooks                                  :   1 ms
+[info]   Global / incOptions                                                     :   1 ms
+[info] loading settings for project root from build.sbt...
+[info] set current project to PVU (in build file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16-all/source/)
+[info] compiling 36 Scala sources to /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16-all/source/target/scala-2.13/classes ...
+[info] done compiling
+[info] running pvu.Elaborate 
+
+TIMEOUT after 900 seconds; verified identity={"pid": 1752369, "start_ticks_before": "1376329429", "start_ticks_at_timeout": "1376329429", "process_group": 1752369, "actual_argv_at_timeout": ["make", "verilog"]}
+make: *** [makefile:181: verilog] Terminated
+
+process_exit_code=-15
+exit_code=124

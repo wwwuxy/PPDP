@@ -1,0 +1,28 @@
+
+-- Executing script file `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/addmul/dfpvu-ties.ys' --
+
+1. Executing Liberty frontend: /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+Imported 134 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/addmul-dfpvu/BenchAddMul.v
+Parsing Verilog input from `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/addmul-dfpvu/BenchAddMul.v' to AST representation.
+Generating RTLIL representation for module `\BenchAddMul'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \BenchAddMul
+
+3.2. Analyzing design hierarchy..
+Top module:  \BenchAddMul
+Removed 0 unused modules.
+
+4. Executing HILOMAP pass (mapping to constant drivers).
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module BenchAddMul...
+Found and reported 0 problems.
+
+6. Executing Verilog backend.
+Dumping module `\BenchAddMul'.

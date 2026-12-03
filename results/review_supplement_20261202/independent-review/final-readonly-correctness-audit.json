@@ -1,0 +1,145 @@
+{
+  "timestamp_utc": "2026-12-03T01:49:52.731562+00:00",
+  "scope": "Read-only hashes/logs/source audit; no model, RTL simulation, synthesis or physical tools executed",
+  "correctness": {
+    "total_cases": 150,
+    "groups": {
+      "auto-bf16:qwen3-0.6b": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      },
+      "auto-bf16:gemma3-1b": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      },
+      "auto-bf16:phi4-mini": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      },
+      "explicit-fp32:qwen3-0.6b": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      },
+      "explicit-fp32:gemma3-1b": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      },
+      "explicit-fp32:phi4-mini": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      }
+    },
+    "full_K": [
+      {
+        "profile": "qwen3-0.6b",
+        "cohort": "auto-bf16",
+        "actual_module_K": {
+          "mlp.down_proj": 3072,
+          "mlp.gate_proj": 1024,
+          "mlp.up_proj": 1024,
+          "self_attn.k_proj": 1024,
+          "self_attn.o_proj": 2048,
+          "self_attn.q_proj": 1024,
+          "self_attn.v_proj": 1024
+        },
+        "outputs": 112,
+        "exact_mismatches": 0,
+        "MAC_terms": 163840
+      },
+      {
+        "profile": "qwen3-0.6b",
+        "cohort": "explicit-fp32",
+        "actual_module_K": {
+          "mlp.down_proj": 3072,
+          "mlp.gate_proj": 1024,
+          "mlp.up_proj": 1024,
+          "self_attn.k_proj": 1024,
+          "self_attn.o_proj": 2048,
+          "self_attn.q_proj": 1024,
+          "self_attn.v_proj": 1024
+        },
+        "outputs": 112,
+        "exact_mismatches": 0,
+        "MAC_terms": 163840
+      },
+      {
+        "profile": "gemma3-1b",
+        "cohort": "auto-bf16",
+        "actual_module_K": {
+          "mlp.down_proj": 6912,
+          "mlp.gate_proj": 1152,
+          "mlp.up_proj": 1152,
+          "self_attn.k_proj": 1152,
+          "self_attn.o_proj": 1024,
+          "self_attn.q_proj": 1152,
+          "self_attn.v_proj": 1152
+        },
+        "outputs": 112,
+        "exact_mismatches": 0,
+        "MAC_terms": 219136
+      },
+      {
+        "profile": "gemma3-1b",
+        "cohort": "explicit-fp32",
+        "actual_module_K": {
+          "mlp.down_proj": 6912,
+          "mlp.gate_proj": 1152,
+          "mlp.up_proj": 1152,
+          "self_attn.k_proj": 1152,
+          "self_attn.o_proj": 1024,
+          "self_attn.q_proj": 1152,
+          "self_attn.v_proj": 1152
+        },
+        "outputs": 112,
+        "exact_mismatches": 0,
+        "MAC_terms": 219136
+      },
+      {
+        "profile": "phi4-mini",
+        "cohort": "auto-bf16",
+        "actual_module_K": {
+          "mlp.down_proj": 8192,
+          "mlp.gate_up_proj": 3072,
+          "self_attn.o_proj": 3072,
+          "self_attn.qkv_proj": 3072
+        },
+        "outputs": 64,
+        "exact_mismatches": 0,
+        "MAC_terms": 278528
+      },
+      {
+        "profile": "phi4-mini",
+        "cohort": "explicit-fp32",
+        "actual_module_K": {
+          "mlp.down_proj": 8192,
+          "mlp.gate_up_proj": 3072,
+          "self_attn.o_proj": 3072,
+          "self_attn.qkv_proj": 3072
+        },
+        "outputs": 64,
+        "exact_mismatches": 0,
+        "MAC_terms": 278528
+      }
+    ],
+    "outputs": 576,
+    "RTL_hashes": [
+      "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1"
+    ]
+  },
+  "checked": {
+    "hashes": 3730
+  },
+  "issues": []
+}

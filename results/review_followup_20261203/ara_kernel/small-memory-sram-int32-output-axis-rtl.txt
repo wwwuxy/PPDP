@@ -1,0 +1,22 @@
+Program header number 0 in `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-output-axis.elf' low is 80000000
+Program header number 0 in `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-output-axis.elf' high is 80000ebd
+Program header number 1 in `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-output-axis.elf' high is 80021887
+Program header number 2 in `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-output-axis.elf' is not of type PT_LOAD; ignoring.
+Program header number 3 in `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-output-axis.elf' is not of type PT_LOAD; ignoring.
+Set `ram TOP.ara_tb_verilator.dut.i_ara_soc.i_dram 10 0x80000000 0x100000 write with offset: 0x0 write with size: 0x21888
+Simulation of Ara
+=================
+
+
+Simulation running, end by pressing CTRL-c.
+RESULT cycles=253438 vl=1 vlen_bytes=512 mismatches=0 checksum=856284803
+[hw-cycles]:           0
+[515888] -Info: ara_tb_verilator.sv:51: TOP.ara_tb_verilator: Core Test *** SUCCESS *** (tohost = 0)
+- /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/ara_tb_verilator.sv:54: Verilog $finish
+Received $finish() from Verilog, shutting down simulation.
+
+Simulation statistics
+=====================
+Executed cycles:  3ef98
+Wallclock time:   81.75 s
+Simulation speed: 3155.28 cycles/s (3.15528 kHz)

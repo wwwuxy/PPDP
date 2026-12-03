@@ -1,0 +1,195 @@
+{
+  "ara_commit": "34bd3bc152421b4601a7bf3d6e8e91ffb545c99e",
+  "tools": {
+    "clang": "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)",
+    "ld.lld": "Ubuntu LLD 20.1.2 (compatible with GNU linkers)",
+    "readelf": "GNU readelf (GNU Binutils for Ubuntu) 2.42"
+  },
+  "disassembly_library": "libLLVM.so.20.1",
+  "software_builds": [
+    {
+      "dtype": "fp32",
+      "variant": "output-axis",
+      "avl": 1,
+      "expected_mismatches": 0,
+      "compile_exit": 0,
+      "elf_sha256": "74eeb88caf2bd069239a03b7b9bebae88d866ceb3f686b179c4864ef64656e66",
+      "disassembly_sha256": "78802988c14ce3d17a546d57e309bcf0f63bf2f38ee195b40e60502c016bdff9",
+      "expected_checksum": 3866214341,
+      "rvv_instructions": {
+        "vsetvli": "vsetvli a4, zero, e32, m2, ta, ma",
+        "vsetivli": "vsetivli s2, 1, e32, m2, ta, ma",
+        "vle32.v": "vle32.v v16, (s3)",
+        "vse32.v": "vse32.v v0, (s6)",
+        "vfmacc.vf": "vfmacc.vf v0, fa2, v20"
+      },
+      "compile_command": "clang --target=riscv64-unknown-elf -march=rv64gcv -mabi=lp64d -mcmodel=medany -mno-relax -ffreestanding -fno-vectorize -fno-slp-vectorize -ffunction-sections -fdata-sections -O3 -nostdlib -fuse-ld=lld -DINTEGER=0 -DVL_CAP=0 -I/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/freestanding -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel -Wl,-T,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/link.ld,--gc-sections,--build-id=none -o /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-output-axis.elf /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/crt0.S /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/gemv.c /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-data.S /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel/sp-fmatmul.c /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/util.c",
+      "source_sha256": {
+        "crt0.S": "2ceb5ffbaa6800c0579593d6ee650f7193baf6af822175820d343616831030fe",
+        "gemv.c": "d75c0f448a825cb0435ea8e941ab8842f2efe6209a9ab53163cb4790f7ed13eb",
+        "fp32-data.S": "5c85847a3ed0efd9ba2ebb7cca23e91d4cf423c36b58e7461c54317086481e09",
+        "sp-fmatmul.c": "df4a1f17540d49cfc0167d267565001f8334a00822df7ecd2ac4abcefdf642e7",
+        "util.c": "a45fbc014055f7faddf137441033c0f234a06cd5989bb85a916c088f05047833",
+        "link.ld": "0859aab7bb8f8a3cb5f9288a7a67f55ce3ab744ac7a02203c9438594e3aacccf",
+        "sp-fmatmul.h": "d39ee67b412c4c8c96e8171d192b7b75ec21796ac8abdf008332af230abe189f",
+        "util.h": "ad08fa202be99876fa4ec01c5411ea8d6e74ce7168ab8b96413a63e07da82686",
+        "encoding.h": "9203b3a87b636b6bb6edab9a758fb3f7cc3a692a2494396dfc535a3f3618bf46",
+        "string.h": "8989710467f93a92c9989c46174fbaec81a9da4df25e244bfa58beee1fee1b26"
+      }
+    },
+    {
+      "dtype": "fp32",
+      "variant": "reduction-vl4",
+      "avl": 4,
+      "expected_mismatches": 0,
+      "compile_exit": 0,
+      "elf_sha256": "0f4d669b739d3f1819f64a6249a6dc1c8cd89fe4fd683befdb415755c06683e0",
+      "disassembly_sha256": "358c3ade6b95aa6d99a73db1b01544992b34a931881e40fe3fea1e5b98348175",
+      "expected_checksum": 3866214341,
+      "rvv_instructions": {
+        "vsetvli": "vsetvli a4, zero, e32, m2, ta, ma",
+        "vsetivli": "vsetivli s3, 4, e32, m1, ta, ma",
+        "vle32.v": "vle32.v v10, (a5)",
+        "vse32.v": "vse32.v v9, (a3)",
+        "vfmacc.vv": "vfmacc.vv v9, v11, v10",
+        "vfredosum.vs": "vfredosum.vs v9, v9, v8"
+      },
+      "compile_command": "clang --target=riscv64-unknown-elf -march=rv64gcv -mabi=lp64d -mcmodel=medany -mno-relax -ffreestanding -fno-vectorize -fno-slp-vectorize -ffunction-sections -fdata-sections -O3 -nostdlib -fuse-ld=lld -DINTEGER=0 -DVL_CAP=4 -I/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/freestanding -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel -Wl,-T,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/link.ld,--gc-sections,--build-id=none -o /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-reduction-vl4.elf /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/crt0.S /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/gemv.c /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-data.S /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel/sp-fmatmul.c /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/util.c",
+      "source_sha256": {
+        "crt0.S": "2ceb5ffbaa6800c0579593d6ee650f7193baf6af822175820d343616831030fe",
+        "gemv.c": "d75c0f448a825cb0435ea8e941ab8842f2efe6209a9ab53163cb4790f7ed13eb",
+        "fp32-data.S": "5c85847a3ed0efd9ba2ebb7cca23e91d4cf423c36b58e7461c54317086481e09",
+        "sp-fmatmul.c": "df4a1f17540d49cfc0167d267565001f8334a00822df7ecd2ac4abcefdf642e7",
+        "util.c": "a45fbc014055f7faddf137441033c0f234a06cd5989bb85a916c088f05047833",
+        "link.ld": "0859aab7bb8f8a3cb5f9288a7a67f55ce3ab744ac7a02203c9438594e3aacccf",
+        "sp-fmatmul.h": "d39ee67b412c4c8c96e8171d192b7b75ec21796ac8abdf008332af230abe189f",
+        "util.h": "ad08fa202be99876fa4ec01c5411ea8d6e74ce7168ab8b96413a63e07da82686",
+        "encoding.h": "9203b3a87b636b6bb6edab9a758fb3f7cc3a692a2494396dfc535a3f3618bf46",
+        "string.h": "8989710467f93a92c9989c46174fbaec81a9da4df25e244bfa58beee1fee1b26"
+      }
+    },
+    {
+      "dtype": "fp32",
+      "variant": "reduction-vl128",
+      "avl": 128,
+      "expected_mismatches": 0,
+      "compile_exit": 0,
+      "elf_sha256": "b5ef7cad6406c7e81b7b8743e4a276cb48b2c34991ffb9ef9ee66ed5755d4292",
+      "disassembly_sha256": "16df9d16722d33d92b3b9459c79340e4983e2cb90ebbd0b46410e941d3b69e72",
+      "expected_checksum": 3866214341,
+      "rvv_instructions": {
+        "vsetvli": "vsetvli s0, a0, e32, m1, ta, ma",
+        "vsetivli": "vsetivli zero, 1, e8, m1, ta, ma",
+        "vle32.v": "vle32.v v10, (a5)",
+        "vse32.v": "vse32.v v9, (a3)",
+        "vfmacc.vv": "vfmacc.vv v9, v11, v10",
+        "vfredosum.vs": "vfredosum.vs v9, v9, v8"
+      },
+      "compile_command": "clang --target=riscv64-unknown-elf -march=rv64gcv -mabi=lp64d -mcmodel=medany -mno-relax -ffreestanding -fno-vectorize -fno-slp-vectorize -ffunction-sections -fdata-sections -O3 -nostdlib -fuse-ld=lld -DINTEGER=0 -DVL_CAP=128 -I/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/freestanding -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel -Wl,-T,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/link.ld,--gc-sections,--build-id=none -o /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-reduction-vl128.elf /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/crt0.S /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/gemv.c /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-data.S /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel/sp-fmatmul.c /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/util.c",
+      "source_sha256": {
+        "crt0.S": "2ceb5ffbaa6800c0579593d6ee650f7193baf6af822175820d343616831030fe",
+        "gemv.c": "d75c0f448a825cb0435ea8e941ab8842f2efe6209a9ab53163cb4790f7ed13eb",
+        "fp32-data.S": "5c85847a3ed0efd9ba2ebb7cca23e91d4cf423c36b58e7461c54317086481e09",
+        "sp-fmatmul.c": "df4a1f17540d49cfc0167d267565001f8334a00822df7ecd2ac4abcefdf642e7",
+        "util.c": "a45fbc014055f7faddf137441033c0f234a06cd5989bb85a916c088f05047833",
+        "link.ld": "0859aab7bb8f8a3cb5f9288a7a67f55ce3ab744ac7a02203c9438594e3aacccf",
+        "sp-fmatmul.h": "d39ee67b412c4c8c96e8171d192b7b75ec21796ac8abdf008332af230abe189f",
+        "util.h": "ad08fa202be99876fa4ec01c5411ea8d6e74ce7168ab8b96413a63e07da82686",
+        "encoding.h": "9203b3a87b636b6bb6edab9a758fb3f7cc3a692a2494396dfc535a3f3618bf46",
+        "string.h": "8989710467f93a92c9989c46174fbaec81a9da4df25e244bfa58beee1fee1b26"
+      }
+    },
+    {
+      "dtype": "int32",
+      "variant": "output-axis",
+      "avl": 1,
+      "expected_mismatches": 0,
+      "compile_exit": 0,
+      "elf_sha256": "e846fa99128f672d3c8b4d09760e511d2a1722a235cb35b1815cca9896ff19de",
+      "disassembly_sha256": "262147554c5a0f1d28c7a2906ca06c762619975b6f27a421c6a9efbe6e3eb08a",
+      "expected_checksum": 856284803,
+      "rvv_instructions": {
+        "vsetvli": "vsetvli a4, zero, e32, m2, ta, ma",
+        "vsetivli": "vsetivli s2, 1, e32, m2, ta, ma",
+        "vle32.v": "vle32.v v16, (s3)",
+        "vse32.v": "vse32.v v0, (s6)",
+        "vmacc.vx": "vmacc.vx v0, ra, v20"
+      },
+      "compile_command": "clang --target=riscv64-unknown-elf -march=rv64gcv -mabi=lp64d -mcmodel=medany -mno-relax -ffreestanding -fno-vectorize -fno-slp-vectorize -ffunction-sections -fdata-sections -O3 -nostdlib -fuse-ld=lld -DINTEGER=1 -DVL_CAP=0 -I/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/freestanding -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel -Wl,-T,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/link.ld,--gc-sections,--build-id=none -o /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-output-axis.elf /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/crt0.S /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/gemv.c /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-data.S /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel/sp-imatmul.c /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/util.c",
+      "source_sha256": {
+        "crt0.S": "2ceb5ffbaa6800c0579593d6ee650f7193baf6af822175820d343616831030fe",
+        "gemv.c": "d75c0f448a825cb0435ea8e941ab8842f2efe6209a9ab53163cb4790f7ed13eb",
+        "int32-data.S": "ea7824a718ce97937be4f4b0bcc3a8d6bc263f80d7367d96720d3476a5889a35",
+        "sp-imatmul.c": "12f9d98c052e299da33649d67595bf5320af5c3bd06dd9e6151567d56cfe65e3",
+        "util.c": "a45fbc014055f7faddf137441033c0f234a06cd5989bb85a916c088f05047833",
+        "link.ld": "0859aab7bb8f8a3cb5f9288a7a67f55ce3ab744ac7a02203c9438594e3aacccf",
+        "sp-imatmul.h": "6b000a354eea710adbe958f80d3739dceddfc16c2a4f1984300a6842f0992438",
+        "util.h": "ad08fa202be99876fa4ec01c5411ea8d6e74ce7168ab8b96413a63e07da82686",
+        "encoding.h": "9203b3a87b636b6bb6edab9a758fb3f7cc3a692a2494396dfc535a3f3618bf46",
+        "string.h": "8989710467f93a92c9989c46174fbaec81a9da4df25e244bfa58beee1fee1b26"
+      }
+    },
+    {
+      "dtype": "int32",
+      "variant": "reduction-vl4",
+      "avl": 4,
+      "expected_mismatches": 0,
+      "compile_exit": 0,
+      "elf_sha256": "b1fd965829c5eecedb0790198c32402837110f10cefbc96118610188fd9419e2",
+      "disassembly_sha256": "bd6752aacbcfcb73aa51bfc92dea796308919f1fd7defb85ba84311a48682474",
+      "expected_checksum": 856284803,
+      "rvv_instructions": {
+        "vsetvli": "vsetvli a4, zero, e32, m2, ta, ma",
+        "vsetivli": "vsetivli s3, 4, e32, m1, ta, ma",
+        "vle32.v": "vle32.v v10, (a5)",
+        "vse32.v": "vse32.v v9, (a3)",
+        "vmacc.vv": "vmacc.vv v9, v11, v10",
+        "vredsum.vs": "vredsum.vs v9, v9, v8"
+      },
+      "compile_command": "clang --target=riscv64-unknown-elf -march=rv64gcv -mabi=lp64d -mcmodel=medany -mno-relax -ffreestanding -fno-vectorize -fno-slp-vectorize -ffunction-sections -fdata-sections -O3 -nostdlib -fuse-ld=lld -DINTEGER=1 -DVL_CAP=4 -I/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/freestanding -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel -Wl,-T,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/link.ld,--gc-sections,--build-id=none -o /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-reduction-vl4.elf /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/crt0.S /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/gemv.c /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-data.S /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel/sp-imatmul.c /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/util.c",
+      "source_sha256": {
+        "crt0.S": "2ceb5ffbaa6800c0579593d6ee650f7193baf6af822175820d343616831030fe",
+        "gemv.c": "d75c0f448a825cb0435ea8e941ab8842f2efe6209a9ab53163cb4790f7ed13eb",
+        "int32-data.S": "ea7824a718ce97937be4f4b0bcc3a8d6bc263f80d7367d96720d3476a5889a35",
+        "sp-imatmul.c": "12f9d98c052e299da33649d67595bf5320af5c3bd06dd9e6151567d56cfe65e3",
+        "util.c": "a45fbc014055f7faddf137441033c0f234a06cd5989bb85a916c088f05047833",
+        "link.ld": "0859aab7bb8f8a3cb5f9288a7a67f55ce3ab744ac7a02203c9438594e3aacccf",
+        "sp-imatmul.h": "6b000a354eea710adbe958f80d3739dceddfc16c2a4f1984300a6842f0992438",
+        "util.h": "ad08fa202be99876fa4ec01c5411ea8d6e74ce7168ab8b96413a63e07da82686",
+        "encoding.h": "9203b3a87b636b6bb6edab9a758fb3f7cc3a692a2494396dfc535a3f3618bf46",
+        "string.h": "8989710467f93a92c9989c46174fbaec81a9da4df25e244bfa58beee1fee1b26"
+      }
+    },
+    {
+      "dtype": "int32",
+      "variant": "reduction-vl128",
+      "avl": 128,
+      "expected_mismatches": 0,
+      "compile_exit": 0,
+      "elf_sha256": "065366697144f972455535460312fe1a3daef672bd1bea50d25edcd5bc82c05f",
+      "disassembly_sha256": "58baf42e2df036b9e2887344acba54de5991c3b38f7ff8ae7ee00c7fe8e1868f",
+      "expected_checksum": 856284803,
+      "rvv_instructions": {
+        "vsetvli": "vsetvli s0, a0, e32, m1, ta, ma",
+        "vsetivli": "vsetivli zero, 1, e8, m1, ta, ma",
+        "vle32.v": "vle32.v v10, (a5)",
+        "vse32.v": "vse32.v v9, (a3)",
+        "vmacc.vv": "vmacc.vv v9, v11, v10",
+        "vredsum.vs": "vredsum.vs v9, v9, v8"
+      },
+      "compile_command": "clang --target=riscv64-unknown-elf -march=rv64gcv -mabi=lp64d -mcmodel=medany -mno-relax -ffreestanding -fno-vectorize -fno-slp-vectorize -ffunction-sections -fdata-sections -O3 -nostdlib -fuse-ld=lld -DINTEGER=1 -DVL_CAP=128 -I/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/freestanding -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel -Wl,-T,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/link.ld,--gc-sections,--build-id=none -o /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-reduction-vl128.elf /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/crt0.S /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/gemv.c /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-data.S /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/dtype-matmul/kernel/sp-imatmul.c /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/apps/common/util.c",
+      "source_sha256": {
+        "crt0.S": "2ceb5ffbaa6800c0579593d6ee650f7193baf6af822175820d343616831030fe",
+        "gemv.c": "d75c0f448a825cb0435ea8e941ab8842f2efe6209a9ab53163cb4790f7ed13eb",
+        "int32-data.S": "ea7824a718ce97937be4f4b0bcc3a8d6bc263f80d7367d96720d3476a5889a35",
+        "sp-imatmul.c": "12f9d98c052e299da33649d67595bf5320af5c3bd06dd9e6151567d56cfe65e3",
+        "util.c": "a45fbc014055f7faddf137441033c0f234a06cd5989bb85a916c088f05047833",
+        "link.ld": "0859aab7bb8f8a3cb5f9288a7a67f55ce3ab744ac7a02203c9438594e3aacccf",
+        "sp-imatmul.h": "6b000a354eea710adbe958f80d3739dceddfc16c2a4f1984300a6842f0992438",
+        "util.h": "ad08fa202be99876fa4ec01c5411ea8d6e74ce7168ab8b96413a63e07da82686",
+        "encoding.h": "9203b3a87b636b6bb6edab9a758fb3f7cc3a692a2494396dfc535a3f3618bf46",
+        "string.h": "8989710467f93a92c9989c46174fbaec81a9da4df25e244bfa58beee1fee1b26"
+      }
+    }
+  ]
+}

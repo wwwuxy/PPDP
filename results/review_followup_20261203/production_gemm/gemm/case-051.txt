@@ -1,0 +1,16 @@
+["/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-final-gemm/binaries/TAIL_K1", "--distribution", "raw", "--seed", "842421", "--shape", "4", "4", "8192"]
+Matrix GEMM P32 benchmark
+  M: 4
+  N: 4
+  K: 8192
+  seed: 842421
+  requests: 32768
+  valid_mac_terms: 131072
+  cycles: 32774
+  request_per_cycle: 0.999817
+  mac_per_cycle: 3.999268
+  lane_utilization: 1.000000
+  max_chain_latency: 6
+  exact_mismatches: 0
+M,N,K,seed,requests,valid_mac_terms,cycles,request_per_cycle,mac_per_cycle,lane_utilization,max_chain_latency,exact_mismatches
+4,4,8192,842421,32768,131072,32774,0.999817,3.999268,1.000000,6,0

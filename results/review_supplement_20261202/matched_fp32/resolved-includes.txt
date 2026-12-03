@@ -1,0 +1,1 @@
+No additional RTL include directories; frozen PvuTop.sv embeds its LZC resource.

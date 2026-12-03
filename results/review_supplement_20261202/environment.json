@@ -1,0 +1,19 @@
+{
+  "stage": "P0 correctness baseline setup",
+  "started_local": "2026-12-02",
+  "source_commit": "df8f1c3b4459ff8be2ec4d4a64284389a9e33029",
+  "architecture": "aarch64",
+  "softposit_repository": "https://gitlab.com/cerlane/SoftPosit",
+  "softposit_revision": "17d5628185b31828b10c1f910c9bf65737e83640",
+  "softposit_compile_flags": "-std=c++17 -O2 -DSOFTPOSIT_FAST_INT64 -DINLINE_LEVEL=5",
+  "baseline_source_sha256": {
+    "src/main/scala/pvu/Mul.scala": "f70535c12dcba7bc37e6e41bd5299547f025ce6a79f759397b92ffbea6a1def2",
+    "src/main/scala/pvu/PvuTop.scala": "7a680a5ec71cf18409237f3c066fe5a2360e853ef300ce1f810aed1281af3ea7",
+    "src/main/scala/pvu/PositDecode.scala": "59de104a4ffcc5cf2b22aa3b6d62682967afa607c13fd8223c61b81b0f3a75ce",
+    "src/main/scala/pvu/Elaborate.scala": "b5a1fd6bbbf6b3c0dd4e35385f5f215888410023ae9f93d11044d3e3f5c12db1",
+    "build.sbt": "2e2506fe3aa816ed8d0bb86fdd9d37ad21ad62c16e32fbe014234867bdb27097",
+    "project/build.properties": "6d2645e795925adb0e7d87363b39c6217346675c4fc992773342878f4b3b922b"
+  },
+  "original_config_sha256": "c36b4ee397a27cdb9eec73583c6d6d605f6c6431329cfb18df6d5f807d423099",
+  "historical_results_preserved": true
+}

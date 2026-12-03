@@ -1,0 +1,182 @@
+[
+  {
+    "name": "full-qwen3-0.6b-auto-bf16",
+    "module_K": {
+      "mlp.down_proj": 3072,
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.o_proj": 2048,
+      "self_attn.q_proj": 1024,
+      "self_attn.v_proj": 1024
+    },
+    "outputs": 112,
+    "verified": true,
+    "cycle_matches_prior": true,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-division-production/binaries/mac_fixture",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/traces/qwen3-0.6b-auto",
+      "4",
+      "4",
+      "0"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 2.6201931945979595,
+    "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "binary_sha256": "814c8fd08c417917264ad0d0c250469c7c4d61c9e3234c8d3af4fcdbb9e83a8a",
+    "input_manifest": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/full-linear-k-qwen3-0.6b-auto-bf16-inputs.json",
+    "input_manifest_sha256": "776d147cb2dd963bf65391e8c456ff94aeecda876371f19f35a4db23fc1ad17d",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+    "log": "full-qwen3-0.6b-auto-bf16.txt",
+    "log_sha256": "110918d65356f55d1e820dbfe1ea17672919164f231962ae18aaec08779530f9"
+  },
+  {
+    "name": "full-qwen3-0.6b-explicit-fp32",
+    "module_K": {
+      "mlp.down_proj": 3072,
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.o_proj": 2048,
+      "self_attn.q_proj": 1024,
+      "self_attn.v_proj": 1024
+    },
+    "outputs": 112,
+    "verified": true,
+    "cycle_matches_prior": true,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-division-production/binaries/mac_fixture",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b",
+      "4",
+      "4",
+      "0"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 2.6298692859709263,
+    "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "binary_sha256": "814c8fd08c417917264ad0d0c250469c7c4d61c9e3234c8d3af4fcdbb9e83a8a",
+    "input_manifest": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/full-linear-k-qwen3-0.6b-explicit-fp32-inputs.json",
+    "input_manifest_sha256": "4b620a2733965105153b398224d91578ead71fcf2ec00db288280195421aeecb",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+    "log": "full-qwen3-0.6b-explicit-fp32.txt",
+    "log_sha256": "fb3fa36ef5d3052dc7a811ca5d5c439b3cb8e20a723d23df0bc39fcbfd0be0f1"
+  },
+  {
+    "name": "full-gemma3-1b-auto-bf16",
+    "module_K": {
+      "mlp.down_proj": 6912,
+      "mlp.gate_proj": 1152,
+      "mlp.up_proj": 1152,
+      "self_attn.k_proj": 1152,
+      "self_attn.o_proj": 1024,
+      "self_attn.q_proj": 1152,
+      "self_attn.v_proj": 1152
+    },
+    "outputs": 112,
+    "verified": true,
+    "cycle_matches_prior": true,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-division-production/binaries/mac_fixture",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/traces/gemma3-1b-auto",
+      "4",
+      "4",
+      "0"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 4.324326122179627,
+    "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "binary_sha256": "814c8fd08c417917264ad0d0c250469c7c4d61c9e3234c8d3af4fcdbb9e83a8a",
+    "input_manifest": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/full-linear-k-gemma3-1b-auto-bf16-inputs.json",
+    "input_manifest_sha256": "6302e4ec3b196a6a5152f31aa87232f2dd8e7ad73f0c6e779381a6839ffdd141",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+    "log": "full-gemma3-1b-auto-bf16.txt",
+    "log_sha256": "0729ac319d16b4ad7d0efe00c76905e0e16aa0d7c8bcc3a52f3f0ed4502f5a08"
+  },
+  {
+    "name": "full-gemma3-1b-explicit-fp32",
+    "module_K": {
+      "mlp.down_proj": 6912,
+      "mlp.gate_proj": 1152,
+      "mlp.up_proj": 1152,
+      "self_attn.k_proj": 1152,
+      "self_attn.o_proj": 1024,
+      "self_attn.q_proj": 1152,
+      "self_attn.v_proj": 1152
+    },
+    "outputs": 112,
+    "verified": true,
+    "cycle_matches_prior": true,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-division-production/binaries/mac_fixture",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/gemma3-1b",
+      "4",
+      "4",
+      "0"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 4.2324177250266075,
+    "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "binary_sha256": "814c8fd08c417917264ad0d0c250469c7c4d61c9e3234c8d3af4fcdbb9e83a8a",
+    "input_manifest": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/full-linear-k-gemma3-1b-explicit-fp32-inputs.json",
+    "input_manifest_sha256": "17c80586d72ec064ab14587b3b203d01268da850be44fb6fde9f63670d577a5c",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+    "log": "full-gemma3-1b-explicit-fp32.txt",
+    "log_sha256": "29f7486dcf25a10872c52a5ec08972866f925f16955071473e9286a8d0d48055"
+  },
+  {
+    "name": "full-phi4-mini-auto-bf16",
+    "module_K": {
+      "mlp.down_proj": 8192,
+      "mlp.gate_up_proj": 3072,
+      "self_attn.o_proj": 3072,
+      "self_attn.qkv_proj": 3072
+    },
+    "outputs": 64,
+    "verified": true,
+    "cycle_matches_prior": true,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-division-production/binaries/mac_fixture",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/traces/phi4-mini-auto",
+      "4",
+      "4",
+      "0"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 6.737433774396777,
+    "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "binary_sha256": "814c8fd08c417917264ad0d0c250469c7c4d61c9e3234c8d3af4fcdbb9e83a8a",
+    "input_manifest": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/full-linear-k-phi4-mini-auto-bf16-inputs.json",
+    "input_manifest_sha256": "7b0b2e0b80a72722ab8c15c4e243fb3aba6b26b850715604d9e5b26c59eb5f0d",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+    "log": "full-phi4-mini-auto-bf16.txt",
+    "log_sha256": "5d0216878e00e87b90d2c2e155231a3a89056a5a7bb27770c95109b115f58d38"
+  },
+  {
+    "name": "full-phi4-mini-explicit-fp32",
+    "module_K": {
+      "mlp.down_proj": 8192,
+      "mlp.gate_up_proj": 3072,
+      "self_attn.o_proj": 3072,
+      "self_attn.qkv_proj": 3072
+    },
+    "outputs": 64,
+    "verified": true,
+    "cycle_matches_prior": true,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-division-production/binaries/mac_fixture",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/phi4-mini",
+      "4",
+      "4",
+      "0"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 6.782264264300466,
+    "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "binary_sha256": "814c8fd08c417917264ad0d0c250469c7c4d61c9e3234c8d3af4fcdbb9e83a8a",
+    "input_manifest": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/full-linear-k-phi4-mini-explicit-fp32-inputs.json",
+    "input_manifest_sha256": "6cc9df69c22759c17adfcc432b5113f7280f212a5221fb7c72b1e29a1171f999",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+    "log": "full-phi4-mini-explicit-fp32.txt",
+    "log_sha256": "d93e3e1e101f2cb3755c8665a2ee85c204417b5f8d7a0729e704443b6ef06109"
+  }
+]

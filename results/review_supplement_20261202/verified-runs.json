@@ -1,0 +1,14 @@
+[
+  {
+    "case": "protocol",
+    "phase": "verified",
+    "exit_code": 0,
+    "log": "logs/verified-protocol.txt",
+    "config": "configs/verified-protocol.config",
+    "config_sha256": "b71e2d660fdb434162dc8fc1d8d2c218c56187a761ec06290d933844f6c5528e",
+    "binary_sha256": "5a8143c09a95ddffce5e693ccde6997fb383bf9c5b0477a9dc26de8a86909cf8",
+    "rtl_sha256": "be51845931df14f5d7c06d5a1d1b59cfda223ed1fa80fe386a95eaaf3758db51",
+    "started_epoch": 1796194012.41651,
+    "finished_epoch": 1796194041.473711
+  }
+]

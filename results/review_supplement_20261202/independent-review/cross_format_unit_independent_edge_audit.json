@@ -1,0 +1,37 @@
+{
+  "native_runs": 480,
+  "source_and_binary_hashes_passed": true,
+  "commands_all_zero": true,
+  "summary_csv_matches_json": true,
+  "external_edge_opportunities_and_sink_checks": 107198,
+  "fpnew_internal_latency_histogram": {
+    "4": 145360
+  },
+  "fpnew_dispatch_after_external_accept_histogram": {
+    "1": 145360
+  },
+  "fpnew_retirement_after_completion_histogram": {
+    "1": 82038,
+    "3": 4380,
+    "5": 5422,
+    "7": 14726,
+    "9": 23862,
+    "2": 5262,
+    "4": 5974,
+    "8": 1176,
+    "10": 376,
+    "6": 2104,
+    "11": 40
+  },
+  "outstanding_peak": {
+    "('dfpvu', 'sat')": 6,
+    "('fpnew', 'sat')": 6,
+    "('dfpvu', 'gap')": 5,
+    "('fpnew', 'gap')": 5,
+    "('dfpvu', 'stall')": 6,
+    "('fpnew', 'stall')": 8,
+    "('dfpvu', 'random')": 6,
+    "('fpnew', 'random')": 8
+  },
+  "fpnew_full_ring_simultaneous_pop_push": 10978
+}

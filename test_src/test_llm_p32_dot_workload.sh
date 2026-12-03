@@ -13,12 +13,12 @@ trap 'rm -f "$output"' EXIT
 
 rg -x -F 'LLM P32 Dot workload' "$output"
 rg -x -F '  requested_samples_per_module: 256' "$output"
-rg -x -F '  source_dot_vectors: 24' "$output"
-rg -x -F '  sampled_dot_vectors: 24' "$output"
-rg -x -F '  requests: 24' "$output"
-rg -x -F '  valid_mac_terms: 96' "$output"
+rg -x -F '  source_dot_vectors: 28' "$output"
+rg -x -F '  sampled_dot_vectors: 28' "$output"
+rg -x -F '  requests: 28' "$output"
+rg -x -F '  valid_mac_terms: 112' "$output"
 rg -x '  cycles: [1-9][0-9]*' "$output"
 rg -x -F '  exact_mismatches: 0' "$output"
 rg -x -F '  conformance: PASS' "$output"
 
-printf 'LLM P32 Dot fixture: 24 exact four-lane projection vectors\n'
+printf 'LLM P32 Dot fixture: 28 exact four-lane projection vectors\n'

@@ -162,11 +162,11 @@ class Posit32MulAdd(val EXP_WIDTH: Int) extends Module {
   val fractionC = Mux(magnitudeC === MaxPos, MaxPosSignificand, decodeC.io.Frac(0))
   val rawProduct = fractionA * fractionB
   val productNormalize = rawProduct(ProductWidth - 1)
-  val normalizedProduct = Mux(productNormalize, Cat(0.U(1.W), rawProduct(ProductWidth - 1, 2), rawProduct(1) | rawProduct(0)), rawProduct)
   val productScale = scaleA +& scaleB + productNormalize.asUInt.zext
   val productSign = signA ^ signB
-  val productFixed = Cat(0.U(1.W), normalizedProduct(ProductWidth - 2, 0),
-    0.U((WorkWidth - ProductWidth).W))
+  // Widen before normalization: cancellation can expose the product's low bit.
+  val widenedProduct = Cat(rawProduct, 0.U((WorkWidth - ProductWidth).W))
+  val productFixed = Mux(productNormalize, widenedProduct >> 1, widenedProduct)
   val accumulatorFixed = Cat(0.U(1.W), fractionC,
     0.U((WorkWidth - PirFracWidth - 1).W))
   val accumulatorIsZero = io.accumulator_i === 0.U

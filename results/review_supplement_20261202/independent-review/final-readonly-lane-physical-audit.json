@@ -1,0 +1,199 @@
+{
+  "timestamp_utc": "2026-12-03T01:52:39.480693+00:00",
+  "scope": "Read-only artifact/source audit; no execution of hardware, model, synthesis or physical tools",
+  "hashes_checked": 117,
+  "lane_results": [
+    {
+      "lanes": 1,
+      "mode": "none",
+      "rows": 4,
+      "mismatches": 0,
+      "status": "PROBE_PASS"
+    },
+    {
+      "lanes": 2,
+      "mode": "none",
+      "rows": 6,
+      "mismatches": 0,
+      "status": "PROBE_PASS"
+    },
+    {
+      "lanes": 4,
+      "mode": "none",
+      "rows": 10,
+      "mismatches": 0,
+      "status": "PROBE_PASS"
+    },
+    {
+      "lanes": 8,
+      "mode": "none",
+      "rows": 16,
+      "mismatches": 8,
+      "status": "BEHAVIOR_FAIL"
+    },
+    {
+      "lanes": 16,
+      "mode": "none",
+      "status": "ELABORATION_TIMEOUT",
+      "exit": -15,
+      "seconds": 900.464
+    },
+    {
+      "lanes": 16,
+      "mode": "all",
+      "status": "ELABORATION_TIMEOUT",
+      "exit": 124,
+      "seconds": 900.002
+    }
+  ],
+  "timing_guards": [
+    {
+      "case": "legacy_virtual",
+      "exit_code": 0
+    },
+    {
+      "case": "valid",
+      "exit_code": 0
+    },
+    {
+      "case": "virtual",
+      "exit_code": 1
+    },
+    {
+      "case": "unconstrained",
+      "exit_code": 1
+    },
+    {
+      "case": "no_reg_path",
+      "exit_code": 1
+    }
+  ],
+  "physical_completed_records_at_audit": [
+    {
+      "directory": "review_supplement_20261202",
+      "job": "sweep-mapped",
+      "stage": "mapped",
+      "exit_code": 0,
+      "hold_ns": 0.096761,
+      "setup_wns_ns": -112.502197,
+      "register_min_period_ns": 82.14
+    },
+    {
+      "directory": "review_supplement_20261202",
+      "job": "floorplan",
+      "stage": "floorplan",
+      "exit_code": 0
+    },
+    {
+      "directory": "review_supplement_20261202",
+      "job": "place",
+      "stage": "place",
+      "exit_code": 0,
+      "hold_ns": 0.098277,
+      "setup_wns_ns": -25.355469,
+      "register_min_period_ns": 70.36
+    },
+    {
+      "directory": "review_supplement_20261202",
+      "job": "sweep-place",
+      "stage": "place",
+      "exit_code": 0,
+      "hold_ns": 0.098277,
+      "setup_wns_ns": -25.355469,
+      "register_min_period_ns": 70.36
+    },
+    {
+      "directory": "review_supplement_20261202",
+      "job": "cts",
+      "stage": "cts",
+      "exit_code": 124
+    },
+    {
+      "directory": "review_supplement_20261202",
+      "job": "cts",
+      "stage": "cts",
+      "exit_code": 0,
+      "hold_ns": 0.079871,
+      "setup_wns_ns": -25.333002,
+      "register_min_period_ns": 70.33
+    },
+    {
+      "directory": "review_supplement_20261202",
+      "job": "grt",
+      "stage": "grt",
+      "exit_code": 0,
+      "hold_ns": 0.083181,
+      "setup_wns_ns": -27.403711,
+      "register_min_period_ns": 72.4
+    },
+    {
+      "directory": "review_supplement_20261202",
+      "job": "route",
+      "stage": "route",
+      "exit_code": 1
+    },
+    {
+      "directory": "review_supplement_20261202",
+      "job": "route",
+      "stage": "route",
+      "exit_code": 1
+    },
+    {
+      "directory": "review_supplement_20261203_tied_ppa",
+      "job": "sweep-mapped",
+      "stage": "mapped",
+      "exit_code": 0,
+      "hold_ns": 0.096761,
+      "setup_wns_ns": -112.502197,
+      "register_min_period_ns": 82.14
+    },
+    {
+      "directory": "review_supplement_20261203_tied_ppa",
+      "job": "floorplan",
+      "stage": "floorplan",
+      "exit_code": 0
+    },
+    {
+      "directory": "review_supplement_20261203_tied_ppa",
+      "job": "place",
+      "stage": "place",
+      "exit_code": 0,
+      "hold_ns": 0.099059,
+      "setup_wns_ns": -25.286135,
+      "register_min_period_ns": 70.29
+    },
+    {
+      "directory": "review_supplement_20261203_tied_ppa",
+      "job": "sweep-place",
+      "stage": "place",
+      "exit_code": 0,
+      "hold_ns": 0.099059,
+      "setup_wns_ns": -25.286135,
+      "register_min_period_ns": 70.29
+    },
+    {
+      "directory": "review_supplement_20261203_tied_ppa",
+      "job": "cts",
+      "stage": "cts",
+      "exit_code": 0,
+      "hold_ns": 0.082283,
+      "setup_wns_ns": -25.273623,
+      "register_min_period_ns": 70.27
+    },
+    {
+      "directory": "review_supplement_20261203_tied_ppa",
+      "job": "sweep-cts",
+      "stage": "cts",
+      "exit_code": 0,
+      "hold_ns": 0.082283,
+      "setup_wns_ns": -25.273623,
+      "register_min_period_ns": 70.27
+    }
+  ],
+  "mapping": {
+    "cells": 453231,
+    "area_um2": 508852.148003
+  },
+  "claim_limit": "Initial 45ns GRT remains negative; tied-flow only completed indexed stages are audited. No closure/frequency/energy claim.",
+  "issues": []
+}

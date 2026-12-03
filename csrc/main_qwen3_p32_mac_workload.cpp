@@ -385,10 +385,10 @@ void print_cycle_report(const std::string& name,
           ? 0.0
           : static_cast<double>(mac_terms) / static_cast<double>(metrics.cycles);
   const double lane_utilization =
-      mac_terms == 0
+      metrics.requests == 0
           ? 0.0
           : static_cast<double>(metrics.active_lanes) /
-                static_cast<double>(mac_terms);
+                (static_cast<double>(kLanes) * metrics.requests);
   std::cout << std::fixed << std::setprecision(6) << "  " << name
             << ": requests=" << metrics.requests << " mac terms=" << mac_terms
             << " cycles=" << metrics.cycles
@@ -411,10 +411,10 @@ void print_workload_summary(const pvu::LlmTrace& trace,
           ? 0.0
           : static_cast<double>(mac_terms) / static_cast<double>(metrics.cycles);
   const double lane_utilization =
-      mac_terms == 0
+      metrics.requests == 0
           ? 0.0
           : static_cast<double>(metrics.active_lanes) /
-                static_cast<double>(mac_terms);
+                (static_cast<double>(kLanes) * metrics.requests);
   std::cout << "Workload summary" << std::endl;
   std::cout << std::fixed << std::setprecision(6)
             << "  trace model=" << trace.model << " profile=" << trace.profile

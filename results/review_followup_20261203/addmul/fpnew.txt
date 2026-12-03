@@ -1,0 +1,59 @@
+
+-- Executing script file `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/addmul/fpnew.ys' --
+
+1. Executing SLANG frontend.
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'flags_0' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'flags_1' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'flags_2' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'flags_3' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'lane_in_fire' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'lane_out_fire' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'lane_in_tag' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'lane_out_tag_0' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'lane_out_tag_1' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'lane_out_tag_2' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'lane_out_tag_3' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../addmul/fpnew-wrapper.sv:26:13: warning: port 'adapter_error' has no connection [-Wunconnected-port]
+  FPnew32x4 endpoint(
+            ^
+../../../review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:323:5: error: SVA unsupported (ignore all assertions with '--ignore-assertions')
+    hot_one : assert property(
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../../../review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:327:5: error: SVA unsupported (ignore all assertions with '--ignore-assertions')
+    gnt0 : assert property(
+    ^~~~~~~~~~~~~~~~~~~~~~~
+../../../review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:331:5: error: SVA unsupported (ignore all assertions with '--ignore-assertions')
+    gnt1 : assert property(
+    ^~~~~~~~~~~~~~~~~~~~~~~
+../../../review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:335:5: error: SVA unsupported (ignore all assertions with '--ignore-assertions')
+    gnt_idx : assert property(
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../../../review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:339:5: error: SVA unsupported (ignore all assertions with '--ignore-assertions')
+    req0 : assert property(
+    ^~~~~~~~~~~~~~~~~~~~~~~
+../../../review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:343:5: error: SVA unsupported (ignore all assertions with '--ignore-assertions')
+    req1 : assert property(
+    ^~~~~~~~~~~~~~~~~~~~~~~
+ERROR: Compilation failed

@@ -1,0 +1,25 @@
+{"command": ["/home/wuxinyu/research/software/bin/openroad", "-no_init", "-no_splash", "-exit", "/home/wuxinyu/research/DFPVU/results/review_supplement_20261203_tied_ppa/physical/implement.tcl"], "stage": "route", "period_ns": 45}
+[INFO ORD-0030] Using 8 thread(s).
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       27
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+[ERROR DRT-0305] Net zero_ of signal type GROUND is not routable by TritonRoute. Move to special nets.
+DRT-0305
+    while executing
+"drt::detailed_route_cmd $output_maze $output_drc  $output_guide_coverage $db_process_node $enable_via_gen $droute_end_iter  $via_in_pin_bottom_layer $..."
+    (procedure "detailed_route" line 121)
+    invoked from within
+"detailed_route  -output_drc [file join $output physical detailed-route-drc.rpt]"
+    ("route" arm line 4)
+    invoked from within
+"switch -- $stage {
+    floorplan {
+        initialize_floorplan -site FreePDK45_38x28_10R_NP_162NW_34O \
+            -utilization 40 -aspect_ratio 1 -..."
+    (file "/home/wuxinyu/research/DFPVU/results/review_supplement_20261203_tied_ppa/physical/implement.tcl" line 27)

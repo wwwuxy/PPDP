@@ -1,0 +1,25 @@
+[
+  {
+    "case": "protocol",
+    "phase": "float-matcher-red",
+    "exit_code": 2,
+    "input_class": "synthetic",
+    "scope": "exact-reference-protocol",
+    "reference_manifest": "float-matcher-red-reference.json",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+    "reference_library": "local/softposit-native/libsoftposit-ref.a",
+    "reference_library_sha256": "ceec1fb1917dcb88daf5b2e2bfc8fdbdd9d1b7e95ff3f2cd7b3003ceff6e7393",
+    "reference_library_fresh": true,
+    "profile": null,
+    "trace_key": null,
+    "trace_manifest": null,
+    "trace_manifest_sha256": null,
+    "log": "logs/float-matcher-red-protocol.txt",
+    "config": "configs/float-matcher-red-protocol.config",
+    "config_sha256": "b71e2d660fdb434162dc8fc1d8d2c218c56187a761ec06290d933844f6c5528e",
+    "binary_sha256": "6104244c1a501cff5bae4b5449615c72e8ff8b80ddd85aad7a6b4b3c264a7f5b",
+    "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+    "started_epoch": 1796211624.386756,
+    "finished_epoch": 1796211657.7304957
+  }
+]

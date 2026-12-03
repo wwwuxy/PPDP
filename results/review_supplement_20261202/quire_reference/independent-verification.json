@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "saved_dot_rows_checked": 4608,
+  "all_final_roundings_checked_with_independent_Fraction_virtual_U1": 4608,
+  "exact_error_decomposition_rows_checked": 4608,
+  "hashes_checked": 68,
+  "projection_aggregate_rows_checked": 108,
+  "pooled_aggregate_rows_checked": 24,
+  "ideal_total_error_smaller_n": 4397,
+  "ideal_total_error_larger_n": 0,
+  "ideal_total_error_equal_n": 211,
+  "verifier_sha256": "7c1cd5a96a3befa3ad82db81de09e43acdd6cab3065fcab092a13dfece45882e"
+}

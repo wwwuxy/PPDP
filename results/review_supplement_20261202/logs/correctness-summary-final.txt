@@ -1,0 +1,73 @@
+{
+  "profiles": [
+    {
+      "cohort": "auto-bf16",
+      "profile": "qwen3-0.6b",
+      "passing_cases": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      }
+    },
+    {
+      "cohort": "auto-bf16",
+      "profile": "gemma3-1b",
+      "passing_cases": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      }
+    },
+    {
+      "cohort": "auto-bf16",
+      "profile": "phi4-mini",
+      "passing_cases": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      }
+    },
+    {
+      "cohort": "explicit-fp32",
+      "profile": "qwen3-0.6b",
+      "passing_cases": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      }
+    },
+    {
+      "cohort": "explicit-fp32",
+      "profile": "gemma3-1b",
+      "passing_cases": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      }
+    },
+    {
+      "cohort": "explicit-fp32",
+      "profile": "phi4-mini",
+      "passing_cases": {
+        "direct": 7,
+        "matrix": 15,
+        "long_k": 2,
+        "full_linear_k": 1
+      }
+    }
+  ],
+  "real_trace_passing_cases": 150,
+  "aggregation_script_sha256": "c9cc7308667cfebfc1ab7d00976ae38d5763647334b965c4e5403c43f9a3b5df",
+  "full_linear_k_tested_outputs": 576,
+  "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+  "supported_protocol_cases": 2296,
+  "supported_protocol_mismatches": 0,
+  "full_native_fp_diagnostic_cases": 2298,
+  "full_native_fp_diagnostic_mismatches": 2,
+  "reference_warning": "corrected FMA reference; finite validation corpus, not a proof"
+}

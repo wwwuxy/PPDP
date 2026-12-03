@@ -1,0 +1,12 @@
+{
+  "requests": 18432,
+  "variants": [
+    "original",
+    "radix4",
+    "radix4-sticky"
+  ],
+  "differing_rows": 0,
+  "wait_edges_after_accept": 3,
+  "output_sha256": "a66b09ddc1cab58b35d527a9445dac442b5f69d54d9483d2856f4e4e814d055b",
+  "probe_sha256": "781b1c752f1509f8ac4b588afa16e79e35c830b39952a2b25002184bbd9f68ce"
+}

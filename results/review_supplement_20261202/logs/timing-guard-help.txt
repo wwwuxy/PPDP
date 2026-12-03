@@ -1,0 +1,76 @@
+get_clocks [-regexp] [-nocase] [-quiet] [-filter expr] [patterns] 
+  The get_clocks command returns a list of all clocks that have been defined.
+  -regexp  Match patterns as regular expressions.
+  -nocase  Case-insensitive matching. Only valid with -regexp.
+  -quiet  Do not report an error if no objects match.
+  -filter  A filter expression of the form "property==value" where property is
+    a property supported by the get_property command. See the section "Filter
+    Expressions" for additional forms.
+all_registers [-clock clocks] [-rise_clock clocks] [-fall_clock clocks] [-cells]
+   [-data_pins] [-clock_pins] [-async_pins] [-output_pins] [-level_sensitive]
+   [-edge_triggered] 
+  The all_registers command returns a list of register instances or register
+  pins in the design. Options allow the list of registers to be restricted in
+  various ways. The -clock keyword restrcts the registers to those that are
+  clocked by a set of clocks. The -cells option returns the list of registers
+  or latches (the default). The -data_pins, -clock_pins, -async_pins and
+  -output_pins options cause all_registers to return a list of register pins
+  rather than instances.
+  -clock  clock_names: A list of clock names. Only registers clocked by these
+    clocks are returned.
+  -rise_clock  Only registers clocked by the rising edge of these clocks are
+    returned.
+  -fall_clock  Only registers clocked by the falling edge of these clocks are
+    returned.
+  -cells  Return a list of register instances.
+  -data_pins  Return the register data pins.
+  -clock_pins  Return the register clock pins.
+  -async_pins  Return the register set/clear pins.
+  -output_pins  Return the register output pins.
+  -level_sensitive  Return level-sensitive latches.
+  -edge_triggered  Return edge-triggered registers.
+find_timing_paths [-from from_list|-rise_from from_list|-fall_from from_list]
+   [-through through_list|-rise_through through_list|-fall_through through_list]
+   [-to to_list|-rise_to to_list|-fall_to to_list]
+   [-path_delay min|min_rise|min_fall|max|max_rise|max_fall|min_max]
+   [-unconstrained] [-scenes scenes] [-group_path_count path_count]
+   [-endpoint_path_count path_count] [-unique_paths_to_endpoint]
+   [-unique_edges_to_endpoint] [-slack_max slack_max] [-slack_min slack_min]
+   [-sort_by_slack] [-path_group group_name] 
+  The find_timing_paths command returns a list of path objects for scripting.
+  Use the get_property function to access properties of the paths.
+  -from  Return paths from a list of clocks, instances, ports, register clock
+    pins, or latch data pins.
+  -rise_from  Return paths from the rising edge of clocks, instances, ports,
+    register clock pins, or latch data pins.
+  -fall_from  Return paths from the falling edge of clocks, instances, ports,
+    register clock pins, or latch data pins.
+  -through  Return paths through a list of instances, pins or nets.
+  -rise_through  Return rising paths through a list of instances, pins or nets.
+  -fall_through  Return falling paths through a list of instances, pins or
+    nets.
+  -to  Return paths to a list of clocks, instances, ports or pins.
+  -rise_to  Return rising paths to a list of clocks, instances, ports or pins.
+  -fall_to  Return falling paths to a list of clocks, instances, ports or pins.
+  -path_delay  min: Return min path (hold) checks. min_rise: Return min path
+    (hold) checks for rising endpoints. min_fall: Return min path (hold) checks
+    for falling endpoints. max: Return max path (setup) checks. max_rise:
+    Return max path (setup) checks for rising endpoints. max_fall: Return max
+    path (setup) checks for falling endpoints. min_max: Return min and max path
+    (setup and hold) checks.
+  -unconstrained  Report unconstrained paths also.
+  -scenes  scenes: Return paths for these scenes. The default is all scenes.
+  -group_path_count  path_count: The number of paths to return in each path
+    group.
+  -endpoint_path_count  endpoint_path_count: The number of paths to return for
+    each endpoint.
+  -unique_paths_to_endpoint  Return multiple paths to an endpoint that traverse
+    different pins without showing multiple paths with different rise/fall
+    transitions.
+  -unique_edges_to_endpoint  When multiple paths to an endpoint are requested,
+    only the worst path through the same pins and rise/fall edges is returned.
+  -slack_max  max_slack: Return paths with slack less than max_slack.
+  -slack_min  min_slack: Return paths with slack greater than min_slack.
+  -sort_by_slack  Sort paths by slack rather than slack within path groups.
+  -path_group  groups: Return paths in path groups. Paths in all groups are
+    returned if this option is not specified.

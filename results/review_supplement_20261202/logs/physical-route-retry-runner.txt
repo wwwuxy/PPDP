@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/home/wuxinyu/research/software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/physical/route-retry.tcl"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 2.0677571296691895,
+  "log": "logs/physical-detail-route-v2.txt",
+  "log_sha256": "f12eebf59d0d194ca25055b993fb71d2697407108fb519c7a63312eb4c46fc6d",
+  "manifest_sha256": "e836df5f6ccde4cd4c394498c5deac944378f9e28b93048493c3cdb285c4da02"
+}

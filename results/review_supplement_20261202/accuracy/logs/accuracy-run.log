@@ -1,0 +1,20 @@
+Numeric self-check: {'bf16': {'cases': 460327, 'torch_mismatches': 0}, 'fp16': {'cases': 453159, 'torch_mismatches': 0}, 'e5m2': {'cases': 200199, 'torch_mismatches': 0}}
+qwen3-0.6b mlp.down_proj: N=256 K=3072 complete
+qwen3-0.6b mlp.gate_proj: N=256 K=1024 complete
+qwen3-0.6b mlp.up_proj: N=256 K=1024 complete
+qwen3-0.6b self_attn.k_proj: N=256 K=1024 complete
+qwen3-0.6b self_attn.o_proj: N=256 K=2048 complete
+qwen3-0.6b self_attn.q_proj: N=256 K=1024 complete
+qwen3-0.6b self_attn.v_proj: N=256 K=1024 complete
+gemma3-1b mlp.down_proj: N=256 K=6912 complete
+gemma3-1b mlp.gate_proj: N=256 K=1152 complete
+gemma3-1b mlp.up_proj: N=256 K=1152 complete
+gemma3-1b self_attn.k_proj: N=256 K=1152 complete
+gemma3-1b self_attn.o_proj: N=256 K=1024 complete
+gemma3-1b self_attn.q_proj: N=256 K=1152 complete
+gemma3-1b self_attn.v_proj: N=256 K=1152 complete
+phi4-mini mlp.down_proj: N=256 K=8192 complete
+phi4-mini mlp.gate_up_proj: N=256 K=3072 complete
+phi4-mini self_attn.o_proj: N=256 K=3072 complete
+phi4-mini self_attn.qkv_proj: N=256 K=3072 complete
+Finished in 15.322207689285278 seconds

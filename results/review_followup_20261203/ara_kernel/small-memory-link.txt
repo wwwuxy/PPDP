@@ -1,0 +1,11 @@
+make -j4 -f Vara_tb_verilator.mk
+echo "" > Vara_tb_verilator__ALL.verilator_deplist.tmp
+g++    ara_tb.o dpi_memutil.o sv_scoped.o verilator_memutil.o verilated_toplevel.o verilator_sim_ctrl.o verilated.o verilated_dpi.o verilated_threads.o Vara_tb_verilator__ALL.a   -lelf  -pthread -lpthread -latomic   -o Vara_tb_verilator
+/usr/bin/ld: dpi_memutil.o: in function `WriteSegment(MemArea const&, unsigned int, std::vector<unsigned char, std::allocator<unsigned char> > const&)':
+dpi_memutil.cc:(.text+0xdd0): undefined reference to `simutil_set_mem'
+/usr/bin/ld: dpi_memutil.cc:(.text+0xe08): undefined reference to `simutil_set_mem'
+/usr/bin/ld: dpi_memutil.o: in function `DpiMemUtil::LoadFileToNamedMem(bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, MemImageType)':
+dpi_memutil.cc:(.text+0x2200): undefined reference to `simutil_memload'
+collect2: error: ld returned 1 exit status
+make: *** [Vara_tb_verilator.mk:91: Vara_tb_verilator] Error 1
+rm Vara_tb_verilator__ALL.verilator_deplist.tmp

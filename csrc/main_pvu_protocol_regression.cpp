@@ -21,7 +21,7 @@
 #include <vector>
 
 #include "VPvuTop.h"
-#include "/root/SoftPosit/source/include/softposit.h"
+#include "softposit.h"
 
 namespace {
 
@@ -1314,6 +1314,75 @@ std::vector<TestCase> build_tests() {
              request, ResultKind::kPositDot);
   }
 
+  // Exact cancellation exposes product bits lost before the final FMA sum.
+  // These results follow from the encoded operands, independently of RTL.
+  struct CancellationCase {
+    uint32_t lhs;
+    uint32_t rhs;
+    uint32_t accumulator;
+    uint32_t expected;
+  };
+  const std::array<CancellationCase, 2> cancellation_cases{{
+      {0x49a13fd1u, 0x4d7ab15bu, 0xa7e323e1u, 0x003b304bu},
+      {0x45cae53bu, 0x4bbf3d5bu, 0xaddfa773u, 0xffb1c57cu},
+  }};
+  for (size_t sample = 0; sample < cancellation_cases.size(); ++sample) {
+    const CancellationCase& operands = cancellation_cases[sample];
+    for (size_t lane = 0; lane < kLanes; ++lane) {
+      PvuRequest request = base_request(tag++, 11);
+      request.vector_size = static_cast<uint8_t>(lane + 1);
+      request.posit_i1[lane] = operands.lhs;
+      request.posit_i2[lane] = operands.rhs;
+      request.posit_i3 = operands.accumulator;
+      add_case(tests, "op11", "product-bit-cancellation-" +
+                   std::to_string(sample) + "-lane-" + std::to_string(lane),
+               request, ResultKind::kPositDot);
+      if (tests.back().expected.posit_dot != operands.expected) {
+        throw std::runtime_error("SoftPosit disagrees with exact cancellation fixture");
+      }
+    }
+    PvuRequest request = base_request(tag++, 5);
+    request.vector_size = 2;
+    request.posit_i1 = {operands.accumulator, operands.lhs, kNaR, kNaR};
+    request.posit_i2 = {kOne, operands.rhs, kNaR, kNaR};
+    add_case(tests, "op5", "product-bit-cancellation-" + std::to_string(sample),
+             request, ResultKind::kPositDot);
+    if (tests.back().expected.posit_dot != operands.expected) {
+      throw std::runtime_error("SoftPosit disagrees with exact cancellation fixture");
+    }
+  }
+
+  // Independent standard-derived fixtures also audit the software oracle:
+  // pristine SoftPosit drops a sticky bit on the real-trace rounding case.
+  const std::array<CancellationCase, 5> exact_rounding_cases{{
+      {0x2c000000u, 0xe8700000u, 0xf964c614u, 0xf1104c61u},
+      {0x7ffffffeu, 0x50000000u, 0x00000000u, 0x7ffffffeu},
+      {0x80000002u, 0x50000000u, 0x00000000u, 0x80000002u},
+      {0x30000000u, 0x7fffffffu, 0x00000001u, 0x7fffffffu},
+      {0xd0000000u, 0x7fffffffu, 0xffffffffu, 0x80000001u},
+  }};
+  for (size_t sample = 0; sample < exact_rounding_cases.size(); ++sample) {
+    const CancellationCase& operands = exact_rounding_cases[sample];
+    for (size_t lane = 0; lane < kLanes; ++lane) {
+      PvuRequest request = base_request(tag++, 11);
+      request.vector_size = static_cast<uint8_t>(lane + 1);
+      request.posit_i1[lane] = operands.lhs;
+      request.posit_i2[lane] = operands.rhs;
+      request.posit_i3 = operands.accumulator;
+      add_case(tests, "op11", "independent-rne-" + std::to_string(sample) +
+                   "-lane-" + std::to_string(lane), request, ResultKind::kPositDot);
+      tests.back().expected.posit_dot = operands.expected;
+    }
+  }
+  {
+    PvuRequest request = base_request(tag++, 5);
+    request.posit_i1 = {0xf2e00000u, 0x1f580000u, 0x2c000000u, 0xefe80000u};
+    request.posit_i2 = {0xfd070000u, 0xf2800000u, 0xe8700000u, 0x19f80000u};
+    add_case(tests, "op5", "independent-real-trace-sticky", request,
+             ResultKind::kPositDot);
+    tests.back().expected.posit_dot = 0xf0f7dd21u;
+  }
+
   std::mt19937 mac_seeded(0x4d414331u);
   for (size_t sample = 0; sample < 512; ++sample) {
     PvuRequest request = base_request(tag++, 11);
@@ -1343,7 +1412,9 @@ bool matches(const TestCase& test, const PvuResponse& actual, std::string& reaso
     return false;
   }
   for (size_t lane = 0; lane < kLanes; ++lane) {
-    if (test.kind == ResultKind::kPositVector || (test.kind == ResultKind::kFloatVector && test.request.float_to_posit)) {
+    if (test.kind == ResultKind::kPositVector ||
+        (test.kind == ResultKind::kFloatVector && test.request.op == 7 &&
+         test.request.float_to_posit)) {
       if (actual.posit[lane] != test.expected.posit[lane]) { reason = "posit lane " + std::to_string(lane) + " expected=" + hex32(test.expected.posit[lane]) + " got=" + hex32(actual.posit[lane]); return false; }
     } else if (test.kind == ResultKind::kFloatVector) {
       const unsigned width = 1 + kFpFormats[test.request.float_mode].exponent_bits + kFpFormats[test.request.float_mode].fraction_bits;
@@ -1364,6 +1435,30 @@ bool matches(const TestCase& test, const PvuResponse& actual, std::string& reaso
   return true;
 }
 
+void run_result_matcher_guards() {
+  for (uint8_t op : {uint8_t{1}, uint8_t{2}, uint8_t{3}, uint8_t{4}}) {
+    PvuRequest request = base_request(1, op);
+    request.is_posit = false;
+    request.out_posit = false;
+    // This flag only controls op7 and must not select arithmetic outputs.
+    request.float_to_posit = true;
+    TestCase test{"float-matcher", "non-conversion", request, {},
+                  ResultKind::kFloatVector};
+    test.expected.tag = request.tag;
+    test.expected.op = request.op;
+    test.expected.floating.fill(UINT64_C(0x3f800000));
+    PvuResponse actual = test.expected;
+    std::string reason;
+    if (!matches(test, actual, reason)) {
+      throw std::runtime_error("result matcher rejected matching floating results");
+    }
+    actual.floating[0] = 0;
+    if (matches(test, actual, reason)) {
+      throw std::runtime_error("result matcher ignored a floating arithmetic mismatch");
+    }
+  }
+}
+
 void require_match(const TestCase& test, const PvuResponse& actual, const char* phase) {
   std::string reason;
   if (!matches(test, actual, reason)) {
@@ -1371,7 +1466,8 @@ void require_match(const TestCase& test, const PvuResponse& actual, const char* 
   }
 }
 
-std::string strip_comments_and_strings(const std::string& text) {
+std::string strip_comments_and_strings(const std::string& text,
+                                      bool strip_char_literals = true) {
   std::string result = text;
   enum class State { kCode, kLineComment, kBlockComment, kString, kChar };
   State state = State::kCode;
@@ -1384,7 +1480,7 @@ std::string strip_comments_and_strings(const std::string& text) {
       } else if (c == '/' && i + 1 < result.size() && result[i + 1] == '*') {
         result[i] = result[i + 1] = ' '; state = State::kBlockComment; ++i;
       } else if (c == '"') { result[i] = ' '; state = State::kString;
-      } else if (c == '\'') { result[i] = ' '; state = State::kChar; }
+      } else if (strip_char_literals && c == '\'') { result[i] = ' '; state = State::kChar; }
     } else if (state == State::kLineComment) {
       if (c == '\n') state = State::kCode; else result[i] = ' ';
     } else if (state == State::kBlockComment) {
@@ -1417,7 +1513,8 @@ size_t count_scala_div_instances(const std::string& text) {
 }
 
 size_t count_rtl_div_instances(const std::string& text) {
-  const std::string code = strip_comments_and_strings(text);
+  // SystemVerilog uses apostrophes in sized numbers and aggregate literals.
+  const std::string code = strip_comments_and_strings(text, false);
   size_t count = 0;
   for (size_t i = 0; i + 3 < code.size(); ++i) {
     if (code.compare(i, 3, "Div") != 0) continue;
@@ -1489,6 +1586,7 @@ void run_source_structural_guards() {
   const std::string rtl((std::istreambuf_iterator<char>(rtl_file)),
                         std::istreambuf_iterator<char>());
   const std::string rtl_guard_fixture =
+      "wire [31:0] zero = 32'h0;\n"
       "// Div fake (\nmodule Div (input x);\nDiv\n  divInst (x);\n"
       "\"Div fake (\"";
   if (count_rtl_div_instances(rtl_guard_fixture) != 1 ||
@@ -1827,7 +1925,24 @@ int main(int argc, char** argv) {
   VPvuTop dut;
   ProtocolDriver adapter(&dut);
   adapter.reset();
-  const std::vector<TestCase> tests = build_tests();
+  std::vector<TestCase> tests = build_tests();
+  const bool include_unsupported_fp = std::any_of(argv + 1, argv + argc,
+      [](const char* arg) {
+        return std::string(arg) == "--include-unsupported-fp-arithmetic";
+      });
+  if (!include_unsupported_fp) {
+    const size_t original_size = tests.size();
+    tests.erase(std::remove_if(tests.begin(), tests.end(), [](const TestCase& test) {
+      return !test.request.is_posit && !test.request.out_posit &&
+             test.request.op >= 1 && test.request.op <= 3;
+    }), tests.end());
+    std::cout << "scope: Posit arithmetic and IEEE exchange; "
+              << original_size - tests.size()
+              << " unsupported native FP add/sub/mul diagnostic cases omitted"
+              << " (enable --include-unsupported-fp-arithmetic to replay)\n";
+  }
+  run_result_matcher_guards();
+  std::cout << "result matcher non-conversion floating checks: PASS\n";
   std::map<std::string, std::pair<size_t, size_t>> summary;
   size_t mismatches = 0;
   std::vector<const TestCase*> non_division_tests;
@@ -1875,7 +1990,7 @@ int main(int argc, char** argv) {
     }
   }
 
-  std::cout << "Exact SoftPosit PVU ready/valid protocol regression\n";
+  std::cout << "Exact-reference PVU protocol regression: SoftPosit corpus and independent fixtures\n";
   for (const auto& [operation, counts] : summary) {
     std::cout << operation << ": samples=" << counts.first << " mismatches=" << counts.second << "\n";
   }

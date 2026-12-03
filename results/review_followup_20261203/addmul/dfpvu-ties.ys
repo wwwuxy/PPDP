@@ -1,0 +1,6 @@
+read_liberty -lib /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+read_verilog /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/addmul-dfpvu/BenchAddMul.v
+hierarchy -check -top BenchAddMul
+hilomap -singleton -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z
+check -mapped -assert
+write_verilog -noattr -noexpr /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/addmul-dfpvu/BenchAddMul-tied.v

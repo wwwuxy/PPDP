@@ -1,0 +1,1 @@
+fixture P32 MAC scheduler: exact mismatches=0 requests/cycle=0.333333; K=8 recurrence exact=0 requests=14

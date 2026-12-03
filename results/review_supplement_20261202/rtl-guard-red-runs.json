@@ -1,0 +1,14 @@
+[
+  {
+    "case": "protocol",
+    "phase": "rtl-guard-red",
+    "exit_code": 2,
+    "log": "logs/rtl-guard-red-protocol.txt",
+    "config": "configs/rtl-guard-red-protocol.config",
+    "config_sha256": "b71e2d660fdb434162dc8fc1d8d2c218c56187a761ec06290d933844f6c5528e",
+    "binary_sha256": "73affee14fa93b87235903eb23a135086d9279db0d8f61d43292a65939cefc12",
+    "rtl_sha256": "be51845931df14f5d7c06d5a1d1b59cfda223ed1fa80fe386a95eaaf3758db51",
+    "started_epoch": 1796193926.274283,
+    "finished_epoch": 1796193956.2379003
+  }
+]

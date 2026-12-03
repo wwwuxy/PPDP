@@ -1,0 +1,533 @@
+{
+  "started_utc": "2026-12-02T16:27:27.073808+00:00",
+  "source_sha256_before": {
+    "src/main/resources/pvu/lzc.sv": "0a0b437d61c342c0319a92e91bfe18d26bffca8d897d342912695690df38560e",
+    "src/main/scala/pvu/Add.scala": "ac043e8da197a0953cf6dea60deeb9c570b8248a3baacfd4ea1c23f3ca70e841",
+    "src/main/scala/pvu/BarrelShift.scala": "82521d4b70b5a1d0b61e43d6e231ab314e283926c056839b9a876721bd34d5b3",
+    "src/main/scala/pvu/BoothEncoder.scala": "77cacb54f45226bc06d1683b0f7272b9547cbe21477e5f661879cced7bdf2faa",
+    "src/main/scala/pvu/CompTree.scala": "129d05410c42c25e7b74aec48b99dd9a03ff52659437d069bf067ecfc2aef1f8",
+    "src/main/scala/pvu/Comparator.scala": "08c1bc788a1256b1bc3c135ff39cb4f903665942a4974bc3090dd1037c506b19",
+    "src/main/scala/pvu/Compressor3to2.scala": "250bc322de950ef86a4c37dcd6dd9383b1c240d15e75b6d49c39f6bd3b0014f9",
+    "src/main/scala/pvu/Compressor4to2.scala": "fd24f5d6721bfe0c1f359d10cf00818eff0a0cd51ff793eb0d3d5b2e5a3b0d42",
+    "src/main/scala/pvu/CsaTree.scala": "624b8199917cc739dae5520fdf0d13b9a107aa10df52b9339e89dd0b4162a479",
+    "src/main/scala/pvu/Div.scala": "a77dad8b15bc9dcaad8971b88e6c51d2eb6c7ea876e6faf19de282fdfdc37dbd",
+    "src/main/scala/pvu/DotProduct.scala": "1b97c23a22e60b9c5b3f355d8a639a480cc40f5dccf8f184fa29ce39423e05e4",
+    "src/main/scala/pvu/Elaborate.scala": "e02df42e269e6358046ab888b5d2bba9a192c54085c5e434ea4154c4644056d9",
+    "src/main/scala/pvu/FloatDecode.scala": "abcdb5705f0871b28bddaa9a6726879c4d50f0593a750d567a4482d0706b01e7",
+    "src/main/scala/pvu/FloatEncode.scala": "6774826a606a34b686133fd3f595ea503806263b4264b1f7d9be3a848ac8e87a",
+    "src/main/scala/pvu/FloatToPosit.scala": "2347d14b994f8a8d550369a758687a4d2786cbd3011c68b65d095a50335b2869",
+    "src/main/scala/pvu/FracNorm.scala": "86d1ae2d9c6683c06169cfed473d40feb5e03734eb438f87bdd5243315b3d791",
+    "src/main/scala/pvu/FracNorm_DotProduct.scala": "2dbc1eab52bd028cbdd8dce4184717f934c1cd62f724d37e2e78730a3d6f8be9",
+    "src/main/scala/pvu/FractionAlignment_AddSub.scala": "ddd8cffb5d57b4dcae4729f6e75fd178ea139bd8a7162646e7d1b3231fb97f91",
+    "src/main/scala/pvu/FractionAlignment_DotProduct.scala": "3a8298b835888c01b1ecc8a681c207d3b8ba04781e5b19f8e63227507530ccf2",
+    "src/main/scala/pvu/GenProds.scala": "f79ed5515462a8861549daf8643fc942622128513e650b94275f3606796b054a",
+    "src/main/scala/pvu/GenProduct.scala": "921453a448598b27c339d5d2c20dd331b698d0dd2a92912c11d2f50a08797406",
+    "src/main/scala/pvu/IntDivider.scala": "516a72eb2e0a78701445182c9c8580ca825e5bdf8c07d25947920be9ad7d3ff1",
+    "src/main/scala/pvu/IntReciprocal.scala": "5c453e1611ef9ae5773c14a6b486b324177c9f9b66a8575f25aa4547ed3f31c2",
+    "src/main/scala/pvu/Lzc.scala": "fbd407dd033b2b408d16f12aba54f5ee01bf2a7b84f22d6a0e2ce7605457d317",
+    "src/main/scala/pvu/Mul.scala": "2e9f7b823f249d707a17679eae71eaaa5c2d6205e56d3f73cde2c828d981da06",
+    "src/main/scala/pvu/PositAddSub.scala": "0feca798d7373d6fe0319b641b191a25af77ac35ef74fd21898ebbe3dc4829c6",
+    "src/main/scala/pvu/PositConvert.scala": "982c722bcf1317ebe9cc9b0d8743efb6fd6ff1b49d31029aab4d0d7fe670c6a9",
+    "src/main/scala/pvu/PositDecode.scala": "59de104a4ffcc5cf2b22aa3b6d62682967afa607c13fd8223c61b81b0f3a75ce",
+    "src/main/scala/pvu/PositEncode.scala": "c2f640647c336f94eea5206deabc0bb40b4bddf6c192dc25307a352ccfc969d9",
+    "src/main/scala/pvu/PositEncode_DotProduct.scala": "ddc812b698de56d688475f1153c4c03b8003d8d6290d2dcdf401a0fe07e0ec6b",
+    "src/main/scala/pvu/PositGreater.scala": "c11729d64e51cf74943ac8f433dc6a661a80dfd0ce8df527b690d7d35efe2e83",
+    "src/main/scala/pvu/PositLess.scala": "4c294816edac766ddf890e836e5a8a7983ac6fd4086e6e55b81feb50e9b130ed",
+    "src/main/scala/pvu/PositToFloat.scala": "cf2879a705fad4b5b9bb9372184a85da5066ade0ddbc45673ff05a79963e4855",
+    "src/main/scala/pvu/PositToInt.scala": "a077b31320646d12188235a14a54ce4671528ec4b8b4f3502bace8dc8c54dd72",
+    "src/main/scala/pvu/PvuTop.scala": "7a680a5ec71cf18409237f3c066fe5a2360e853ef300ce1f810aed1281af3ea7",
+    "src/main/scala/pvu/Radix4_Booth_Multiplier.scala": "05b967cb73d740d09e58e8af6982c8b348796afac73841b350ee5030d6a8cd08",
+    "src/main/scala/pvu/Sub.scala": "dd23652146da24792fea79d45d8081eb8b61d477f90b3075765eaab3696bbfd7",
+    "build.sbt": "2e2506fe3aa816ed8d0bb86fdd9d37ad21ad62c16e32fbe014234867bdb27097",
+    "makefile": "cbdf04bd946523f581b542a0931440887476f9a4c340828c048d6e80df0dd238",
+    ".config": "c36b4ee397a27cdb9eec73583c6d6d605f6c6431329cfb18df6d5f807d423099",
+    "clean_line.py": "f4989867c0290f9bdfb9072244d607b7d0a0a93dd92ae8e3ca4296790d87618d",
+    "project/build.properties": "6d2645e795925adb0e7d87363b39c6217346675c4fc992773342878f4b3b922b"
+  },
+  "changes_in_each_copy": "only src/main/scala/pvu/Elaborate.scala existing MAX_VECTOR_SIZE constant",
+  "preserve_aggregate": "none",
+  "runtime_vector_size_bits": 3,
+  "scope": "P32/es2 Posit arithmetic; no IEEE input/output arithmetic or new interface semantics",
+  "shared_firtool": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/bin/firtool",
+  "expected_integer_encoding": {
+    "1": "0x40000000",
+    "2": "0x48000000",
+    "3": "0x4c000000",
+    "4": "0x50000000",
+    "5": "0x52000000",
+    "6": "0x54000000",
+    "7": "0x56000000",
+    "8": "0x58000000",
+    "9": "0x59000000",
+    "10": "0x5a000000",
+    "11": "0x5b000000",
+    "12": "0x5c000000",
+    "13": "0x5d000000",
+    "14": "0x5e000000",
+    "15": "0x5f000000",
+    "16": "0x60000000",
+    "17": "0x60400000",
+    "18": "0x60800000",
+    "19": "0x60c00000",
+    "20": "0x61000000",
+    "21": "0x61400000",
+    "22": "0x61800000",
+    "23": "0x61c00000",
+    "24": "0x62000000",
+    "25": "0x62400000",
+    "26": "0x62800000",
+    "27": "0x62c00000",
+    "28": "0x63000000",
+    "29": "0x63400000",
+    "30": "0x63800000",
+    "31": "0x63c00000",
+    "32": "0x64000000"
+  },
+  "decoder_check": {
+    "0x40000000": "1",
+    "0x48000000": "2",
+    "0x50000000": "4",
+    "0x58000000": "8",
+    "0x60000000": "16"
+  },
+  "commands": [
+    {
+      "name": "lanes-1-elaborate",
+      "argv": [
+        "make",
+        "verilog"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-1/source",
+      "exit_code": 0,
+      "seconds": 24.286,
+      "log": "logs/lanes-1-elaborate.txt",
+      "log_sha256": "00b3c32400be9e3451d9132d6839815d31c4ced1ffed8101c146f7c957501a3b"
+    },
+    {
+      "name": "lanes-1-build",
+      "argv": [
+        "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "--top-module",
+        "PvuTop",
+        "--Mdir",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-1/obj_dir",
+        "-j",
+        "2",
+        "-Wno-fatal",
+        "-Wno-DECLFILENAME",
+        "-Wno-PINCONNECTEMPTY",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNOPTFLAT",
+        "-CFLAGS",
+        "-std=c++17 -O1",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-1/source/vsrc/PvuTop.sv",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-1/probe.cpp"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-1/source",
+      "exit_code": 0,
+      "seconds": 11.684,
+      "log": "logs/lanes-1-build.txt",
+      "log_sha256": "5442d791af445fa8f55edcf0895bd91c23fbff48a92c3c60c4f25a77367d0581"
+    },
+    {
+      "name": "lanes-1-behavior",
+      "argv": [
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-1/obj_dir/VPvuTop",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-1/actual.csv"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-1/source",
+      "exit_code": 0,
+      "seconds": 0.005,
+      "log": "logs/lanes-1-behavior.txt",
+      "log_sha256": "b956c5d0af856b7a21b096bf1686e65c731c59b253f5ed92b4198dd964bb23d1"
+    },
+    {
+      "name": "lanes-2-elaborate",
+      "argv": [
+        "make",
+        "verilog"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-2/source",
+      "exit_code": 0,
+      "seconds": 40.179,
+      "log": "logs/lanes-2-elaborate.txt",
+      "log_sha256": "efaae6c071df159400f0a4edbb65d2551ff6870e146f5f50eb63027c4e0b14fb"
+    },
+    {
+      "name": "lanes-2-build",
+      "argv": [
+        "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "--top-module",
+        "PvuTop",
+        "--Mdir",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-2/obj_dir",
+        "-j",
+        "2",
+        "-Wno-fatal",
+        "-Wno-DECLFILENAME",
+        "-Wno-PINCONNECTEMPTY",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNOPTFLAT",
+        "-CFLAGS",
+        "-std=c++17 -O1",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-2/source/vsrc/PvuTop.sv",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-2/probe.cpp"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-2/source",
+      "exit_code": 0,
+      "seconds": 21.219,
+      "log": "logs/lanes-2-build.txt",
+      "log_sha256": "3e1413b6fe87b000930f64517746c782a2b2d2716e0694e7703920f83152fd85"
+    },
+    {
+      "name": "lanes-2-behavior",
+      "argv": [
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-2/obj_dir/VPvuTop",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-2/actual.csv"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-2/source",
+      "exit_code": 0,
+      "seconds": 0.004,
+      "log": "logs/lanes-2-behavior.txt",
+      "log_sha256": "e4031424362886fd19164fd77f84f5fdf29dd6e34c72e9cfa0046473a7a38d20"
+    },
+    {
+      "name": "lanes-4-elaborate",
+      "argv": [
+        "make",
+        "verilog"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-4/source",
+      "exit_code": 0,
+      "seconds": 94.428,
+      "log": "logs/lanes-4-elaborate.txt",
+      "log_sha256": "61011217c5d8e82eb5a05b6c96866f5020d28783e2608151fad4b8322c8d2948"
+    },
+    {
+      "name": "lanes-4-build",
+      "argv": [
+        "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "--top-module",
+        "PvuTop",
+        "--Mdir",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-4/obj_dir",
+        "-j",
+        "2",
+        "-Wno-fatal",
+        "-Wno-DECLFILENAME",
+        "-Wno-PINCONNECTEMPTY",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNOPTFLAT",
+        "-CFLAGS",
+        "-std=c++17 -O1",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-4/source/vsrc/PvuTop.sv",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-4/probe.cpp"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-4/source",
+      "exit_code": 0,
+      "seconds": 37.04,
+      "log": "logs/lanes-4-build.txt",
+      "log_sha256": "cca2669ab13d17e0e8edf4a4cbe69138e96368c0ad77ef2e690203f78c27228d"
+    },
+    {
+      "name": "lanes-4-behavior",
+      "argv": [
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-4/obj_dir/VPvuTop",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-4/actual.csv"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-4/source",
+      "exit_code": 0,
+      "seconds": 0.01,
+      "log": "logs/lanes-4-behavior.txt",
+      "log_sha256": "4de75569698471265f2cfa42c169440b2c749ca01b93f8f971736c34e272a865"
+    },
+    {
+      "name": "lanes-8-elaborate",
+      "argv": [
+        "make",
+        "verilog"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source",
+      "exit_code": 0,
+      "seconds": 288.616,
+      "log": "logs/lanes-8-elaborate.txt",
+      "log_sha256": "cd0022ff89d0449db40532666d869da1385f5b406ec117128c77a18f89bb724d"
+    },
+    {
+      "name": "lanes-8-build",
+      "argv": [
+        "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "--top-module",
+        "PvuTop",
+        "--Mdir",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/obj_dir",
+        "-j",
+        "2",
+        "-Wno-fatal",
+        "-Wno-DECLFILENAME",
+        "-Wno-PINCONNECTEMPTY",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNOPTFLAT",
+        "-CFLAGS",
+        "-std=c++17 -O1",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source/vsrc/PvuTop.sv",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/probe.cpp"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source",
+      "exit_code": 0,
+      "seconds": 72.104,
+      "log": "logs/lanes-8-build.txt",
+      "log_sha256": "2770b7303c070fe622db0eb46e111cc1dacca3eeeafecbe80bab144cfb8afb16"
+    },
+    {
+      "name": "lanes-8-behavior",
+      "argv": [
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/obj_dir/VPvuTop",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/actual.csv"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source",
+      "exit_code": 1,
+      "seconds": 0.014,
+      "log": "logs/lanes-8-behavior.txt",
+      "log_sha256": "79f6d1c554ba05bcc6e934001c27e1d8faa0ceeda1fd886ebfebc9c9b0a33158"
+    },
+    {
+      "name": "lanes-16-elaborate",
+      "argv": [
+        "make",
+        "verilog"
+      ],
+      "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16/source",
+      "exit_code": -15,
+      "seconds": 900.464,
+      "log": "logs/lanes-16-elaborate.txt",
+      "log_sha256": "50ab16c862e55c40297cce1de5cd6a8dd80468fa6153107b8a647053aecf45e2"
+    }
+  ],
+  "results": [
+    {
+      "MAX_VECTOR_SIZE": 1,
+      "copy": "local/lanes-1/source",
+      "elaborate_scala_sha256": "25a3ae5fa5eba11b1bb59ad6438a62f3e33a80e41d290335a3367c18cef12a03",
+      "vector_size_encodable_prefixes": [
+        1
+      ],
+      "intermediate_prefixes_not_encodable": [],
+      "elaboration_exit": 0,
+      "rtl_sha256": "560ff969a35540554d48dd3804f8e07a2a4f47987f576ebb19005ed0d9cde603",
+      "emitted_vector_size_range": "2:0",
+      "driver_sha256": "45f65bb16e73bdd551d1afa6e5d78a195efaebf8a78921aeff174a068cd735bb",
+      "build_exit": 0,
+      "executable_sha256": "3404dc35d7d29d168f9a5e0e05ec8466ff592a938af6948ad697d8968426555a",
+      "behavior_exit": 0,
+      "status": "PROBE_PASS",
+      "actual_csv_sha256": "3e4ac36fc0950fa9ed396f7513fafbf02b167ef787ab19d4200cec79b077d140",
+      "vector_size_selector_to_prefix": {
+        "0": 1,
+        "1": 1
+      }
+    },
+    {
+      "MAX_VECTOR_SIZE": 2,
+      "copy": "local/lanes-2/source",
+      "elaborate_scala_sha256": "f969690600af6e9e79ae92e44f306a43683a9eb92954ee848c4488e3dede2786",
+      "vector_size_encodable_prefixes": [
+        1,
+        2
+      ],
+      "intermediate_prefixes_not_encodable": [],
+      "elaboration_exit": 0,
+      "rtl_sha256": "4f31ffb480b92ae4140243d1752e8c8163771c60bfbd6b232f4c5b4f1167c9b5",
+      "emitted_vector_size_range": "2:0",
+      "driver_sha256": "75b3d8f25a0787e321af3ba7765c9156b78436b3c5c88ef0d047425146aa1c17",
+      "build_exit": 0,
+      "executable_sha256": "ac1fc899b3ac4b5de7794c7198d12be6899535e14e6f37681f37984cbf9639ea",
+      "behavior_exit": 0,
+      "status": "PROBE_PASS",
+      "actual_csv_sha256": "129f37a2103aebdcb5e3ad5662c9037cd3bc68213e44dbdf4ac24b0a387523b9",
+      "vector_size_selector_to_prefix": {
+        "0": 2,
+        "1": 1,
+        "2": 2
+      }
+    },
+    {
+      "MAX_VECTOR_SIZE": 4,
+      "copy": "local/lanes-4/source",
+      "elaborate_scala_sha256": "e02df42e269e6358046ab888b5d2bba9a192c54085c5e434ea4154c4644056d9",
+      "vector_size_encodable_prefixes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "intermediate_prefixes_not_encodable": [],
+      "elaboration_exit": 0,
+      "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+      "emitted_vector_size_range": "2:0",
+      "driver_sha256": "8f2fcda6b38f0ca9cc957776d3955f385f2c95ad03402553d1556c7a923e744e",
+      "build_exit": 0,
+      "executable_sha256": "6a8d2b409812f3dca59ddcb58cb8ed99d26b2c8888e7b531bfe250c7377a389e",
+      "behavior_exit": 0,
+      "status": "PROBE_PASS",
+      "actual_csv_sha256": "24fcb6dfc8c78f3bad0042dae30a066309ff6b15afecd65b481a6725833086fa",
+      "vector_size_selector_to_prefix": {
+        "0": 4,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      }
+    },
+    {
+      "MAX_VECTOR_SIZE": 8,
+      "copy": "local/lanes-8/source",
+      "elaborate_scala_sha256": "774b89565927bde3dd32c2a73b8547caf8359ea76766e188ad493156c10ba43b",
+      "vector_size_encodable_prefixes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intermediate_prefixes_not_encodable": [],
+      "elaboration_exit": 0,
+      "rtl_sha256": "9cbb6200a0dd04b76980a1bcc439854cf897e2ff3c4dfe354055d23db56530c8",
+      "emitted_vector_size_range": "2:0",
+      "driver_sha256": "e6f88077323fe7ab65bab30a60048ce56f1958383b29069d26677d2915337512",
+      "build_exit": 0,
+      "executable_sha256": "24e5a805bb64af9e03acc247522b0941799902d7217623dbc6bcd2e414433cfa",
+      "behavior_exit": 1,
+      "status": "BEHAVIOR_FAIL",
+      "actual_csv_sha256": "4bb08e750b5136bc6c7935e8b4600ce4e98357bbd2790a00bc0bd83e0deed4de",
+      "vector_size_selector_to_prefix": {
+        "0": 8,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7
+      }
+    },
+    {
+      "MAX_VECTOR_SIZE": 16,
+      "copy": "local/lanes-16/source",
+      "elaborate_scala_sha256": "96d628fc5e02b29443a25c8a77ae29381dc84449ff5cea9c159250dcd43cf7fb",
+      "vector_size_encodable_prefixes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        16
+      ],
+      "intermediate_prefixes_not_encodable": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "elaboration_exit": -15,
+      "status": "ELABORATION_TIMEOUT",
+      "vector_size_selector_to_prefix": {
+        "0": 16,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7
+      },
+      "status_before_timeout_classification": "ELABORATION_FAIL",
+      "timeout_evidence": {
+        "log": "logs/watchdog.jsonl",
+        "reason": "authorized 900-second per-stage budget exceeded",
+        "stage": {
+          "pid": 1517895,
+          "ppid": 1387365,
+          "start_ticks": 1376231755,
+          "argv": [
+            "make",
+            "verilog"
+          ],
+          "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16/source",
+          "elapsed_seconds": 900.4499999992549
+        }
+      }
+    }
+  ],
+  "source_sha256_after": {
+    "src/main/resources/pvu/lzc.sv": "0a0b437d61c342c0319a92e91bfe18d26bffca8d897d342912695690df38560e",
+    "src/main/scala/pvu/Add.scala": "ac043e8da197a0953cf6dea60deeb9c570b8248a3baacfd4ea1c23f3ca70e841",
+    "src/main/scala/pvu/BarrelShift.scala": "82521d4b70b5a1d0b61e43d6e231ab314e283926c056839b9a876721bd34d5b3",
+    "src/main/scala/pvu/BoothEncoder.scala": "77cacb54f45226bc06d1683b0f7272b9547cbe21477e5f661879cced7bdf2faa",
+    "src/main/scala/pvu/CompTree.scala": "129d05410c42c25e7b74aec48b99dd9a03ff52659437d069bf067ecfc2aef1f8",
+    "src/main/scala/pvu/Comparator.scala": "08c1bc788a1256b1bc3c135ff39cb4f903665942a4974bc3090dd1037c506b19",
+    "src/main/scala/pvu/Compressor3to2.scala": "250bc322de950ef86a4c37dcd6dd9383b1c240d15e75b6d49c39f6bd3b0014f9",
+    "src/main/scala/pvu/Compressor4to2.scala": "fd24f5d6721bfe0c1f359d10cf00818eff0a0cd51ff793eb0d3d5b2e5a3b0d42",
+    "src/main/scala/pvu/CsaTree.scala": "624b8199917cc739dae5520fdf0d13b9a107aa10df52b9339e89dd0b4162a479",
+    "src/main/scala/pvu/Div.scala": "a77dad8b15bc9dcaad8971b88e6c51d2eb6c7ea876e6faf19de282fdfdc37dbd",
+    "src/main/scala/pvu/DotProduct.scala": "1b97c23a22e60b9c5b3f355d8a639a480cc40f5dccf8f184fa29ce39423e05e4",
+    "src/main/scala/pvu/Elaborate.scala": "e02df42e269e6358046ab888b5d2bba9a192c54085c5e434ea4154c4644056d9",
+    "src/main/scala/pvu/FloatDecode.scala": "abcdb5705f0871b28bddaa9a6726879c4d50f0593a750d567a4482d0706b01e7",
+    "src/main/scala/pvu/FloatEncode.scala": "6774826a606a34b686133fd3f595ea503806263b4264b1f7d9be3a848ac8e87a",
+    "src/main/scala/pvu/FloatToPosit.scala": "2347d14b994f8a8d550369a758687a4d2786cbd3011c68b65d095a50335b2869",
+    "src/main/scala/pvu/FracNorm.scala": "86d1ae2d9c6683c06169cfed473d40feb5e03734eb438f87bdd5243315b3d791",
+    "src/main/scala/pvu/FracNorm_DotProduct.scala": "2dbc1eab52bd028cbdd8dce4184717f934c1cd62f724d37e2e78730a3d6f8be9",
+    "src/main/scala/pvu/FractionAlignment_AddSub.scala": "ddd8cffb5d57b4dcae4729f6e75fd178ea139bd8a7162646e7d1b3231fb97f91",
+    "src/main/scala/pvu/FractionAlignment_DotProduct.scala": "3a8298b835888c01b1ecc8a681c207d3b8ba04781e5b19f8e63227507530ccf2",
+    "src/main/scala/pvu/GenProds.scala": "f79ed5515462a8861549daf8643fc942622128513e650b94275f3606796b054a",
+    "src/main/scala/pvu/GenProduct.scala": "921453a448598b27c339d5d2c20dd331b698d0dd2a92912c11d2f50a08797406",
+    "src/main/scala/pvu/IntDivider.scala": "516a72eb2e0a78701445182c9c8580ca825e5bdf8c07d25947920be9ad7d3ff1",
+    "src/main/scala/pvu/IntReciprocal.scala": "5c453e1611ef9ae5773c14a6b486b324177c9f9b66a8575f25aa4547ed3f31c2",
+    "src/main/scala/pvu/Lzc.scala": "fbd407dd033b2b408d16f12aba54f5ee01bf2a7b84f22d6a0e2ce7605457d317",
+    "src/main/scala/pvu/Mul.scala": "2e9f7b823f249d707a17679eae71eaaa5c2d6205e56d3f73cde2c828d981da06",
+    "src/main/scala/pvu/PositAddSub.scala": "0feca798d7373d6fe0319b641b191a25af77ac35ef74fd21898ebbe3dc4829c6",
+    "src/main/scala/pvu/PositConvert.scala": "982c722bcf1317ebe9cc9b0d8743efb6fd6ff1b49d31029aab4d0d7fe670c6a9",
+    "src/main/scala/pvu/PositDecode.scala": "59de104a4ffcc5cf2b22aa3b6d62682967afa607c13fd8223c61b81b0f3a75ce",
+    "src/main/scala/pvu/PositEncode.scala": "c2f640647c336f94eea5206deabc0bb40b4bddf6c192dc25307a352ccfc969d9",
+    "src/main/scala/pvu/PositEncode_DotProduct.scala": "ddc812b698de56d688475f1153c4c03b8003d8d6290d2dcdf401a0fe07e0ec6b",
+    "src/main/scala/pvu/PositGreater.scala": "c11729d64e51cf74943ac8f433dc6a661a80dfd0ce8df527b690d7d35efe2e83",
+    "src/main/scala/pvu/PositLess.scala": "4c294816edac766ddf890e836e5a8a7983ac6fd4086e6e55b81feb50e9b130ed",
+    "src/main/scala/pvu/PositToFloat.scala": "cf2879a705fad4b5b9bb9372184a85da5066ade0ddbc45673ff05a79963e4855",
+    "src/main/scala/pvu/PositToInt.scala": "a077b31320646d12188235a14a54ce4671528ec4b8b4f3502bace8dc8c54dd72",
+    "src/main/scala/pvu/PvuTop.scala": "7a680a5ec71cf18409237f3c066fe5a2360e853ef300ce1f810aed1281af3ea7",
+    "src/main/scala/pvu/Radix4_Booth_Multiplier.scala": "05b967cb73d740d09e58e8af6982c8b348796afac73841b350ee5030d6a8cd08",
+    "src/main/scala/pvu/Sub.scala": "dd23652146da24792fea79d45d8081eb8b61d477f90b3075765eaab3696bbfd7",
+    "build.sbt": "2e2506fe3aa816ed8d0bb86fdd9d37ad21ad62c16e32fbe014234867bdb27097",
+    "makefile": "cbdf04bd946523f581b542a0931440887476f9a4c340828c048d6e80df0dd238",
+    ".config": "c36b4ee397a27cdb9eec73583c6d6d605f6c6431329cfb18df6d5f807d423099",
+    "clean_line.py": "f4989867c0290f9bdfb9072244d607b7d0a0a93dd92ae8e3ca4296790d87618d",
+    "project/build.properties": "6d2645e795925adb0e7d87363b39c6217346675c4fc992773342878f4b3b922b"
+  },
+  "source_unchanged": true,
+  "completed_utc": "2026-12-02T16:52:17.198020+00:00"
+}

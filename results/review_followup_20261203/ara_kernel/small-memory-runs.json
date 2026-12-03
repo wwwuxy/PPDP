@@ -1,0 +1,31 @@
+{
+  "index_cast_scope": "read/write index already bounded by strobe width",
+  "dram_capacity_bytes": 1048576,
+  "source_sha256": {
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/axi/src/axi_dw_downsizer.sv": {
+      "original": "b82cc5bcf74def802e050e8de0d59c1e11c7308657198c7ee7ae896241becd4c",
+      "private": "49da6ccd359cee1698a87ba500bdd0cea3036fb5823262bbd246f9964234aebb"
+    },
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/axi/src/axi_dw_upsizer.sv": {
+      "original": "2333cd8738f3e42a459b21dd3166348556636d57f2ebfdc88581383654d65b81",
+      "private": "731c58c98f78e83d58a82aee4d24e9cb744e166e96830ba4f897405f741d000b"
+    },
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/src/ara_soc.sv": {
+      "original": "9a8f93948dbd0dc1b3da85eb907b60134480815fef0ebd25c885ceb07862b945",
+      "private": "4772b303998e671d77959b86956dff3e3667170317eb10c4e8fbe2d2699ea31c"
+    }
+  },
+  "sources_sha256": "e81bc1c15817f40a53c9b4866b89fc691f2a0a70b9e4cfc6f2b1700ef1dee459",
+  "steps": {
+    "verilate": {
+      "exit_code": 0,
+      "log": "small-memory-verilate.txt",
+      "log_sha256": "5608a28651fb315bce6afa202a5b07d11c691e8773c887b5cda29f78d60a7928"
+    },
+    "native": {
+      "exit_code": 2,
+      "log": "small-memory-native.txt",
+      "log_sha256": "f4f18cc1143202cdbaeb304eae6802fcd7c79c48803f7735487ba50271513884"
+    }
+  }
+}

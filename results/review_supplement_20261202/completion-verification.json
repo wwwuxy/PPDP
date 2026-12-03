@@ -1,0 +1,19 @@
+{
+  "evidence_integrity": "PASS",
+  "supported_protocol_cases": 2296,
+  "real_input_cases": 150,
+  "full_linear_outputs": 576,
+  "tool_tests": 47,
+  "cross_format_native_runs": 480,
+  "six_format_dots_per_scheme": 4608,
+  "ideal_reference_dots": 4608,
+  "native_fp32": "UNSUPPORTED; negative diagnostics retained",
+  "lane8": "REDUCTION_FAILURE_RETAINED",
+  "lane16": "TWO_ELABORATION_TIMEOUTS; not validated",
+  "physical": "45ns negative GRT; detailed route timeout, finalDRV absent",
+  "main_report_sha256": "212828bc81ea4c83e731888cc7bcf587971163c8928630c5b57fb81e3b47f143",
+  "config_sha256": "c36b4ee397a27cdb9eec73583c6d6d605f6c6431329cfb18df6d5f807d423099",
+  "local_report_links": "PASS",
+  "public_experiment_python_syntax": "PASS",
+  "independent_terminal_hash_checks": 161
+}

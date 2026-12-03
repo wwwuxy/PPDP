@@ -1,0 +1,14 @@
+[
+  {
+    "case": "protocol",
+    "phase": "flat-verified",
+    "exit_code": 0,
+    "log": "logs/flat-verified-protocol.txt",
+    "config": "configs/flat-verified-protocol.config",
+    "config_sha256": "b71e2d660fdb434162dc8fc1d8d2c218c56187a761ec06290d933844f6c5528e",
+    "binary_sha256": "22a017b2112df60f891831e9fb38238634a8299a751d7bcb8a31a8113d483e51",
+    "rtl_sha256": "b8b6d5fe51b47887ecbe2b277336490684dee53ab091b846096b908b5d892124",
+    "started_epoch": 1796208418.335284,
+    "finished_epoch": 1796208450.8920438
+  }
+]

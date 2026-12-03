@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-division-production/binaries/mac_fixture",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/dfpvu-dyadic-gemv",
+    "128",
+    "1",
+    "256"
+  ],
+  "exit_code": 0,
+  "binary_sha256": "814c8fd08c417917264ad0d0c250469c7c4d61c9e3234c8d3af4fcdbb9e83a8a",
+  "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+  "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+  "fixture_sha256": {
+    "gemv.input.f32": "1414fa144d3b79d7f793d89a0bac889311e79b93db48a286d29fbdd23437181b",
+    "gemv.output.f32": "5b408e0c4703532e78dc2fb68a65d9c44b4fe40e6a9bb010d56e543a8a6ef948",
+    "gemv.weight.f32": "18c24433337a861345703e3a20360d2cd25b6d2d9459ca68862279bb561e28d4",
+    "metadata.json": "613ea3e9ae41e267ee296f887f88ebe9fed839681b5b64216ca364987e81e563"
+  },
+  "log_sha256": "cacbb761ae040bc3c259847a3265f1475c886add7c019e2e0c226d4303e4df48"
+}

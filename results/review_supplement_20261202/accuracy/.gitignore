@@ -1,0 +1,3 @@
+# Retain the actual experiment logs despite the repository's global *.log rule.
+!logs/*.log
+__pycache__/

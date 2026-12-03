@@ -1,0 +1,17 @@
+{
+  "interrupted_default_optimizer": [
+    {
+      "pid": 4131674,
+      "source": "Vara_tb_verilator___024root__DepSet_h59ae107a__76.cpp"
+    },
+    {
+      "pid": 4132029,
+      "source": "Vara_tb_verilator___024root__DepSet_h59ae107a__79.cpp"
+    }
+  ],
+  "native_unoptimized_objects": {
+    "Vara_tb_verilator___024root__DepSet_h59ae107a__76.cpp": 0,
+    "Vara_tb_verilator___024root__DepSet_h59ae107a__79.cpp": 0
+  },
+  "link_exit_code": 2
+}

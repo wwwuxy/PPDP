@@ -1,0 +1,5 @@
+$ /usr/bin/python3 /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/build.py dfpvu
+/home/wuxinyu/research/software/verilator_src/bin/verilator --cc --exe --build --assert --top-module PvuTop --Mdir /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/local/dfpvu -j 2 -Wno-fatal -Wno-UNOPTFLAT -CFLAGS '-std=c++17 -O2' /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/local/PvuTop.sv /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/main_unit.cpp
+dfpvu exit 0
+
+exit_code=0

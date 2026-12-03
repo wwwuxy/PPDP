@@ -1,0 +1,15 @@
+mismatch group=known A=0x2c000000 B=0xe8700000 C=0xf964c614 integer=0xf1104c61 linked=0xf1104c62
+mismatch group=boundaries A=0x00000002 B=0x40000000 C=0xfffffffd integer=0xfffffffd linked=0xfffffffe
+mismatch group=boundaries A=0x00000002 B=0xc0000000 C=0x00000003 integer=0x00000003 linked=0x00000002
+mismatch group=boundaries A=0x00000002 B=0x48000000 C=0x00000002 integer=0x00000003 linked=0x00000002
+mismatch group=boundaries A=0x00000002 B=0xb8000000 C=0xfffffffe integer=0xfffffffd linked=0xfffffffe
+mismatch group=random_fraction A=0xba430000 B=0x3b680000 C=0xc33a5b5d integer=0xb7e8f897 linked=0xb7e8f898
+mismatch group=random_fraction A=0xb2310000 B=0x38ae0000 C=0x328aa195 integer=0xbba75225 linked=0xbba75226
+mismatch group=random_fraction A=0xcb1813b4 B=0xbb3db322 C=0xc5b554b5 integer=0xffa6ebcf linked=0xffa6ebd0
+mismatch group=random_fraction A=0xb3fcfbaf B=0xcaa5e33a C=0xbdf9e5ec integer=0x00390655 linked=0x00390654
+seed=0x20261202 samples_per_random_group=100000
+group=known checked=7 mismatches=1
+group=boundaries checked=64000 mismatches=408
+group=random_fraction checked=100000 mismatches=1489
+group=random_raw checked=100000 mismatches=0
+total_checked=264007 mismatches=1898

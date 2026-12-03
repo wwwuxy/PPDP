@@ -1,0 +1,74 @@
+[
+  {
+    "repository": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "path": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/models/Qwen3-0.6B",
+    "pid": 2433730,
+    "started_epoch": 1796194345.6995246,
+    "status": "verified",
+    "log": "logs/model-http-Qwen3-0.6B.txt",
+    "command": [
+      "/usr/bin/python3",
+      "-u",
+      "tools/download_review_models.py",
+      "--repo",
+      "Qwen/Qwen3-0.6B",
+      "--revision",
+      "c1899de289a04d12100db370d81485cdf75e47ca",
+      "--output",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/models/Qwen3-0.6B",
+      "--workers",
+      "16"
+    ],
+    "exit_code": 0,
+    "finished_epoch": 1796195850.8371506
+  },
+  {
+    "repository": "google/gemma-3-1b-it",
+    "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+    "path": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it",
+    "pid": 2433731,
+    "started_epoch": 1796194345.6997776,
+    "status": "verified",
+    "log": "logs/model-http-gemma-3-1b-it.txt",
+    "command": [
+      "/usr/bin/python3",
+      "-u",
+      "tools/download_review_models.py",
+      "--repo",
+      "google/gemma-3-1b-it",
+      "--revision",
+      "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "--output",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it",
+      "--workers",
+      "16"
+    ],
+    "exit_code": 0,
+    "finished_epoch": 1796196250.8774874
+  },
+  {
+    "repository": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "path": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/models/Phi-4-mini-instruct",
+    "pid": 2433732,
+    "started_epoch": 1796194345.7001643,
+    "status": "verified",
+    "log": "logs/model-http-Phi-4-mini-instruct.txt",
+    "command": [
+      "/usr/bin/python3",
+      "-u",
+      "tools/download_review_models.py",
+      "--repo",
+      "microsoft/Phi-4-mini-instruct",
+      "--revision",
+      "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "--output",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/models/Phi-4-mini-instruct",
+      "--workers",
+      "16"
+    ],
+    "exit_code": 0,
+    "finished_epoch": 1796199601.2223008
+  }
+]

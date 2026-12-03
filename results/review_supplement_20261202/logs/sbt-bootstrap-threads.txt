@@ -1,0 +1,277 @@
+2025884:
+2026-12-02 14:24:44
+Full thread dump OpenJDK 64-Bit Server VM (25.0.3+9-2-24.04.2-Ubuntu mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x0000ea7f7c002250, length=18, elements={
+0x0000ea7fd00196f0, 0x0000ea7fd00fada0, 0x0000ea7fd00fbe80, 0x0000ea7fd00fd2d0,
+0x0000ea7fd00fec30, 0x0000ea7fd01004f0, 0x0000ea7fd0102340, 0x0000ea7fd0103d70,
+0x0000ea7fd0110920, 0x0000ea7fd0113140, 0x0000ea7fd0301cd0, 0x0000ea7f48001530,
+0x0000ea7f3c004bc0, 0x0000ea7f40001a70, 0x0000ea7f34023b70, 0x0000ea7f38000ed0,
+0x0000ea7f40082c40, 0x0000ea7f7c000ed0
+}
+
+"main" #3 [2025914] prio=5 os_prio=0 cpu=206.81ms elapsed=158.84s tid=0x0000ea7fd00196f0 nid=2025914 waiting on condition  [0x0000ea7fd59dc000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.3/Native Method)
+	- parking to wait for  <0x00000005e6018090> (a scala.concurrent.impl.CompletionLatch)
+	at java.util.concurrent.locks.LockSupport.park(java.base@25.0.3/LockSupport.java:223)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(java.base@25.0.3/AbstractQueuedSynchronizer.java:790)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(java.base@25.0.3/AbstractQueuedSynchronizer.java:1139)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:243)
+	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:261)
+	at scala.concurrent.Await$.$anonfun$result$1(package.scala:201)
+	at scala.concurrent.Await$$$Lambda/0x0000007801118000.apply(Unknown Source)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.Await$.result(package.scala:124)
+	at xsbt.boot.internal.shaded.coursier.Fetch$FetchTaskOps$.run$extension(Fetch.scala:332)
+	at xsbt.boot.CousierUpdate.update(CoursierUpdate.scala:230)
+	at xsbt.boot.CousierUpdate.update(CoursierUpdate.scala:158)
+	at xsbt.boot.CousierUpdate.apply(CoursierUpdate.scala:75)
+	at xsbt.boot.Update.apply(Update.scala:161)
+	at xsbt.boot.Launch.update(Launch.scala:553)
+	at xsbt.boot.Launch.retrieve$1(Launch.scala:343)
+	at xsbt.boot.Launch.$anonfun$getAppProvider0$5(Launch.scala:351)
+	at xsbt.boot.Launch$$Lambda/0x000000780109ed28.apply(Unknown Source)
+	at scala.Option.getOrElse(Option.scala:201)
+	at xsbt.boot.Launch.xsbt$boot$Launch$$getAppProvider0(Launch.scala:351)
+	at xsbt.boot.Launch$$anon$1.call(Launch.scala:305)
+	at xsbt.boot.Launch$$anon$1.call(Launch.scala:304)
+	at xsbt.boot.Locks$GlobalLock.withChannel$1(Locks.scala:113)
+	at xsbt.boot.Locks$GlobalLock.withChannelRetries$1(Locks.scala:91)
+	at xsbt.boot.Locks$GlobalLock.$anonfun$withFileLock$1(Locks.scala:119)
+	at xsbt.boot.Locks$GlobalLock$$Lambda/0x000000780109ae88.apply(Unknown Source)
+	at xsbt.boot.Using$.withResource(Using.scala:12)
+	at xsbt.boot.Using$.apply(Using.scala:9)
+	at xsbt.boot.Locks$GlobalLock.withFileLock(Locks.scala:119)
+	at xsbt.boot.Locks$GlobalLock.ignoringDeadlockAvoided(Locks.scala:71)
+	at xsbt.boot.Locks$GlobalLock.withLock(Locks.scala:59)
+	- locked <0x00000005e6018938> (a xsbt.boot.Locks$GlobalLock)
+	at xsbt.boot.Locks$.apply0(Locks.scala:47)
+	at xsbt.boot.Locks$.apply(Locks.scala:36)
+	at xsbt.boot.Launch.locked(Launch.scala:393)
+	at xsbt.boot.Launch.getAppProvider(Launch.scala:304)
+	at xsbt.boot.Launch.app(Launch.scala:216)
+	at xsbt.boot.Launch.app(Launch.scala:214)
+	at xsbt.boot.Launch$.run(Launch.scala:140)
+	at xsbt.boot.Launch$.$anonfun$apply$1(Launch.scala:44)
+	at xsbt.boot.Launch$$$Lambda/0x0000007801099c30.apply(Unknown Source)
+	at xsbt.boot.Launch$.launch(Launch.scala:159)
+	at xsbt.boot.Launch$.apply(Launch.scala:44)
+	at xsbt.boot.Launch$.apply(Launch.scala:21)
+	at xsbt.boot.Boot$.runImpl(Boot.scala:78)
+	at xsbt.boot.Boot$.run(Boot.scala:73)
+	at xsbt.boot.Boot$.main(Boot.scala:21)
+	at xsbt.boot.Boot.main(Boot.scala)
+
+"Reference Handler" #15 [2025951] daemon prio=10 os_prio=0 cpu=1.03ms elapsed=158.82s tid=0x0000ea7fd00fada0 nid=2025951 waiting on condition  [0x0000ea7f95be2000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@25.0.3/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@25.0.3/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@25.0.3/Reference.java:208)
+
+"Finalizer" #16 [2025952] daemon prio=8 os_prio=0 cpu=0.15ms elapsed=158.82s tid=0x0000ea7fd00fbe80 nid=2025952 in Object.wait()  [0x0000ea7f957c6000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.3/Native Method)
+	- waiting on <0x00000005e6030078> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.3/Object.java:389)
+	at java.lang.Object.wait(java.base@25.0.3/Object.java:351)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.3/ReferenceQueue.java:137)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.3/ReferenceQueue.java:215)
+	- locked <0x00000005e6030078> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@25.0.3/Finalizer.java:165)
+
+"Signal Dispatcher" #17 [2025953] daemon prio=9 os_prio=0 cpu=0.33ms elapsed=158.82s tid=0x0000ea7fd00fd2d0 nid=2025953 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #18 [2025954] daemon prio=9 os_prio=0 cpu=4.99ms elapsed=158.82s tid=0x0000ea7fd00fec30 nid=2025954 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #19 [2025956] daemon prio=9 os_prio=0 cpu=15.36ms elapsed=158.82s tid=0x0000ea7fd01004f0 nid=2025956 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #20 [2025958] daemon prio=9 os_prio=0 cpu=1284.11ms elapsed=158.82s tid=0x0000ea7fd0102340 nid=2025958 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #28 [2025959] daemon prio=9 os_prio=0 cpu=342.91ms elapsed=158.82s tid=0x0000ea7fd0103d70 nid=2025959 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #32 [2025964] daemon prio=9 os_prio=0 cpu=0.06ms elapsed=158.82s tid=0x0000ea7fd0110920 nid=2025964 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #33 [2025966] daemon prio=8 os_prio=0 cpu=0.33ms elapsed=158.82s tid=0x0000ea7fd0113140 nid=2025966 in Object.wait()  [0x0000ea7f73607000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.3/Native Method)
+	- waiting on <0x00000005e6020078> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.3/Object.java:389)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.3/ReferenceQueue.java:123)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.3/ReferenceQueue.java:201)
+	- locked <0x00000005e6020078> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@25.0.3/CleanerImpl.java:146)
+	at java.lang.Thread.runWith(java.base@25.0.3/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.3/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.3/InnocuousThread.java:148)
+
+"coursier-pool-1-thread-1" #34 [2026245] daemon prio=5 os_prio=0 cpu=299.41ms elapsed=158.61s tid=0x0000ea7fd0301cd0 nid=2026245 waiting on condition  [0x0000ea7f72c12000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.3/Native Method)
+	- parking to wait for  <0x00000005e61291f8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@25.0.3/LockSupport.java:271)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@25.0.3/AbstractQueuedSynchronizer.java:1803)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@25.0.3/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@25.0.3/ThreadPoolExecutor.java:1015)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@25.0.3/ThreadPoolExecutor.java:1076)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@25.0.3/ThreadPoolExecutor.java:614)
+	at java.lang.Thread.runWith(java.base@25.0.3/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.3/Thread.java:1474)
+
+"coursier-pool-1-thread-2" #35 [2026248] daemon prio=5 os_prio=0 cpu=224.33ms elapsed=158.61s tid=0x0000ea7f48001530 nid=2026248 waiting on condition  [0x0000ea7f72a14000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.3/Native Method)
+	- parking to wait for  <0x00000005e61291f8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@25.0.3/LockSupport.java:271)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@25.0.3/AbstractQueuedSynchronizer.java:1803)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@25.0.3/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@25.0.3/ThreadPoolExecutor.java:1015)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@25.0.3/ThreadPoolExecutor.java:1076)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@25.0.3/ThreadPoolExecutor.java:614)
+	at java.lang.Thread.runWith(java.base@25.0.3/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.3/Thread.java:1474)
+
+"coursier-pool-1-thread-3" #36 [2026254] daemon prio=5 os_prio=0 cpu=540.76ms elapsed=158.60s tid=0x0000ea7f3c004bc0 nid=2026254 waiting on condition  [0x0000ea7f72816000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.3/Native Method)
+	- parking to wait for  <0x00000005e61291f8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@25.0.3/LockSupport.java:271)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@25.0.3/AbstractQueuedSynchronizer.java:1803)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@25.0.3/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@25.0.3/ThreadPoolExecutor.java:1015)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@25.0.3/ThreadPoolExecutor.java:1076)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@25.0.3/ThreadPoolExecutor.java:614)
+	at java.lang.Thread.runWith(java.base@25.0.3/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.3/Thread.java:1474)
+
+"coursier-pool-1-thread-4" #37 [2026256] daemon prio=5 os_prio=0 cpu=282.66ms elapsed=158.60s tid=0x0000ea7f40001a70 nid=2026256 runnable  [0x0000ea7f72616000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.SocketDispatcher.read0(java.base@25.0.3/Native Method)
+	at sun.nio.ch.SocketDispatcher.read(java.base@25.0.3/SocketDispatcher.java:48)
+	at sun.nio.ch.NioSocketImpl.tryRead(java.base@25.0.3/NioSocketImpl.java:255)
+	at sun.nio.ch.NioSocketImpl.implRead(java.base@25.0.3/NioSocketImpl.java:305)
+	at sun.nio.ch.NioSocketImpl.read(java.base@25.0.3/NioSocketImpl.java:354)
+	at sun.nio.ch.NioSocketImpl$1.read(java.base@25.0.3/NioSocketImpl.java:798)
+	at java.net.Socket$SocketInputStream.implRead(java.base@25.0.3/Socket.java:974)
+	at java.net.Socket$SocketInputStream.read(java.base@25.0.3/Socket.java:964)
+	at sun.security.ssl.SSLSocketInputRecord.read(java.base@25.0.3/SSLSocketInputRecord.java:489)
+	at sun.security.ssl.SSLSocketInputRecord.readFully(java.base@25.0.3/SSLSocketInputRecord.java:472)
+	at sun.security.ssl.SSLSocketInputRecord.decodeInputRecord(java.base@25.0.3/SSLSocketInputRecord.java:243)
+	at sun.security.ssl.SSLSocketInputRecord.decode(java.base@25.0.3/SSLSocketInputRecord.java:181)
+	at sun.security.ssl.SSLTransport.decode(java.base@25.0.3/SSLTransport.java:111)
+	at sun.security.ssl.SSLSocketImpl.decode(java.base@25.0.3/SSLSocketImpl.java:1509)
+	at sun.security.ssl.SSLSocketImpl.readApplicationRecord(java.base@25.0.3/SSLSocketImpl.java:1480)
+	at sun.security.ssl.SSLSocketImpl$AppInputStream.read(java.base@25.0.3/SSLSocketImpl.java:1068)
+	at java.io.BufferedInputStream.read1(java.base@25.0.3/BufferedInputStream.java:328)
+	at java.io.BufferedInputStream.read(java.base@25.0.3/BufferedInputStream.java:388)
+	- locked <0x00000005fdfcbad0> (a java.io.BufferedInputStream)
+	at sun.net.www.MeteredStream.read(java.base@25.0.3/MeteredStream.java:134)
+	at java.io.FilterInputStream.read(java.base@25.0.3/FilterInputStream.java:119)
+	at sun.net.www.protocol.http.HttpURLConnection$HttpInputStream.read(java.base@25.0.3/HttpURLConnection.java:3308)
+	at java.io.BufferedInputStream.read1(java.base@25.0.3/BufferedInputStream.java:328)
+	at java.io.BufferedInputStream.read(java.base@25.0.3/BufferedInputStream.java:388)
+	- locked <0x00000005fdfcfae0> (a java.io.BufferedInputStream)
+	at java.io.FilterInputStream.read(java.base@25.0.3/FilterInputStream.java:95)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$.helper$1(Downloader.scala:656)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$.coursier$cache$internal$Downloader$$readFullyTo(Downloader.scala:665)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$Blocking$.doDownload(Downloader.scala:253)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$Blocking$.$anonfun$remote$2(Downloader.scala:384)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$Blocking$$$Lambda/0x000000780114ea78.apply(Unknown Source)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$.$anonfun$downloading$1(Downloader.scala:682)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$$$Lambda/0x000000780114ecc0.apply(Unknown Source)
+	at xsbt.boot.internal.shaded.coursier.cache.CacheLocks$.withUrlLock(CacheLocks.scala:116)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$.helper$2(Downloader.scala:682)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$.coursier$cache$internal$Downloader$$downloading(Downloader.scala:728)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$Blocking$.$anonfun$remote$1(Downloader.scala:384)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$Blocking$$$Lambda/0x000000780114df38.apply(Unknown Source)
+	at xsbt.boot.internal.shaded.coursier.cache.CacheLocks$.loop$1(CacheLocks.scala:72)
+	at xsbt.boot.internal.shaded.coursier.cache.CacheLocks$.withLockOr(CacheLocks.scala:98)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$Blocking$.remote(Downloader.scala:386)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader.$anonfun$remote$5(Downloader.scala:484)
+	at xsbt.boot.internal.shaded.coursier.cache.internal.Downloader$$Lambda/0x000000780114d890.apply(Unknown Source)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.Future$$$Lambda/0x0000007801116cc8.apply(Unknown Source)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@25.0.3/ThreadPoolExecutor.java:1090)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@25.0.3/ThreadPoolExecutor.java:614)
+	at java.lang.Thread.runWith(java.base@25.0.3/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.3/Thread.java:1474)
+
+"coursier-pool-1-thread-5" #38 [2026301] daemon prio=5 os_prio=0 cpu=308.14ms elapsed=158.56s tid=0x0000ea7f34023b70 nid=2026301 waiting on condition  [0x0000ea7f7241a000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.3/Native Method)
+	- parking to wait for  <0x00000005e61291f8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@25.0.3/LockSupport.java:271)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@25.0.3/AbstractQueuedSynchronizer.java:1803)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@25.0.3/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@25.0.3/ThreadPoolExecutor.java:1015)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@25.0.3/ThreadPoolExecutor.java:1076)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@25.0.3/ThreadPoolExecutor.java:614)
+	at java.lang.Thread.runWith(java.base@25.0.3/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.3/Thread.java:1474)
+
+"coursier-pool-1-thread-6" #39 [2026303] daemon prio=5 os_prio=0 cpu=280.81ms elapsed=158.56s tid=0x0000ea7f38000ed0 nid=2026303 waiting on condition  [0x0000ea7f7221c000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.3/Native Method)
+	- parking to wait for  <0x00000005e61291f8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@25.0.3/LockSupport.java:271)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@25.0.3/AbstractQueuedSynchronizer.java:1803)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@25.0.3/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@25.0.3/ThreadPoolExecutor.java:1015)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@25.0.3/ThreadPoolExecutor.java:1076)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@25.0.3/ThreadPoolExecutor.java:614)
+	at java.lang.Thread.runWith(java.base@25.0.3/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.3/Thread.java:1474)
+
+"Keep-Alive-Timer" #41 [2026843] daemon prio=8 os_prio=0 cpu=2.05ms elapsed=157.29s tid=0x0000ea7f40082c40 nid=2026843 waiting on condition  [0x0000ea7f7300e000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleepNanos0(java.base@25.0.3/Native Method)
+	at java.lang.Thread.sleepNanos(java.base@25.0.3/Thread.java:509)
+	at java.lang.Thread.sleep(java.base@25.0.3/Thread.java:540)
+	at sun.net.www.http.KeepAliveCache.run(java.base@25.0.3/KeepAliveCache.java:224)
+	at java.lang.Thread.runWith(java.base@25.0.3/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.3/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.3/InnocuousThread.java:148)
+
+"Attach Listener" #58 [2061029] daemon prio=9 os_prio=0 cpu=0.41ms elapsed=0.10s tid=0x0000ea7f7c000ed0 nid=2061029 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"GC Thread#7" os_prio=0 cpu=3.96ms elapsed=135.96s tid=0x0000ea7f8000d990 nid=2030797 runnable  
+
+"GC Thread#6" os_prio=0 cpu=3.95ms elapsed=135.96s tid=0x0000ea7f8000cbf0 nid=2030796 runnable  
+
+"GC Thread#5" os_prio=0 cpu=3.91ms elapsed=135.96s tid=0x0000ea7f8000ba50 nid=2030795 runnable  
+
+"GC Thread#4" os_prio=0 cpu=4.06ms elapsed=135.96s tid=0x0000ea7f8000acd0 nid=2030794 runnable  
+
+"GC Thread#3" os_prio=0 cpu=3.93ms elapsed=135.96s tid=0x0000ea7f80009f70 nid=2030793 runnable  
+
+"GC Thread#2" os_prio=0 cpu=3.90ms elapsed=135.96s tid=0x0000ea7f80008ff0 nid=2030792 runnable  
+
+"GC Thread#1" os_prio=0 cpu=3.76ms elapsed=135.96s tid=0x0000ea7f80008630 nid=2030791 runnable  
+
+"VM Thread" os_prio=0 cpu=3.25ms elapsed=158.83s tid=0x0000ea7fd00ee7d0 nid=2025946 runnable  
+
+"VM Periodic Task Thread" os_prio=0 cpu=2.50ms elapsed=158.83s tid=0x0000ea7fd00de200 nid=2025941 waiting on condition  
+
+"G1 Service" os_prio=0 cpu=4.83ms elapsed=158.84s tid=0x0000ea7fd00c91d0 nid=2025931 runnable  
+
+"G1 Refine#0" os_prio=0 cpu=0.06ms elapsed=158.84s tid=0x0000ea7fd00c7fb0 nid=2025930 runnable  
+
+"G1 Conc#0" os_prio=0 cpu=0.08ms elapsed=158.84s tid=0x0000ea7fd006b880 nid=2025921 runnable  
+
+"G1 Main Marker" os_prio=0 cpu=0.08ms elapsed=158.84s tid=0x0000ea7fd006a680 nid=2025920 runnable  
+
+"GC Thread#0" os_prio=0 cpu=3.90ms elapsed=158.84s tid=0x0000ea7fd0062db0 nid=2025918 runnable  
+
+JNI global refs: 22, weak refs: 0
+

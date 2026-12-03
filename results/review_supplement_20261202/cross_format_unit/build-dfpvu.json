@@ -1,0 +1,33 @@
+{
+  "boundary": "dfpvu",
+  "command": [
+    "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+    "--cc",
+    "--exe",
+    "--build",
+    "--assert",
+    "--top-module",
+    "PvuTop",
+    "--Mdir",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/local/dfpvu",
+    "-j",
+    "2",
+    "-Wno-fatal",
+    "-Wno-UNOPTFLAT",
+    "-CFLAGS",
+    "-std=c++17 -O2",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/local/PvuTop.sv",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/main_unit.cpp"
+  ],
+  "cwd": "/home/wuxinyu/research/DFPVU",
+  "VERILATOR_ROOT": "/home/wuxinyu/research/software/verilator_src",
+  "timeout_seconds": 600,
+  "source_sha256": {
+    "results/review_supplement_20261202/cross_format_unit/local/PvuTop.sv": "be51845931df14f5d7c06d5a1d1b59cfda223ed1fa80fe386a95eaaf3758db51",
+    "results/review_supplement_20261202/cross_format_unit/main_unit.cpp": "78f5436033e24fa90a34938bcac2f16c096a6bdcbc302cf2c355d5501a073787"
+  },
+  "verilator": "Verilator 5.028 2024-08-21 rev UNKNOWN.REV",
+  "include_sha256": {},
+  "exit_code": 0,
+  "executable_sha256": "b8f2d3b0b660cfbc25254858480dafcdec9a5c23e15d1a161d269f2baec28001"
+}

@@ -1,0 +1,5 @@
+
+-- Running command `read_verilog -sv vsrc/PvuTop.sv; hierarchy -check -top PvuTop' --
+
+1. Executing Verilog-2005 frontend: vsrc/PvuTop.sv
+vsrc/PvuTop.sv:16044: ERROR: syntax error, unexpected TOK_AUTOMATIC

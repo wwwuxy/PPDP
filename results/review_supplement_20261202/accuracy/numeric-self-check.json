@@ -1,0 +1,24 @@
+{
+  "conversion": {
+    "bf16": {
+      "cases": 460327,
+      "torch_mismatches": 0
+    },
+    "e5m2": {
+      "cases": 200199,
+      "torch_mismatches": 0
+    },
+    "fp16": {
+      "cases": 453159,
+      "torch_mismatches": 0
+    }
+  },
+  "exact_integer_dot_anchor_pass": true,
+  "fma_anchor_pass": true,
+  "fp32_fma_anchor": -1.4210854715202004e-14,
+  "fp32_subnormal_anchors": 3,
+  "fpcr": 0,
+  "gradual_underflow": true,
+  "p32_input_anchors": 8,
+  "torch": "2.14.1+cu132"
+}

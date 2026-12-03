@@ -1,0 +1,5 @@
+[INFO ORD-0030] Using 8 thread(s).
+DFPVU_EMPTY_PG name=zero_ pins=0 wires=0 special=1
+DFPVU_EMPTY_PG_RECLASSIFIED 1
+[INFO DRT-0149] Reading tech and libs.
+

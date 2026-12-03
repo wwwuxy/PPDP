@@ -1,0 +1,29 @@
+{
+  "Fraction_Q_and_rounding_dot_checks": 54,
+  "dots": 4608,
+  "elapsed_seconds": 29.363403797149658,
+  "exact_T_recomputed": 4608,
+  "hardware_capacity_claim": false,
+  "immutable_input_hashes_rechecked": 28,
+  "input_encoded_occurrences_compared_bits": 21168128,
+  "literal_and_RNE_fixture_checks": 52,
+  "max_K": 8192,
+  "max_prefix_abs_units_2^-240": "112967290176810059257340133955280357502750192984211736903090125426491654144",
+  "max_prefix_magnitude_bits": 246,
+  "max_product_abs_units_2^-240": "33616664958505659112676865683686599962785310394696861729818398580646346752",
+  "max_product_magnitude_bits": 245,
+  "max_sum_abs_units_2^-240": "112851737936275122009375312251540411483949436581918505651776652958834360320",
+  "max_sum_magnitude_bits": 246,
+  "ordered_outputs_compared_bits": 4608,
+  "output_sha256": {
+    "coordinates.csv": "7a41ae4c5a012b24fce251b9240be6ae83af0ca9aeed29e0b1c7c85ddfdf9559",
+    "dots.csv": "3e000fe093cf3393b4451c4db5fad80b3cae2a3b82fd335d1fb7eff1560461a8",
+    "fixtures.json": "43ea39f0240a30e007655f150a8bdbaa4b6dfdedde631355d99983cb43b11f84",
+    "per-projection.csv": "96bd712a70525b207947664605e32bee9da7fc472385f799d68da7161e52b619",
+    "pooled.csv": "23923e72b7e292581ae2ace44bf8979e2972f3787fa516ef76cca2edd4b1d8b2"
+  },
+  "projections": 18,
+  "single_round_outputs_integer_oracle_checked": 4608,
+  "source_accuracy_unmodified": true,
+  "status": "PASS"
+}

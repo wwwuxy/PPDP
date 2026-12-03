@@ -1,0 +1,33 @@
+{
+  "nangate_sha256": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+  "mapped_sha256": "1f3825b516ae96031dae2919b725dfed86559f21e4bb04bb3a0c0a362dce8130",
+  "clock_period_ns": 45,
+  "steps": {
+    "tie": {
+      "exit_code": 0,
+      "command": [
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys",
+        "-Q",
+        "-T",
+        "-s",
+        "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/addmul/fpnew-retry-ties.ys"
+      ],
+      "log": "fpnew-retry-physical-tie.txt",
+      "log_sha256": "3ad164eaacc8c795005019f292278f7ba78d5a034f03822845c9c14ad88fa024"
+    },
+    "design": {
+      "exit_code": 0,
+      "command": [
+        "/home/wuxinyu/research/software/bin/openroad",
+        "-no_init",
+        "-no_splash",
+        "-exit",
+        "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/addmul/physical.tcl"
+      ],
+      "log": "fpnew-retry-physical-design.txt",
+      "log_sha256": "5f3ab7782007c605e725ecc359c3a47dda65a4d584c58c76952a62627e993ee9"
+    }
+  },
+  "grt_sha256": "c4ab947b0ef18b3e7c70867bf7946d923a05adc9e8d46e6b6c68681775922976",
+  "tied_sha256": "6677e6faf19e6494df3a55446f76d209be6a0c8d1e7412e8fe69f56bc92dd757"
+}

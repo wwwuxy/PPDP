@@ -1,0 +1,40 @@
+[
+  {
+    "script": "physical/synth.ys",
+    "script_sha256": "47bb85b460fbe8bc27c6f8f05665f7aabaf5fc4a78fbabe0f59979bc5925ee66",
+    "status": "terminated_ABC_after_over_four_hours",
+    "process_exit_code": 1,
+    "abc_subprocess_exit_code": 143,
+    "mapped_result_produced": false,
+    "log": "logs/physical-synthesis.txt",
+    "log_sha256": "0805bafadfb4d47e1062d406b5de4ccc3eb762b7bd7e6ad5bf49b0b2bb799296"
+  },
+  {
+    "script": "physical/synth-fast.ys",
+    "script_sha256": "df63f4129654f3c64a3dafea2d2c41cca0814084bb4f89f4fc7636eaf047e57d",
+    "status": "timeout_1200s",
+    "process_exit_code": 124,
+    "abc_subprocess_exit_code": null,
+    "mapped_result_produced": false,
+    "log": "logs/physical-synthesis-fast.txt",
+    "log_sha256": "485d61f58d8dd48a02f4d64b9fe785e0fdf1633b1365c42c5fa989b9afbb4238"
+  },
+  {
+    "script": "physical/synth-structural.ys",
+    "script_sha256": "a930abb111bf18ecd166ac1c0b9e855882d9ba6604c91e75ecd2ebc19568d5bf",
+    "status": "failed_technology_pin_directions_not_imported",
+    "process_exit_code": 1,
+    "mapped_result_produced": false,
+    "log": "logs/physical-synthesis-structural.txt",
+    "log_sha256": "88785ad729e8451dafcf561f7292fdd041880dda49199a06833b907be7969001"
+  },
+  {
+    "script": "physical/synth-from-checkpoint.ys",
+    "script_sha256": "8be97072d7ae8ec6d4f6d98dc756c5e590bf3cb7f917065bb32007b286ffa256",
+    "status": "mapped_checks_passed",
+    "process_exit_code": 0,
+    "mapped_result_produced": true,
+    "log": "logs/physical-synthesis-checkpoint.txt",
+    "log_sha256": "8d89517525c76a4f78536f0a1782a9abc50a35cab5107bf300313073b2ae8793"
+  }
+]

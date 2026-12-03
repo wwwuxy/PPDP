@@ -1,0 +1,10 @@
+{
+  "input_checkpoint_sha256": "f728ab0464953b29c269fabbf69c42f976e9876609fac4ed99ac50166bc424b5",
+  "parent_manifest_sha256": "9833a29187dc03d4a8d3b7afcb354d528ea3f5914a5744d38f6002196fc2dff5",
+  "scripts": {
+    "route-empty-pg.tcl": "b5e76ec89b702021eb568901bfda496fb8f3796e6278ca943dadb2a8c95f0504",
+    "run_route_empty_pg.py": "b0858290fb267acbad84928db0fe982dbd4ab152f0d2908a7e7676d69c274eaa"
+  },
+  "reason": "mark only verified-empty PG placeholders special; connected signal nets unchanged",
+  "scope": "signal routing diagnostic; no setup repair, extracted RC, or signoff claim"
+}

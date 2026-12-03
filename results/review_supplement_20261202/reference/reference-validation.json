@@ -1,0 +1,42 @@
+{
+  "reference_kind": "locally corrected SoftPosit; not pristine",
+  "upstream_repository": "https://gitlab.com/cerlane/SoftPosit",
+  "upstream_revision": "17d5628185b31828b10c1f910c9bf65737e83640",
+  "standard": "https://posithub.org/docs/posit_standard-2.pdf",
+  "pristine_source_sha256": "ba70739ca01de36bdb5a518531f7f09ac92ac35a1f9dd6466fdde73c7e479621",
+  "corrected_source_sha256": "54f6b679fb0cfea04106a2fe1efd95cdd79506a42b5de4401bee2d641bddb043",
+  "changes": [
+    {
+      "before": "fracA, fracZ, regime",
+      "after": "fracA, fracZ=0, regime"
+    },
+    {
+      "before": "bitsMore = (expZ&0x1);",
+      "after": "bitsMore |= (expZ&0x1);"
+    },
+    {
+      "before": "frac64Z<<(32-regZ)",
+      "after": "frac64Z<<((regZ<=29) ? (31-regZ) : 2)"
+    }
+  ],
+  "scope": "p32 fused multiply-add initialization and sticky rounding; requires independent validation",
+  "independent_validation": {
+    "algorithm": "integer-only uint512, Posit Standard2022 section4.1 virtual33-bit threshold",
+    "seeds": [
+      "0x20261202",
+      "0xd07f32"
+    ],
+    "cases_per_seed": 264007,
+    "corrected_mismatches_per_seed": [
+      0,
+      0
+    ],
+    "pristine_mismatches_seed1": 1898,
+    "tool_sha256": "10428d530f6bd10722bb2714abefb5ce16fcae9ff9bf78845d1726c4e0868976",
+    "logs": [
+      "logs/reference-pristine-integer-check.txt",
+      "logs/reference-corrected-integer-check-seed1.txt",
+      "logs/reference-corrected-integer-check-seed2.txt"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# Standard physical realization of constant bits; original mapped netlist retained.
+read_liberty -lib ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+read_verilog results/review_supplement_20261202/local/physical/PvuTop-mapped.v
+hierarchy -check -top PvuTop
+hilomap -singleton -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z
+check -mapped -assert
+stat -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+write_verilog -noattr -noexpr results/review_supplement_20261203_tied_ppa/local/physical/PvuTop-mapped.v

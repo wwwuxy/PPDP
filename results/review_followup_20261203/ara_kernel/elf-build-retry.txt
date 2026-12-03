@@ -1,0 +1,6 @@
+fp32-output-axis: linked and disassembled with exit 0
+fp32-reduction-vl4: linked and disassembled with exit 0
+fp32-reduction-vl128: linked and disassembled with exit 0
+int32-output-axis: linked and disassembled with exit 0
+int32-reduction-vl4: linked and disassembled with exit 0
+int32-reduction-vl128: linked and disassembled with exit 0

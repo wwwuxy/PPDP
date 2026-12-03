@@ -1,0 +1,15 @@
+g++ -O0  -I.  -MMD -I/home/wuxinyu/research/software/verilator_src/include -I/home/wuxinyu/research/software/verilator_src/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DTOPLEVEL_NAME=ara_tb_verilator -DNR_LANES=4 -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_dpi/cpp -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_verilator/cpp -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_simutil_verilator/cpp   -include Vara_tb_verilator__pch.h.fast -c -o Vara_tb_verilator___024root__DepSet_h59ae107a__76.o Vara_tb_verilator___024root__DepSet_h59ae107a__76.cpp
+g++ -O0  -I.  -MMD -I/home/wuxinyu/research/software/verilator_src/include -I/home/wuxinyu/research/software/verilator_src/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DTOPLEVEL_NAME=ara_tb_verilator -DNR_LANES=4 -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_dpi/cpp -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_verilator/cpp -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_simutil_verilator/cpp   -include Vara_tb_verilator__pch.h.fast -c -o Vara_tb_verilator___024root__DepSet_h59ae107a__79.o Vara_tb_verilator___024root__DepSet_h59ae107a__79.cpp
+echo "" > Vara_tb_verilator__ALL.verilator_deplist.tmp
+cc1plus: error: one or more PCH files were found, but they were invalid
+cc1plus: note: use -Winvalid-pch for more information
+<command-line>: fatal error: Vara_tb_verilator__pch.h.fast: No such file or directory
+compilation terminated.
+cc1plus: error: one or more PCH files were found, but they were invalid
+cc1plus: note: use -Winvalid-pch for more information
+<command-line>: fatal error: Vara_tb_verilator__pch.h.fast: No such file or directory
+compilation terminated.
+make: *** [/home/wuxinyu/research/software/verilator_src/include/verilated.mk:269: Vara_tb_verilator___024root__DepSet_h59ae107a__76.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [/home/wuxinyu/research/software/verilator_src/include/verilated.mk:269: Vara_tb_verilator___024root__DepSet_h59ae107a__79.o] Error 1
+rm Vara_tb_verilator__ALL.verilator_deplist.tmp

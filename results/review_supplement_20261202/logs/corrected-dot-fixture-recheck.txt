@@ -1,0 +1,10 @@
+LLM P32 Dot workload
+  requested_samples_per_module: 256
+  source_dot_vectors: 28
+  sampled_dot_vectors: 28
+  requests: 28
+  valid_mac_terms: 112
+  cycles: 34
+  exact_mismatches: 0
+  conformance: PASS
+LLM P32 Dot fixture: 28 exact four-lane projection vectors

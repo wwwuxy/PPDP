@@ -1,0 +1,7 @@
+{
+  "status": "terminated_after_over_four_hours_in_ABC",
+  "pid": 2393404,
+  "command": "/home/wuxinyu/research/DFPVU/../software/yosys_install/bin/yosys-abc -s -f /tmp/yosys-abc-n8k2bC/abc.script ",
+  "reason": "bounded experiment budget; no mapped result or timing claim",
+  "time_epoch": 1796228828.989769
+}

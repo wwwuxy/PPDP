@@ -1,0 +1,14 @@
+# Recover the retained structural checkpoint; import technology pin directions.
+# Do not modify RTL, suppress checks, or invent tie-offs for reported nets.
+read_liberty -lib ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+read_rtlil results/review_supplement_20261202/local/physical/structural-pre-abc.il
+hierarchy -check -top PvuTop
+abc -fast -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib -D 45000
+clean
+hierarchy -check -top PvuTop
+check -assert
+select -assert-none t:$*
+stat -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+tee -o results/review_supplement_20261202/physical/synth-checkpoint-stat.json stat -json -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+write_verilog -noattr -noexpr results/review_supplement_20261202/local/physical/PvuTop-mapped.v
+write_json results/review_supplement_20261202/local/physical/PvuTop-mapped.json

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "raw_result_rows": 27648,
+  "projections": 18,
+  "schemes": 6,
+  "independent_posit_input_cases": 20008,
+  "exact_decimal_dot_checks": 54,
+  "independent_fsum_dot_checks": 4608,
+  "raw_errors_and_encodings_checked": 27648,
+  "hashes_checked": 94,
+  "int8_accumulators_checked": 4608,
+  "per_projection_aggregates_checked": 108,
+  "pooled_aggregates_checked": 24,
+  "verify_script_sha256": "2d41cdbd9fed051d2f95bacef20a6e744be28a742649de129af2077cad48aa07",
+  "limitations": "Conversion/output overflow counters verified; intermediate overflow/saturation is not instrumented."
+}

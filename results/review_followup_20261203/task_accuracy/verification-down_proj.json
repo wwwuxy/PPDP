@@ -1,0 +1,48 @@
+{
+  "cases": {
+    "down_proj": {
+      "aggregation_rows": 115,
+      "logits_checked": 12,
+      "posit_dots_independent_integer_check": 3,
+      "posit_operand_encodings_independent_check": 62,
+      "projection_dots_checked": 54,
+      "target_rows": 9120
+    },
+    "framework": {
+      "logits_checked": 2,
+      "target_rows": 1520
+    }
+  },
+  "distinct_scored_labels": 1520,
+  "inputs_and_build_hashes_checked": 21,
+  "sha256": {
+    "down_proj-framework-control.csv": "9b01fba83567ced8ffb6f74b5e434ceebf67f22949e1d6e4b1eb02a78131ba50",
+    "down_proj-projection-counts.json": "232c33e85a15830e5745eea8055baf8629b5a30445de47a254a8f5e06c0dd636",
+    "down_proj-summary.csv": "9272c3e8e37d20ec9b27dcb5147b27833e6190ba778e187f6a7aa37fcb956d5b",
+    "down_proj-tokens.csv": "b5bd808f0988f5e8751149c068d27b05755447b9ab4fd24f8218f94d2915e443",
+    "down_proj-windows.csv": "2425c1a35912adbbdea53291da3cd03e238aae380273a4f7b902f850c0dd742e",
+    "framework-tokens.csv": "0c24b0f4b7994f9db684978e089eee708eafd6e39d060fc871eece52138c450a",
+    "local/kernel-down_proj-bf16-mlp.down_proj.npz": "4b075582c9c92eb7183a7fc29aa32a3b81fbc1a44cb3c54fbbbf32ed83ed9c30",
+    "local/kernel-down_proj-e5m2-mlp.down_proj.npz": "a304e79949ef96aa17be1cfe5d3be936d4909c7373216b1c488754950b1006bf",
+    "local/kernel-down_proj-fp16-mlp.down_proj.npz": "04cd66d2052893b31958d971ea5f89503b031ef252fd3edc1bdb52c6456adad3",
+    "local/kernel-down_proj-fp32-mlp.down_proj.npz": "c1207a3b5d158055054e2bffa65f46ab23374c3bf7ba228ecad248fe9a1cbf9f",
+    "local/kernel-down_proj-int8-mlp.down_proj.npz": "ccd7259969f3d886cefa7ea1f99c1a2dac7d42a8d0e3dee6504e78171a739646",
+    "local/kernel-down_proj-p32_es2-mlp.down_proj.npz": "21505be995c16b9f1225096572ab7625dfa1e45f7f8d48facfc834ebc8597d22",
+    "local/logits-down_proj-bf16-tinyshakespeare.npy": "fc0e8c82911e2dce9a16ff93413417dca9a0ff124b3067d2dae43f8808db6c38",
+    "local/logits-down_proj-bf16-wikitext2_test.npy": "78f938955775eb34c716f78ae750d484da15c29900d427ff77d7177ffc1eb76e",
+    "local/logits-down_proj-e5m2-tinyshakespeare.npy": "33797c9b89df57d6efb689fc787b7614aa917f691488d12e5edaf4ac53e5d2f9",
+    "local/logits-down_proj-e5m2-wikitext2_test.npy": "35373a0ea19268b71723f122389ae0604c17c88e6727af58fb6ca0777cc94426",
+    "local/logits-down_proj-fp16-tinyshakespeare.npy": "fd3c3e5e2a7d9a5fcc25b288234b054978e3db8407cff60d2026b576e4c49698",
+    "local/logits-down_proj-fp16-wikitext2_test.npy": "065dcf6ffcd2438be9cd0e3feebe838264224236a16b83ff174570ea1358f3ac",
+    "local/logits-down_proj-fp32-tinyshakespeare.npy": "b83905fd58560f6e0572be9e0d582e3783d2035241682d6937b1048e1241fb48",
+    "local/logits-down_proj-fp32-wikitext2_test.npy": "e4e0e3ef62fde57704b8e51094d235f97434fa243da84ae2ba384918cd4de639",
+    "local/logits-down_proj-int8-tinyshakespeare.npy": "d095cd19bf31804ac01344821a205e7a581d79cee40d55bf513fc20bf77c17bc",
+    "local/logits-down_proj-int8-wikitext2_test.npy": "9b1f284b220a54cb53358a37e2f3c7feb76aba406655b9de6f30052cee5af4f1",
+    "local/logits-down_proj-p32_es2-tinyshakespeare.npy": "72e7f5ced44998c0446f2e369013c65b33e55f55eea6f7e41fe1c872c93f26d2",
+    "local/logits-down_proj-p32_es2-wikitext2_test.npy": "10047c5434ec1944b8598bec1aeec015036e4c166e10798afaf9b744d32d36d6",
+    "local/logits-framework-fp32-tinyshakespeare.npy": "b83905fd58560f6e0572be9e0d582e3783d2035241682d6937b1048e1241fb48",
+    "local/logits-framework-fp32-wikitext2_test.npy": "e4e0e3ef62fde57704b8e51094d235f97434fa243da84ae2ba384918cd4de639",
+    "verify_task_accuracy.py": "33e76c9af0b9e2a2c099903a7e963de474405366f0626fa56b42cd7e9f8c2911"
+  },
+  "status": "pass"
+}

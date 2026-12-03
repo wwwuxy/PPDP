@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "independent_projection_counter_rows": 108,
+  "independent_pooled_counter_rows": 24,
+  "torch_conversion_oracle": "2.14.1+cu132",
+  "source_operand_occurrences_per_scheme": 21168128,
+  "note": "CPU tensor casts only; no models loaded or run"
+}

@@ -1,0 +1,39 @@
+{
+  "index_cast_scope": "read/write index already bounded by strobe width",
+  "dram_capacity_bytes": 1048576,
+  "source_sha256": {
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/axi/src/axi_dw_downsizer.sv": {
+      "original": "b82cc5bcf74def802e050e8de0d59c1e11c7308657198c7ee7ae896241becd4c",
+      "private": "49da6ccd359cee1698a87ba500bdd0cea3036fb5823262bbd246f9964234aebb"
+    },
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/axi/src/axi_dw_upsizer.sv": {
+      "original": "2333cd8738f3e42a459b21dd3166348556636d57f2ebfdc88581383654d65b81",
+      "private": "731c58c98f78e83d58a82aee4d24e9cb744e166e96830ba4f897405f741d000b"
+    },
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/src/ara_soc.sv": {
+      "original": "9a8f93948dbd0dc1b3da85eb907b60134480815fef0ebd25c885ceb07862b945",
+      "private": "4772b303998e671d77959b86956dff3e3667170317eb10c4e8fbe2d2699ea31c"
+    },
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/tech_cells_generic/src/rtl/tc_sram.sv": {
+      "original": "11aa55a127c190f05381851392f8e51189ef291fe1e107c9f0f4a0d55123c0c3",
+      "private": "fab0499413e02a47fd0e2dfc6622069ce905aa7b4329e0f3357b0e8b064e8491"
+    }
+  },
+  "sources_sha256": "e0d6d5b3ee3a896fbad79c97db332ea90f97511deab4647deacccc1bf54a700d",
+  "steps": {
+    "verilate": {
+      "exit_code": 0,
+      "log": "small-memory-sram-verilate.txt",
+      "log_sha256": "1b94375bffb748e6069ad83457670d25f0356d60c510ddb95825e4df25d12ea5"
+    },
+    "native": {
+      "exit_code": 0,
+      "log": "small-memory-sram-native.txt",
+      "log_sha256": "4f11cfbacbc6e151c9b8f58c81f7c8dc2fa6cdd3d7d5c971e5383d14f96b5d53"
+    }
+  },
+  "upstream_sram_patch": {
+    "path": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/patches/0001-tech-cells-generic-sram.patch",
+    "sha256": "1d5d67e818ae5484914d2520da676b2b452d9d7121809b721bbe107718c5e459"
+  }
+}

@@ -1,0 +1,3 @@
+$ c++ -std=c++17 -O2 -I/home/wuxinyu/research/software/mamba/envs/ordeps/include /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/check_p32.cpp -o /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/local/check_p32
+
+exit_code=0

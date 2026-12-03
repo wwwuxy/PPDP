@@ -1,0 +1,188 @@
+[
+  {
+    "profile": "qwen3-0.6b",
+    "cohort": "auto-bf16",
+    "exit_code": 0,
+    "module_K": {
+      "mlp.down_proj": 3072,
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.o_proj": 2048,
+      "self_attn.q_proj": 1024,
+      "self_attn.v_proj": 1024
+    },
+    "outputs": 112,
+    "elapsed_seconds": 2.670602560043335,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/qwen3-0.6b-fp32-input/obj_dir/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/traces/qwen3-0.6b-auto",
+      "4",
+      "4",
+      "0"
+    ],
+    "log": "logs/full-linear-k-qwen3-0.6b-auto-bf16.txt",
+    "log_sha256": "deed132fb82e81e2053f2599f820a6f50596aa95f869d13a7ac7465adf4c77f3",
+    "input_manifest": "full-linear-k-qwen3-0.6b-auto-bf16-inputs.json",
+    "input_manifest_sha256": "776d147cb2dd963bf65391e8c456ff94aeecda876371f19f35a4db23fc1ad17d",
+    "binary_sha256": "9406a66c2aee4ea75bee97640fd8d9ffb3889de8399aa033d83cdc3ff823c539",
+    "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+    "base_run_index": "qwen3-0.6b-fp32-input-runs.json",
+    "reference_manifest": "qwen3-0.6b-fp32-input-reference.json",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9"
+  },
+  {
+    "profile": "qwen3-0.6b",
+    "cohort": "explicit-fp32",
+    "exit_code": 0,
+    "module_K": {
+      "mlp.down_proj": 3072,
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.o_proj": 2048,
+      "self_attn.q_proj": 1024,
+      "self_attn.v_proj": 1024
+    },
+    "outputs": 112,
+    "elapsed_seconds": 2.6698555946350098,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/qwen3-0.6b-fp32-input/obj_dir/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b",
+      "4",
+      "4",
+      "0"
+    ],
+    "log": "logs/full-linear-k-qwen3-0.6b-explicit-fp32.txt",
+    "log_sha256": "4c97075ca7851482690189af77d20e7c3f267e14cba96112bab69918982ec8dc",
+    "input_manifest": "full-linear-k-qwen3-0.6b-explicit-fp32-inputs.json",
+    "input_manifest_sha256": "4b620a2733965105153b398224d91578ead71fcf2ec00db288280195421aeecb",
+    "binary_sha256": "9406a66c2aee4ea75bee97640fd8d9ffb3889de8399aa033d83cdc3ff823c539",
+    "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+    "base_run_index": "qwen3-0.6b-fp32-input-runs.json",
+    "reference_manifest": "qwen3-0.6b-fp32-input-reference.json",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9"
+  },
+  {
+    "profile": "gemma3-1b",
+    "cohort": "auto-bf16",
+    "exit_code": 0,
+    "module_K": {
+      "mlp.down_proj": 6912,
+      "mlp.gate_proj": 1152,
+      "mlp.up_proj": 1152,
+      "self_attn.k_proj": 1152,
+      "self_attn.o_proj": 1024,
+      "self_attn.q_proj": 1152,
+      "self_attn.v_proj": 1152
+    },
+    "outputs": 112,
+    "elapsed_seconds": 3.521202564239502,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/gemma3-1b-fp32-input/obj_dir/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/traces/gemma3-1b-auto",
+      "4",
+      "4",
+      "0"
+    ],
+    "log": "logs/full-linear-k-gemma3-1b-auto-bf16.txt",
+    "log_sha256": "6e2e29f42049ac37414a48bae006c579d1924ed7e2ee47f1bb0e2fd522dc7c49",
+    "input_manifest": "full-linear-k-gemma3-1b-auto-bf16-inputs.json",
+    "input_manifest_sha256": "6302e4ec3b196a6a5152f31aa87232f2dd8e7ad73f0c6e779381a6839ffdd141",
+    "binary_sha256": "14eed84e72af7e1170a59028b6eaf4bf4403e747ff687982ee3fb1991ef3021c",
+    "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+    "base_run_index": "gemma3-1b-fp32-input-runs.json",
+    "reference_manifest": "gemma3-1b-fp32-input-reference.json",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9"
+  },
+  {
+    "profile": "gemma3-1b",
+    "cohort": "explicit-fp32",
+    "exit_code": 0,
+    "module_K": {
+      "mlp.down_proj": 6912,
+      "mlp.gate_proj": 1152,
+      "mlp.up_proj": 1152,
+      "self_attn.k_proj": 1152,
+      "self_attn.o_proj": 1024,
+      "self_attn.q_proj": 1152,
+      "self_attn.v_proj": 1152
+    },
+    "outputs": 112,
+    "elapsed_seconds": 3.572843551635742,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/gemma3-1b-fp32-input/obj_dir/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/gemma3-1b",
+      "4",
+      "4",
+      "0"
+    ],
+    "log": "logs/full-linear-k-gemma3-1b-explicit-fp32.txt",
+    "log_sha256": "a1e03c3886f641313847c327b037665608f158b787ab6de965d2aec3bdd2c343",
+    "input_manifest": "full-linear-k-gemma3-1b-explicit-fp32-inputs.json",
+    "input_manifest_sha256": "17c80586d72ec064ab14587b3b203d01268da850be44fb6fde9f63670d577a5c",
+    "binary_sha256": "14eed84e72af7e1170a59028b6eaf4bf4403e747ff687982ee3fb1991ef3021c",
+    "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+    "base_run_index": "gemma3-1b-fp32-input-runs.json",
+    "reference_manifest": "gemma3-1b-fp32-input-reference.json",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9"
+  },
+  {
+    "profile": "phi4-mini",
+    "cohort": "auto-bf16",
+    "exit_code": 0,
+    "module_K": {
+      "mlp.down_proj": 8192,
+      "mlp.gate_up_proj": 3072,
+      "self_attn.o_proj": 3072,
+      "self_attn.qkv_proj": 3072
+    },
+    "outputs": 64,
+    "elapsed_seconds": 5.578289270401001,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/phi4-mini-fp32-input/obj_dir/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/traces/phi4-mini-auto",
+      "4",
+      "4",
+      "0"
+    ],
+    "log": "logs/full-linear-k-phi4-mini-auto-bf16.txt",
+    "log_sha256": "ea97fb71621843460e6db276caed76528af12fdfe2bb38d4289af24cadfe0307",
+    "input_manifest": "full-linear-k-phi4-mini-auto-bf16-inputs.json",
+    "input_manifest_sha256": "7b0b2e0b80a72722ab8c15c4e243fb3aba6b26b850715604d9e5b26c59eb5f0d",
+    "binary_sha256": "cc3655d29b40e4e059d547a79ac91aaf918790337f1f3545aa2a4024f9b53daf",
+    "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+    "base_run_index": "phi4-mini-fp32-input-runs.json",
+    "reference_manifest": "phi4-mini-fp32-input-reference.json",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9"
+  },
+  {
+    "profile": "phi4-mini",
+    "cohort": "explicit-fp32",
+    "exit_code": 0,
+    "module_K": {
+      "mlp.down_proj": 8192,
+      "mlp.gate_up_proj": 3072,
+      "self_attn.o_proj": 3072,
+      "self_attn.qkv_proj": 3072
+    },
+    "outputs": 64,
+    "elapsed_seconds": 5.627028226852417,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/phi4-mini-fp32-input/obj_dir/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/phi4-mini",
+      "4",
+      "4",
+      "0"
+    ],
+    "log": "logs/full-linear-k-phi4-mini-explicit-fp32.txt",
+    "log_sha256": "25f644986d9ba4003444a1e76532a6537feb7a6cb4718d070d3bca3ee0377a00",
+    "input_manifest": "full-linear-k-phi4-mini-explicit-fp32-inputs.json",
+    "input_manifest_sha256": "6cc9df69c22759c17adfcc432b5113f7280f212a5221fb7c72b1e29a1171f999",
+    "binary_sha256": "cc3655d29b40e4e059d547a79ac91aaf918790337f1f3545aa2a4024f9b53daf",
+    "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+    "base_run_index": "phi4-mini-fp32-input-runs.json",
+    "reference_manifest": "phi4-mini-fp32-input-reference.json",
+    "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9"
+  }
+]

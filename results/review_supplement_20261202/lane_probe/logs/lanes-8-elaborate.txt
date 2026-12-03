@@ -1,0 +1,125 @@
+$ make verilog
+find: ‘/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source/csrc’: No such file or directory
+find: ‘/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source/vsrc’: No such file or directory
+export JAVA_OPTS="-Xmx16G -Xms8G -XX:+UseG1GC -XX:G1HeapRegionSize=32M -XX:MaxGCPauseMillis=200 -XX:ParallelGCThreads=8" && \
+sbt -v -no-colors \
+	-J-Xmx16G -J-Xms8G \
+	-J-XX:+UseG1GC \
+	-J-XX:G1HeapRegionSize=32M \
+	-J-XX:MaxGCPauseMillis=200 \
+	-J-XX:ParallelGCThreads=8 \
+	-Dsbt.task.timings=true \
+	-Dsbt.ci=true \
+	-DmaxThreads=8 \
+	"runMain pvu.Elaborate"
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by net.openhft.hashing.UnsafeAccess (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/zero-allocation-hashing-0.16.jar)
+WARNING: Please consider reporting this to the maintainers of class net.openhft.hashing.UnsafeAccess
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/jna-5.12.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[info] welcome to sbt 1.10.6 (Ubuntu Java 25.0.3)
+[info] loading project definition from /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source/project
+[info] Total time: 676 ms
+[info]   source-build / update                                                   : 460 ms
+[info]   source-build / Compile / compileIncremental                             : 123 ms
+[info]   source-build / dependencyPositions                                      :  34 ms
+[info]   source-build / csrProject                                               :  18 ms
+[info]   source-build / Compile / scalacOptions                                  :  18 ms
+[info]   source-build / Compile / unmanagedSources / allInputPathsAndAttributes  :  17 ms
+[info]   source-build / scalaCompilerBridgeScope / csrConfiguration              :  15 ms
+[info]   source-build / Compile / previousCompile                                :  11 ms
+[info]   source-build / Runtime / unmanagedClasspath                             :  10 ms
+[info]   source-build / Compile / compile / compilerReporter                     :   8 ms
+[info]   source-build / csrConfiguration                                         :   6 ms
+[info]   source-build / projectDescriptors                                       :   6 ms
+[info]   streams-manager                                                         :   6 ms
+[info]   source-build / moduleSettings                                           :   5 ms
+[info]   source-build / ivyModule                                                :   4 ms
+[info]   source-build / Compile / copyResources                                  :   4 ms
+[info]   source-build / csrFallbackDependencies                                  :   4 ms
+[info]   source-build / dependencyResolution                                     :   4 ms
+[info]   source-build / scalaInstance                                            :   3 ms
+[info]   source-build / Compile / managedClasspath                               :   3 ms
+[info]   source-build / csrResolvers                                             :   3 ms
+[info]   source-build / Compile / earlyOutputPing                                :   3 ms
+[info]   source-build / Compile / unmanagedResources / allInputPathsAndAttributes:   3 ms
+[info]   source-build / Compile / unmanagedJars                                  :   3 ms
+[info]   source-build / csrRecursiveResolvers                                    :   3 ms
+[info]   source-build / Runtime / managedClasspath                               :   3 ms
+[info]   source-build / Compile / unmanagedResources / inputFileStamps           :   3 ms
+[info]   source-build / Compile / incOptions                                     :   2 ms
+[info]   source-build / csrInterProjectDependencies                              :   2 ms
+[info]   source-build / scalaCompilerBridgeScope / dependencyResolution          :   2 ms
+[info]   source-build / Runtime / exportedProducts                               :   2 ms
+[info]   source-build / Compile / discoveredSbtPlugins                           :   2 ms
+[info]   source-build / Runtime / unmanagedJars                                  :   2 ms
+[info]   source-build / ivyConfiguration                                         :   2 ms
+[info]   source-build / Compile / internalDependencyClasspath                    :   1 ms
+[info]   source-build / ivySbt                                                   :   1 ms
+[info]   Global / compilers                                                      :   1 ms
+[info]   state                                                                   :   1 ms
+[info]   source-build / Compile / compile / bspReporter                          :   1 ms
+[info]   source-build / Compile / dependencyVirtualClasspath                     :   1 ms
+[info]   source-build / Compile / compile / compileOptions                       :   1 ms
+[info]   Global / csrLogger                                                      :   1 ms
+[info]   source-build / Compile / externalHooks                                  :   1 ms
+[info]   source-build / projectResolver                                          :   1 ms
+[info]   Global / incOptions                                                     :   1 ms
+[info]   source-build / Compile / exportedProducts                               :   1 ms
+[info]   source-build / Compile / compileIncSetup                                :   1 ms
+[info]   source-build / Compile / unmanagedClasspath                             :   1 ms
+[info]   source-build / csrExtraProjects                                         :   1 ms
+[info]   source-build / allDependencies                                          :   1 ms
+[info]   source-build / transitiveUpdate                                         :   1 ms
+[info]   source-build / Runtime / internalDependencyClasspath                    :   1 ms
+[info] loading settings for project root from build.sbt...
+[info] set current project to PVU (in build file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source/)
+[info] compiling 36 Scala sources to /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-8/source/target/scala-2.13/classes ...
+[info] done compiling
+[info] running pvu.Elaborate 
+[info] Total time: 284782 ms
+[info]   root / Compile / runMain                                        : 277882 ms
+[info]   root / Compile / compileIncremental                             :   6118 ms
+[info]   root / update                                                   :    475 ms
+[info]   root / scalaCompilerBridgeBinaryJar                             :    301 ms
+[info]   root / Compile / compile                                        :    117 ms
+[info]   root / Compile / packageBin                                     :     82 ms
+[info]   root / Compile / bgRunMain                                      :     45 ms
+[info]   root / dependencyPositions                                      :     31 ms
+[info]   root / csrConfiguration                                         :     18 ms
+[info]   root / Compile / copyResources                                  :     14 ms
+[info]   root / Compile / unmanagedSources / allInputPathsAndAttributes  :     13 ms
+[info]   Global / csrLogger                                              :     10 ms
+[info]   root / csrProject                                               :      8 ms
+[info]   root / ivyConfiguration                                         :      8 ms
+[info]   root / Runtime / unmanagedClasspath                             :      8 ms
+[info]   root / Compile / incOptions                                     :      7 ms
+[info]   root / scalaInstance                                            :      6 ms
+[info]   root / Compile / scalacOptions                                  :      5 ms
+[info]   root / Runtime / managedClasspath                               :      3 ms
+[info]   root / Compile / managedClasspath                               :      3 ms
+[info]   root / Compile / run / runner                                   :      2 ms
+[info]   root / Compile / unmanagedResources / allInputPathsAndAttributes:      2 ms
+[info]   root / Compile / mainClass                                      :      1 ms
+[info]   root / Compile / exportedProductJars                            :      1 ms
+[info]   root / Compile / packageBin / packageOptions                    :      1 ms
+[info]   root / Compile / packageBin / mappings                          :      1 ms
+[info]   root / Compile / unmanagedSources / inputFileStamps             :      1 ms
+[info]   root / Compile / exportedProducts                               :      1 ms
+[info]   root / Runtime / exportedProductJars                            :      1 ms
+[info]   root / Runtime / internalDependencyAsJars                       :      1 ms
+[info]   root / Compile / internalDependencyClasspath                    :      1 ms
+[info]   root / Compile / unmanagedResources / inputFileStamps           :      1 ms
+[info]   root / csrFallbackDependencies                                  :      1 ms
+[info]   streams-manager                                                 :      1 ms
+[success] Total time: 285 s (04:45), completed Dec 3, 2026, 12:36:03 AM
+python3 clean_line.py
+原始行数: 27629
+移除最后 3 行后，剩余行数: 27626
+成功移除文件 './vsrc/PvuTop.sv' 的最后 3 行。
+
+exit_code=0

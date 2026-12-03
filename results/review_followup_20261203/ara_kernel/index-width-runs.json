@@ -1,0 +1,13 @@
+{
+  "index_cast_scope": "read/write index already bounded by master strobe width",
+  "original_sha256": "b82cc5bcf74def802e050e8de0d59c1e11c7308657198c7ee7ae896241becd4c",
+  "private_sha256": "49da6ccd359cee1698a87ba500bdd0cea3036fb5823262bbd246f9964234aebb",
+  "sources_sha256": "ca2e13f0669b2f5257dd5ce40e4652cb69f04e67a14f3d522ed8d8ab42082699",
+  "steps": {
+    "verilate": {
+      "exit_code": 1,
+      "log": "index-width-verilate.txt",
+      "log_sha256": "2c8a05170ebdbff5eba0aeb084764ca9da253bacede637cb8473094aa93007f0"
+    }
+  }
+}

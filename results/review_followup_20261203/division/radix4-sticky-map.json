@@ -1,0 +1,44 @@
+{
+  "experiment": "radix4-sticky",
+  "boundary": "four-lane combinational Div module",
+  "parasitics": "cell delay only",
+  "mapping_target_ps": 45000,
+  "source_sha256": {
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys": "3dffdab16c30a6a99e2c5d69f03dd9c42e8a5c7466a6f64f4b0389b2eb28ccab",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/build/slang.so": "cc95de2a3d68e9f21619c6e571e9ca41ee91bfe81887ab3e755e3755a2cd8630",
+    "/home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "/home/wuxinyu/research/software/bin/openroad": "fe449a83974727597a3e937e83baa63988db19ac753cb9f71f0b3b94533f00da",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-radix4-sticky/synth.ys": "951e7b49959bddb436d55e4a093422d53df15b5033ff0e41446001bc4d162fcc",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-radix4-sticky/delay.tcl": "73dc7bad201047a5934dccb73feab2b2b1f142584563362b4845f51f17ea4906"
+  },
+  "mapping": {
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys",
+      "-m",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/build/slang.so",
+      "-Q",
+      "-T",
+      "-s",
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-radix4-sticky/synth.ys"
+    ],
+    "exit_code": 0,
+    "log": "radix4-sticky-mapping.txt",
+    "sha256": "01bd2980d6c60573e146c6dc01bec88f34e17a60b91e0582e083bac06d123adb"
+  },
+  "delay": {
+    "command": [
+      "/home/wuxinyu/research/software/bin/openroad",
+      "-no_init",
+      "-no_splash",
+      "-exit",
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-radix4-sticky/delay.tcl"
+    ],
+    "exit_code": 0,
+    "log": "radix4-sticky-delay.txt",
+    "sha256": "1bcb50d2f8fc0b14e8eca55fc4e25921652e5c7e248828bfa3fcb81c089666e2"
+  },
+  "combinational_cell_delay_ns": 15.199387,
+  "cell_area_um2": 52686.62,
+  "netlist_sha256": "250d8dc77ce2d756a284b4272b6282ef530a326cfc494122982a31426ac65da0"
+}

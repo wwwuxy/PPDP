@@ -1,0 +1,86 @@
+{"command": ["/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/gemma3-1b-fp32-input/obj_dir/VPvuTop", "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/traces/gemma3-1b-auto", "4", "4", "0"], "scope": "all-decoder-linear-full-K", "K_policy": "existing CLI K=0 means each module's entire input width"}
+  self_attn.q_proj: trace_shape=M128 N1024 K1152 replay_tile=M4 N4 K1152
+  self_attn.k_proj: trace_shape=M128 N256 K1152 replay_tile=M4 N4 K1152
+  self_attn.v_proj: trace_shape=M128 N256 K1152 replay_tile=M4 N4 K1152
+  self_attn.o_proj: trace_shape=M128 N1152 K1024 replay_tile=M4 N4 K1024
+  mlp.gate_proj: trace_shape=M128 N6912 K1152 replay_tile=M4 N4 K1152
+  mlp.up_proj: trace_shape=M128 N6912 K1152 replay_tile=M4 N4 K1152
+  mlp.down_proj: trace_shape=M128 N1152 K6912 replay_tile=M4 N4 K6912
+LLM P32 MNK tile
+  M: 4
+  N: 4
+  K: 0
+Hardware vs SoftPosit (Verilator workload data)
+  000_self_attn_q_proj: elements=16 exact mismatches=0
+  001_self_attn_k_proj: elements=16 exact mismatches=0
+  002_self_attn_v_proj: elements=16 exact mismatches=0
+  003_self_attn_o_proj: elements=16 exact mismatches=0
+  004_mlp_gate_proj: elements=16 exact mismatches=0
+  005_mlp_up_proj: elements=16 exact mismatches=0
+  006_mlp_down_proj: elements=16 exact mismatches=0
+  overall: elements=112 exact mismatches=0
+Posit vs ordered FP32 (Verilator workload data; observational)
+  000_self_attn_q_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=1 1=4 2-4=7 >=5=4
+    max relative error=0.000000566 mean relative error=0.000000245 max absolute error=0.000004292
+  001_self_attn_k_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=1 1=3 2-4=7 >=5=5
+    max relative error=0.000004629 mean relative error=0.000000648 max absolute error=0.000007629
+  002_self_attn_v_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=3 1=8 2-4=2 >=5=3
+    max relative error=0.000000609 mean relative error=0.000000181 max absolute error=0.000009537
+  003_self_attn_o_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=2 1=0 2-4=5 >=5=9
+    max relative error=0.000001046 mean relative error=0.000000387 max absolute error=0.000002384
+  004_mlp_gate_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=1 2-4=11 >=5=4
+    max relative error=0.000000980 mean relative error=0.000000334 max absolute error=0.000001669
+  005_mlp_up_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=1 1=5 2-4=6 >=5=4
+    max relative error=0.000000605 mean relative error=0.000000229 max absolute error=0.000001073
+  006_mlp_down_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=2 1=0 2-4=2 >=5=12
+    max relative error=0.000041388 mean relative error=0.000004030 max absolute error=0.000001311
+  overall: samples=112 finite=112 zero=0 special=0 result-special=0
+    ULP distribution: 0=10 1=21 2-4=40 >=5=41
+    max relative error=0.000041388 mean relative error=0.000000865 max absolute error=0.000009537
+Posit vs exported pre-bias FP32 (full-K tiles only; observational)
+  000_self_attn_q_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=0 2-4=0 >=5=16
+    max relative error=0.002636966 mean relative error=0.001329992 max absolute error=0.015594482
+  001_self_attn_k_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=0 2-4=0 >=5=16
+    max relative error=0.002729963 mean relative error=0.001666482 max absolute error=0.056039810
+  002_self_attn_v_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=0 2-4=0 >=5=16
+    max relative error=0.003355065 mean relative error=0.001226972 max absolute error=0.030824661
+  003_self_attn_o_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=0 2-4=0 >=5=16
+    max relative error=0.002237350 mean relative error=0.000981758 max absolute error=0.010821342
+  004_mlp_gate_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=0 2-4=0 >=5=16
+    max relative error=0.003451780 mean relative error=0.001718940 max absolute error=0.007825851
+  005_mlp_up_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=0 2-4=0 >=5=16
+    max relative error=0.002784729 mean relative error=0.001469541 max absolute error=0.003885508
+  006_mlp_down_proj: samples=16 finite=16 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=0 2-4=0 >=5=16
+    max relative error=0.003103532 mean relative error=0.001137526 max absolute error=0.001845956
+  overall: samples=112 finite=112 zero=0 special=0 result-special=0
+    ULP distribution: 0=0 1=0 2-4=0 >=5=112
+    max relative error=0.003451780 mean relative error=0.001361601 max absolute error=0.056039810
+Cycle report (Verilator workload data; not frequency/system TOPS)
+  000_self_attn_q_proj: requests=4608 mac terms=18432 cycles=4614 requests/cycle=0.998700 mac terms/cycle=3.994798 lane utilization=1.000000
+  001_self_attn_k_proj: requests=4608 mac terms=18432 cycles=4614 requests/cycle=0.998700 mac terms/cycle=3.994798 lane utilization=1.000000
+  002_self_attn_v_proj: requests=4608 mac terms=18432 cycles=4614 requests/cycle=0.998700 mac terms/cycle=3.994798 lane utilization=1.000000
+  003_self_attn_o_proj: requests=4096 mac terms=16384 cycles=4102 requests/cycle=0.998537 mac terms/cycle=3.994149 lane utilization=1.000000
+  004_mlp_gate_proj: requests=4608 mac terms=18432 cycles=4614 requests/cycle=0.998700 mac terms/cycle=3.994798 lane utilization=1.000000
+  005_mlp_up_proj: requests=4608 mac terms=18432 cycles=4614 requests/cycle=0.998700 mac terms/cycle=3.994798 lane utilization=1.000000
+  006_mlp_down_proj: requests=27648 mac terms=110592 cycles=27654 requests/cycle=0.999783 mac terms/cycle=3.999132 lane utilization=1.000000
+  overall: requests=54784 mac terms=219136 cycles=54826 requests/cycle=0.999234 mac terms/cycle=3.996936 lane utilization=1.000000
+Workload summary
+  trace model=/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it profile=gemma3-1b selected elements=112 MAC requests=54784 MAC terms=219136 cycles=54826 requests/cycle=0.999234 MAC terms/cycle=3.996936 lane utilization=1.000000
+Precision conclusion
+  Ordered FP32 is the numerical reference; Posit<32,2> error is relative to it.
+  P32-vs-FP32: ULP bins 0=10 1=21 2-4=40 >=5=41; max relative error=0.000041388; mean relative error=0.000000865
+  Hardware-vs-SoftPosit conformance PASS; P32 hardware accuracy conclusion is valid.

@@ -1,0 +1,4 @@
+$ /usr/bin/python3 /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/reference/check_reference.py /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/g0.bin
+Rational-bisection cross-check: 24016 exact raw-bit goldens, 0 disagreements
+
+exit_code=0

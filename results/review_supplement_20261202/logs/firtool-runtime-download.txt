@@ -1,0 +1,4 @@
+Get:1 https://mirrors.aliyun.com/ubuntu-ports noble/universe arm64 libc6-amd64-cross all 2.39-0ubuntu8cross1 [1711 kB]
+Get:2 https://mirrors.aliyun.com/ubuntu-ports noble-updates/universe arm64 libgcc-s1-amd64-cross all 14.2.0-4ubuntu2~24.04.1cross1 [78.5 kB]
+Get:3 https://mirrors.aliyun.com/ubuntu-ports noble-updates/universe arm64 libstdc++6-amd64-cross all 14.2.0-4ubuntu2~24.04.1cross1 [674 kB]
+Fetched 2463 kB in 1min 13s (33.6 kB/s)

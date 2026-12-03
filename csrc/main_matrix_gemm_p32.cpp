@@ -26,11 +26,15 @@ constexpr size_t kLanes = 4;
 constexpr uint8_t kP32MacOp = 11;
 constexpr uint64_t kNoProgressLimit = 64;
 
+enum class OperandDistribution { kCorpus, kNearUnit, kRaw };
+
 struct BenchmarkOptions {
   size_t m = CONFIG_MATRIX_GEMM_P32_M;
   size_t n = CONFIG_MATRIX_GEMM_P32_N;
   size_t k = CONFIG_MATRIX_GEMM_P32_K;
   uint64_t seed = 1;
+  size_t max_inflight = std::numeric_limits<size_t>::max();
+  OperandDistribution distribution = OperandDistribution::kCorpus;
 };
 
 struct Matrix {
@@ -78,7 +82,8 @@ uint64_t next_random(uint64_t& state) {
   return state * UINT64_C(2685821657736338717);
 }
 
-Matrix make_matrix(size_t rows, size_t columns, uint64_t seed) {
+Matrix make_matrix(size_t rows, size_t columns, uint64_t seed,
+                   OperandDistribution distribution) {
   static constexpr std::array<uint32_t, 16> kRawP32Corpus{{
       0x40000000u, 0x38000000u, 0x48000000u, 0x44000000u,
       0x3c000000u, 0x34000000u, 0x30000000u, 0x50000000u,
@@ -90,7 +95,27 @@ Matrix make_matrix(size_t rows, size_t columns, uint64_t seed) {
   uint64_t state = seed;
   for (size_t index = 0; index < rows * columns; ++index) {
     const uint64_t random = next_random(state);
-    matrix.values.push_back(kRawP32Corpus.at((random >> 60) & 0xfu));
+    uint32_t operand = 0;
+    switch (distribution) {
+      case OperandDistribution::kCorpus:
+        operand = kRawP32Corpus.at((random >> 60) & 0xfu);
+        break;
+      case OperandDistribution::kNearUnit:
+        // Posit32/es2 regime 0 and exponent 0 give a magnitude in [1, 2).
+        operand = 0x40000000u | (static_cast<uint32_t>(random) & 0x07ffffffu);
+        if (random >> 63) operand = uint32_t{0} - operand;
+        break;
+      case OperandDistribution::kRaw:
+        operand = static_cast<uint32_t>(random);
+        // Guarantee one occurrence of each exceptional or extreme encoding.
+        if (index < 4) {
+          static constexpr std::array<uint32_t, 4> edges{
+              0x00000000u, 0x80000000u, 0x00000001u, 0x7fffffffu};
+          operand = edges[index];
+        }
+        break;
+    }
+    matrix.values.push_back(operand);
   }
   return matrix;
 }
@@ -226,7 +251,8 @@ Request make_request(Driver& driver, const Matrix& a, const Matrix& b,
 }
 
 std::vector<uint32_t> run_gemm(Driver& driver, const Matrix& a,
-                               const Matrix& b, WorkloadMetrics& metrics) {
+                               const Matrix& b, size_t max_inflight,
+                               WorkloadMetrics& metrics) {
   if (a.columns != b.rows) {
     throw std::runtime_error("GEMM K dimensions do not match");
   }
@@ -249,7 +275,7 @@ std::vector<uint32_t> run_gemm(Driver& driver, const Matrix& a,
   const uint64_t cycles_before = driver.cycles();
 
   while (completed != elements.size()) {
-    if (!has_held_request) {
+    if (!has_held_request && outstanding_by_tag.size() < max_inflight) {
       for (size_t attempts = 0; attempts < elements.size(); ++attempts) {
         const size_t element_index = next_candidate++ % elements.size();
         ElementState& element = elements[element_index];
@@ -384,25 +410,67 @@ void print_report(const BenchmarkOptions& options,
             << exact_mismatches << std::endl;
 }
 
+BenchmarkOptions parse_options(int argc, char** argv) {
+  BenchmarkOptions options;
+  auto read_argument = [&](int& index) {
+    if (++index == argc) throw std::runtime_error("missing benchmark argument");
+    return std::string(argv[index]);
+  };
+  auto number = [&](int& index, uint64_t limit) {
+    const std::string value = read_argument(index);
+    if (value.empty() || value.find_first_not_of("0123456789") != std::string::npos) {
+      throw std::runtime_error("expected a positive decimal benchmark argument");
+    }
+    const uint64_t parsed = std::stoull(value);
+    if (parsed == 0 || parsed > limit) throw std::runtime_error("benchmark argument out of range");
+    return parsed;
+  };
+  constexpr size_t size_limit = std::numeric_limits<size_t>::max();
+  for (int index = 1; index < argc; ++index) {
+    const std::string option = argv[index];
+    if (option == "--shape") {
+      options.m = number(index, size_limit);
+      options.n = number(index, size_limit);
+      options.k = number(index, size_limit);
+    } else if (option == "--seed") {
+      options.seed = number(index, std::numeric_limits<uint64_t>::max());
+    } else if (option == "--max-inflight") {
+      options.max_inflight = number(index, size_limit);
+    } else if (option == "--distribution") {
+      const std::string value = read_argument(index);
+      if (value == "corpus") options.distribution = OperandDistribution::kCorpus;
+      else if (value == "near-unit") options.distribution = OperandDistribution::kNearUnit;
+      else if (value == "raw") options.distribution = OperandDistribution::kRaw;
+      else throw std::runtime_error("unknown operand distribution: " + value);
+    } else {
+      throw std::runtime_error("unknown benchmark option: " + option);
+    }
+  }
+  return options;
+}
+
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
   try {
-    const BenchmarkOptions options;
+    const BenchmarkOptions options = parse_options(argc, argv);
     checked_product(options.m, options.k, "A matrix size");
     checked_product(options.k, options.n, "B matrix size");
     checked_product(options.m, options.n, "C matrix size");
 
-    const Matrix a = make_matrix(options.m, options.k, options.seed);
+    const Matrix a = make_matrix(options.m, options.k, options.seed, options.distribution);
+    // Preserve the old corpus for all existing seeds. Avoid a zero xorshift
+    // state for the single new seed whose mixed B state would be zero.
+    const uint64_t mixed_seed = options.seed ^ UINT64_C(0x9e3779b97f4a7c15);
     const Matrix b = make_matrix(options.k, options.n,
-                                 options.seed ^ UINT64_C(0x9e3779b97f4a7c15));
+                                 mixed_seed == 0 ? options.seed : mixed_seed, options.distribution);
 
     VPvuTop dut;
     Driver driver(dut);
     driver.reset();
 
     WorkloadMetrics metrics;
-    const std::vector<uint32_t> actual = run_gemm(driver, a, b, metrics);
+    const std::vector<uint32_t> actual = run_gemm(driver, a, b, options.max_inflight, metrics);
     const std::vector<uint32_t> expected = reference_gemm(a, b);
 
     const uint64_t expected_requests = checked_product(

@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-03T02:05:21.350172+00:00",
+  "script_hashes": [
+    [
+      "route-empty-pg.tcl",
+      true
+    ],
+    [
+      "run_route_empty_pg.py",
+      true
+    ]
+  ],
+  "parent_manifest_hash_matches": true,
+  "input_checkpoint_hash_matches_completed_GRT_index": true,
+  "observed_empty_PG_reclassified": 1,
+  "only_empty_zero_observed": true,
+  "observed_detail_route_started": true,
+  "completion_observed": false,
+  "issues": [],
+  "scope": "Source/manifests/logs only; large ODB not opened. Connected nets are rejected before setSpecial. No closure/frequency/PPA improvement inference."
+}

@@ -1,0 +1,4 @@
+$ /usr/bin/python3 /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/reference/generate_fp32_vectors.py --output /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs --requests-per-seed 1000
+{"domain": "finite_normal_inputs_and_finite_normal_nonzero_output", "encoding": "<16I, 64 bytes, lane 0 first", "excluded_entries": 465, "random_requests_per_seed_per_op": 1000, "requests": 6004, "rounding": "RNE", "scalar_results": 24016, "seeds": ["0x46503332", "0x524e4530", "0x54414945"], "smoke_requests": 4}
+
+exit_code=0

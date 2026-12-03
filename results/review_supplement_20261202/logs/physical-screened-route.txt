@@ -1,0 +1,17 @@
+{"command": ["/home/wuxinyu/research/software/bin/openroad", "-no_init", "-no_splash", "-exit", "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/physical/screening.tcl"], "stage": "route", "period_ns": 45}
+[INFO ORD-0030] Using 8 thread(s).
+[ERROR DRT-0509] -bottom_routing_layer is deprecated. Use set_routing_layers command instead.
+DRT-0509
+    while executing
+"utl::error DRT 509 "-bottom_routing_layer is deprecated. Use set_routing_layers command instead.""
+    (procedure "detailed_route" line 81)
+    invoked from within
+"detailed_route -bottom_routing_layer metal2 -top_routing_layer metal10  -output_drc [file join $output physical screened-detail-route-drc.rpt]"
+    ("route" arm line 3)
+    invoked from within
+"switch -- $stage {
+    cts {
+        repair_clock_inverters
+        clock_tree_synthesis -root_buf BUF_X4 -buf_list BUF_X4 \
+            -sink_cluster..."
+    (file "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/physical/screening.tcl" line 19)

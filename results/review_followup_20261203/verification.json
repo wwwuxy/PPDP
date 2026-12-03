@@ -1,0 +1,40 @@
+{
+  "artifact_checks": "pass",
+  "final_rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+  "production_protocol_cases": 2296,
+  "production_gemm_cases": 74,
+  "real_trace_cases": 150,
+  "full_linear_k_outputs": 576,
+  "division_differential_requests": 18432,
+  "task_labels": 1520,
+  "ara_verified_kernels": 6,
+  "ara_cycles": {
+    "fp32-output-axis": 252714,
+    "fp32-reduction-vl4": 234477,
+    "fp32-reduction-vl128": 153579,
+    "int32-output-axis": 253438,
+    "int32-reduction-vl4": 215788,
+    "int32-reduction-vl128": 25454
+  },
+  "initial_route_drvs": 82262,
+  "final_signal_route_drvs": 0,
+  "signal_route_connected": true,
+  "signal_route_antenna_violations": 0,
+  "extracted_timing_by_target_ns": {
+    "45": {
+      "setup_ns": 24.823418,
+      "hold_ns": 0.072432,
+      "slew": 4,
+      "capacitance": 602
+    },
+    "20": {
+      "setup_ns": -0.176582,
+      "hold_ns": 0.072432,
+      "slew": 4,
+      "capacitance": 602
+    }
+  },
+  "spef_sha256": "b211afc6ff92c0873164e76fbd108fa7cba480368702357606fa9b9e20549ac4",
+  "manuscript_pdf_sha256": "4be03db5a931d069b6c3031dca9b65d36eb6c6f17a4189582a6ee51404f277d8",
+  "manuscript_pages": 8
+}

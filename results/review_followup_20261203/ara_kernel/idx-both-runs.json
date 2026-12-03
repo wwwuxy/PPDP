@@ -1,0 +1,26 @@
+{
+  "index_cast_scope": "read/write index already bounded by master strobe width",
+  "source_sha256": {
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/axi/src/axi_dw_downsizer.sv": {
+      "original": "b82cc5bcf74def802e050e8de0d59c1e11c7308657198c7ee7ae896241becd4c",
+      "private": "49da6ccd359cee1698a87ba500bdd0cea3036fb5823262bbd246f9964234aebb"
+    },
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/axi/src/axi_dw_upsizer.sv": {
+      "original": "2333cd8738f3e42a459b21dd3166348556636d57f2ebfdc88581383654d65b81",
+      "private": "731c58c98f78e83d58a82aee4d24e9cb744e166e96830ba4f897405f741d000b"
+    }
+  },
+  "sources_sha256": "2f76c6737e7b17700e44f89176020e9d78f718ff56b285da436a9ed5ee07cdfa",
+  "steps": {
+    "verilate": {
+      "exit_code": 0,
+      "log": "idx-both-verilate.txt",
+      "log_sha256": "5add746f6e42cf1138c4537097a2d157baf831435aed695d1dd5f3e442bb3c04"
+    },
+    "native": {
+      "exit_code": 2,
+      "log": "idx-both-native.txt",
+      "log_sha256": "fb3d8755cddea25719210aeceb52e08a568df241f0edc6f7d7863550f12cb138"
+    }
+  }
+}

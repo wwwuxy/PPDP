@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "hashes_checked": 77,
+  "all_exact_Q_and_prefix_and_product_recomputed": 4608,
+  "all_U1_roundings_independently_checked": 4608,
+  "ordered_outputs_match_previous_accuracy": 4608,
+  "coordinate_set_matches_previous_accuracy": true,
+  "projection_metric_rows": 108,
+  "pooled_metric_rows": 24,
+  "ideal_absolute_total_error_smaller": 4397,
+  "ideal_absolute_total_error_larger": 0,
+  "ideal_absolute_total_error_equal": 211,
+  "max_prefix_magnitude_bits": 246,
+  "max_product_magnitude_bits": 245,
+  "max_sum_magnitude_bits": 246,
+  "max_K": 8192,
+  "audit_script_sha256": "e891e2e4e325ea700f8a4c471b16c7580cd572198d38dad1bc64a71c22e22cd7",
+  "issues": [],
+  "metric_comparison_note": "Relative tolerance 2e-15 allows binary64 square/power last-bit differences; all saved exact integers, encoded roundings and per-dot error conversions are compared exactly",
+  "scope": "Software ideal exact accumulation only; no model execution, real quire, capacity, PPA or hardware claim"
+}

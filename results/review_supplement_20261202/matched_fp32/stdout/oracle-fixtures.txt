@@ -1,0 +1,8 @@
+$ /usr/bin/python3 -m unittest discover -s /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/reference -p test_fp32_reference.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+exit_code=0

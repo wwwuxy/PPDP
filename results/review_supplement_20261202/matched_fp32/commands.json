@@ -1,0 +1,167 @@
+[
+  {
+    "name": "oracle-fixtures",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/reference",
+      "-p",
+      "test_fp32_reference.py"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 0,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/oracle-fixtures.txt"
+  },
+  {
+    "name": "generate-vectors",
+    "argv": [
+      "/usr/bin/python3",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/reference/generate_fp32_vectors.py",
+      "--output",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs",
+      "--requests-per-seed",
+      "1000"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 0,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/generate-vectors.txt"
+  },
+  {
+    "name": "oracle-crosscheck",
+    "argv": [
+      "/usr/bin/python3",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/reference/check_reference.py",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/g0.bin"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 0,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/oracle-crosscheck.txt"
+  },
+  {
+    "name": "build",
+    "argv": [
+      "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+      "--cc",
+      "--exe",
+      "--build",
+      "--assert",
+      "--top-module",
+      "PvuTop",
+      "--Mdir",
+      "/tmp/dfpvu-matched-fp32-20261202",
+      "-j",
+      "2",
+      "-Wno-fatal",
+      "-Wno-DECLFILENAME",
+      "-Wno-PINCONNECTEMPTY",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNOPTFLAT",
+      "-CFLAGS",
+      "-std=c++17 -O2",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/verified/vsrc/PvuTop.sv",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/main_g0.cpp"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 0,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/build.txt"
+  },
+  {
+    "name": "routing-sat",
+    "argv": [
+      "/tmp/dfpvu-matched-fp32-20261202/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/routing.bin",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/routing-sat",
+      "sat"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 1,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/routing-sat.txt"
+  },
+  {
+    "name": "first-add",
+    "argv": [
+      "/tmp/dfpvu-matched-fp32-20261202/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/first-add.bin",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/first-add",
+      "sat"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 1,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/first-add.txt"
+  },
+  {
+    "name": "first-mul",
+    "argv": [
+      "/tmp/dfpvu-matched-fp32-20261202/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/first-mul.bin",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/first-mul",
+      "sat"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 1,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/first-mul.txt"
+  },
+  {
+    "name": "smoke-sat",
+    "argv": [
+      "/tmp/dfpvu-matched-fp32-20261202/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/smoke.bin",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/smoke-sat",
+      "sat"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 1,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/smoke-sat.txt"
+  },
+  {
+    "name": "g0-sat",
+    "argv": [
+      "/tmp/dfpvu-matched-fp32-20261202/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/g0.bin",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/g0-sat",
+      "sat"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 1,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/g0-sat.txt"
+  },
+  {
+    "name": "g0-gap",
+    "argv": [
+      "/tmp/dfpvu-matched-fp32-20261202/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/g0.bin",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/g0-gap",
+      "gap"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 1,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/g0-gap.txt"
+  },
+  {
+    "name": "g0-stall",
+    "argv": [
+      "/tmp/dfpvu-matched-fp32-20261202/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/g0.bin",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/g0-stall",
+      "stall"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 1,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/g0-stall.txt"
+  },
+  {
+    "name": "g0-random",
+    "argv": [
+      "/tmp/dfpvu-matched-fp32-20261202/VPvuTop",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/g0.bin",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/g0-random",
+      "random"
+    ],
+    "cwd": "/home/wuxinyu/research/DFPVU",
+    "exit_code": 1,
+    "stdout": "results/review_supplement_20261202/matched_fp32/stdout/g0-random.txt"
+  }
+]

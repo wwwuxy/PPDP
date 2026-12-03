@@ -1,0 +1,67 @@
+{
+  "binary_sha256": "55cddc714d95edc874b7c3777b151b0cfae1b81b4d1ba72e7d6b98d8f94e4064",
+  "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+  "reference_manifest_sha256": "8bd3f9021e176767a5617a2e6392fc789f9a40f0f262b1947f9e10ebbc940df9",
+  "cases": 74,
+  "nonzero_exits": 0,
+  "elements_checked": 2845,
+  "terms": 1033968,
+  "interleaving": [
+    {
+      "shape": [
+        4,
+        4,
+        65
+      ],
+      "cycles_by_cap": {
+        "1": 1904,
+        "2": 953,
+        "4": 479,
+        "6": 323,
+        "default": 278
+      }
+    },
+    {
+      "shape": [
+        16,
+        16,
+        64
+      ],
+      "cycles_by_cap": {
+        "1": 28672,
+        "2": 14337,
+        "4": 7171,
+        "6": 4784,
+        "default": 4102
+      }
+    },
+    {
+      "shape": [
+        1,
+        8,
+        256
+      ],
+      "cycles_by_cap": {
+        "1": 3584,
+        "2": 1793,
+        "4": 899,
+        "6": 603,
+        "default": 518
+      }
+    },
+    {
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "cycles_by_cap": {
+        "1": 448,
+        "2": 448,
+        "4": 448,
+        "6": 448,
+        "default": 448
+      }
+    }
+  ]
+}

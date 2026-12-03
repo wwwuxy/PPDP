@@ -1,0 +1,31 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- slang version: 8.1.0+f316723
+-- Found Python: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Build STATIC library as: svlang
+-- {fmt} version: 11.2.1
+-- Build type: Release
+-- Using remote fmt library
+-- Using vendored boost_unordered header
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Using yosys: /home/wuxinyu/research/DFPVU/../software/yosys_install/bin/yosys-config
+-- yosys-config --bindir: /home/wuxinyu/research/software/yosys_install/bin
+-- yosys-config --datdir: /home/wuxinyu/research/software/yosys_install/share/yosys
+-- yosys-config --cxxflags (filtered): -I/home/wuxinyu/research/software/yosys_install/share/yosys/include;-D_YOSYS_;-I/home/wuxinyu/research/software/yosys_install/include;-DYOSYS_ENABLE_GLOB;-DYOSYS_ENABLE_ZLIB;-DYOSYS_ENABLE_COVER
+-- Got YOSYS_SLANG_REVISION: 731cb24efcd8a2c7fad76098cec8bdbdcebd9e1f
+-- Got SLANG_REVISION: f316723be57953fdeddc26650e6acab46a686be3
+-- Configuring done (1.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/build

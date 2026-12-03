@@ -56,9 +56,16 @@ def _add_capture_mode(captures: list[dict]):
             alpha = kwargs.get("alpha", args[2] if len(args) > 2 else 1)
             if alpha != 1 or len(args) < 2:
                 return result
+            tensors = (args[0], args[1], result)
+            if not all(isinstance(tensor, torch.Tensor) for tensor in tensors):
+                return result
 
             self.collecting = True
             try:
+                compute_dtypes = {
+                    name: str(tensor.dtype)
+                    for name, tensor in zip(("lhs", "rhs", "output"), tensors)
+                }
                 lhs = _trace_matrix(args[0]).copy()
                 rhs = _trace_matrix(args[1]).copy()
                 output = _trace_matrix(result).copy()
@@ -74,6 +81,7 @@ def _add_capture_mode(captures: list[dict]):
                 {
                     "name": f"add.{index:03d}",
                     "artifact_prefix": f"{index:03d}_add",
+                    "compute_dtypes": compute_dtypes,
                     "lhs": lhs,
                     "rhs": rhs,
                     "output": output,
@@ -148,7 +156,7 @@ def capture_linear_modules(
     model, layer_index: int, input_ids, requested_paths: list[str],
     add_captures: list[dict] | None = None,
 ):
-    """Capture invoked linear modules and export a bias-free FP32 reference output."""
+    """Capture bias-free references in model dtypes, with float32 storage copies."""
     import torch
 
     layer = _decoder_layer(model, layer_index)
@@ -167,6 +175,10 @@ def capture_linear_modules(
                 captures[name] = {
                     "name": name,
                     "artifact_prefix": prefix,
+                    "compute_dtypes": {
+                        "input": str(inputs[0].dtype),
+                        "weight": str(_module.weight.dtype),
+                    },
                     "input": _trace_matrix(inputs[0]),
                     "weight": _trace_matrix(_module.weight),
                     "has_bias": getattr(_module, "bias", None) is not None,
@@ -177,6 +189,7 @@ def capture_linear_modules(
                     raise RuntimeError(f"{name} output arrived before its input capture")
                 with torch.no_grad():
                     reference = torch.nn.functional.linear(inputs[0], _module.weight, None)
+                captures[name]["compute_dtypes"]["output"] = str(reference.dtype)
                 captures[name]["output"] = _trace_matrix(reference)
 
             handles.append(module.register_forward_pre_hook(pre_hook))
@@ -277,6 +290,39 @@ def write_trace(
     (output_dir / "metadata.json").write_text(
         json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
     )
+    # These are observed tensor dtypes, not backend accumulator precision.
+    provenance = {
+        "model": str(model_path),
+        "profile": profile,
+        "layer_index": layer_index,
+        "output_semantics": "linear-no-bias",
+        "storage_dtype": "float32-le",
+        "modules": [
+            {
+                "name": capture["name"],
+                "artifact_prefix": capture["artifact_prefix"],
+                "compute_dtypes": {
+                    name: (capture.get("compute_dtypes") or {}).get(name)
+                    for name in ("input", "weight", "output")
+                },
+            }
+            for capture in captures
+        ],
+        "add_operations": [
+            {
+                "name": capture["name"],
+                "artifact_prefix": capture["artifact_prefix"],
+                "compute_dtypes": {
+                    name: (capture.get("compute_dtypes") or {}).get(name)
+                    for name in ("lhs", "rhs", "output")
+                },
+            }
+            for capture in add_captures
+        ],
+    }
+    (output_dir / "reference-provenance.json").write_text(
+        json.dumps(provenance, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 def main() -> None:
@@ -295,6 +341,12 @@ def main() -> None:
     )
     parser.add_argument("--trust-remote-code", action="store_true")
     parser.add_argument(
+        "--compute-dtype",
+        choices=("auto", "float32"),
+        default="auto",
+        help="model loading dtype; captured references retain their observed tensor dtypes",
+    )
+    parser.add_argument(
         "--capture-add",
         action="store_true",
         help="capture same-shape binary tensor additions from the real model forward",
@@ -311,7 +363,7 @@ def main() -> None:
     input_ids = torch.tensor([token_ids], dtype=torch.long)
     model = AutoModelForCausalLM.from_pretrained(
         arguments.model,
-        torch_dtype="auto",
+        torch_dtype=torch.float32 if arguments.compute_dtype == "float32" else "auto",
         trust_remote_code=arguments.trust_remote_code,
     )
     model.eval()

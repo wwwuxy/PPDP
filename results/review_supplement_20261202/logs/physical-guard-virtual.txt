@@ -1,0 +1,10 @@
+[ERROR ORD-2010] no technology has been read.
+ORD-2010
+    while executing
+"utl::error ORD 2010 "no technology has been read.""
+    (procedure "link_design" line 10)
+    invoked from within
+"link_design guard_top"
+    invoked from within
+"if {$kind eq "no_reg_path"} {link_design guard_no_path} else {link_design guard_top}"
+    (file "results/review_supplement_20261202/physical/test-timing-guards.tcl" line 6)

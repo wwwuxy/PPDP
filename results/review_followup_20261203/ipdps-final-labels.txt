@@ -1,0 +1,3 @@
+77:\newlabel{fig:projection-nrmse}{{7}{7}{}{figure.7}{}}
+80:\newlabel{fig:cross-format-throughput}{{8}{7}{}{figure.8}{}}
+82:\newlabel{tab:cross-format-cycles}{{IV}{7}{}{table.4}{}}

@@ -1,0 +1,111 @@
+export JAVA_OPTS="-Xmx16G -Xms8G -XX:+UseG1GC -XX:G1HeapRegionSize=32M -XX:MaxGCPauseMillis=200 -XX:ParallelGCThreads=8" && \
+sbt -v -no-colors \
+	-J-Xmx16G -J-Xms8G \
+	-J-XX:+UseG1GC \
+	-J-XX:G1HeapRegionSize=32M \
+	-J-XX:MaxGCPauseMillis=200 \
+	-J-XX:ParallelGCThreads=8 \
+	-Dsbt.task.timings=true \
+	-Dsbt.ci=true \
+	-DmaxThreads=8 \
+	"runMain pvu.Elaborate"
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by net.openhft.hashing.UnsafeAccess (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/zero-allocation-hashing-0.16.jar)
+WARNING: Please consider reporting this to the maintainers of class net.openhft.hashing.UnsafeAccess
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/jna-5.12.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[info] welcome to sbt 1.10.6 (Ubuntu Java 25.0.3)
+[info] loading project definition from /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-candidate/project
+[info] Total time: 589 ms
+[info]   division-candidate-build / update                                                   : 370 ms
+[info]   division-candidate-build / Compile / compileIncremental                             : 126 ms
+[info]   division-candidate-build / dependencyPositions                                      :  28 ms
+[info]   division-candidate-build / Compile / unmanagedSources / allInputPathsAndAttributes  :  18 ms
+[info]   division-candidate-build / csrProject                                               :  17 ms
+[info]   division-candidate-build / Compile / scalacOptions                                  :  16 ms
+[info]   streams-manager                                                                     :  11 ms
+[info]   division-candidate-build / Compile / previousCompile                                :  10 ms
+[info]   division-candidate-build / Runtime / unmanagedClasspath                             :   9 ms
+[info]   division-candidate-build / scalaCompilerBridgeScope / csrConfiguration              :   8 ms
+[info]   division-candidate-build / Compile / compile / compilerReporter                     :   8 ms
+[info]   division-candidate-build / projectDescriptors                                       :   7 ms
+[info]   division-candidate-build / csrRecursiveResolvers                                    :   6 ms
+[info]   division-candidate-build / moduleSettings                                           :   5 ms
+[info]   division-candidate-build / csrFallbackDependencies                                  :   5 ms
+[info]   division-candidate-build / Compile / copyResources                                  :   4 ms
+[info]   division-candidate-build / Compile / unmanagedResources / allInputPathsAndAttributes:   4 ms
+[info]   division-candidate-build / Compile / managedClasspath                               :   4 ms
+[info]   division-candidate-build / csrConfiguration                                         :   3 ms
+[info]   division-candidate-build / ivyModule                                                :   3 ms
+[info]   division-candidate-build / Compile / incOptions                                     :   3 ms
+[info]   division-candidate-build / Runtime / exportedProducts                               :   3 ms
+[info]   division-candidate-build / Runtime / managedClasspath                               :   3 ms
+[info]   division-candidate-build / Compile / unmanagedJars                                  :   3 ms
+[info]   division-candidate-build / scalaInstance                                            :   3 ms
+[info]   division-candidate-build / csrInterProjectDependencies                              :   3 ms
+[info]   division-candidate-build / Compile / unmanagedResources / inputFileStamps           :   3 ms
+[info]   division-candidate-build / ivyConfiguration                                         :   2 ms
+[info]   division-candidate-build / Compile / discoveredSbtPlugins                           :   2 ms
+[info]   division-candidate-build / Compile / compile / bspReporter                          :   2 ms
+[info]   division-candidate-build / Runtime / unmanagedJars                                  :   2 ms
+[info]   division-candidate-build / Compile / compile / compileOptions                       :   2 ms
+[info]   division-candidate-build / allCredentials                                           :   2 ms
+[info]   division-candidate-build / Compile / earlyOutputPing                                :   2 ms
+[info]   division-candidate-build / projectResolver                                          :   1 ms
+[info]   state                                                                               :   1 ms
+[info]   Global / incOptions                                                                 :   1 ms
+[info]   division-candidate-build / csrResolvers                                             :   1 ms
+[info]   division-candidate-build / scalaCompilerBridgeScope / dependencyResolution          :   1 ms
+[info]   Global / csrLogger                                                                  :   1 ms
+[info]   division-candidate-build / Compile / exportedProducts                               :   1 ms
+[info]   division-candidate-build / Compile / dependencyVirtualClasspath                     :   1 ms
+[info]   division-candidate-build / Compile / unmanagedClasspath                             :   1 ms
+[info]   division-candidate-build / Compile / classpathConfiguration                         :   1 ms
+[info]   division-candidate-build / Compile / externalHooks                                  :   1 ms
+[info]   division-candidate-build / Compile / internalDependencyClasspath                    :   1 ms
+[info]   Global / compilers                                                                  :   1 ms
+[info]   division-candidate-build / ivySbt                                                   :   1 ms
+[info]   division-candidate-build / Compile / externalDependencyClasspath                    :   1 ms
+[info]   Global / javacOptions                                                               :   1 ms
+[info]   division-candidate-build / Runtime / internalDependencyClasspath                    :   1 ms
+[info]   division-candidate-build / csrExtraProjects                                         :   1 ms
+[info] loading settings for project root from build.sbt...
+[info] set current project to PVU (in build file:/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-candidate/)
+[info] compiling 36 Scala sources to /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-candidate/target/scala-2.13/classes ...
+[info] done compiling
+[info] running pvu.Elaborate 
+[info] Total time: 93706 ms
+[info]   root / Compile / runMain                                        : 87221 ms
+[info]   root / Compile / compileIncremental                             :  5661 ms
+[info]   root / update                                                   :   561 ms
+[info]   root / scalaCompilerBridgeBinaryJar                             :   350 ms
+[info]   root / Compile / compile                                        :   121 ms
+[info]   root / Compile / bgRunMain                                      :    48 ms
+[info]   root / Compile / packageBin                                     :    47 ms
+[info]   root / dependencyPositions                                      :    20 ms
+[info]   root / Compile / copyResources                                  :     8 ms
+[info]   root / Compile / unmanagedSources / allInputPathsAndAttributes  :     5 ms
+[info]   root / scalaInstance                                            :     4 ms
+[info]   root / Compile / scalacOptions                                  :     4 ms
+[info]   root / Compile / managedClasspath                               :     3 ms
+[info]   root / Runtime / managedClasspath                               :     2 ms
+[info]   root / Compile / run / runner                                   :     2 ms
+[info]   root / Compile / internalDependencyClasspath                    :     1 ms
+[info]   root / Compile / packageBin / mappings                          :     1 ms
+[info]   root / Compile / unmanagedResources / allInputPathsAndAttributes:     1 ms
+[info]   root / Runtime / internalDependencyAsJars                       :     1 ms
+[info]   root / csrProject                                               :     1 ms
+[info]   root / Compile / exportedProductJars                            :     1 ms
+[info]   streams-manager                                                 :     1 ms
+[info]   root / Compile / unmanagedSources / inputFileStamps             :     1 ms
+[info]   root / Compile / mainClass                                      :     1 ms
+[info]   root / csrConfiguration                                         :     1 ms
+[info]   root / Compile / unmanagedResources / inputFileStamps           :     1 ms
+[success] Total time: 94 s (01:34), completed Dec 3, 2026, 11:00:05 AM
+python3 clean_line.py
+python3: can't open file '/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-candidate/clean_line.py': [Errno 2] No such file or directory
+make: *** [makefile:182: verilog] Error 2

@@ -1,0 +1,199 @@
+START Qwen/Qwen3-0.6B
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Exception ignored in: Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+<function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Exception ignored in: Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+<function BaseFileLock.__del__ at 0xf31c1f293420>    
+self.release(force=True)
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+        self.release(force=True)self.release(force=True)  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+            if self.is_locked:
+if self.is_locked:
+  if self.is_locked:  
+               self.release(force=True)  ^^^ ^
+    File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+^^^^^ ^^^^^^^^^^^^^^^^^^^^^^^^^^^    ^if self.is_locked:^
+
+^^^  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+
+^    return self._context.lock_file_fd is not None
+
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+           return self._context.lock_file_fd is not None
+       return self._context.lock_file_fd is not None
+           ^      ^  ^  ^       ^^^^^ ^^^ ^^^^^^^^^^^^^^^^^^^^^
+AttributeError^^^^^^: ^'UnixFileLock' object has no attribute '_context'^^^
+^^
+^AttributeError^: 'UnixFileLock' object has no attribute '_context'
+^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+   Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+Exception ignored in:   File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+<function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+     self.release(force=True)    
+   File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+self.release(force=True)    
+ if self.is_locked:
+    File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+           ^^^   if self.is_locked:^^^^^
+^   ^ ^ ^^^^^^ ^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+ ^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+^^^    return self._context.lock_file_fd is not None^
+   ^  ^ ^ ^ ^ ^ ^ ^^^^^^
+^  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+^^^^^^^    return self._context.lock_file_fd is not None^
+     ^ 
+ AttributeError:   'UnixFileLock' object has no attribute '_context' 
+ ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>Fetching 7 files:  14%|█▍        | 1/7 [00:01<00:07,  1.32s/it]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Fetching 7 files:  29%|██▊       | 2/7 [00:02<00:07,  1.43s/it]Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'
+Exception ignored in: <function BaseFileLock.__del__ at 0xf31c1f293420>
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 317, in __del__
+    self.release(force=True)
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 280, in release
+    if self.is_locked:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/filelock/_api.py", line 190, in is_locked
+    return self._context.lock_file_fd is not None
+           ^^^^^^^^^^^^^
+AttributeError: 'UnixFileLock' object has no attribute '_context'

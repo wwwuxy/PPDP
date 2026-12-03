@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "command": [
+    "/home/wuxinyu/research/software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/physical/route-initial.tcl"
+  ],
+  "elapsed_seconds": 408.96028871275485,
+  "grt_sha256": "ecb84adeb4ee5b33495111ee90dd8b372083f7f6773b22504997c92df008021b",
+  "script_sha256": "4ac44384d386e961cb3043a947a27ffdc0f2a6abbf972ce06e821fb9890b64e3",
+  "log_sha256": "c18d31599fd7897a8d04a91e87250a7b7dd785a5fd60624630cfcd83c69e69e9",
+  "checkpoint_sha256": "47ac1f3daf946620f8be2b141ecc097932f1d6f7e4b06c0be66c64a8d5ea675e"
+}

@@ -1,0 +1,18 @@
+make: Entering directory '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled'
+[Makefile.conf] CONFIG := gcc
+[  0%] Building kernel/version_80ba43d26.o
+[  0%] Building kernel/register.o
+[ 13%] Building frontends/ast/dpicall.o
+[ 13%] Building frontends/ast/ast_binding.o
+[ 13%] Building frontends/blif/blifparse.o
+[ 13%] Building frontends/json/jsonparse.o
+[ 14%] Building frontends/liberty/liberty.o
+[ 14%] Building frontends/rpc/rpc_frontend.o
+[ 14%] Building frontends/rtlil/rtlil_parser.tab.cc
+frontends/ast/dpicall.cc:25:10: fatal error: ffi.h: No such file or directory
+   25 | #include <ffi.h>
+      |          ^~~~~~~
+compilation terminated.
+make: *** [Makefile:748: frontends/ast/dpicall.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: Leaving directory '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled'

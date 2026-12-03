@@ -1,5 +1,7 @@
 # DFPVU 面向 IPDPS 2027 的论文修改指南
 
+本指南保留原有历史证据下的收缩论证方案。用户随后已授权补实验及定位修复；以下“不再修改硬件/不重跑”的前提不约束该新任务。2026-12-03 的实测与剩余限制以[审稿补实验报告](review_supplement_20261202.md)为准。
+
 ## 1. 指南用途与固定约束
 
 本文档用于指导 DFPVU 论文在现有代码、RTL workload 结果和 OpenROAD 结果不再变更的条件下完成面向 IPDPS 2027 的修改。修改工作的核心不是扩大结论，而是重新组织贡献、实验口径和限制条件，使论文中的每一项主要论断都能追溯到当前仓库已有证据。
@@ -212,7 +214,7 @@ RQ4 不要写成“DFPVU 是否具有更高 PPA efficiency”，因为当前实�
 
 硬件输出与 SoftPosit 的 raw Posit bits 相同才计为 exact match。`PASS` 只表示指定 workload、样本和操作路径通过该门槛，不代表完整模型 FP32 输出一致。Ordered-FP32 ULP 和相对误差是数值观察，不替代 Hardware-vs-SoftPosit conformance。
 
-论文应同时报告通过和失败结果。当前 direct workload 共 21 个有效 case，其中 17 个 PASS、4 个 FAIL。四个失败项为三个模型的 MAC 和 Gemma Dot。合成矩阵 15 项全部通过；三个模型的 45 个 trace-derived 矩阵 tile 中有 19 项 PASS、26 项 FAIL。
+论文应同时报告通过和失败结果。历史 direct workload 共 21 个有效 case，其中 17 个 PASS、4 个 FAIL。四个失败项为三个模型的 MAC 和 Gemma Dot。合成矩阵 15 项全部通过；三个模型的 45 个 trace-derived 矩阵 tile 中有 20 项 PASS、25 项 FAIL（2026-12-02 按原始明细表修正汇总，不表示重测）。
 
 ### 10.3 workload 来源
 
@@ -426,7 +428,7 @@ RTL kernel 周期在固定设计、输入和 testbench 下是确定的。论文�
 - [ ] 贡献列表没有把修 bug 当作科研贡献。
 - [ ] 合成 GEMM 的 15/15 PASS 与 trace MAC/矩阵失败被明确区分。
 - [ ] 21 个 direct case 的 17 PASS、4 FAIL 没有被改写为全部通过。
-- [ ] 45 个 trace-derived tile 的 19 PASS、26 FAIL 没有被遗漏或模糊化。
+- [ ] 历史 45 个 trace-derived tile 的 20 PASS、25 FAIL 没有被遗漏或模糊化。
 - [ ] 2.64×–3.64× 只用于通过正确性门且语义较接近的 direct workload。
 - [ ] 6.87× 被称为十五个形状的描述性 MAC/cycle 几何均值。
 - [ ] 88.42× 极值带有 Ara kernel 向量化方向解释。

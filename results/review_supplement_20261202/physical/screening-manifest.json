@@ -1,0 +1,12 @@
+{
+  "policy": "CTS and signal routing screening; no setup repair or physical closure claim",
+  "base_manifest_sha256": "6da26e066236999f1c16ac9091d6b27c710f17cdf918d6d19c3ab56e7feedf99",
+  "placed_input_sha256": "5dcb0c0bdfc610435a2e4171581865deed373accb15ec74b9b2e0066d065e718",
+  "period_ns": 45,
+  "timeout_seconds_per_stage": 900,
+  "scripts": {
+    "run_screening.py": "1edb45a0c5735d7bac8ac399f2f52798e16332bb230076e8c2fe9ae651a2b080",
+    "screening.tcl": "50c2f2093b8a56b0d704b0557e27d376c16445d3bc27cdab84839c8f9b3abdc6",
+    "timing-guards.tcl": "74bc198aeefd847ba06f2695cf8953de67d52de2dafa87adbede6403f51f6022"
+  }
+}

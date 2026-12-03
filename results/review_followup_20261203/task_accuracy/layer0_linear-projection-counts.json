@@ -1,0 +1,308 @@
+{
+  "bf16": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.gate_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.up_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "self_attn.k_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    },
+    "self_attn.o_proj": {
+      "activation_clipped": 0,
+      "activation_values": 3145728,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.q_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.v_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    }
+  },
+  "e5m2": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.gate_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.up_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "self_attn.k_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    },
+    "self_attn.o_proj": {
+      "activation_clipped": 0,
+      "activation_values": 3145728,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.q_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.v_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    }
+  },
+  "fp16": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.gate_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.up_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "self_attn.k_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    },
+    "self_attn.o_proj": {
+      "activation_clipped": 0,
+      "activation_values": 3145728,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.q_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.v_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    }
+  },
+  "fp32": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.gate_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.up_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "self_attn.k_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    },
+    "self_attn.o_proj": {
+      "activation_clipped": 0,
+      "activation_values": 3145728,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.q_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.v_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    }
+  },
+  "int8": {
+    "mlp.down_proj": {
+      "activation_clipped": 1,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.gate_proj": {
+      "activation_clipped": 1,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.up_proj": {
+      "activation_clipped": 1,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "self_attn.k_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    },
+    "self_attn.o_proj": {
+      "activation_clipped": 0,
+      "activation_values": 3145728,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.q_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.v_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    }
+  },
+  "p32_es2": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.gate_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "mlp.up_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    },
+    "self_attn.k_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    },
+    "self_attn.o_proj": {
+      "activation_clipped": 0,
+      "activation_values": 3145728,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.q_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 2097152
+    },
+    "self_attn.v_proj": {
+      "activation_clipped": 0,
+      "activation_values": 1572864,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 1048576
+    }
+  }
+}

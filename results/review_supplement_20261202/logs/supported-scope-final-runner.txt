@@ -1,0 +1,6 @@
+RUN supported-scope-final/protocol: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/logs/supported-scope-final-protocol.txt
+EXIT supported-scope-final/protocol: 0
+RUN supported-scope-final/mac_fixture: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/logs/supported-scope-final-mac_fixture.txt
+EXIT supported-scope-final/mac_fixture: 0
+RUN supported-scope-final/dot_fixture: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/logs/supported-scope-final-dot_fixture.txt
+EXIT supported-scope-final/dot_fixture: 0

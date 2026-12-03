@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "selected_indices": [
+    7,
+    113,
+    239
+  ],
+  "coordinate_and_scale_checks": 4608,
+  "independent_exact_golden_dots": 4608,
+  "independent_uint512_p32_dots": 54,
+  "independent_integer_f32_fma_dots": 216,
+  "independent_source_sha256": "dba6f13b19f44afaeda7b8be0bd4649d5547f0ad4ae66e62a194953bf7100ca3"
+}

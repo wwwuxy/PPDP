@@ -1,0 +1,11 @@
+Cloning into 'results/review_supplement_20261202/local/yosys-slang'...
+Submodule 'third_party/fmt' (https://github.com/fmtlib/fmt.git) registered for path 'third_party/fmt'
+Submodule 'third_party/slang' (https://github.com/MikePopoloski/slang.git) registered for path 'third_party/slang'
+Cloning into '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/third_party/fmt'...
+Cloning into '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/third_party/slang'...
+From https://github.com/fmtlib/fmt
+ * branch            1be298e1bd68957e4cd352e1f676f00e07dcfb57 -> FETCH_HEAD
+Submodule path 'third_party/fmt': checked out '1be298e1bd68957e4cd352e1f676f00e07dcfb57'
+From https://github.com/MikePopoloski/slang
+ * branch            42710c788ce76cd08ce2080773e0b8286c428a05 -> FETCH_HEAD
+Submodule path 'third_party/slang': checked out '42710c788ce76cd08ce2080773e0b8286c428a05'

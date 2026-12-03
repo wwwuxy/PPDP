@@ -1,0 +1,35 @@
+{
+  "datasets": 60,
+  "active_elements": 36340,
+  "requests": 9092,
+  "seeds": [
+    1129469233,
+    1129469234,
+    1129469235
+  ],
+  "lengths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    15,
+    16,
+    31,
+    32,
+    63,
+    64,
+    127,
+    128,
+    256,
+    1024,
+    4096
+  ],
+  "trace_requests_per_seed_op_profile": 256,
+  "exact_random_requests_per_seed_op": 256,
+  "exclusions": 0,
+  "encoding": "<28I,112 bytes; id/op/seed/active; f32 a/b; p32 a/b; f32 golden;p32 golden",
+  "provenance": "actual float32 snapshots, not default-dtype exports and not complete inference"
+}

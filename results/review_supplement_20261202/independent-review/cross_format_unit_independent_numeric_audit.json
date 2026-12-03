@@ -1,0 +1,8 @@
+{
+  "source_files_hashed": 386,
+  "source_bytes_hashed": 915549978,
+  "tuple_rows_linked_to_input_bits": 36340,
+  "trace_tuples_checked_against_actual_files": 18432,
+  "error_rows_recomputed_from_raw_bits": 72680,
+  "exact_domain_and_error_summary_passed": true
+}

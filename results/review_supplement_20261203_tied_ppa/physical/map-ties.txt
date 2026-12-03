@@ -1,0 +1,72 @@
+
+-- Executing script file `results/review_supplement_20261202/physical/map-ties.ys' --
+
+1. Executing Liberty frontend: ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+Imported 134 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: results/review_supplement_20261202/local/physical/PvuTop-mapped.v
+Parsing Verilog input from `results/review_supplement_20261202/local/physical/PvuTop-mapped.v' to AST representation.
+Generating RTLIL representation for module `\PvuTop'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \PvuTop
+
+3.2. Analyzing design hierarchy..
+Top module:  \PvuTop
+Removed 0 unused modules.
+
+4. Executing HILOMAP pass (mapping to constant drivers).
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module PvuTop...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== PvuTop ===
+
+   Number of wires:             515619
+   Number of wire bits:         777595
+   Number of public wires:      515617
+   Number of public wire bits:  777593
+   Number of ports:                 48
+   Number of port bits:           1507
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             453233
+     AND2_X1                     11432
+     AND3_X1                      2293
+     AND4_X1                      2187
+     AOI211_X1                    2356
+     AOI21_X1                    40118
+     AOI22_X1                      173
+     DFF_X1                       8857
+     INV_X1                      37791
+     LOGIC0_X1                       1
+     LOGIC1_X1                       1
+     MUX2_X1                     18401
+     NAND2_X1                    98297
+     NAND3_X1                    22673
+     NAND4_X1                     8149
+     NOR2_X1                     52655
+     NOR3_X1                      8105
+     NOR4_X1                      3919
+     OAI211_X1                    5975
+     OAI21_X1                    58123
+     OAI221_X1                     890
+     OAI22_X1                       55
+     OR2_X1                       6719
+     OR3_X1                        956
+     OR4_X1                        549
+     XNOR2_X1                    46488
+     XOR2_X1                     16070
+
+   Chip area for module '\PvuTop': 508853.212004
+     of which used for sequential elements: 40051.354000 (7.87%)
+
+7. Executing Verilog backend.
+Dumping module `\PvuTop'.

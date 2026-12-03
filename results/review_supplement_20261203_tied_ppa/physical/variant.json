@@ -1,0 +1,11 @@
+{
+  "base_input_netlist_sha256": "489e9ba50727702930316980a6f1c1cbc927e38b9ff04f65367b746e6ecc4555",
+  "base_rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+  "changes": [
+    "standard hilomap LOGIC1_X1/Z and LOGIC0_X1/Z constant drivers",
+    "no repair_timing; diagnostic CTS checkpoint",
+    "set_routing_layers instead of removed detailed_route flags"
+  ],
+  "scope": "bounded physical diagnostic; no PVT/PDN/extracted-RC/energy/signoff claim",
+  "parent_evidence": "results/review_supplement_20261202/physical/"
+}

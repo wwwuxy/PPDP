@@ -1,0 +1,21 @@
+{
+  "boundary": "whole PvuTop; includes exchange/control/division; not native FP32 baseline",
+  "stage_qualification": "fast mapping; typical library; no signoff or energy claim",
+  "netlist_sha256": "489e9ba50727702930316980a6f1c1cbc927e38b9ff04f65367b746e6ecc4555",
+  "rtl_sha256": "f3e228092aaf39ae411cd616a227ec4a719d0be9c17eb98881c8840bccdc97a1",
+  "openroad_sha256": "fe449a83974727597a3e937e83baa63988db19ac753cb9f71f0b3b94533f00da",
+  "sdc_sha256": "c5021c122ff5a28f51640f38e2d5b2bf4d0e8debcdec802d4807d6a785b30f2a",
+  "scripts": {
+    "sta-sweep.tcl": "c6a649f2fbd5e390e0fa78edf914b512883029b41d0933b7a9827f95ef3a84cf",
+    "implement.tcl": "0fcef1b4e32baf138851a422b923346df6ed48f2ef888931cede026b2a96d418",
+    "test-timing-guards.tcl": "8193316bcbbb29b99f749bfe12e375dd222e24cb8fa3b1021ab0724248067358",
+    "timing-guards.tcl": "74bc198aeefd847ba06f2695cf8953de67d52de2dafa87adbede6403f51f6022"
+  },
+  "library": {
+    "Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "Nangate45_tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "Nangate45_stdcell.lef": "5fdaf0a12102a969d349ed086b2b7106e8332ae4620c66788d52b0a3f8131e62",
+    "Nangate45.rc": "0ece6b835601a7b2cab08a2ef638befd6f6f70c86f1ad2a683489713e5717e09",
+    "Nangate45.tracks": "571f73a06074922a6488df73dfb346a86c0d3ee76a953d7d29867df8632941cc"
+  }
+}

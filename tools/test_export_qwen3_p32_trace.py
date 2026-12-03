@@ -10,6 +10,82 @@ from export_llm_p32_trace import capture_linear_modules, write_tensor, write_tra
 
 
 class LlmTraceExportTests(unittest.TestCase):
+    def test_bfloat16_capture_preserves_compute_dtypes_in_f32_trace(self):
+        import torch
+
+        class ToyLayer(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.proj = torch.nn.Linear(2, 2, bias=True, dtype=torch.bfloat16)
+                with torch.no_grad():
+                    self.proj.weight.copy_(torch.eye(2, dtype=torch.bfloat16))
+                    self.proj.bias.fill_(8)
+
+            def forward(self, input_ids):
+                hidden = input_ids.to(dtype=torch.bfloat16)
+                return torch.add(hidden, self.proj(hidden).float())
+
+        class ToyModel(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.layers = torch.nn.ModuleList([ToyLayer()])
+
+            def forward(self, input_ids, use_cache):
+                del use_cache
+                return self.layers[0](input_ids)
+
+        add_captures = []
+        captures = capture_linear_modules(
+            ToyModel(), 0, torch.tensor([[1, 2]]), ["proj"], add_captures
+        )
+        for tensor_name in ("input", "weight", "output"):
+            self.assertEqual(captures[0][tensor_name].dtype, np.dtype("float32"))
+        self.assertEqual(len(add_captures), 1)
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            write_trace(
+                root, Path("/tmp/bfloat16-model"), "gemma3-1b", "fixture", [1, 2],
+                0, captures, add_captures, linear_module_scope="explicit-subset",
+            )
+            self.assertEqual(
+                (root / "000_proj.output.f32").read_bytes(),
+                bytes.fromhex("0000803f00000040"),
+            )
+            self.assertEqual(
+                (root / "000_add.output.f32").read_bytes(),
+                bytes.fromhex("0000204100004041"),
+            )
+            provenance_path = root / "reference-provenance.json"
+            self.assertTrue(
+                provenance_path.exists(),
+                "float32 storage must retain the original compute dtype in a sidecar",
+            )
+            provenance = json.loads(provenance_path.read_text())
+            self.assertEqual(provenance["model"], "/tmp/bfloat16-model")
+            self.assertEqual(provenance["profile"], "gemma3-1b")
+            self.assertEqual(provenance["layer_index"], 0)
+            self.assertEqual(provenance["output_semantics"], "linear-no-bias")
+            self.assertEqual(provenance["storage_dtype"], "float32-le")
+            self.assertEqual(provenance["modules"], [{
+                "name": "proj",
+                "artifact_prefix": "000_proj",
+                "compute_dtypes": {
+                    "input": "torch.bfloat16",
+                    "weight": "torch.bfloat16",
+                    "output": "torch.bfloat16",
+                },
+            }])
+            self.assertEqual(provenance["add_operations"], [{
+                "name": "add.000",
+                "artifact_prefix": "000_add",
+                "compute_dtypes": {
+                    "lhs": "torch.bfloat16",
+                    "rhs": "torch.float32",
+                    "output": "torch.float32",
+                },
+            }])
+
     def test_write_tensor_is_little_endian_f32(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             path = Path(temporary_directory) / "tensor.f32"
@@ -52,6 +128,10 @@ class LlmTraceExportTests(unittest.TestCase):
                 (root / "000_mlp_down_proj.output.f32").read_bytes(),
                 bytes.fromhex("0000204100002041"),
             )
+            provenance = json.loads((root / "reference-provenance.json").read_text())
+            self.assertEqual(provenance["modules"][0]["compute_dtypes"], {
+                "input": None, "weight": None, "output": None,
+            })
 
 
     def test_capture_empty_selection_discovers_all_decoder_linears_and_writes_scope(self):
@@ -199,6 +279,10 @@ class LlmTraceExportTests(unittest.TestCase):
                 (root / "000_add.output.f32").read_bytes(),
                 bytes.fromhex("0000804000000040"),
             )
+            provenance = json.loads((root / "reference-provenance.json").read_text())
+            self.assertEqual(provenance["add_operations"][0]["compute_dtypes"], {
+                "lhs": None, "rhs": None, "output": None,
+            })
 
     def test_capture_linear_modules_records_real_binary_add(self):
         import torch
@@ -259,6 +343,7 @@ class LlmTraceExportTests(unittest.TestCase):
             text=True,
         )
         self.assertIn("--capture-add", result.stdout)
+        self.assertIn("--compute-dtype {auto,float32}", result.stdout)
 
     def test_capture_add_cli_passes_linear_then_add_captures_to_writer(self):
         import sys
@@ -277,12 +362,19 @@ class LlmTraceExportTests(unittest.TestCase):
             def eval(self):
                 return self
 
+        loaded_dtypes = []
+
+        def load_model(*args, torch_dtype, **kwargs):
+            del args, kwargs
+            loaded_dtypes.append(torch_dtype)
+            return FakeModel()
+
         fake_transformers = types.SimpleNamespace(
             AutoTokenizer=types.SimpleNamespace(
                 from_pretrained=lambda *args, **kwargs: FakeTokenizer()
             ),
             AutoModelForCausalLM=types.SimpleNamespace(
-                from_pretrained=lambda *args, **kwargs: FakeModel()
+                from_pretrained=load_model
             ),
         )
         linear_captures = [{"name": "linear"}]
@@ -294,10 +386,12 @@ class LlmTraceExportTests(unittest.TestCase):
             add_captures.append(add_capture)
             return linear_captures
 
-        with mock.patch.object(
-            sys,
-            "argv",
-            [
+        for options, expected_dtype in (
+            ([], "auto"),
+            (["--compute-dtype", "auto"], "auto"),
+            (["--compute-dtype", "float32"], torch.float32),
+        ):
+            with self.subTest(options=options), mock.patch.object(sys, "argv", [
                 "export_llm_p32_trace.py",
                 "--profile",
                 "gemma3-1b",
@@ -306,18 +400,20 @@ class LlmTraceExportTests(unittest.TestCase):
                 "--output",
                 "/tmp/trace",
                 "--capture-add",
-            ],
-        ), mock.patch.dict(sys.modules, {"transformers": fake_transformers}), mock.patch.object(
-            exporter, "capture_linear_modules", side_effect=fake_capture
-        ), mock.patch.object(exporter, "write_trace") as write:
-            exporter.main()
+            ] + options), mock.patch.dict(
+                sys.modules, {"transformers": fake_transformers}
+            ), mock.patch.object(
+                exporter, "capture_linear_modules", side_effect=fake_capture
+            ), mock.patch.object(exporter, "write_trace") as write:
+                exporter.main()
 
-        arguments = write.call_args.args
-        self.assertIs(arguments[6], linear_captures)
-        self.assertEqual(arguments[7], [add_capture])
-        self.assertEqual(
-            write.call_args.kwargs["linear_module_scope"], "all-decoder-linear"
-        )
+            self.assertEqual(loaded_dtypes[-1], expected_dtype)
+            arguments = write.call_args.args
+            self.assertIs(arguments[6], linear_captures)
+            self.assertEqual(arguments[7], [add_capture])
+            self.assertEqual(
+                write.call_args.kwargs["linear_module_scope"], "all-decoder-linear"
+            )
 
 if __name__ == "__main__":
     unittest.main()

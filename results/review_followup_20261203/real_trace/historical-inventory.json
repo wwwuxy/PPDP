@@ -1,0 +1,47 @@
+{
+  "indices": [
+    {
+      "path": "docs/result/raw/llm_p32_workload_matrix_2026-09-14/run-status.tsv",
+      "rows": 21,
+      "sha256": "14685e0ec047a6a7a55379b150fbf0c4d6132f1f5c8031794a5f0ddcd7df2de8"
+    },
+    {
+      "path": "docs/result/raw/llm_p32_workload_matrix_2026-09-14/replays.tsv",
+      "rows": 1,
+      "sha256": "99ef33d50122c2ccb55bb3a7d45464348e8b5957b8479da4d9159a787a3e9fd2"
+    }
+  ],
+  "missing_historical_logs": [
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/qwen3-0.6b_mac.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/gemma3-1b_mac.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/phi4-mini_mac.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/qwen3-0.6b_conversion.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/gemma3-1b_conversion.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/phi4-mini_conversion.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/qwen3-0.6b_p32_to_p16.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/gemma3-1b_p32_to_p16.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/phi4-mini_p32_to_p16.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/qwen3-0.6b_dot.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/gemma3-1b_dot.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/phi4-mini_dot.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/qwen3-0.6b_mul.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/gemma3-1b_mul.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/phi4-mini_mul.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/qwen3-0.6b_p32_to_int.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/gemma3-1b_p32_to_int.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/phi4-mini_p32_to_int.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/qwen3-0.6b_add.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/gemma3-1b_add.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/phi4-mini_add.log",
+    "docs/result/raw/llm_p32_workload_matrix_2026-09-14/logs/qwen3-0.6b_add_replay-after-provenance.log"
+  ],
+  "missing_historical_work_directories": [
+    "openroad/clock_bound_45ns_u55_repro/work",
+    "openroad/clock_bound_45ns/work"
+  ],
+  "new_replays": [
+    "bf16/runner.txt",
+    "fp32/runner.txt",
+    "full-linear-k-runs.json"
+  ]
+}

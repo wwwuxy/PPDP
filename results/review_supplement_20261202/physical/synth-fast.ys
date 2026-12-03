@@ -1,0 +1,14 @@
+# Bounded diagnostic mapping; no SAT resource-sharing pass or ABC fraiging.
+# Run from DFPVU root with the recorded plugin-enabled Yosys 0.44 and Slang.
+read_slang --top PvuTop vsrc/PvuTop.sv
+hierarchy -check -top PvuTop
+synth -top PvuTop -flatten -noabc -noshare
+dfflibmap -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+write_rtlil results/review_supplement_20261202/local/physical/pre-abc.il
+abc -fast -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib -D 45000
+clean
+check -assert
+stat -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+tee -o results/review_supplement_20261202/physical/synth-fast-stat.json stat -json -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+write_verilog -noattr -noexpr results/review_supplement_20261202/local/physical/PvuTop-mapped.v
+write_json results/review_supplement_20261202/local/physical/PvuTop-mapped.json

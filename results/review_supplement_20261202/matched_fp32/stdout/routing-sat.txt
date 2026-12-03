@@ -1,0 +1,12 @@
+$ /tmp/dfpvu-matched-fp32-20261202/VPvuTop /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/routing.bin /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/routing-sat sat
+MISMATCH 1,1,0,1,7,0,3f800000,3f800000,40000000,0000000000000000,0
+MISMATCH 1,1,0,1,7,1,40000000,3f800000,40400000,0000000000000000,0
+MISMATCH 1,1,0,1,7,2,bf800000,bf800000,c0000000,0000000080000000,0
+MISMATCH 1,1,0,1,7,3,c0000000,bf800000,c0400000,0000000080000000,0
+MISMATCH 2,3,0,2,8,0,3f800000,3f800000,3f800000,000000003b800000,0
+MISMATCH 2,3,0,2,8,1,3f800000,40000000,40000000,000000003c000000,0
+MISMATCH 2,3,0,2,8,2,40000000,40000000,40800000,000000003c800000,0
+MISMATCH 2,3,0,2,8,3,bf800000,3f800000,bf800000,00000000bb800000,0
+{"boundary":"DFPVU native PvuTop","gate":"G0","mode":"sat","requests":2,"accepted":2,"retired":2,"scalar_results":8,"mismatches":8,"protocol_errors":0,"first_accept_edge":1,"last_retire_edge":8,"diagnostic_cycles":8,"input_stall_cycles":0,"sink_stall_cycles":0,"add_requests":1,"add_bad_requests":1,"add_scalar_mismatches":4,"mul_requests":1,"mul_bad_requests":1,"mul_scalar_mismatches":4,"exit_code":1}
+
+exit_code=1

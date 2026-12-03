@@ -1,0 +1,4 @@
+$ /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/local/fpnew/VFPnew32x4 /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/tail-op3-n4096.bin /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/events/tail-op3-n4096-sat-fpnew sat
+{"boundary":"cross-format unit","mode":"sat","requests":1024,"accepted":1024,"retired":1024,"scalar_results":4096,"mismatches":0,"protocol_errors":0,"first_accept_edge":1,"last_retire_edge":1030,"diagnostic_cycles":1030,"input_stall_cycles":0,"sink_stall_cycles":0,"add_requests":0,"add_bad_requests":0,"add_scalar_mismatches":0,"mul_requests":1024,"mul_bad_requests":0,"mul_scalar_mismatches":0,"first_latency_edges":6,"source_gap_cycles":0,"output_idle_cycles":6,"exit_code":0}
+
+exit_code=0

@@ -1,0 +1,55 @@
+[
+  {
+    "job": "sweep-mapped",
+    "stage": "mapped",
+    "exit_code": 0,
+    "started_epoch": 1796230894.592366,
+    "elapsed_seconds": 56.190000772476196,
+    "log": "logs/physical-sweep-mapped.txt",
+    "log_sha256": "5832b7a3c71e06556107956357cc324e384f04f0bb6f73a3b46a82ed38934ec7",
+    "manifest_sha256": "6da26e066236999f1c16ac9091d6b27c710f17cdf918d6d19c3ab56e7feedf99"
+  },
+  {
+    "job": "floorplan",
+    "stage": "floorplan",
+    "exit_code": 0,
+    "started_epoch": 1796230950.783026,
+    "elapsed_seconds": 7.030927896499634,
+    "log": "logs/physical-floorplan.txt",
+    "log_sha256": "a36a5010a71b2b76f492b6fb868cd099eb2fbea787555603feb2183a7e486528",
+    "manifest_sha256": "6da26e066236999f1c16ac9091d6b27c710f17cdf918d6d19c3ab56e7feedf99",
+    "checkpoint_sha256": "e7dfb342b4a75ef0e8a8cf68693701b3c113458de1a35aac295b7adf11ff974e"
+  },
+  {
+    "job": "place",
+    "stage": "place",
+    "exit_code": 0,
+    "started_epoch": 1796230958.0217106,
+    "elapsed_seconds": 141.97296118736267,
+    "log": "logs/physical-place.txt",
+    "log_sha256": "9b1cf1da0c918a98853620950bb5f646ee675e36a391761c74150cf6156aeae4",
+    "manifest_sha256": "6da26e066236999f1c16ac9091d6b27c710f17cdf918d6d19c3ab56e7feedf99",
+    "checkpoint_sha256": "5dcb0c0bdfc610435a2e4171581865deed373accb15ec74b9b2e0066d065e718"
+  },
+  {
+    "job": "sweep-place",
+    "stage": "place",
+    "exit_code": 0,
+    "started_epoch": 1796231100.2107732,
+    "elapsed_seconds": 139.8424937725067,
+    "log": "logs/physical-sweep-place.txt",
+    "log_sha256": "d80eaabbe111f976aeada6596e59ce05badceae5c67b6c0c99dddbe6a08c9134",
+    "manifest_sha256": "6da26e066236999f1c16ac9091d6b27c710f17cdf918d6d19c3ab56e7feedf99",
+    "checkpoint_sha256": "5dcb0c0bdfc610435a2e4171581865deed373accb15ec74b9b2e0066d065e718"
+  },
+  {
+    "job": "cts",
+    "stage": "cts",
+    "exit_code": 124,
+    "started_epoch": 1796231240.273902,
+    "elapsed_seconds": 900.3200104236603,
+    "log": "logs/physical-cts.txt",
+    "log_sha256": "d773f09c1c6e3000399ec8b82721fd20ff1e02a0c04043612c4286dcd93ddcf3",
+    "manifest_sha256": "6da26e066236999f1c16ac9091d6b27c710f17cdf918d6d19c3ab56e7feedf99"
+  }
+]

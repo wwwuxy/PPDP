@@ -1,0 +1,8 @@
+$ /tmp/dfpvu-matched-fp32-20261202/VPvuTop /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/inputs/first-add.bin /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/matched_fp32/events/first-add sat
+MISMATCH 1,1,0,1,7,0,3fc00000,3fa00000,40300000,0000000000000000,0
+MISMATCH 1,1,0,1,7,1,3fc00000,3fa00000,40300000,0000000000000000,0
+MISMATCH 1,1,0,1,7,2,3fc00000,3fa00000,40300000,0000000000000000,0
+MISMATCH 1,1,0,1,7,3,3fc00000,3fa00000,40300000,0000000000000000,0
+{"boundary":"DFPVU native PvuTop","gate":"G0","mode":"sat","requests":1,"accepted":1,"retired":1,"scalar_results":4,"mismatches":4,"protocol_errors":0,"first_accept_edge":1,"last_retire_edge":7,"diagnostic_cycles":7,"input_stall_cycles":0,"sink_stall_cycles":0,"add_requests":1,"add_bad_requests":1,"add_scalar_mismatches":4,"mul_requests":0,"mul_bad_requests":0,"mul_scalar_mismatches":0,"exit_code":1}
+
+exit_code=1

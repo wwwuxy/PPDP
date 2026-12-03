@@ -1,0 +1,516 @@
+["/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys", "-m", "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/build/slang.so", "-Q", "-T", "-s", "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-radix4-sticky/synth.ys"]
+
+-- Executing script file `/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-radix4-sticky/synth.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    Div
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing UNDRIVEN pass. (resolve undriven signals)
+
+1.2. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+1.3. Executing TRIBUF pass.
+
+1.4. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+1.5. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.6. Executing PROC_INIT pass (extract init attributes).
+
+1.7. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+1.8. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+1.9. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+1.10. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Div.
+<suppressed ~16 debug messages>
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \Div
+
+2.2. Analyzing design hierarchy..
+Top module:  \Div
+Removed 0 unused modules.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \Div
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \Div
+Removed 0 unused modules.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Div.
+<suppressed ~64 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Div'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+4.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Div..
+Removed 0 unused cells and 404 unused wires.
+<suppressed ~1 debug messages>
+
+4.5. Finished fast OPT passes.
+
+5. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Div.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Div'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Div..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $25: \rawA -> { 1'0 \rawA [30:0] }
+      Replacing known input bits on port A of cell $309: \rawA_1 -> { 1'0 \rawA_1 [30:0] }
+      Replacing known input bits on port A of cell $31: \rawB -> { 1'0 \rawB [30:0] }
+      Replacing known input bits on port A of cell $315: \rawB_1 -> { 1'0 \rawB_1 [30:0] }
+      Replacing known input bits on port A of cell $593: \rawA_2 -> { 1'0 \rawA_2 [30:0] }
+      Replacing known input bits on port A of cell $599: \rawB_2 -> { 1'0 \rawB_2 [30:0] }
+      Replacing known input bits on port A of cell $877: \rawA_3 -> { 1'0 \rawA_3 [30:0] }
+      Replacing known input bits on port A of cell $883: \rawB_3 -> { 1'0 \rawB_3 [30:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~188 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Div.
+    Consolidated identical input bits for $mux cell $1154:
+      Old ports: A={ 1'1 \digits_0 \digits_1 \digits_2 \digits_3 \digits_4 \digits_5 \digits_6 \digits_7 \digits_8 \digits_9 \digits_10 \digits_11 \digits_12 \digits_13 \tail [0] 25'0000000000000000000000000 $1153y }, B=56'00000000000000000000000000000000000000000000000000000000, Y=\io_pir_frac_o_0
+      New ports: A={ 1'1 \digits_0 \digits_1 \digits_2 \digits_3 \digits_4 \digits_5 \digits_6 \digits_7 \digits_8 \digits_9 \digits_10 \digits_11 \digits_12 \digits_13 \tail [0] $1153y }, B=31'0000000000000000000000000000000, Y={ \io_pir_frac_o_0 [55:26] \io_pir_frac_o_0 [0] }
+      New connections: \io_pir_frac_o_0 [25:1] = 25'0000000000000000000000000
+    Consolidated identical input bits for $mux cell $1157:
+      Old ports: A={ 1'1 \digits_0_1 \digits_1_1 \digits_2_1 \digits_3_1 \digits_4_1 \digits_5_1 \digits_6_1 \digits_7_1 \digits_8_1 \digits_9_1 \digits_10_1 \digits_11_1 \digits_12_1 \digits_13_1 \tail_1 [0] 25'0000000000000000000000000 $1156y }, B=56'00000000000000000000000000000000000000000000000000000000, Y=\io_pir_frac_o_1
+      New ports: A={ 1'1 \digits_0_1 \digits_1_1 \digits_2_1 \digits_3_1 \digits_4_1 \digits_5_1 \digits_6_1 \digits_7_1 \digits_8_1 \digits_9_1 \digits_10_1 \digits_11_1 \digits_12_1 \digits_13_1 \tail_1 [0] $1156y }, B=31'0000000000000000000000000000000, Y={ \io_pir_frac_o_1 [55:26] \io_pir_frac_o_1 [0] }
+      New connections: \io_pir_frac_o_1 [25:1] = 25'0000000000000000000000000
+    Consolidated identical input bits for $mux cell $1160:
+      Old ports: A={ 1'1 \digits_0_2 \digits_1_2 \digits_2_2 \digits_3_2 \digits_4_2 \digits_5_2 \digits_6_2 \digits_7_2 \digits_8_2 \digits_9_2 \digits_10_2 \digits_11_2 \digits_12_2 \digits_13_2 \tail_2 [0] 25'0000000000000000000000000 $1159y }, B=56'00000000000000000000000000000000000000000000000000000000, Y=\io_pir_frac_o_2
+      New ports: A={ 1'1 \digits_0_2 \digits_1_2 \digits_2_2 \digits_3_2 \digits_4_2 \digits_5_2 \digits_6_2 \digits_7_2 \digits_8_2 \digits_9_2 \digits_10_2 \digits_11_2 \digits_12_2 \digits_13_2 \tail_2 [0] $1159y }, B=31'0000000000000000000000000000000, Y={ \io_pir_frac_o_2 [55:26] \io_pir_frac_o_2 [0] }
+      New connections: \io_pir_frac_o_2 [25:1] = 25'0000000000000000000000000
+    Consolidated identical input bits for $mux cell $1163:
+      Old ports: A={ 1'1 \digits_0_3 \digits_1_3 \digits_2_3 \digits_3_3 \digits_4_3 \digits_5_3 \digits_6_3 \digits_7_3 \digits_8_3 \digits_9_3 \digits_10_3 \digits_11_3 \digits_12_3 \digits_13_3 \tail_3 [0] 25'0000000000000000000000000 $1130y }, B=56'00000000000000000000000000000000000000000000000000000000, Y=\io_pir_frac_o_3
+      New ports: A={ 1'1 \digits_0_3 \digits_1_3 \digits_2_3 \digits_3_3 \digits_4_3 \digits_5_3 \digits_6_3 \digits_7_3 \digits_8_3 \digits_9_3 \digits_10_3 \digits_11_3 \digits_12_3 \digits_13_3 \tail_3 [0] $1130y }, B=31'0000000000000000000000000000000, Y={ \io_pir_frac_o_3 [55:26] \io_pir_frac_o_3 [0] }
+      New connections: \io_pir_frac_o_3 [25:1] = 25'0000000000000000000000000
+    Consolidated identical input bits for $mux cell $1167:
+      Old ports: A=1, B=32'11111111111111111111111111111111, Y=$1167y
+      New ports: A=1'0, B=1'1, Y=$1167y [1]
+      New connections: { $1167y [31:2] $1167y [0] } = { $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] $1167y [1] 1'1 }
+    Consolidated identical input bits for $mux cell $1170:
+      Old ports: A=2147483647, B=32'10000000000000000000000000000001, Y=$1170y
+      New ports: A=2'01, B=2'10, Y={ $1170y [31] $1170y [1] }
+      New connections: { $1170y [30:2] $1170y [0] } = { $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] $1170y [1] 1'1 }
+    Consolidated identical input bits for $mux cell $1178:
+      Old ports: A=1, B=32'11111111111111111111111111111111, Y=$1178y
+      New ports: A=1'0, B=1'1, Y=$1178y [1]
+      New connections: { $1178y [31:2] $1178y [0] } = { $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] $1178y [1] 1'1 }
+    Consolidated identical input bits for $mux cell $1181:
+      Old ports: A=2147483647, B=32'10000000000000000000000000000001, Y=$1181y
+      New ports: A=2'01, B=2'10, Y={ $1181y [31] $1181y [1] }
+      New connections: { $1181y [30:2] $1181y [0] } = { $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] $1181y [1] 1'1 }
+    Consolidated identical input bits for $mux cell $1189:
+      Old ports: A=1, B=32'11111111111111111111111111111111, Y=$1189y
+      New ports: A=1'0, B=1'1, Y=$1189y [1]
+      New connections: { $1189y [31:2] $1189y [0] } = { $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] $1189y [1] 1'1 }
+    Consolidated identical input bits for $mux cell $1192:
+      Old ports: A=2147483647, B=32'10000000000000000000000000000001, Y=$1192y
+      New ports: A=2'01, B=2'10, Y={ $1192y [31] $1192y [1] }
+      New connections: { $1192y [30:2] $1192y [0] } = { $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] $1192y [1] 1'1 }
+    Consolidated identical input bits for $mux cell $1200:
+      Old ports: A=1, B=32'11111111111111111111111111111111, Y=$1200y
+      New ports: A=1'0, B=1'1, Y=$1200y [1]
+      New connections: { $1200y [31:2] $1200y [0] } = { $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] $1200y [1] 1'1 }
+    Consolidated identical input bits for $mux cell $1203:
+      Old ports: A=2147483647, B=32'10000000000000000000000000000001, Y=$1203y
+      New ports: A=2'01, B=2'10, Y={ $1203y [31] $1203y [1] }
+      New connections: { $1203y [30:2] $1203y [0] } = { $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] $1203y [1] 1'1 }
+  Optimizing cells in module \Div.
+Performed a total of 12 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Div'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $1027 in front of them:
+        $1026
+        $1025
+
+    Found cells that share an operand and can be merged by moving the $mux $175 in front of them:
+        $174
+        $173
+
+    Found cells that share an operand and can be merged by moving the $mux $459 in front of them:
+        $458
+        $457
+
+    Found cells that share an operand and can be merged by moving the $mux $743 in front of them:
+        $742
+        $741
+
+6.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Div..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+6.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Div.
+<suppressed ~8 debug messages>
+
+6.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Div..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~188 debug messages>
+
+6.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Div.
+Performed a total of 0 changes.
+
+6.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Div'.
+Removed a total of 0 cells.
+
+6.14. Executing OPT_SHARE pass.
+
+6.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Div..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+6.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Div.
+
+6.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Div..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~188 debug messages>
+
+6.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Div.
+Performed a total of 0 changes.
+
+6.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Div'.
+Removed a total of 0 cells.
+
+6.22. Executing OPT_SHARE pass.
+
+6.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Div..
+
+6.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Div.
+
+6.26. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/share/techmap.v
+Parsing Verilog input from `/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=31:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=31:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=31:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=30:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=30:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=30:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=29:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=29:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=29:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:b6b53f91ed003bb55ad2fed801b54b1ee9feb8a0$paramod$5a9bdc0f09e5c78a274c803c0e4230812e6db231\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$constmap:28cf3ff9ab9932a276eb576376e7b22c2c13ec21$paramod$b7d5af8ae82cf2c9bd78a1240ea0795154c8a448\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:fa5c4013d3492c166768ff586d3eef5e91385865$paramod$b7d5af8ae82cf2c9bd78a1240ea0795154c8a448\_90_shift_ops_shr_shl_sshl_sshr'.
+
+7.33. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:fa5c4013d3492c166768ff586d3eef5e91385865$paramod$b7d5af8ae82cf2c9bd78a1240ea0795154c8a448\_90_shift_ops_shr_shl_sshl_sshr..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~1632 debug messages>
+
+7.34. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:fa5c4013d3492c166768ff586d3eef5e91385865$paramod$b7d5af8ae82cf2c9bd78a1240ea0795154c8a448\_90_shift_ops_shr_shl_sshl_sshr.
+<suppressed ~372 debug messages>
+Removed 0 unused cells and 15 unused wires.
+Using template $paramod$constmap:fa5c4013d3492c166768ff586d3eef5e91385865$paramod$b7d5af8ae82cf2c9bd78a1240ea0795154c8a448\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Running "alumacc" on wrapper $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$gt:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$gt:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$gt:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$d7c91f8d4ce389beb1bd34b271e05fae2549a2a8\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod$ebf89ea36a793f0f77858f212141d47c833068ad\_90_alu for cells of type $alu.
+Using template $paramod$403d07c18de10cda2ac652a859c56aea81aaf9b5\_90_alu for cells of type $alu.
+Using template $paramod$88ebedc0964674c5b2e447c66b33a42fc7e7abe0\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using template $paramod$3d4d857737ce5ee764ebe220e87ff73b66d6d0ad\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~34786 debug messages>
+
+8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Div.
+<suppressed ~25024 debug messages>
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Div..
+Removed 3480 unused cells and 14732 unused wires.
+<suppressed ~3485 debug messages>
+
+10. Executing Liberty frontend: /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+Imported 134 cell types from liberty file.
+
+11. Executing ABC pass (technology mapping using ABC).
+
+11.1. Extracting gate netlist of module `\Div' to `<abc-temp-dir>/input.blif'..
+Extracted 58132 gates and 58704 wires to a netlist network with 570 inputs and 296 outputs.
+
+11.1.1. Executing ABC.
+Running ABC command: "/home/wuxinyu/research/DFPVU/../software/yosys_install/bin/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.02 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "ANTENNA_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X2".
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X32" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC0_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC1_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X16".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "TLAT_X1".
+ABC: Library "NangateOpenCellLibrary" from "/home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib" has 90 cells (44 skipped: 21 seq; 6 tri-state; 8 no func; 9 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.04 sec
+ABC: Memory =   11.38 MB. Time =     0.04 sec
+ABC: Warning: Detected 2 multi-output cells (for example, "FA_X1").
+ABC: + strash 
+ABC: + dretime 
+ABC: + retime -o -D 45000 
+ABC: + map -D 45000 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+11.1.2. Re-integrating ABC results.
+ABC RESULTS:          OAI22_X1 cells:       16
+ABC RESULTS:          AOI22_X1 cells:       80
+ABC RESULTS:           MUX2_X1 cells:      156
+ABC RESULTS:            OR4_X1 cells:        8
+ABC RESULTS:         OAI221_X1 cells:      604
+ABC RESULTS:         AOI211_X1 cells:      288
+ABC RESULTS:          NAND4_X1 cells:      452
+ABC RESULTS:           AND3_X1 cells:      120
+ABC RESULTS:           NOR3_X1 cells:      504
+ABC RESULTS:           AND4_X1 cells:      200
+ABC RESULTS:           NOR4_X1 cells:      180
+ABC RESULTS:            OR2_X1 cells:      296
+ABC RESULTS:          NAND3_X1 cells:     1524
+ABC RESULTS:           AND2_X1 cells:      636
+ABC RESULTS:           XOR2_X1 cells:     1480
+ABC RESULTS:          NAND2_X1 cells:     8836
+ABC RESULTS:            OR3_X1 cells:       92
+ABC RESULTS:          XNOR2_X1 cells:     8848
+ABC RESULTS:         OAI211_X1 cells:      532
+ABC RESULTS:            INV_X1 cells:     6481
+ABC RESULTS:           NOR2_X1 cells:    10452
+ABC RESULTS:          OAI21_X1 cells:     3656
+ABC RESULTS:          AOI21_X1 cells:     6012
+ABC RESULTS:        internal signals:    57838
+ABC RESULTS:           input signals:      570
+ABC RESULTS:          output signals:      296
+Removing temp directory.
+Removed 0 unused cells and 21838 unused wires.
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \Div
+
+12.2. Analyzing design hierarchy..
+Top module:  \Div
+Removed 0 unused modules.
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module Div...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== Div ===
+
+   Number of wires:              51511
+   Number of wire bits:          61359
+   Number of public wires:         354
+   Number of public wire bits:   10202
+   Number of ports:                 50
+   Number of port bits:            966
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              51453
+     AND2_X1                       636
+     AND3_X1                       120
+     AND4_X1                       200
+     AOI211_X1                     288
+     AOI21_X1                     6012
+     AOI22_X1                       80
+     INV_X1                       6481
+     MUX2_X1                       156
+     NAND2_X1                     8836
+     NAND3_X1                     1524
+     NAND4_X1                      452
+     NOR2_X1                     10452
+     NOR3_X1                       504
+     NOR4_X1                       180
+     OAI211_X1                     532
+     OAI21_X1                     3656
+     OAI221_X1                     604
+     OAI22_X1                       16
+     OR2_X1                        296
+     OR3_X1                         92
+     OR4_X1                          8
+     XNOR2_X1                     8848
+     XOR2_X1                      1480
+
+   Chip area for module '\Div': 52686.620000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+15. Executing Verilog backend.
+Dumping module `\Div'.

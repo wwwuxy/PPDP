@@ -1,0 +1,78 @@
+{
+  "passed": 150,
+  "counts": {
+    "direct": 42,
+    "matrix": 90,
+    "attention_full_or_short_k": 12,
+    "full_linear_k": 6
+  },
+  "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+  "reference_library_sha256": "ceec1fb1917dcb88daf5b2e2bfc8fdbdd9d1b7e95ff3f2cd7b3003ceff6e7393",
+  "input_manifests_identical_to_prior": 6,
+  "full_linear_k_fixture_file_hashes_verified": 1152,
+  "full_linear_k_outputs": 576,
+  "full_linear_k_max": 8192,
+  "full_linear_k_records_sha256": "0a771e297aa36ba29bf9d67830b8e86939d47af90145337543cef4c12a6a5bf2",
+  "cohorts": [
+    {
+      "cohort": "bf16",
+      "profile": "qwen3-0.6b",
+      "cases": 24,
+      "inputs": "bf16/qwen3-0.6b-inputs.json",
+      "inputs_sha256": "72467f920ba39d885aa5d8007f514894a11f1920b642783a2c71a7be1fec1756",
+      "prior_inputs": "results/review_supplement_20261202/qwen3-0.6b-rne-reference-inputs.json",
+      "records": "bf16/qwen3-0.6b-runs.json",
+      "records_sha256": "12df3fdf7cc608241b8446a7e41f1ea3ad72e5c2505463c216b3bdb0b87c72a7"
+    },
+    {
+      "cohort": "bf16",
+      "profile": "gemma3-1b",
+      "cases": 24,
+      "inputs": "bf16/gemma3-1b-inputs.json",
+      "inputs_sha256": "f63baf12cf4d9e8224ed89f73c0afe6b11428d6887f1b7935fa2d1f97a015d48",
+      "prior_inputs": "results/review_supplement_20261202/gemma3-1b-rne-reference-inputs.json",
+      "records": "bf16/gemma3-1b-runs.json",
+      "records_sha256": "7b494a8df407f6247a7f62a822c24871ff48acf4971023699af6fcc19ff2e31b"
+    },
+    {
+      "cohort": "bf16",
+      "profile": "phi4-mini",
+      "cases": 24,
+      "inputs": "bf16/phi4-mini-inputs.json",
+      "inputs_sha256": "7c0f5e39586ee36f4188ea1f7fb93a63c73ab0dc42e44ac5ea1323ba5c82e1f3",
+      "prior_inputs": "results/review_supplement_20261202/phi4-mini-rne-reference-inputs.json",
+      "records": "bf16/phi4-mini-runs.json",
+      "records_sha256": "570e1ec24ac86ce8a01d8917594fa0869a1fda27a6c68a41c251ddd5a0771c54"
+    },
+    {
+      "cohort": "fp32",
+      "profile": "qwen3-0.6b",
+      "cases": 24,
+      "inputs": "fp32/qwen3-0.6b-inputs.json",
+      "inputs_sha256": "7f9f43f3f6db6363aa3e6472d1b4833ee1692a0950e8ba357260950ee365c14c",
+      "prior_inputs": "results/review_supplement_20261202/qwen3-0.6b-fp32-input-inputs.json",
+      "records": "fp32/qwen3-0.6b-runs.json",
+      "records_sha256": "98ec8ee3d788565fd19ec0d38a37d9d899af3f13160ff19c9b3d554e26ed62ca"
+    },
+    {
+      "cohort": "fp32",
+      "profile": "gemma3-1b",
+      "cases": 24,
+      "inputs": "fp32/gemma3-1b-inputs.json",
+      "inputs_sha256": "596be058ac5358ff42abefaac4f8c1d0ac74f44644b129b915d43c68309cb0ca",
+      "prior_inputs": "results/review_supplement_20261202/gemma3-1b-fp32-input-inputs.json",
+      "records": "fp32/gemma3-1b-runs.json",
+      "records_sha256": "39481089bef7494b0e33362ae2818c4d0f5b225ead247e08d20c69bba0182a5a"
+    },
+    {
+      "cohort": "fp32",
+      "profile": "phi4-mini",
+      "cases": 24,
+      "inputs": "fp32/phi4-mini-inputs.json",
+      "inputs_sha256": "a0a75347ad773e92b0344472e0f7e66e5ca82824866c43143d366f99a481bbd4",
+      "prior_inputs": "results/review_supplement_20261202/phi4-mini-fp32-input-inputs.json",
+      "records": "fp32/phi4-mini-runs.json",
+      "records_sha256": "e938ad1c010bd762e7a16f94cab476516977a2fbf632b5dcc49ab842ab0a6e36"
+    }
+  ]
+}

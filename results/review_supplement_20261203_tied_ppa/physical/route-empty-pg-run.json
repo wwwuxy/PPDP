@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/home/wuxinyu/research/software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261203_tied_ppa/physical/route-empty-pg.tcl"
+  ],
+  "exit_code": 124,
+  "elapsed_seconds": 901.412230014801,
+  "log": "logs/physical-route-empty-pg.txt",
+  "log_sha256": "4c6f88e2cc12978d48bc40e70ae7b130a478b7b3a0bd6cb204f9f84325cf3f57",
+  "manifest_sha256": "f839f90cbb6364aaa3c74125b0fd51280a3088b06d8fca680cd1e18e28440355"
+}

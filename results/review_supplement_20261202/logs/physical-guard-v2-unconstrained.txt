@@ -1,0 +1,15 @@
+[INFO ODB-0227] LEF file: /home/wuxinyu/research/DFPVU/../software/openroad_src/test/Nangate45/Nangate45_tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /home/wuxinyu/research/DFPVU/../software/openroad_src/test/Nangate45/Nangate45_stdcell.lef, created 135 library cells
+Warning: There is 1 unconstrained endpoint.
+  result
+fatal timing-constraint sanity failure
+    while executing
+"error "fatal timing-constraint sanity failure""
+    (procedure "assert_timing_boundary" line 14)
+    invoked from within
+"assert_timing_boundary"
+    invoked from within
+"if {$kind eq "legacy_virtual"} {
+    # This reproduces the original bug: warnings with a successful process exit.
+    check_setup -no_clock -unconstra..."
+    (file "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/physical/test-timing-guards.tcl" line 16)

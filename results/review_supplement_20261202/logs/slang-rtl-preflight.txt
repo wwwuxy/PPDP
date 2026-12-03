@@ -1,0 +1,651 @@
+
+-- Running command `read_slang --top PvuTop vsrc/PvuTop.sv; hierarchy -check -top PvuTop; stat' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    PvuTop
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing UNDRIVEN pass. (resolve undriven signals)
+
+1.2. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `PvuTop.$101632'.
+Removing empty process `PvuTop.$101330'.
+Removing empty process `PvuTop.$101028'.
+Removing empty process `PvuTop.$100726'.
+Removing empty process `PvuTop.$99699'.
+Removing empty process `PvuTop.$99604'.
+Removing empty process `PvuTop.$99509'.
+Removing empty process `PvuTop.$99414'.
+Removing empty process `PvuTop.$99239'.
+Removing empty process `PvuTop.$99144'.
+Removing empty process `PvuTop.$99049'.
+Removing empty process `PvuTop.$98954'.
+Removing empty process `PvuTop.$98006'.
+Removing empty process `PvuTop.$97891'.
+Removing empty process `PvuTop.$97776'.
+Removing empty process `PvuTop.$96870'.
+Removing empty process `PvuTop.$96755'.
+Removing empty process `PvuTop.$96640'.
+Removing empty process `PvuTop.$95801'.
+Removing empty process `PvuTop.$95590'.
+Removing empty process `PvuTop.$95403'.
+Removing empty process `PvuTop.$95216'.
+Removing empty process `PvuTop.$95029'.
+Removing empty process `PvuTop.$94898'.
+Removing empty process `PvuTop.$94799'.
+Removing empty process `PvuTop.$94700'.
+Removing empty process `PvuTop.$94601'.
+Removing empty process `PvuTop.$94458'.
+Removing empty process `PvuTop.$94343'.
+Removing empty process `PvuTop.$94228'.
+Removing empty process `PvuTop.$92485'.
+Removing empty process `PvuTop.$92370'.
+Removing empty process `PvuTop.$92255'.
+Removing empty process `PvuTop.$66635'.
+Removing empty process `PvuTop.$66540'.
+Removing empty process `PvuTop.$66445'.
+Removing empty process `PvuTop.$66350'.
+Removing empty process `PvuTop.$66175'.
+Removing empty process `PvuTop.$66080'.
+Removing empty process `PvuTop.$65985'.
+Removing empty process `PvuTop.$65890'.
+Removing empty process `PvuTop.$65194'.
+Removing empty process `PvuTop.$64845'.
+Removing empty process `PvuTop.$64543'.
+Removing empty process `PvuTop.$64241'.
+Removing empty process `PvuTop.$63939'.
+Removing empty process `PvuTop.$63804'.
+Removing empty process `PvuTop.$63705'.
+Removing empty process `PvuTop.$63606'.
+Removing empty process `PvuTop.$63507'.
+Removing empty process `PvuTop.$63370'.
+Removing empty process `PvuTop.$63271'.
+Removing empty process `PvuTop.$63172'.
+Removing empty process `PvuTop.$63073'.
+Removing empty process `PvuTop.$62858'.
+Removing empty process `PvuTop.$61908'.
+Removing empty process `PvuTop.$61806'.
+Removing empty process `PvuTop.$61704'.
+Removing empty process `PvuTop.$61602'.
+Removing empty process `PvuTop.$61343'.
+Removing empty process `PvuTop.$61168'.
+Removing empty process `PvuTop.$60993'.
+Removing empty process `PvuTop.$60818'.
+Removing empty process `PvuTop.$59896'.
+Removing empty process `PvuTop.$59794'.
+Removing empty process `PvuTop.$59692'.
+Removing empty process `PvuTop.$59590'.
+Removing empty process `PvuTop.$59016'.
+Removing empty process `PvuTop.$58934'.
+Removing empty process `PvuTop.$58852'.
+Removing empty process `PvuTop.$58770'.
+Removing empty process `PvuTop.$58196'.
+Removing empty process `PvuTop.$58094'.
+Removing empty process `PvuTop.$57992'.
+Removing empty process `PvuTop.$57890'.
+Removing empty process `PvuTop.$57358'.
+Removing empty process `PvuTop.$57318'.
+Removing empty process `PvuTop.$57278'.
+Removing empty process `PvuTop.$57238'.
+Removing empty process `PvuTop.$56820'.
+Removing empty process `PvuTop.$56718'.
+Removing empty process `PvuTop.$56616'.
+Removing empty process `PvuTop.$56514'.
+Removing empty process `PvuTop.$56012'.
+Removing empty process `PvuTop.$56002'.
+Removing empty process `PvuTop.$55992'.
+Removing empty process `PvuTop.$55982'.
+Removing empty process `PvuTop.$55672'.
+Removing empty process `PvuTop.$55570'.
+Removing empty process `PvuTop.$55468'.
+Removing empty process `PvuTop.$55366'.
+Removing empty process `PvuTop.$54887'.
+Removing empty process `PvuTop.$54880'.
+Removing empty process `PvuTop.$54873'.
+Removing empty process `PvuTop.$54866'.
+Removing empty process `PvuTop.$3979'.
+Removing empty process `PvuTop.$3884'.
+Removing empty process `PvuTop.$3789'.
+Removing empty process `PvuTop.$3694'.
+Removing empty process `PvuTop.$3515'.
+Removing empty process `PvuTop.$3420'.
+Removing empty process `PvuTop.$3325'.
+Removing empty process `PvuTop.$3230'.
+Found and cleaned up 1 empty switch in `\PvuTop.$1813'.
+Found and cleaned up 1 empty switch in `\PvuTop.$296'.
+Found and cleaned up 1 empty switch in `\PvuTop.$294'.
+Found and cleaned up 1 empty switch in `\PvuTop.$292'.
+Found and cleaned up 1 empty switch in `\PvuTop.$290'.
+Found and cleaned up 1 empty switch in `\PvuTop.$283'.
+Found and cleaned up 1 empty switch in `\PvuTop.$261'.
+Found and cleaned up 1 empty switch in `\PvuTop.$239'.
+Found and cleaned up 1 empty switch in `\PvuTop.$217'.
+Cleaned up 9 empty switches.
+
+1.3. Executing TRIBUF pass.
+
+1.4. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 17 switch rules as full_case in process $1813 in module PvuTop.
+Marked 1 switch rules as full_case in process $296 in module PvuTop.
+Marked 1 switch rules as full_case in process $294 in module PvuTop.
+Marked 1 switch rules as full_case in process $292 in module PvuTop.
+Marked 1 switch rules as full_case in process $290 in module PvuTop.
+Marked 1 switch rules as full_case in process $283 in module PvuTop.
+Marked 1 switch rules as full_case in process $261 in module PvuTop.
+Marked 1 switch rules as full_case in process $239 in module PvuTop.
+Marked 1 switch rules as full_case in process $217 in module PvuTop.
+Removed a total of 0 dead cases.
+
+1.5. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 36 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.6. Executing PROC_INIT pass (extract init attributes).
+
+1.7. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~37 debug messages>
+
+1.8. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\PvuTop.$1813'.
+     1/410: $divisionWaitForOlderFixed$3198
+     2/410: $responseValid$3178
+     3/410: $encodeValid$3176
+     4/410: $normalizeValid$3175
+     5/410: $reducedValid$3174
+     6/410: $coreValid$3173
+     7/410: $decodedValid$3172
+     8/410: $divisionWaitForOlderFixed$3209
+     9/410: $divisionBusy$3208
+    10/410: $divisionResultValid$3207
+    11/410: $divisionCoreValid$3206
+    12/410: $divisionRequestValid$3205
+    13/410: $responseValid$3204
+    14/410: $encodeValid$3203
+    15/410: $normalizeValid$3202
+    16/410: $reducedValid$3201
+    17/410: $coreValid$3200
+    18/410: $decodedValid$3199
+    19/410: $divisionResult_posit_o_3$3171
+    20/410: $divisionResult_posit_o_2$3170
+    21/410: $divisionResult_posit_o_1$3169
+    22/410: $divisionResult_posit_o_0$3168
+    23/410: $divisionResult_float_o_3$3167
+    24/410: $divisionResult_float_o_2$3166
+    25/410: $divisionResult_float_o_1$3165
+    26/410: $divisionResult_float_o_0$3164
+    27/410: $divisionResult_op$3163
+    28/410: $divisionResult_tag$3162
+    29/410: $divisionCore_posit_o_3$3161
+    30/410: $divisionCore_posit_o_2$3160
+    31/410: $divisionCore_posit_o_1$3159
+    32/410: $divisionCore_posit_o_0$3158
+    33/410: $divisionCore_float_o_3$3157
+    34/410: $divisionCore_float_o_2$3156
+    35/410: $divisionCore_float_o_1$3155
+    36/410: $divisionCore_float_o_0$3154
+    37/410: $divisionCore_op$3153
+    38/410: $divisionCore_tag$3152
+    39/410: $divisionRequest_dst_posit_width$3151
+    40/410: $divisionRequest_vector_size$3150
+    41/410: $divisionRequest_src_posit_width$3149
+    42/410: $divisionRequest_float_i2_3$3148
+    43/410: $divisionRequest_float_i2_2$3147
+    44/410: $divisionRequest_float_i2_1$3146
+    45/410: $divisionRequest_float_i2_0$3145
+    46/410: $divisionRequest_float_i_3$3144
+    47/410: $divisionRequest_float_i_2$3143
+    48/410: $divisionRequest_float_i_1$3142
+    49/410: $divisionRequest_float_i_0$3141
+    50/410: $divisionRequest_Outposit$3140
+    51/410: $divisionRequest_Isposit$3139
+    52/410: $divisionRequest_op$3138
+    53/410: $divisionRequest_posit_i2_3$3137
+    54/410: $divisionRequest_posit_i2_2$3136
+    55/410: $divisionRequest_posit_i2_1$3135
+    56/410: $divisionRequest_posit_i2_0$3134
+    57/410: $divisionRequest_posit_i1_3$3133
+    58/410: $divisionRequest_posit_i1_2$3132
+    59/410: $divisionRequest_posit_i1_1$3131
+    60/410: $divisionRequest_posit_i1_0$3130
+    61/410: $divisionRequest_tag$3129
+    62/410: $response_int_o_3$3096
+    63/410: $response_int_o_2$3095
+    64/410: $response_int_o_1$3094
+    65/410: $response_int_o_0$3093
+    66/410: $response_posit_dot_o$3092
+    67/410: $response_posit_o_3$3091
+    68/410: $response_posit_o_2$3090
+    69/410: $response_posit_o_1$3089
+    70/410: $response_posit_o_0$3088
+    71/410: $response_float_dot_o$3087
+    72/410: $response_float_o_3$3086
+    73/410: $response_float_o_2$3085
+    74/410: $response_float_o_1$3084
+    75/410: $response_float_o_0$3083
+    76/410: $response_op$3082
+    77/410: $response_tag$3081
+    78/410: $response_int_o_3$3112
+    79/410: $response_int_o_2$3111
+    80/410: $response_int_o_1$3110
+    81/410: $response_int_o_0$3109
+    82/410: $response_posit_dot_o$3108
+    83/410: $response_posit_o_3$3107
+    84/410: $response_posit_o_2$3106
+    85/410: $response_posit_o_1$3105
+    86/410: $response_posit_o_0$3104
+    87/410: $response_float_dot_o$3103
+    88/410: $response_float_o_3$3102
+    89/410: $response_float_o_2$3101
+    90/410: $response_float_o_1$3100
+    91/410: $response_float_o_0$3099
+    92/410: $response_op$3098
+    93/410: $response_tag$3097
+    94/410: $response_int_o_3$3128
+    95/410: $response_int_o_2$3127
+    96/410: $response_int_o_1$3126
+    97/410: $response_int_o_0$3125
+    98/410: $response_posit_dot_o$3124
+    99/410: $response_posit_o_3$3123
+   100/410: $response_posit_o_2$3122
+   101/410: $response_posit_o_1$3121
+   102/410: $response_posit_o_0$3120
+   103/410: $response_float_dot_o$3119
+   104/410: $response_float_o_3$3118
+   105/410: $response_float_o_2$3117
+   106/410: $response_float_o_1$3116
+   107/410: $response_float_o_0$3115
+   108/410: $response_op$3114
+   109/410: $response_tag$3113
+   110/410: $encodeResponse_int_o_3$3080
+   111/410: $encodeResponse_int_o_2$3079
+   112/410: $encodeResponse_int_o_1$3078
+   113/410: $encodeResponse_int_o_0$3077
+   114/410: $encodeResponse_posit_dot_o$3076
+   115/410: $encodeResponse_posit_o_3$3075
+   116/410: $encodeResponse_posit_o_2$3074
+   117/410: $encodeResponse_posit_o_1$3073
+   118/410: $encodeResponse_posit_o_0$3072
+   119/410: $encodeResponse_float_dot_o$3071
+   120/410: $encodeResponse_float_o_3$3070
+   121/410: $encodeResponse_float_o_2$3069
+   122/410: $encodeResponse_float_o_1$3068
+   123/410: $encodeResponse_float_o_0$3067
+   124/410: $encodeResponse_op$3066
+   125/410: $encodeResponse_tag$3065
+   126/410: $normalizedPayload_coreInt_3$2943
+   127/410: $normalizedPayload_coreInt_2$2942
+   128/410: $normalizedPayload_coreInt_1$2941
+   129/410: $normalizedPayload_coreInt_0$2940
+   130/410: $normalizedPayload_coreFloatDot$2939
+   131/410: $normalizedPayload_coreFloat_3$2938
+   132/410: $normalizedPayload_coreFloat_2$2937
+   133/410: $normalizedPayload_coreFloat_1$2936
+   134/410: $normalizedPayload_coreFloat_0$2935
+   135/410: $normalizedPayload_rawLowerSticky_3$2934
+   136/410: $normalizedPayload_rawLowerSticky_2$2933
+   137/410: $normalizedPayload_rawLowerSticky_1$2932
+   138/410: $normalizedPayload_rawLowerSticky_0$2931
+   139/410: $normalizedPayload_rawBypassValue_3$2930
+   140/410: $normalizedPayload_rawBypassValue_2$2929
+   141/410: $normalizedPayload_rawBypassValue_1$2928
+   142/410: $normalizedPayload_rawBypassValue_0$2927
+   143/410: $normalizedPayload_rawBypass_3$2926
+   144/410: $normalizedPayload_rawBypass_2$2925
+   145/410: $normalizedPayload_rawBypass_1$2924
+   146/410: $normalizedPayload_rawBypass_0$2923
+   147/410: $normalizedPayload_rawSpecial_3$2922
+   148/410: $normalizedPayload_rawSpecial_2$2921
+   149/410: $normalizedPayload_rawSpecial_1$2920
+   150/410: $normalizedPayload_rawSpecial_0$2919
+   151/410: $normalizedPayload_rawMagnitude_3$2918
+   152/410: $normalizedPayload_rawMagnitude_2$2917
+   153/410: $normalizedPayload_rawMagnitude_1$2916
+   154/410: $normalizedPayload_rawMagnitude_0$2915
+   155/410: $normalizedPayload_rawScale_3$2914
+   156/410: $normalizedPayload_rawScale_2$2913
+   157/410: $normalizedPayload_rawScale_1$2912
+   158/410: $normalizedPayload_rawScale_0$2911
+   159/410: $rawSign_3$2910
+   160/410: $rawSign_2$2909
+   161/410: $rawSign_1$2908
+   162/410: $rawSign$2907
+   163/410: $normalizedPayload_rawDotAccumulator$2906
+   164/410: $normalizedPayload_corePositDot$2905
+   165/410: $normalizedPayload_corePosit_3$2904
+   166/410: $normalizedPayload_corePosit_2$2903
+   167/410: $normalizedPayload_corePosit_1$2902
+   168/410: $normalizedPayload_corePosit_0$2901
+   169/410: $normalizedPayload_dotFrac$2900
+   170/410: $normalizedPayload_dotExp$2899
+   171/410: $normalizedPayload_dotSign$2898
+   172/410: $normalizedPayload_frac_3$2897
+   173/410: $normalizedPayload_frac_2$2896
+   174/410: $normalizedPayload_frac_1$2895
+   175/410: $normalizedPayload_frac_0$2894
+   176/410: $normalizedPayload_exp_3$2893
+   177/410: $normalizedPayload_exp_2$2892
+   178/410: $normalizedPayload_exp_1$2891
+   179/410: $normalizedPayload_exp_0$2890
+   180/410: $normalizedPayload_sign_3$2889
+   181/410: $normalizedPayload_sign_2$2888
+   182/410: $normalizedPayload_sign_1$2887
+   183/410: $normalizedPayload_sign_0$2886
+   184/410: $normalizedPayload_request_dst_posit_width$2885
+   185/410: $normalizedPayload_request_vector_size$2884
+   186/410: $normalizedPayload_request_src_posit_width$2883
+   187/410: $normalizedPayload_request_Outposit$2882
+   188/410: $normalizedPayload_request_Isposit$2881
+   189/410: $normalizedPayload_request_op$2880
+   190/410: $normalizedPayload_request_posit_i3$2879
+   191/410: $normalizedPayload_request_posit_i2_3$2878
+   192/410: $normalizedPayload_request_posit_i2_2$2877
+   193/410: $normalizedPayload_request_posit_i2_1$2876
+   194/410: $normalizedPayload_request_posit_i2_0$2875
+   195/410: $normalizedPayload_request_posit_i1_3$2874
+   196/410: $normalizedPayload_request_posit_i1_2$2873
+   197/410: $normalizedPayload_request_posit_i1_1$2872
+   198/410: $normalizedPayload_request_posit_i1_0$2871
+   199/410: $normalizedPayload_request_tag$2870
+   200/410: $reducedPayload_coreInt_3$2825
+   201/410: $reducedPayload_coreInt_2$2824
+   202/410: $reducedPayload_coreInt_1$2823
+   203/410: $reducedPayload_coreInt_0$2822
+   204/410: $reducedPayload_coreFloatDot$2821
+   205/410: $reducedPayload_coreFloat_3$2820
+   206/410: $reducedPayload_coreFloat_2$2819
+   207/410: $reducedPayload_coreFloat_1$2818
+   208/410: $reducedPayload_coreFloat_0$2817
+   209/410: $reducedPayload_rawLowerSticky_3$2816
+   210/410: $reducedPayload_rawLowerSticky_2$2815
+   211/410: $reducedPayload_rawLowerSticky_1$2814
+   212/410: $reducedPayload_rawLowerSticky_0$2813
+   213/410: $reducedPayload_rawBypassValue_3$2812
+   214/410: $reducedPayload_rawBypassValue_2$2811
+   215/410: $reducedPayload_rawBypassValue_1$2810
+   216/410: $reducedPayload_rawBypassValue_0$2809
+   217/410: $reducedPayload_rawBypass_3$2808
+   218/410: $reducedPayload_rawBypass_2$2807
+   219/410: $reducedPayload_rawBypass_1$2806
+   220/410: $reducedPayload_rawBypass_0$2805
+   221/410: $reducedPayload_rawSpecial_3$2804
+   222/410: $reducedPayload_rawSpecial_2$2803
+   223/410: $reducedPayload_rawSpecial_1$2802
+   224/410: $reducedPayload_rawSpecial_0$2801
+   225/410: $reducedPayload_rawMagnitude_3$2800
+   226/410: $reducedPayload_rawMagnitude_2$2799
+   227/410: $reducedPayload_rawMagnitude_1$2798
+   228/410: $reducedPayload_rawMagnitude_0$2797
+   229/410: $reducedPayload_rawScale_3$2796
+   230/410: $reducedPayload_rawScale_2$2795
+   231/410: $reducedPayload_rawScale_1$2794
+   232/410: $reducedPayload_rawScale_0$2793
+   233/410: $reducedPayload_rawSign_3$2792
+   234/410: $reducedPayload_rawSign_2$2791
+   235/410: $reducedPayload_rawSign_1$2790
+   236/410: $reducedPayload_rawSign_0$2789
+   237/410: $reducedPayload_rawDotAccumulator$2788
+   238/410: $reducedPayload_corePositDot$2787
+   239/410: $reducedPayload_corePosit_3$2786
+   240/410: $reducedPayload_corePosit_2$2785
+   241/410: $reducedPayload_corePosit_1$2784
+   242/410: $reducedPayload_corePosit_0$2783
+   243/410: $reducedPayload_dotFrac$2782
+   244/410: $reducedPayload_dotExp$2781
+   245/410: $reducedPayload_dotSign$2780
+   246/410: $reducedPayload_frac_3$2779
+   247/410: $reducedPayload_frac_2$2778
+   248/410: $reducedPayload_frac_1$2777
+   249/410: $reducedPayload_frac_0$2776
+   250/410: $reducedPayload_exp_3$2775
+   251/410: $reducedPayload_exp_2$2774
+   252/410: $reducedPayload_exp_1$2773
+   253/410: $reducedPayload_exp_0$2772
+   254/410: $reducedPayload_sign_3$2771
+   255/410: $reducedPayload_sign_2$2770
+   256/410: $reducedPayload_sign_1$2769
+   257/410: $reducedPayload_sign_0$2768
+   258/410: $reducedPayload_request_dst_posit_width$2767
+   259/410: $reducedPayload_request_vector_size$2766
+   260/410: $reducedPayload_request_src_posit_width$2765
+   261/410: $reducedPayload_request_Outposit$2764
+   262/410: $reducedPayload_request_Isposit$2763
+   263/410: $reducedPayload_request_op$2762
+   264/410: $reducedPayload_request_posit_i3$2761
+   265/410: $reducedPayload_request_posit_i2_3$2760
+   266/410: $reducedPayload_request_posit_i2_2$2759
+   267/410: $reducedPayload_request_posit_i2_1$2758
+   268/410: $reducedPayload_request_posit_i2_0$2757
+   269/410: $reducedPayload_request_posit_i1_3$2756
+   270/410: $reducedPayload_request_posit_i1_2$2755
+   271/410: $reducedPayload_request_posit_i1_1$2754
+   272/410: $reducedPayload_request_posit_i1_0$2753
+   273/410: $reducedPayload_request_tag$2752
+   274/410: $corePayload_coreInt_3$2670
+   275/410: $corePayload_coreInt_2$2669
+   276/410: $corePayload_coreInt_1$2668
+   277/410: $corePayload_coreInt_0$2667
+   278/410: $corePayload_coreFloatDot$2666
+   279/410: $corePayload_coreFloat_3$2665
+   280/410: $corePayload_coreFloat_2$2664
+   281/410: $corePayload_coreFloat_1$2663
+   282/410: $corePayload_coreFloat_0$2662
+   283/410: $corePayload_rawBypassValue_3$2661
+   284/410: $corePayload_rawBypassValue_2$2660
+   285/410: $corePayload_rawBypassValue_1$2659
+   286/410: $corePayload_rawBypassValue_0$2658
+   287/410: $corePayload_rawBypass_3$2657
+   288/410: $corePayload_rawBypass_2$2656
+   289/410: $corePayload_rawBypass_1$2655
+   290/410: $corePayload_rawBypass_0$2654
+   291/410: $corePayload_rawSpecial_3$2653
+   292/410: $corePayload_rawSpecial_2$2652
+   293/410: $corePayload_rawSpecial_1$2651
+   294/410: $corePayload_rawSpecial_0$2650
+   295/410: $corePayload_rawSameSign_3$2649
+   296/410: $corePayload_rawSameSign_2$2648
+   297/410: $corePayload_rawSameSign_1$2647
+   298/410: $corePayload_rawSameSign_0$2646
+   299/410: $corePayload_rawAligned_3$2645
+   300/410: $corePayload_rawAligned_2$2644
+   301/410: $corePayload_rawAligned_1$2643
+   302/410: $corePayload_rawAligned_0$2642
+   303/410: $corePayload_rawMagnitude_3$2641
+   304/410: $corePayload_rawMagnitude_2$2640
+   305/410: $corePayload_rawMagnitude_1$2639
+   306/410: $corePayload_rawMagnitude_0$2638
+   307/410: $corePayload_rawScale_3$2637
+   308/410: $corePayload_rawScale_2$2636
+   309/410: $corePayload_rawScale_1$2635
+   310/410: $corePayload_rawScale_0$2634
+   311/410: $corePayload_rawSign_3$2633
+   312/410: $corePayload_rawSign_2$2632
+   313/410: $corePayload_rawSign_1$2631
+   314/410: $corePayload_rawSign_0$2630
+   315/410: $corePayload_rawDotAccumulator$2629
+   316/410: $corePayload_corePositDot$2628
+   317/410: $corePayload_corePosit_3$2627
+   318/410: $corePayload_corePosit_2$2626
+   319/410: $corePayload_corePosit_1$2625
+   320/410: $corePayload_corePosit_0$2624
+   321/410: $corePayload_productFrac_3$2623
+   322/410: $corePayload_productFrac_2$2622
+   323/410: $corePayload_productFrac_1$2621
+   324/410: $corePayload_productFrac_0$2620
+   325/410: $corePayload_productExp_3$2619
+   326/410: $corePayload_productExp_2$2618
+   327/410: $corePayload_productExp_1$2617
+   328/410: $corePayload_productExp_0$2616
+   329/410: $corePayload_productSign_3$2615
+   330/410: $corePayload_productSign_2$2614
+   331/410: $corePayload_productSign_1$2613
+   332/410: $corePayload_productSign_0$2612
+   333/410: $corePayload_frac_3$2611
+   334/410: $corePayload_frac_2$2610
+   335/410: $corePayload_frac_1$2609
+   336/410: $corePayload_frac_0$2608
+   337/410: $corePayload_exp_3$2607
+   338/410: $corePayload_exp_2$2606
+   339/410: $corePayload_exp_1$2605
+   340/410: $corePayload_exp_0$2604
+   341/410: $corePayload_sign_3$2603
+   342/410: $corePayload_sign_2$2602
+   343/410: $corePayload_sign_1$2601
+   344/410: $corePayload_sign_0$2600
+   345/410: $corePayload_request_dst_posit_width$2599
+   346/410: $corePayload_request_vector_size$2598
+   347/410: $corePayload_request_src_posit_width$2597
+   348/410: $corePayload_request_Outposit$2596
+   349/410: $corePayload_request_Isposit$2595
+   350/410: $corePayload_request_op$2594
+   351/410: $corePayload_request_posit_i3$2593
+   352/410: $corePayload_request_posit_i2_3$2592
+   353/410: $corePayload_request_posit_i2_2$2591
+   354/410: $corePayload_request_posit_i2_1$2590
+   355/410: $corePayload_request_posit_i2_0$2589
+   356/410: $corePayload_request_posit_i1_3$2588
+   357/410: $corePayload_request_posit_i1_2$2587
+   358/410: $corePayload_request_posit_i1_1$2586
+   359/410: $corePayload_request_posit_i1_0$2585
+   360/410: $corePayload_request_tag$2584
+   361/410: $decodedFrac2_3$1888
+   362/410: $decodedFrac2_2$1887
+   363/410: $decodedFrac2_1$1886
+   364/410: $decodedFrac2_0$1885
+   365/410: $decodedFrac1_3$1884
+   366/410: $decodedFrac1_2$1883
+   367/410: $decodedFrac1_1$1882
+   368/410: $decodedFrac1_0$1881
+   369/410: $decodedExp2_3$1880
+   370/410: $decodedExp2_2$1879
+   371/410: $decodedExp2_1$1878
+   372/410: $decodedExp2_0$1877
+   373/410: $decodedExp1_3$1876
+   374/410: $decodedExp1_2$1875
+   375/410: $decodedExp1_1$1874
+   376/410: $decodedExp1_0$1873
+   377/410: $decodedSign2_3$1872
+   378/410: $decodedSign2_2$1871
+   379/410: $decodedSign2_1$1870
+   380/410: $decodedSign2_0$1869
+   381/410: $decodedSign1_3$1868
+   382/410: $decodedSign1_2$1867
+   383/410: $decodedSign1_1$1866
+   384/410: $decodedSign1_0$1865
+   385/410: $decodedRequest_dst_posit_width$1864
+   386/410: $decodedRequest_vector_size$1863
+   387/410: $decodedRequest_src_posit_width$1862
+   388/410: $decodedRequest_float_posit$1861
+   389/410: $decodedRequest_float_mode$1860
+   390/410: $decodedRequest_float_i2_3$1859
+   391/410: $decodedRequest_float_i2_2$1858
+   392/410: $decodedRequest_float_i2_1$1857
+   393/410: $decodedRequest_float_i2_0$1856
+   394/410: $decodedRequest_float_i_3$1855
+   395/410: $decodedRequest_float_i_2$1854
+   396/410: $decodedRequest_float_i_1$1853
+   397/410: $decodedRequest_float_i_0$1852
+   398/410: $decodedRequest_Outposit$1851
+   399/410: $decodedRequest_Isposit$1850
+   400/410: $decodedRequest_op$1849
+   401/410: $decodedRequest_posit_i3$1848
+   402/410: $decodedRequest_posit_i2_3$1847
+   403/410: $decodedRequest_posit_i2_2$1846
+   404/410: $decodedRequest_posit_i2_1$1845
+   405/410: $decodedRequest_posit_i2_0$1844
+   406/410: $decodedRequest_posit_i1_3$1843
+   407/410: $decodedRequest_posit_i1_2$1842
+   408/410: $decodedRequest_posit_i1_1$1841
+   409/410: $decodedRequest_posit_i1_0$1840
+   410/410: $decodedRequest_tag$1839
+Creating decoders for process `\PvuTop.$296'.
+     1/1: $casez_tmp_6$297
+Creating decoders for process `\PvuTop.$294'.
+     1/1: $casez_tmp_5$295
+Creating decoders for process `\PvuTop.$292'.
+     1/1: $casez_tmp_4$293
+Creating decoders for process `\PvuTop.$290'.
+     1/1: $casez_tmp_3$291
+Creating decoders for process `\PvuTop.$283'.
+     1/1: $casez_tmp_2$289
+Creating decoders for process `\PvuTop.$261'.
+     1/1: $casez_tmp_1$267
+Creating decoders for process `\PvuTop.$239'.
+     1/1: $casez_tmp_0$245
+Creating decoders for process `\PvuTop.$217'.
+     1/1: $casez_tmp$223
+
+1.9. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 29 empty switches in `\PvuTop.$1813'.
+Removing empty process `PvuTop.$1813'.
+Found and cleaned up 1 empty switch in `\PvuTop.$296'.
+Removing empty process `PvuTop.$296'.
+Found and cleaned up 1 empty switch in `\PvuTop.$294'.
+Removing empty process `PvuTop.$294'.
+Found and cleaned up 1 empty switch in `\PvuTop.$292'.
+Removing empty process `PvuTop.$292'.
+Found and cleaned up 1 empty switch in `\PvuTop.$290'.
+Removing empty process `PvuTop.$290'.
+Found and cleaned up 1 empty switch in `\PvuTop.$283'.
+Removing empty process `PvuTop.$283'.
+Found and cleaned up 1 empty switch in `\PvuTop.$261'.
+Removing empty process `PvuTop.$261'.
+Found and cleaned up 1 empty switch in `\PvuTop.$239'.
+Removing empty process `PvuTop.$239'.
+Found and cleaned up 1 empty switch in `\PvuTop.$217'.
+Removing empty process `PvuTop.$217'.
+Cleaned up 37 empty switches.
+
+1.10. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PvuTop.
+<suppressed ~35749 debug messages>
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \PvuTop
+
+2.2. Analyzing design hierarchy..
+Top module:  \PvuTop
+Removed 0 unused modules.
+
+3. Printing statistics.
+
+=== PvuTop ===
+
+   Number of wires:             171096
+   Number of wire bits:         666926
+   Number of public wires:       66803
+   Number of public wire bits:  359967
+   Number of ports:                 48
+   Number of port bits:           1507
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              68739
+     $add                          784
+     $and                        13804
+     $dff                          371
+     $div                            4
+     $eq                          1337
+     $ge                            16
+     $gt                          1824
+     $le                             8
+     $logic_not                    588
+     $lt                           121
+     $mod                            4
+     $mul                            8
+     $mux                         8187
+     $ne                             9
+     $not                         7798
+     $or                         12343
+     $pmux                           8
+     $reduce_and                   112
+     $reduce_or                    703
+     $shl                          105
+     $shr                          265
+     $sub                          633
+     $xor                        19707
+

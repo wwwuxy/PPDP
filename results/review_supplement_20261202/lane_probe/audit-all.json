@@ -1,0 +1,69 @@
+{
+  "checked_utc": "2026-12-03T01:30:26.679908+00:00",
+  "runner_sha256": "5daf58adf0bf2b56a85c614c3deb1a4c2cd245ca9dd969659a697b6a14bc6302",
+  "finalizer_sha256": "155134a877c21b349fbe39d20868843f478edf4d1aa17abdae3c808b5bec9713",
+  "git_head": "df8f1c3b4459ff8be2ec4d4a64284389a9e33029",
+  "original_source_hashes_unchanged": true,
+  "copies": [
+    {
+      "MAX_VECTOR_SIZE": 16,
+      "changed_source_files": [
+        "src/main/scala/pvu/Elaborate.scala"
+      ],
+      "only_existing_constant_changed": true,
+      "resource_files_copied": 1
+    }
+  ],
+  "tools": {
+    "verilator": {
+      "argv": [
+        "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+        "--version"
+      ],
+      "output": "Verilator 5.028 2024-08-21 rev UNKNOWN.REV\n"
+    },
+    "firtool": {
+      "argv": [
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/bin/firtool",
+        "--version"
+      ],
+      "output": "LLVM (http://llvm.org/):\n  LLVM version 18.0.0git\n  Optimized build.\nCIRCT firtool-1.62.0\n"
+    },
+    "cxx": {
+      "argv": [
+        "c++",
+        "--version"
+      ],
+      "output": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    "java": {
+      "argv": [
+        "java",
+        "-version"
+      ],
+      "output": "openjdk version \"25.0.3\" 2026-04-21\nOpenJDK Runtime Environment (build 25.0.3+9-2-24.04.2-Ubuntu)\nOpenJDK 64-Bit Server VM (build 25.0.3+9-2-24.04.2-Ubuntu, mixed mode, sharing)\n"
+    },
+    "python": {
+      "argv": [
+        "python3",
+        "--version"
+      ],
+      "output": "Python 3.12.3\n"
+    }
+  },
+  "command_log_checks": [
+    {
+      "name": "lanes-16-all-elaborate",
+      "exit_code": 124,
+      "sha256": "a2984e68daf6a55dfbd9e94028d570df81527fe8f2e449eb6496302fd9edb5bd"
+    }
+  ],
+  "runner_environment": {
+    "PATH_prefix": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/bin",
+    "CHISEL_FIRTOOL_PATH": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/bin",
+    "DFPVU_PRESERVE_AGGREGATE": "all",
+    "COURSIER_CACHE": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/coursier",
+    "VERILATOR_ROOT": "/home/wuxinyu/research/software/verilator_src"
+  },
+  "root_source_still_matches_snapshot": true
+}

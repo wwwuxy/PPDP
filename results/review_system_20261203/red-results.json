@@ -1,0 +1,19 @@
+[
+  {
+    "name": "dfpvu",
+    "verified": false,
+    "values": null,
+    "exit_code": 3,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "1000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/dfpvu.elf,elf"
+    ],
+    "log": "logs/red-dfpvu.txt",
+    "log_sha256": "9828bed954778d2f31ab4f91b6219f9f958930c03efadd5320a09a0627b84051",
+    "elf_sha256": "11365375a1b605039eb72f6f461eb3926b9f1229e423d6a85a4ea0d80d863f28",
+    "executable_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74"
+  }
+]

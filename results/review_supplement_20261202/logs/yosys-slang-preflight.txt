@@ -1,0 +1,3 @@
+ERROR: Command syntax error: Extra argument.
+> plugin -l slang
+>           ^

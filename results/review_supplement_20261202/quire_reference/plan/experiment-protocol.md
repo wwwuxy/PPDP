@@ -1,0 +1,1 @@
+The locked protocol is [protocol.md](../protocol.md). Reuse all 4,608 existing test coordinates, the existing encoder and ordered outputs, and the same integer-exact binary32 golden. The only new comparison is ideal exact accumulation of encoded P32 inputs with one final standard P32 rounding. No hardware or task-level claim is supported.

@@ -1,0 +1,10 @@
+{
+  "input_checkpoint_sha256": "5b0f03d8afba8a5258806385c2fa50d047a29dac6c2a952e550766f97a01cd2f",
+  "parent_manifest_sha256": "f2a1dc929b27a9b8e3c5935b8fa060f35a5faddaf7c5630715b364f759b69f50",
+  "scripts": {
+    "route-retry.tcl": "77f2afabf5e828202d14de14e57ccf0064924f822afd52b4bd9f3f9b5c60b1d4",
+    "run_route_retry.py": "f42761d7d9c046b63aa353a5bd811b1abc2be4625395c14b4a85fe7c91be016b"
+  },
+  "reason": "use set_routing_layers in local OpenROAD; former options rejected",
+  "scope": "signal routing diagnostic; no setup repair, extracted RC, or signoff claim"
+}

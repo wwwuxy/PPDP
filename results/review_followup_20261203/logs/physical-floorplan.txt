@@ -1,0 +1,27 @@
+{"command": ["/home/wuxinyu/research/software/bin/openroad", "-no_init", "-no_splash", "-exit", "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/physical/implement.tcl"], "stage": "floorplan", "period_ns": 45}
+[INFO ORD-0030] Using 8 thread(s).
+[INFO ODB-0227] LEF file: /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_stdcell.lef, created 135 library cells
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.070, 11.200).
+[INFO IFP-0001] Added 738 rows of 5448 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 1055.235 1055.235 ) um
+[INFO IFP-0101] Core BBox: ( 10.070 11.200 ) ( 1045.190 1044.400 ) um
+[INFO IFP-0102] Core area:                      1069485.984 um^2
+[INFO IFP-0103] Total instances area:            428684.004 um^2
+[INFO IFP-0104] Effective utilization:                0.401
+[INFO IFP-0105] Number of instances:                 374967
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 13064
+[INFO PPL-0002] Number of I/O             1507
+[INFO PPL-0003] Number of I/O w/sink      1379
+[INFO PPL-0004] Number of I/O w/o sink    128
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 772472.62 um.
+DFPVU_STAGE floorplan
+Design area 428684 um^2 40% utilization.
+Clock                   Period          Waveform
+----------------------------------------------------
+dfpvu_vclk               45.00        0.00     22.50

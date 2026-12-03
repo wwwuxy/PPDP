@@ -1,0 +1,6 @@
+RUN followup-division-production/protocol: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/logs/followup-division-production-protocol.txt
+EXIT followup-division-production/protocol: 0
+RUN followup-division-production/mac_fixture: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/logs/followup-division-production-mac_fixture.txt
+EXIT followup-division-production/mac_fixture: 0
+RUN followup-division-production/dot_fixture: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/logs/followup-division-production-dot_fixture.txt
+EXIT followup-division-production/dot_fixture: 0

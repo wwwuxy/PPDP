@@ -1,0 +1,4 @@
+$ /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/local/fpnew/VFPnew32x4 /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/trace-gemma3-1b-op3-43525533.bin /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/events/trace-gemma3-1b-op3-43525533-stall-fpnew stall
+{"boundary":"cross-format unit","mode":"stall","requests":256,"accepted":256,"retired":256,"scalar_results":1024,"mismatches":0,"protocol_errors":0,"first_accept_edge":1,"last_retire_edge":432,"diagnostic_cycles":432,"input_stall_cycles":162,"sink_stall_cycles":170,"add_requests":0,"add_bad_requests":0,"add_scalar_mismatches":0,"mul_requests":256,"mul_bad_requests":0,"mul_scalar_mismatches":0,"first_latency_edges":6,"source_gap_cycles":0,"output_idle_cycles":6,"exit_code":0}
+
+exit_code=0

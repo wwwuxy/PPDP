@@ -1,0 +1,92 @@
+[
+  {
+    "elf": "fp32-output-axis.elf",
+    "load_segments": [
+      {
+        "start": "0x80000000",
+        "end": "0x80000e64",
+        "bytes": 3684
+      },
+      {
+        "start": "0x80000e80",
+        "end": "0x80021808",
+        "bytes": 133512
+      }
+    ]
+  },
+  {
+    "elf": "fp32-reduction-vl128.elf",
+    "load_segments": [
+      {
+        "start": "0x80000000",
+        "end": "0x80000656",
+        "bytes": 1622
+      },
+      {
+        "start": "0x80000680",
+        "end": "0x80021008",
+        "bytes": 133512
+      }
+    ]
+  },
+  {
+    "elf": "fp32-reduction-vl4.elf",
+    "load_segments": [
+      {
+        "start": "0x80000000",
+        "end": "0x800005fe",
+        "bytes": 1534
+      },
+      {
+        "start": "0x80000600",
+        "end": "0x80020f88",
+        "bytes": 133512
+      }
+    ]
+  },
+  {
+    "elf": "int32-output-axis.elf",
+    "load_segments": [
+      {
+        "start": "0x80000000",
+        "end": "0x80000ebe",
+        "bytes": 3774
+      },
+      {
+        "start": "0x80000f00",
+        "end": "0x80021888",
+        "bytes": 133512
+      }
+    ]
+  },
+  {
+    "elf": "int32-reduction-vl128.elf",
+    "load_segments": [
+      {
+        "start": "0x80000000",
+        "end": "0x80000652",
+        "bytes": 1618
+      },
+      {
+        "start": "0x80000680",
+        "end": "0x80021008",
+        "bytes": 133512
+      }
+    ]
+  },
+  {
+    "elf": "int32-reduction-vl4.elf",
+    "load_segments": [
+      {
+        "start": "0x80000000",
+        "end": "0x800005fa",
+        "bytes": 1530
+      },
+      {
+        "start": "0x80000600",
+        "end": "0x80020f88",
+        "bytes": 133512
+      }
+    ]
+  }
+]

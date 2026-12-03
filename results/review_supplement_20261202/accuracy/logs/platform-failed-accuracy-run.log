@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/run_accuracy.py", line 407, in <module>
+    main()
+  File "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/run_accuracy.py", line 388, in main
+    build()
+  File "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/run_accuracy.py", line 65, in build
+    run(["g++", "-std=c++17", "-O2", "-fPIC", "-shared", "-ffp-contract=off",
+  File "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/run_accuracy.py", line 45, in run
+    subprocess.run(list(map(str, command)), check=True, stdout=handle, stderr=subprocess.STDOUT)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-std=c++17', '-O2', '-fPIC', '-shared', '-ffp-contract=off', '-frounding-math', '-fno-fast-math', '-I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/include', '-I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/SoftPosit-rne-corrected/build/Linux-x86_64-GCC', '-I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/8086-SSE', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/accuracy_kernel.cpp', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/local/build/libsoftposit-accuracy.a', '-lm', '-o', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/accuracy/local/build/libaccuracy.so']' returned non-zero exit status 1.

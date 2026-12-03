@@ -1,0 +1,33 @@
+--- a/src/main/scala/pvu/Div.scala
++++ b/src/main/scala/pvu/Div.scala
+@@ -17,7 +17,7 @@
+ 
+   private val FracWidth = POSIT_WIDTH - ES - 3
+   private val PirFracWidth = 2 * (FracWidth + 1)
+-  private val QuotientFractionBits = POSIT_WIDTH - ES - 1
++  private val QuotientFractionBits = PirFracWidth - 1
+   private val RawFractionBits = POSIT_WIDTH - ES - 3
+   private val PositPayloadBits = POSIT_WIDTH - 1
+   private val TailBits = ES + RawFractionBits + 2
+@@ -78,9 +78,8 @@
+     val scale = Wire(SInt(SCALE_WIDTH.W))
+     scale := scaleA - scaleB - normalizeLeft.asUInt.zext
+ 
+-    // Retain the hidden bit and all 29 fraction bits visible to raw packing.
+-    // FracNorm consumes fewer explicit bits, then ORs the discarded tail.
+-    // Keep the old PIR alignment and represent that tail by its exact sticky bit.
++    // Keep a hidden bit plus 55 quotient fraction bits. The remainder is not
++    // discarded: it is folded into sticky for both PIR and final raw packing.
+     val significandWidth = FracWidth + 1
+     val divisor = Mux(fracB === 0.U, (BigInt(1) << FracWidth).U(significandWidth.W), fracB)
+     val divisorTwice = Cat(divisor, 0.U(1.W))
+@@ -106,8 +105,7 @@
+     val finalShift = Cat(remainder, 0.U(1.W))
+     val finalSubtract = finalShift -& divisor
+     val lastBit = !finalSubtract(significandWidth + 1)
+-    val fraction = Cat(Seq(1.U(1.W)) ++ digits ++ Seq(lastBit.asUInt))
+-    val quotient = Cat(fraction, 0.U((PirFracWidth - QuotientFractionBits - 1).W))
++    val quotient = Cat(Seq(1.U(1.W)) ++ digits ++ Seq(lastBit.asUInt))
+     val quotientHasMore = Mux(lastBit,
+       finalSubtract(significandWidth - 1, 0), finalShift(significandWidth - 1, 0)).orR
+     val pirSticky = quotient(0) || quotientHasMore

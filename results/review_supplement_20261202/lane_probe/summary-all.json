@@ -1,0 +1,39 @@
+[
+  {
+    "MAX_VECTOR_SIZE": 16,
+    "copy": "local/lanes-16-all/source",
+    "elaborate_scala_sha256": "96d628fc5e02b29443a25c8a77ae29381dc84449ff5cea9c159250dcd43cf7fb",
+    "vector_size_encodable_prefixes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      16
+    ],
+    "vector_size_selector_to_prefix": {
+      "0": 16,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7
+    },
+    "intermediate_prefixes_not_encodable": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "elaboration_exit": 124,
+    "status": "ELABORATION_TIMEOUT"
+  }
+]

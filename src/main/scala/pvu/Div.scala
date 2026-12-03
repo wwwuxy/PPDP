@@ -17,7 +17,7 @@ class Div(val POSIT_WIDTH: Int, val VECTOR_SIZE: Int, val ALIGN_WIDTH: Int, val 
 
   private val FracWidth = POSIT_WIDTH - ES - 3
   private val PirFracWidth = 2 * (FracWidth + 1)
-  private val QuotientFractionBits = PirFracWidth - 1
+  private val QuotientFractionBits = POSIT_WIDTH - ES - 1
   private val RawFractionBits = POSIT_WIDTH - ES - 3
   private val PositPayloadBits = POSIT_WIDTH - 1
   private val TailBits = ES + RawFractionBits + 2
@@ -78,14 +78,38 @@ class Div(val POSIT_WIDTH: Int, val VECTOR_SIZE: Int, val ALIGN_WIDTH: Int, val 
     val scale = Wire(SInt(SCALE_WIDTH.W))
     scale := scaleA - scaleB - normalizeLeft.asUInt.zext
 
-    // Keep a hidden bit plus 55 quotient fraction bits. The remainder is not
-    // discarded: it is folded into sticky for both PIR and final raw packing.
-    val divisionNumerator = normalizedNumerator << QuotientFractionBits
-    val safeDivisor = Mux(fracB === 0.U, 1.U, fracB).pad(divisionNumerator.getWidth)
-    val quotientFull = divisionNumerator / safeDivisor
-    val remainder = divisionNumerator % safeDivisor
-    val quotient = quotientFull(PirFracWidth - 1, 0)
-    val quotientHasMore = remainder.orR
+    // Retain the hidden bit and all 29 fraction bits visible to raw packing.
+    // FracNorm consumes fewer explicit bits, then ORs the discarded tail.
+    // Keep the old PIR alignment and represent that tail by its exact sticky bit.
+    val significandWidth = FracWidth + 1
+    val divisor = Mux(fracB === 0.U, (BigInt(1) << FracWidth).U(significandWidth.W), fracB)
+    val divisorTwice = Cat(divisor, 0.U(1.W))
+    val divisorThrice = divisorTwice +& divisor
+    // For finite nonzero operands, D <= N < 2D after normalization.
+    // Start with quotient 1 and remainder N-D, then emit two bits per step.
+    // The borrow bit selects the largest digit whose subtraction is nonnegative.
+    var remainder = (normalizedNumerator - divisor)(significandWidth - 1, 0)
+    val digits = (0 until QuotientFractionBits / 2).map { _ =>
+      val shifted = Cat(remainder, 0.U(2.W))
+      val minusOne = shifted -& divisor
+      val minusTwo = shifted -& divisorTwice
+      val minusThree = shifted -& divisorThrice
+      val takeThree = !minusThree(significandWidth + 2)
+      val takeTwo = !minusTwo(significandWidth + 2)
+      val takeOne = !minusOne(significandWidth + 2)
+      remainder = Mux(takeThree, minusThree(significandWidth - 1, 0),
+        Mux(takeTwo, minusTwo(significandWidth - 1, 0),
+          Mux(takeOne, minusOne(significandWidth - 1, 0), shifted(significandWidth - 1, 0))))
+      Mux(takeThree, 3.U(2.W), Mux(takeTwo, 2.U(2.W), Mux(takeOne, 1.U(2.W), 0.U(2.W))))
+    }
+    require(QuotientFractionBits % 2 == 1)
+    val finalShift = Cat(remainder, 0.U(1.W))
+    val finalSubtract = finalShift -& divisor
+    val lastBit = !finalSubtract(significandWidth + 1)
+    val fraction = Cat(Seq(1.U(1.W)) ++ digits ++ Seq(lastBit.asUInt))
+    val quotient = Cat(fraction, 0.U((PirFracWidth - QuotientFractionBits - 1).W))
+    val quotientHasMore = Mux(lastBit,
+      finalSubtract(significandWidth - 1, 0), finalShift(significandWidth - 1, 0)).orR
     val pirSticky = quotient(0) || quotientHasMore
     val pirQuotient = Cat(quotient(PirFracWidth - 1, 1), pirSticky)
 

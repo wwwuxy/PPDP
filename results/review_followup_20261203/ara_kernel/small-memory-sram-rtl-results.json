@@ -1,0 +1,140 @@
+[
+  {
+    "name": "fp32-output-axis",
+    "verified": true,
+    "metrics": {
+      "cycles": 252714,
+      "vl": 1,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "3000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-output-axis.elf,elf"
+    ],
+    "exit_code": 0,
+    "elf_sha256": "74eeb88caf2bd069239a03b7b9bebae88d866ceb3f686b179c4864ef64656e66",
+    "binary_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74",
+    "log_sha256": "ede63dd6fced2df4c4a264739ef9ca3053e8d8c5c89ea2e9b59e0fc19a4e68d6",
+    "log": "small-memory-sram-fp32-output-axis-rtl.txt"
+  },
+  {
+    "name": "fp32-reduction-vl4",
+    "verified": true,
+    "metrics": {
+      "cycles": 234477,
+      "vl": 4,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "3000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-reduction-vl4.elf,elf"
+    ],
+    "exit_code": 0,
+    "elf_sha256": "0f4d669b739d3f1819f64a6249a6dc1c8cd89fe4fd683befdb415755c06683e0",
+    "binary_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74",
+    "log_sha256": "7b921944862cfa378045ef192748746a92f00777b8dd1ff08760a450a4fbfac5",
+    "log": "small-memory-sram-fp32-reduction-vl4-rtl.txt"
+  },
+  {
+    "name": "fp32-reduction-vl128",
+    "verified": true,
+    "metrics": {
+      "cycles": 153579,
+      "vl": 128,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "3000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/fp32-reduction-vl128.elf,elf"
+    ],
+    "exit_code": 0,
+    "elf_sha256": "b5ef7cad6406c7e81b7b8743e4a276cb48b2c34991ffb9ef9ee66ed5755d4292",
+    "binary_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74",
+    "log_sha256": "65c3909db4093b330e008778197d532cd05198c0b0fea757faa02d5a781c446b",
+    "log": "small-memory-sram-fp32-reduction-vl128-rtl.txt"
+  },
+  {
+    "name": "int32-output-axis",
+    "verified": true,
+    "metrics": {
+      "cycles": 253438,
+      "vl": 1,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 856284803
+    },
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "3000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-output-axis.elf,elf"
+    ],
+    "exit_code": 0,
+    "elf_sha256": "e846fa99128f672d3c8b4d09760e511d2a1722a235cb35b1815cca9896ff19de",
+    "binary_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74",
+    "log_sha256": "eadfc553710e6e064a66ea9d729634439a7b4595a76c842d90304ae70ec69dab",
+    "log": "small-memory-sram-int32-output-axis-rtl.txt"
+  },
+  {
+    "name": "int32-reduction-vl4",
+    "verified": true,
+    "metrics": {
+      "cycles": 215788,
+      "vl": 4,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 856284803
+    },
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "3000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-reduction-vl4.elf,elf"
+    ],
+    "exit_code": 0,
+    "elf_sha256": "b1fd965829c5eecedb0790198c32402837110f10cefbc96118610188fd9419e2",
+    "binary_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74",
+    "log_sha256": "4cdbe336eda80ba17ee02700e8b9e4046edabe5565026c68a13571dd0eaf40fd",
+    "log": "small-memory-sram-int32-reduction-vl4-rtl.txt"
+  },
+  {
+    "name": "int32-reduction-vl128",
+    "verified": true,
+    "metrics": {
+      "cycles": 25454,
+      "vl": 128,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 856284803
+    },
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "3000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/int32-reduction-vl128.elf,elf"
+    ],
+    "exit_code": 0,
+    "elf_sha256": "065366697144f972455535460312fe1a3daef672bd1bea50d25edcd5bc82c05f",
+    "binary_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74",
+    "log_sha256": "807c4144ecb728b8cc1f6e3ac071eb3b127d70744122b9f773d42a565db4df53",
+    "log": "small-memory-sram-int32-reduction-vl128-rtl.txt"
+  }
+]

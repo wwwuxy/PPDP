@@ -1,0 +1,2 @@
+LLM P32 Dot workload
+  requested_samples_per_module: 256

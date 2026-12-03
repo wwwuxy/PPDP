@@ -1,0 +1,133 @@
+export JAVA_OPTS="-Xmx16G -Xms8G -XX:+UseG1GC -XX:G1HeapRegionSize=32M -XX:MaxGCPauseMillis=200 -XX:ParallelGCThreads=8" && \
+sbt -v -no-colors \
+	-J-Xmx16G -J-Xms8G \
+	-J-XX:+UseG1GC \
+	-J-XX:G1HeapRegionSize=32M \
+	-J-XX:MaxGCPauseMillis=200 \
+	-J-XX:ParallelGCThreads=8 \
+	-Dsbt.task.timings=true \
+	-Dsbt.ci=true \
+	-DmaxThreads=8 \
+	"runMain pvu.Elaborate"
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by net.openhft.hashing.UnsafeAccess (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/zero-allocation-hashing-0.16.jar)
+WARNING: Please consider reporting this to the maintainers of class net.openhft.hashing.UnsafeAccess
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/jna-5.12.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[info] welcome to sbt 1.10.6 (Ubuntu Java 25.0.3)
+[info] loading project definition from /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-sticky/project
+[info] Total time: 834 ms
+[info]   division-sticky-build / update                                                 : 538 ms
+[info]   division-sticky-build / Compile / compileIncremental                           : 147 ms
+[info]   division-sticky-build / dependencyPositions                                    :  40 ms
+[info]   division-sticky-build / Compile / unmanagedSources / allInputPathsAndAttributes:  22 ms
+[info]   division-sticky-build / Compile / scalacOptions                                :  19 ms
+[info]   division-sticky-build / scalaCompilerBridgeScope / csrConfiguration            :  15 ms
+[info]   division-sticky-build / Runtime / unmanagedClasspath                           :  15 ms
+[info]   division-sticky-build / csrConfiguration                                       :  15 ms
+[info]   streams-manager                                                                :  13 ms
+[info]   division-sticky-build / projectDescriptors                                     :  12 ms
+[info]   division-sticky-build / csrProject                                             :  12 ms
+[info]   division-sticky-build / Compile / previousCompile                              :  11 ms
+[info]   division-sticky-build / csrFallbackDependencies                                :  10 ms
+[info]   division-sticky-build / csrRecursiveResolvers                                  :   8 ms
+[info]   division-sticky-build / csrInterProjectDependencies                            :   7 ms
+[info]   division-sticky-build / Compile / compile / compilerReporter                   :   5 ms
+[info]   division-sticky-build / Compile / copyResources                                :   5 ms
+[info]   state                                                                          :   4 ms
+[info]   division-sticky-build / scalaInstance                                          :   4 ms
+[info]   division-sticky-build / Compile / discoveredSbtPlugins                         :   4 ms
+[info]   division-sticky-build / Runtime / exportedProducts                             :   3 ms
+[info]   division-sticky-build / ivyModule                                              :   3 ms
+[info]   division-sticky-build / Compile / managedClasspath                             :   3 ms
+[info]   division-sticky-build / Runtime / managedClasspath                             :   3 ms
+[info]   division-sticky-build / Compile / unmanagedResources / inputFileStamps         :   3 ms
+[info]   division-sticky-build / dependencyResolution                                   :   3 ms
+[info]   division-sticky-build / Compile / unmanagedSources / inputFileStamps           :   3 ms
+[info]   division-sticky-build / Compile / unmanagedJars                                :   3 ms
+[info]   division-sticky-build / ivyConfiguration                                       :   3 ms
+[info]   division-sticky-build / csrResolvers                                           :   3 ms
+[info]   division-sticky-build / Compile / compile / bspReporter                        :   3 ms
+[info]   division-sticky-build / scalaCompilerBridgeScope / dependencyResolution        :   3 ms
+[info]   division-sticky-build / Runtime / unmanagedJars                                :   2 ms
+[info]   division-sticky-build / moduleSettings                                         :   2 ms
+[info]   division-sticky-build / ivySbt                                                 :   2 ms
+[info]   division-sticky-build / Compile / earlyOutputPing                              :   2 ms
+[info]   division-sticky-build / otherResolvers                                         :   2 ms
+[info]   division-sticky-build / Compile / unmanagedClasspath                           :   2 ms
+[info]   division-sticky-build / Compile / compile / compileOptions                     :   1 ms
+[info]   division-sticky-build / Compile / exportedProducts                             :   1 ms
+[info]   division-sticky-build / Compile / incOptions                                   :   1 ms
+[info]   division-sticky-build / Compile / compileIncSetup                              :   1 ms
+[info]   division-sticky-build / Compile / internalDependencyClasspath                  :   1 ms
+[info]   division-sticky-build / Compile / dependencyVirtualClasspath                   :   1 ms
+[info]   division-sticky-build / updateCacheName                                        :   1 ms
+[info]   division-sticky-build / projectResolver                                        :   1 ms
+[info]   division-sticky-build / Runtime / externalDependencyClasspath                  :   1 ms
+[info]   division-sticky-build / Compile / externalHooks                                :   1 ms
+[info]   division-sticky-build / Runtime / internalDependencyClasspath                  :   1 ms
+[info]   division-sticky-build / Compile / externalDependencyClasspath                  :   1 ms
+[info]   division-sticky-build / transitiveUpdate                                       :   1 ms
+[info]   division-sticky-build / Compile / classpathConfiguration                       :   1 ms
+[info]   division-sticky-build / Compile / managedSources                               :   1 ms
+[info]   Global / compilers                                                             :   1 ms
+[info]   division-sticky-build / allDependencies                                        :   1 ms
+[info] loading settings for project root from build.sbt...
+[info] set current project to PVU (in build file:/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-sticky/)
+[info] compiling 36 Scala sources to /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-sticky/target/scala-2.13/classes ...
+[info] done compiling
+[info] running pvu.Elaborate 
+[info] Total time: 119382 ms
+[info]   root / Compile / runMain                                        : 110558 ms
+[info]   root / Compile / compileIncremental                             :   7661 ms
+[info]   root / update                                                   :    796 ms
+[info]   root / scalaCompilerBridgeBinaryJar                             :    507 ms
+[info]   root / Compile / compile                                        :    135 ms
+[info]   root / Compile / packageBin                                     :     88 ms
+[info]   root / Compile / bgRunMain                                      :     70 ms
+[info]   root / dependencyPositions                                      :     30 ms
+[info]   root / Compile / unmanagedSources / allInputPathsAndAttributes  :     20 ms
+[info]   root / scalaInstance                                            :     17 ms
+[info]   root / Compile / copyResources                                  :     13 ms
+[info]   root / projectDescriptors                                       :     11 ms
+[info]   root / csrConfiguration                                         :     10 ms
+[info]   root / moduleSettings                                           :      7 ms
+[info]   root / Compile / scalacOptions                                  :      6 ms
+[info]   root / csrProject                                               :      5 ms
+[info]   Global / csrLogger                                              :      5 ms
+[info]   root / Compile / managedClasspath                               :      5 ms
+[info]   root / Runtime / managedClasspath                               :      4 ms
+[info]   root / Compile / externalDependencyClasspath                    :      4 ms
+[info]   root / Compile / unmanagedResources / allInputPathsAndAttributes:      3 ms
+[info]   Global / compilers                                              :      3 ms
+[info]   root / Compile / run / runner                                   :      3 ms
+[info]   root / Runtime / unmanagedJars                                  :      2 ms
+[info]   root / Compile / packageBin / mappings                          :      1 ms
+[info]   root / scalaCompilerBridgeScope / csrConfiguration              :      1 ms
+[info]   root / Runtime / exportedProductJars                            :      1 ms
+[info]   root / Compile / unmanagedSources / inputFileStamps             :      1 ms
+[info]   root / Compile / mainClass                                      :      1 ms
+[info]   root / Runtime / internalDependencyAsJars                       :      1 ms
+[info]   root / Compile / unmanagedResources / inputFileStamps           :      1 ms
+[info]   root / ivyModule                                                :      1 ms
+[info]   root / Compile / packageBin / packageOptions                    :      1 ms
+[info]   root / Compile / internalDependencyClasspath                    :      1 ms
+[info]   root / Compile / compile / compilerReporter                     :      1 ms
+[info]   root / Runtime / unmanagedClasspath                             :      1 ms
+[info]   root / Runtime / externalDependencyClasspath                    :      1 ms
+[info]   streams-manager                                                 :      1 ms
+[info]   root / Compile / unmanagedClasspath                             :      1 ms
+[info]   root / Compile / exportedProductJars                            :      1 ms
+[info]   root / Compile / managedResources                               :      1 ms
+[info]   root / Compile / exportedProducts                               :      1 ms
+[info]   root / ivyConfiguration                                         :      1 ms
+[info]   root / csrFallbackDependencies                                  :      1 ms
+[success] Total time: 119 s (01:59), completed Dec 3, 2026, 11:06:18 AM
+python3 clean_line.py
+原始行数: 17243
+移除最后 3 行后，剩余行数: 17240
+成功移除文件 './vsrc/PvuTop.sv' 的最后 3 行。

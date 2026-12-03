@@ -1,0 +1,44 @@
+{
+  "experiment": "original",
+  "boundary": "four-lane combinational Div module",
+  "parasitics": "cell delay only",
+  "mapping_target_ps": 45000,
+  "source_sha256": {
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/flat-verified/vsrc/PvuTop.sv": "b8b6d5fe51b47887ecbe2b277336490684dee53ab091b846096b908b5d892124",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys": "3dffdab16c30a6a99e2c5d69f03dd9c42e8a5c7466a6f64f4b0389b2eb28ccab",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/build/slang.so": "cc95de2a3d68e9f21619c6e571e9ca41ee91bfe81887ab3e755e3755a2cd8630",
+    "/home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "/home/wuxinyu/research/software/bin/openroad": "fe449a83974727597a3e937e83baa63988db19ac753cb9f71f0b3b94533f00da",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-original/synth.ys": "6012d39e2fce9bb7fefa186a71bbfee9368d87f8195b5bb1dce9061ef29d01e6",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-original/delay.tcl": "18c12802e5aee7962df3ea4c68b422fbff48caa1f6d8ede1da0eea119058d461"
+  },
+  "mapping": {
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys",
+      "-m",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/build/slang.so",
+      "-Q",
+      "-T",
+      "-s",
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-original/synth.ys"
+    ],
+    "exit_code": 0,
+    "log": "original-mapping.txt",
+    "sha256": "d8018f68619b2fbf02f34d6d6889fdda002f1de843db4d239f782686530dc841"
+  },
+  "delay": {
+    "command": [
+      "/home/wuxinyu/research/software/bin/openroad",
+      "-no_init",
+      "-no_splash",
+      "-exit",
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/map-original/delay.tcl"
+    ],
+    "exit_code": 0,
+    "log": "original-delay.txt",
+    "sha256": "9164e6eb46707e6cc3815cd95ffbff2c714158905adaacd4253a72fe896f9edb"
+  },
+  "combinational_cell_delay_ns": 77.749245,
+  "cell_area_um2": 131415.172,
+  "netlist_sha256": "68237fb7b3be7c8ad36d4185225ae71467615ce3e812893a4b53c9f6ef4bb19c"
+}

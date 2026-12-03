@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 90.70494875311852,
+  "command": [
+    "/home/wuxinyu/research/software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/physical/route-resume.tcl"
+  ],
+  "environment": {
+    "PPA_CLOCK_PERIOD_NS": "45"
+  },
+  "input_checkpoint_sha256": "b3b1c79e5f27dafa8e8a5934bf4b31c1a3e532349e313fe4e8b3e18ab2d07e77",
+  "script_sha256": "0a0f0c706cbaf7273f89529155f7da66642e586a5b27deab7818572efa10ad41",
+  "log_sha256": "c118c382101f8ed5b6c40a65362aca467bb399a947de8b79a4b8e6bbec194d6c",
+  "checkpoint_sha256": "c49862828b18fcd6a612b0c84c292643b39c3b887a4eb613789bc99882856b3e"
+}

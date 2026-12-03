@@ -1,0 +1,102 @@
+[
+  {
+    "file": "accuracy-counter-review.json",
+    "sha256": "74205035f9fcc4c757cf2a561a993f4d64da09fce1cb96028fadae46b071290c"
+  },
+  {
+    "file": "accuracy-independent-dot-oracle.cpp",
+    "sha256": "9921912cd08bc65d27a354c50cdf2d22b73709dda2474bb18199256f135833e3"
+  },
+  {
+    "file": "accuracy-independent-review.json",
+    "sha256": "bb6ccca7da8b251fe9e440ea316576df19dae9dc38239dc8e29089875c5f98cc"
+  },
+  {
+    "file": "accuracy-independent-review.log",
+    "sha256": "2455f371b6522edf2a1b8c02815dc35c940c1ab00023b08ac18e9fc62aaee3dc"
+  },
+  {
+    "file": "accuracy-independent-review.py",
+    "sha256": "dba6f13b19f44afaeda7b8be0bd4649d5547f0ad4ae66e62a194953bf7100ca3"
+  },
+  {
+    "file": "accuracy-verification.json",
+    "sha256": "a78bf51fd296701a025daeb8547be2c32f9582723cd592812b88fa4744cc01c8"
+  },
+  {
+    "file": "corrected-reference-seed-dec032.txt",
+    "sha256": "50a42c79dc9defa6a528561888cc90cfd5f61c348a4b9311e649760383c8c35e"
+  },
+  {
+    "file": "cross_format_unit_independent_edge_audit.json",
+    "sha256": "b928069d58c7fab09a2dd6da88f73bb8f9cbf0ab5fe86073e37124563482078d"
+  },
+  {
+    "file": "cross_format_unit_independent_numeric_audit.json",
+    "sha256": "fa354b775764ae233cfe019c20bbaf93a7a06cf4958161b906470c27c6a96609"
+  },
+  {
+    "file": "cross_format_unit_independent_verify.txt",
+    "sha256": "4838a93aa8db42ac1ea37d0753929d01aa2d5e4c50b92d6622ea38ac536fd45d"
+  },
+  {
+    "file": "empty-pg-readonly-audit.json",
+    "sha256": "488f1acdeb90af394b920209d037254dcbb67c80d10e683b69432ccf37fb6f09"
+  },
+  {
+    "file": "empty-pg-route-prefix.txt",
+    "sha256": "317beb0c328d30f6ce9ac0d3e12526dbfd4aa896a56792aed67cba623b8972d0"
+  },
+  {
+    "file": "final-lane-physical-audit.py",
+    "sha256": "579520949efb6cfa7ca3750b3faf9eaee8492aa154ad1b2ac5cba5bbf6e24cfe"
+  },
+  {
+    "file": "final-readonly-audit.py",
+    "sha256": "5791b13b9c660220ecb0f5dc84dc1913892f4b54fd74375f2fc72347521c17df"
+  },
+  {
+    "file": "final-readonly-correctness-audit.json",
+    "sha256": "ea927a2d4622d82836b8969f6478d52e8850a45fd03bfc6de8824aec600c02d3"
+  },
+  {
+    "file": "final-readonly-correctness-audit.log",
+    "sha256": "ea927a2d4622d82836b8969f6478d52e8850a45fd03bfc6de8824aec600c02d3"
+  },
+  {
+    "file": "final-readonly-lane-physical-audit.json",
+    "sha256": "05a540e07f2fb12fe88fdfa29da0b949da296cea9f7b2666714c9cf5a8ce64b2"
+  },
+  {
+    "file": "final-readonly-lane-physical-audit.log",
+    "sha256": "05a540e07f2fb12fe88fdfa29da0b949da296cea9f7b2666714c9cf5a8ce64b2"
+  },
+  {
+    "file": "full-diagnostic-protocol.txt",
+    "sha256": "038f99084ba2a99547ce4e93fcccaa0e6c872fe41d261a477c0f28981afa18aa"
+  },
+  {
+    "file": "pristine-reference-seed-dec032.txt",
+    "sha256": "82f6bf52a48fbd10f3431a82995ea4b3556d0e089a8eb1f4748861afc639f560"
+  },
+  {
+    "file": "quire-independent-audit.json",
+    "sha256": "94e755b967f532e46555030b514eec77acf510fa4fbdb6aa1e7ca9cf4fa69898"
+  },
+  {
+    "file": "quire-independent-audit.log",
+    "sha256": "0e52b929ae37fcc0dd601914033ebf6028d040dccab7bed2117987a10b7001ac"
+  },
+  {
+    "file": "quire-independent-audit.py",
+    "sha256": "e891e2e4e325ea700f8a4c471b16c7580cd572198d38dad1bc64a71c22e22cd7"
+  },
+  {
+    "file": "supported-scope-protocol.txt",
+    "sha256": "2ee824428221cfd2feb41ac35c9cb423f5b9c45d0d03c3299237c1f1d027a935"
+  },
+  {
+    "file": "terminal-readonly-audit.json",
+    "sha256": "36c34adbde0e7dd660e52a425ab335bf98628ecd894d1c7c25c6a3c500b7c859"
+  }
+]

@@ -1,0 +1,44 @@
+cwd: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/supported-scope-final
+command: ["/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/supported-scope-final/binaries/protocol", "--include-unsupported-fp-arithmetic"]
+result matcher non-conversion floating checks: PASS
+raw P32 staged arithmetic structural guard: PASS
+registered decode/core/reduce/normalize/encode latency: PASS
+adjacent non-division pipeline: PASS
+division busy with non-division concurrency: PASS
+non-division then division concurrency: PASS
+stalled fixed-lane then division concurrency: PASS
+MISMATCH op1-float float-input-output-route tag=73: float lane 0 expected=0x0000000040000000 got=0x0000000000000000
+MISMATCH op2-float float-input-output-route tag=74: float lane 0 expected=0x000000003f800000 got=0x0000000000000000
+Exact-reference PVU protocol regression: SoftPosit corpus and independent fixtures
+op1: samples=33 mismatches=0
+op1-float: samples=1 mismatches=1
+op1-p16: samples=1 mismatches=0
+op1-width-route: samples=1 mismatches=0
+op10: samples=280 mismatches=0
+op11: samples=556 mismatches=0
+op2: samples=33 mismatches=0
+op2-float: samples=1 mismatches=1
+op2-p16: samples=1 mismatches=0
+op2-width-route: samples=1 mismatches=0
+op3: samples=545 mismatches=0
+op4: samples=30 mismatches=0
+op4-float: samples=8 mismatches=0
+op4-float-to-posit: samples=1 mismatches=0
+op4-p16: samples=1 mismatches=0
+op4-width-route: samples=2 mismatches=0
+op5: samples=551 mismatches=0
+op6: samples=22 mismatches=0
+op7-fp0-to-posit: samples=15 mismatches=0
+op7-fp1-to-posit: samples=15 mismatches=0
+op7-fp2-to-posit: samples=15 mismatches=0
+op7-fp3-to-posit: samples=16 mismatches=0
+op7-fp4-to-posit: samples=16 mismatches=0
+op7-posit-to-fp0: samples=23 mismatches=0
+op7-posit-to-fp1: samples=23 mismatches=0
+op7-posit-to-fp2: samples=23 mismatches=0
+op7-posit-to-fp3: samples=22 mismatches=0
+op7-posit-to-fp4: samples=22 mismatches=0
+op8: samples=20 mismatches=0
+op9: samples=20 mismatches=0
+total samples=2298 total mismatches=2
+exit_code: 1

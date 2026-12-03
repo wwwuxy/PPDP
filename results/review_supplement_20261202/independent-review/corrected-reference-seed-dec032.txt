@@ -1,0 +1,9 @@
+cwd: /home/wuxinyu/research/DFPVU
+command: ["/tmp/dfpvu-review-corrected-validator", "--samples", "10000", "--seed", "0xdec032"]
+seed=0xdec032 samples_per_random_group=10000
+group=known checked=7 mismatches=0
+group=boundaries checked=64000 mismatches=0
+group=random_fraction checked=10000 mismatches=0
+group=random_raw checked=10000 mismatches=0
+total_checked=84007 mismatches=0
+exit_code: 0

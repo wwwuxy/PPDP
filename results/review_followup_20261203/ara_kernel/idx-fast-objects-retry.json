@@ -1,0 +1,14 @@
+{
+  "reason": "two Verilator output files exhausted optimizer budget at -Os",
+  "interrupted": [
+    [
+      3982759,
+      "Vara_tb_verilator___024root__DepSet_h59ae107a__76.cpp"
+    ],
+    [
+      3982939,
+      "Vara_tb_verilator___024root__DepSet_h59ae107a__79.cpp"
+    ]
+  ],
+  "retry": "make -j4 OPT_FAST=-O0 -f Vara_tb_verilator.mk"
+}

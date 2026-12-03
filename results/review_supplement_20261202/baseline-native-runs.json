@@ -1,0 +1,14 @@
+[
+  {
+    "case": "protocol",
+    "phase": "baseline-native",
+    "exit_code": 2,
+    "log": "logs/baseline-native-protocol.txt",
+    "config": "configs/baseline-native-protocol.config",
+    "config_sha256": "b71e2d660fdb434162dc8fc1d8d2c218c56187a761ec06290d933844f6c5528e",
+    "binary_sha256": null,
+    "rtl_sha256": "74ff3db60b2ffe5f8a377ad7a42a3eb583f5a87b0f7eb13a831c74038641ea69",
+    "started_epoch": 1796193345.5210743,
+    "finished_epoch": 1796193346.17814
+  }
+]

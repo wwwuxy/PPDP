@@ -1,0 +1,4 @@
+$ /usr/bin/python3 /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/generate.py
+{"active_elements": 36340, "datasets": 60, "encoding": "<28I,112 bytes; id/op/seed/active; f32 a/b; p32 a/b; f32 golden;p32 golden", "exact_random_requests_per_seed_op": 256, "exclusions": 0, "lengths": [1, 2, 3, 4, 5, 7, 8, 15, 16, 31, 32, 63, 64, 127, 128, 256, 1024, 4096], "provenance": "actual float32 snapshots, not default-dtype exports and not complete inference", "requests": 9092, "seeds": [1129469233, 1129469234, 1129469235], "trace_requests_per_seed_op_profile": 256}
+
+exit_code=0

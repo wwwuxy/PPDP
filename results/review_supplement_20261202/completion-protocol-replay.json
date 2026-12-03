@@ -1,0 +1,16 @@
+[
+  {
+    "scope": "supported",
+    "exit_code": 0,
+    "log": "logs/completion-protocol-supported.txt",
+    "log_sha256": "1f37e12adc06d4c14b8abd3960d8cc4eb69724c164995ff8466c893b03436a48",
+    "binary_sha256": "3b958ac05ef1bd5d1bde856f2c1aef30a4f1223ce5a90c7672932cfb5de92c1f"
+  },
+  {
+    "scope": "native-diagnostic",
+    "exit_code": 1,
+    "log": "logs/completion-protocol-native-diagnostic.txt",
+    "log_sha256": "395a4ea0c24c4e298f12d26a3daca10ac5404b09fcfb8159781705adc669ad22",
+    "binary_sha256": "3b958ac05ef1bd5d1bde856f2c1aef30a4f1223ce5a90c7672932cfb5de92c1f"
+  }
+]

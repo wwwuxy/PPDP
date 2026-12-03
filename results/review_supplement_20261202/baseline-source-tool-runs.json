@@ -1,0 +1,38 @@
+[
+  {
+    "case": "protocol",
+    "phase": "baseline-source-tool",
+    "exit_code": 2,
+    "log": "logs/baseline-source-tool-protocol.txt",
+    "config": "configs/baseline-source-tool-protocol.config",
+    "config_sha256": "b71e2d660fdb434162dc8fc1d8d2c218c56187a761ec06290d933844f6c5528e",
+    "binary_sha256": "87cc22b30ac65fd8dd4f6d2adbd5f49758e9d7576aaea213ea0c7c9b321ef90c",
+    "rtl_sha256": "74ff3db60b2ffe5f8a377ad7a42a3eb583f5a87b0f7eb13a831c74038641ea69",
+    "started_epoch": 1796193386.4549482,
+    "finished_epoch": 1796193415.1509986
+  },
+  {
+    "case": "mac_fixture",
+    "phase": "baseline-source-tool",
+    "exit_code": 0,
+    "log": "logs/baseline-source-tool-mac_fixture.txt",
+    "config": "configs/baseline-source-tool-mac_fixture.config",
+    "config_sha256": "6aea8bff282f125834a55b93da34f3dfd07afc3d9d95dc6c24c600a1845417f6",
+    "binary_sha256": "66faf153361b18e7134c21922535040f260bbab853d0dab2b9bd40e58bbb42f1",
+    "rtl_sha256": "74ff3db60b2ffe5f8a377ad7a42a3eb583f5a87b0f7eb13a831c74038641ea69",
+    "started_epoch": 1796193560.8149796,
+    "finished_epoch": 1796193562.7514002
+  },
+  {
+    "case": "dot_fixture",
+    "phase": "baseline-source-tool",
+    "exit_code": 0,
+    "log": "logs/baseline-source-tool-dot_fixture.txt",
+    "config": "configs/baseline-source-tool-dot_fixture.config",
+    "config_sha256": "a54a9adf44e5121dfd2a0c8a83218014e5fd1b588b51cd18a348ce54f2e32e4d",
+    "binary_sha256": "24522b2283c1a5edb4eb7ba35f2ca8e79cfa07a95eb04802cf5aef8b133b1abe",
+    "rtl_sha256": "74ff3db60b2ffe5f8a377ad7a42a3eb583f5a87b0f7eb13a831c74038641ea69",
+    "started_epoch": 1796193562.7517414,
+    "finished_epoch": 1796193564.5523386
+  }
+]

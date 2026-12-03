@@ -1,0 +1,56 @@
+{
+  "bf16": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    }
+  },
+  "e5m2": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    }
+  },
+  "fp16": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    }
+  },
+  "fp32": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    }
+  },
+  "int8": {
+    "mlp.down_proj": {
+      "activation_clipped": 1,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    }
+  },
+  "p32_es2": {
+    "mlp.down_proj": {
+      "activation_clipped": 0,
+      "activation_values": 4718592,
+      "calls": 8,
+      "weight_clipped": 0,
+      "weight_values": 3145728
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "fp32": {
+    "matrix": {
+      "bytes": 131072,
+      "min_numerator": -30,
+      "max_numerator": 30,
+      "distinct": 61,
+      "sha256": "1414fa144d3b79d7f793d89a0bac889311e79b93db48a286d29fbdd23437181b"
+    },
+    "vector": {
+      "bytes": 1024,
+      "min_numerator": -30,
+      "max_numerator": 30,
+      "distinct": 58,
+      "sha256": "18c24433337a861345703e3a20360d2cd25b6d2d9459ca68862279bb561e28d4"
+    },
+    "expected": {
+      "bytes": 512,
+      "min_numerator": -13508,
+      "max_numerator": 11237,
+      "distinct": 128,
+      "sha256": "5b408e0c4703532e78dc2fb68a65d9c44b4fe40e6a9bb010d56e543a8a6ef948"
+    },
+    "expected_checksum": 3866214341
+  },
+  "int32": {
+    "matrix": {
+      "bytes": 131072,
+      "min_numerator": -30,
+      "max_numerator": 30,
+      "distinct": 61,
+      "sha256": "c34ccfcfdad83d6ab9ae9c4cd7233c63da9fc836a8602b78bbef59bb344cf767"
+    },
+    "vector": {
+      "bytes": 1024,
+      "min_numerator": -30,
+      "max_numerator": 30,
+      "distinct": 58,
+      "sha256": "81241c5b101e01702596db098f9a9121ee65f1b2ae2afe5ec751df4d5b91ffc4"
+    },
+    "expected": {
+      "bytes": 512,
+      "min_numerator": -13508,
+      "max_numerator": 11237,
+      "distinct": 128,
+      "sha256": "2d03d558c56d62d3d496e5185148fbf3c64ebff8e6e80e958703ccb5681b37aa"
+    },
+    "expected_checksum": 856284803
+  }
+}

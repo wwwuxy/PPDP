@@ -1,0 +1,21 @@
+# Bounded fallback: leave optional post-techmap merging to ABC structural hashing.
+# No RTL/constraints change. This is a separate diagnostic flow, not a quality ratio.
+read_slang --top PvuTop vsrc/PvuTop.sv
+hierarchy -check -top PvuTop
+synth -top PvuTop -flatten -noabc -noshare -run begin:coarse
+opt -fast -full
+memory_map
+opt -full
+write_rtlil results/review_supplement_20261202/local/physical/coarse.il
+techmap
+opt_expr
+opt_clean
+dfflibmap -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+write_rtlil results/review_supplement_20261202/local/physical/structural-pre-abc.il
+abc -fast -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib -D 45000
+clean
+check -assert
+stat -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+tee -o results/review_supplement_20261202/physical/synth-structural-stat.json stat -json -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+write_verilog -noattr -noexpr results/review_supplement_20261202/local/physical/PvuTop-mapped.v
+write_json results/review_supplement_20261202/local/physical/PvuTop-mapped.json

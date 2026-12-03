@@ -1,0 +1,29 @@
+--- a/source/s_mulAddP32.c
++++ b/source/s_mulAddP32.c
+@@ -48,7 +48,7 @@
+      uint_fast32_t uiA, uint_fast32_t uiB, uint_fast32_t uiC, uint_fast32_t op ){
+ 
+ 	union ui32_p32 uZ;
+-	uint_fast32_t regA, regZ, fracA, fracZ, regime, tmp;
++	uint_fast32_t regA, regZ, fracA, fracZ=0, regime, tmp;
+ 	bool signA, signB, signC, signZ, regSA, regSB, regSC, regSZ, bitNPlusOne=0, bitsMore=0, rcarry;
+ 	int_fast32_t expA, expC, expZ;
+ 	int_fast16_t kA=0, kC=0, kZ=0, shiftRight;
+@@ -267,7 +267,7 @@
+ 		else {
+ 			if (regZ==30){
+ 				bitNPlusOne = expZ&0x2;
+-				bitsMore = (expZ&0x1);
++				bitsMore |= (expZ&0x1);
+ 				expZ = 0;
+ 			}
+ 			else if (regZ==29){
+@@ -283,7 +283,7 @@
+ 		uZ.ui = packToP32UI(regime, expZ, fracZ);
+ 
+ 		if (bitNPlusOne){
+-			if ( (frac64Z<<(32-regZ)) &0xFFFFFFFFFFFFFFFF  ) bitsMore =1;
++			if ( (frac64Z<<((regZ<=29) ? (31-regZ) : 2)) &0xFFFFFFFFFFFFFFFF  ) bitsMore =1;
+ 			uZ.ui += (uZ.ui&1) | bitsMore;
+ 		}
+ 

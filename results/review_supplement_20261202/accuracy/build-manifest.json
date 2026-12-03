@@ -1,0 +1,86 @@
+{
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "reference": {
+    "changes": [
+      {
+        "after": "fracA, fracZ=0, regime",
+        "before": "fracA, fracZ, regime"
+      },
+      {
+        "after": "bitsMore |= (expZ&0x1);",
+        "before": "bitsMore = (expZ&0x1);"
+      },
+      {
+        "after": "frac64Z<<((regZ<=29) ? (31-regZ) : 2)",
+        "before": "frac64Z<<(32-regZ)"
+      }
+    ],
+    "corrected_source_sha256": "54f6b679fb0cfea04106a2fe1efd95cdd79506a42b5de4401bee2d641bddb043",
+    "pristine_source_sha256": "ba70739ca01de36bdb5a518531f7f09ac92ac35a1f9dd6466fdde73c7e479621",
+    "reference_kind": "locally corrected SoftPosit; not pristine",
+    "scope": "p32 fused multiply-add initialization and sticky rounding; requires independent validation",
+    "standard": "https://posithub.org/docs/posit_standard-2.pdf",
+    "upstream_repository": "https://gitlab.com/cerlane/SoftPosit",
+    "upstream_revision": "17d5628185b31828b10c1f910c9bf65737e83640"
+  },
+  "sha256": {
+    "results/review_supplement_20261202/accuracy/accuracy_kernel.cpp": "9d1b60c5b9572e168952af2c50364367d4453852c43233eab87aa7a94be72527",
+    "results/review_supplement_20261202/accuracy/local/build/libaccuracy.so": "b69a85d79592fadf8a622cf7d21e33a53c18609844327a8fad63803617e8b7ed",
+    "results/review_supplement_20261202/accuracy/local/build/libsoftposit-accuracy.a": "157a3283bc2cbb2db21a394d30015797b577a85eca8824ebef517d65597ae806",
+    "results/review_supplement_20261202/accuracy/run_accuracy.py": "9cc80002aaf224f905dfa0357b523a43a800474b3978b4b628b7001a463bd79e",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/build/Linux-x86_64-GCC/platform.h": "92e252230fa05472a132c940b22deac6eff57468d8f00fee145b82db04438eaa",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/dfpvu-reference.json": "4c8d6ad5494a2f3bdf36b51b68a83d432281107349b121eb7fd4f988614c6d39",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/include/internals.h": "cff90342d599680e98d1abddcd82866c0e7f6bfb82ea512172b58ff9da072c16",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/include/primitives.h": "012a9c8b906585e4358eebb3ff95485fb25cb0e4d40445a5fbac70d77e5b3c8d",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/include/softposit.h": "84df65031f26de26e53bc5e6d02009bc29c4c0a0378354c38fd89bd3f3f38787",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/include/softposit_cpp.h": "05db9bc2d0db4e8cf231adda8b621c554fa1dc4b81e1fbc453e320674e1f5bb5",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/include/softposit_types.h": "560a6a73803b649102f0ee7e6288dabd5dc63455e9adda573767e3a9d32f20c9",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/p32_mulAdd.c": "c82a13bec0769da1bf5e13bb3e8f8dea58f7f809467d35e51fb8ec8d9fb04c58",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/s_addMagsP32.c": "dc17fead440e9fec6463026a2218ca6971c500c27f37136a079e0ffea8783aef",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/s_mulAddP32.c": "54f6b679fb0cfea04106a2fe1efd95cdd79506a42b5de4401bee2d641bddb043",
+    "results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/s_subMagsP32.c": "4e46dce059182105a335373d7a495bd2ddd4c0394456aa7b0f68a62cae8ea000",
+    "tools/export_llm_p32_trace.py": "95799e48df0fe0b54173d774f81a1dbcfbe43f061782260e2ed59d092698830a"
+  },
+  "source_validation": {
+    "changes": [
+      {
+        "after": "fracA, fracZ=0, regime",
+        "before": "fracA, fracZ, regime"
+      },
+      {
+        "after": "bitsMore |= (expZ&0x1);",
+        "before": "bitsMore = (expZ&0x1);"
+      },
+      {
+        "after": "frac64Z<<((regZ<=29) ? (31-regZ) : 2)",
+        "before": "frac64Z<<(32-regZ)"
+      }
+    ],
+    "corrected_source_sha256": "54f6b679fb0cfea04106a2fe1efd95cdd79506a42b5de4401bee2d641bddb043",
+    "independent_validation": {
+      "algorithm": "integer-only uint512, Posit Standard2022 section4.1 virtual33-bit threshold",
+      "cases_per_seed": 264007,
+      "corrected_mismatches_per_seed": [
+        0,
+        0
+      ],
+      "logs": [
+        "logs/reference-pristine-integer-check.txt",
+        "logs/reference-corrected-integer-check-seed1.txt",
+        "logs/reference-corrected-integer-check-seed2.txt"
+      ],
+      "pristine_mismatches_seed1": 1898,
+      "seeds": [
+        "0x20261202",
+        "0xd07f32"
+      ],
+      "tool_sha256": "10428d530f6bd10722bb2714abefb5ce16fcae9ff9bf78845d1726c4e0868976"
+    },
+    "pristine_source_sha256": "ba70739ca01de36bdb5a518531f7f09ac92ac35a1f9dd6466fdde73c7e479621",
+    "reference_kind": "locally corrected SoftPosit; not pristine",
+    "scope": "p32 fused multiply-add initialization and sticky rounding; requires independent validation",
+    "standard": "https://posithub.org/docs/posit_standard-2.pdf",
+    "upstream_repository": "https://gitlab.com/cerlane/SoftPosit",
+    "upstream_revision": "17d5628185b31828b10c1f910c9bf65737e83640"
+  }
+}

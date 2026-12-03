@@ -1,0 +1,265 @@
+{
+  "checked_utc": "2026-12-02T16:52:29.755770+00:00",
+  "runner_sha256": "81ed50d952cbd8a625548ef1ab90b699248596ca4456cc23dcf08c140355b347",
+  "finalizer_sha256": "b7991200de9158794f09b943fa73d3bd92574e65c88210756c3f8bc24b68661b",
+  "git_head": "df8f1c3b4459ff8be2ec4d4a64284389a9e33029",
+  "original_source_hashes_unchanged": true,
+  "copies": [
+    {
+      "MAX_VECTOR_SIZE": 1,
+      "changed_source_files": [
+        "src/main/scala/pvu/Elaborate.scala"
+      ],
+      "only_existing_constant_changed": true,
+      "resource_files_copied": 1,
+      "records_checked": 4,
+      "recomputed_mismatches": 0
+    },
+    {
+      "MAX_VECTOR_SIZE": 2,
+      "changed_source_files": [
+        "src/main/scala/pvu/Elaborate.scala"
+      ],
+      "only_existing_constant_changed": true,
+      "resource_files_copied": 1,
+      "records_checked": 6,
+      "recomputed_mismatches": 0
+    },
+    {
+      "MAX_VECTOR_SIZE": 4,
+      "changed_source_files": [],
+      "only_existing_constant_changed": true,
+      "resource_files_copied": 1,
+      "records_checked": 10,
+      "recomputed_mismatches": 0
+    },
+    {
+      "MAX_VECTOR_SIZE": 8,
+      "changed_source_files": [
+        "src/main/scala/pvu/Elaborate.scala"
+      ],
+      "only_existing_constant_changed": true,
+      "resource_files_copied": 1,
+      "records_checked": 16,
+      "recomputed_mismatches": 8
+    },
+    {
+      "MAX_VECTOR_SIZE": 16,
+      "changed_source_files": [
+        "src/main/scala/pvu/Elaborate.scala"
+      ],
+      "only_existing_constant_changed": true,
+      "resource_files_copied": 1
+    }
+  ],
+  "tools": {
+    "verilator": {
+      "argv": [
+        "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+        "--version"
+      ],
+      "output": "Verilator 5.028 2024-08-21 rev UNKNOWN.REV\n"
+    },
+    "firtool": {
+      "argv": [
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/bin/firtool",
+        "--version"
+      ],
+      "output": "LLVM (http://llvm.org/):\n  LLVM version 18.0.0git\n  Optimized build.\nCIRCT firtool-1.62.0\n"
+    },
+    "cxx": {
+      "argv": [
+        "c++",
+        "--version"
+      ],
+      "output": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    "java": {
+      "argv": [
+        "java",
+        "-version"
+      ],
+      "output": "openjdk version \"25.0.3\" 2026-04-21\nOpenJDK Runtime Environment (build 25.0.3+9-2-24.04.2-Ubuntu)\nOpenJDK 64-Bit Server VM (build 25.0.3+9-2-24.04.2-Ubuntu, mixed mode, sharing)\n"
+    },
+    "python": {
+      "argv": [
+        "python3",
+        "--version"
+      ],
+      "output": "Python 3.12.3\n"
+    }
+  },
+  "executed_initial_runner_sha256": "1e320de40c3c8784ea637c93f5ab21160f094054a62d4ba58abe6ad1342c9e25",
+  "runner_version_note": "The initial runner was already active when the 900-second limit was specified; watch_running.py bounded that run. run_probe.py now includes this limit for reruns and fixes an unused decoder endpoint for the all-ones maxpos encoding.",
+  "watchdog_sha256": "93c5fb8320a015a189a072aef843deefecb34576c266f80ee06a7edba4f478b0",
+  "watchdog_timeouts": [
+    {
+      "event": "stage_timeout",
+      "MAX_VECTOR_SIZE": 16,
+      "reason": "authorized 900-second per-stage budget exceeded",
+      "root_stage": {
+        "pid": 1517895,
+        "ppid": 1387365,
+        "start_ticks": 1376231755,
+        "argv": [
+          "make",
+          "verilog"
+        ],
+        "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16/source",
+        "elapsed_seconds": 900.4499999992549
+      },
+      "verified_descendant_snapshot": [
+        {
+          "pid": 1517895,
+          "ppid": 1387365,
+          "start_ticks": 1376231755,
+          "argv": [
+            "make",
+            "verilog"
+          ],
+          "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16/source",
+          "elapsed_seconds": 900.4499999992549
+        },
+        {
+          "pid": 1517900,
+          "ppid": 1517895,
+          "start_ticks": 1376231756,
+          "argv": [
+            "/bin/sh",
+            "-c",
+            "export JAVA_OPTS=\"-Xmx16G -Xms8G -XX:+UseG1GC -XX:G1HeapRegionSize=32M -XX:MaxGCPauseMillis=200 -XX:ParallelGCThreads=8\" && \\\nsbt -v -no-colors \\\n\t-J-Xmx16G -J-Xms8G \\\n\t-J-XX:+UseG1GC \\\n\t-J-XX:G1HeapRegionSize=32M \\\n\t-J-XX:MaxGCPauseMillis=200 \\\n\t-J-XX:ParallelGCThreads=8 \\\n\t-Dsbt.task.timings=true \\\n\t-Dsbt.ci=true \\\n\t-DmaxThreads=8 \\\n\t\"runMain pvu.Elaborate\""
+          ],
+          "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16/source",
+          "elapsed_seconds": 900.4399999994785
+        },
+        {
+          "pid": 1517901,
+          "ppid": 1517900,
+          "start_ticks": 1376231756,
+          "argv": [
+            "java",
+            "-Dsbt.boot.directory=/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/sbt-boot",
+            "-Dsbt.global.base=/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/sbt-global",
+            "-Dsbt.ivy.home=/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/ivy",
+            "-Dsbt.repository.config=/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/repositories",
+            "-Dsbt.override.build.repos=true",
+            "-Dsbt.supershell=false",
+            "-Dsbt.log.noformat=true",
+            "-Dcoursier.cache=/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/coursier",
+            "-Xmx16G",
+            "-Xms8G",
+            "-XX:+UseG1GC",
+            "-XX:G1HeapRegionSize=32M",
+            "-XX:MaxGCPauseMillis=200",
+            "-XX:ParallelGCThreads=8",
+            "-Dsbt.task.timings=true",
+            "-Dsbt.ci=true",
+            "-DmaxThreads=8",
+            "-jar",
+            "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/sbt-launch-1.10.6.jar",
+            "runMain pvu.Elaborate"
+          ],
+          "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16/source",
+          "elapsed_seconds": 900.4399999994785
+        },
+        {
+          "pid": 1520993,
+          "ppid": 1517901,
+          "start_ticks": 1376233033,
+          "argv": [
+            "/usr/bin/qemu-x86_64-static",
+            "-L",
+            "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/x86-runtime/usr/x86_64-linux-gnu",
+            "-E",
+            "LD_LIBRARY_PATH=/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/x86-runtime/usr/lib/x86_64-linux-gnu:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/x86-runtime/usr/x86_64-linux-gnu/lib",
+            "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/firtool-1.62.0/firtool-1.62.0/bin/firtool",
+            "-format=fir",
+            "-warn-on-unprocessed-annotations",
+            "-output-annotation-file",
+            "circt.anno.json",
+            "--preserve-aggregate=none",
+            "--disable-all-randomization",
+            "--lowering-options=disallowLocalVariables,disallowPackedArrays"
+          ],
+          "cwd": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/lanes-16/source",
+          "elapsed_seconds": 887.6699999999255
+        }
+      ]
+    }
+  ],
+  "command_log_checks": [
+    {
+      "name": "lanes-1-elaborate",
+      "exit_code": 0,
+      "sha256": "00b3c32400be9e3451d9132d6839815d31c4ced1ffed8101c146f7c957501a3b"
+    },
+    {
+      "name": "lanes-1-build",
+      "exit_code": 0,
+      "sha256": "5442d791af445fa8f55edcf0895bd91c23fbff48a92c3c60c4f25a77367d0581"
+    },
+    {
+      "name": "lanes-1-behavior",
+      "exit_code": 0,
+      "sha256": "b956c5d0af856b7a21b096bf1686e65c731c59b253f5ed92b4198dd964bb23d1"
+    },
+    {
+      "name": "lanes-2-elaborate",
+      "exit_code": 0,
+      "sha256": "efaae6c071df159400f0a4edbb65d2551ff6870e146f5f50eb63027c4e0b14fb"
+    },
+    {
+      "name": "lanes-2-build",
+      "exit_code": 0,
+      "sha256": "3e1413b6fe87b000930f64517746c782a2b2d2716e0694e7703920f83152fd85"
+    },
+    {
+      "name": "lanes-2-behavior",
+      "exit_code": 0,
+      "sha256": "e4031424362886fd19164fd77f84f5fdf29dd6e34c72e9cfa0046473a7a38d20"
+    },
+    {
+      "name": "lanes-4-elaborate",
+      "exit_code": 0,
+      "sha256": "61011217c5d8e82eb5a05b6c96866f5020d28783e2608151fad4b8322c8d2948"
+    },
+    {
+      "name": "lanes-4-build",
+      "exit_code": 0,
+      "sha256": "cca2669ab13d17e0e8edf4a4cbe69138e96368c0ad77ef2e690203f78c27228d"
+    },
+    {
+      "name": "lanes-4-behavior",
+      "exit_code": 0,
+      "sha256": "4de75569698471265f2cfa42c169440b2c749ca01b93f8f971736c34e272a865"
+    },
+    {
+      "name": "lanes-8-elaborate",
+      "exit_code": 0,
+      "sha256": "cd0022ff89d0449db40532666d869da1385f5b406ec117128c77a18f89bb724d"
+    },
+    {
+      "name": "lanes-8-build",
+      "exit_code": 0,
+      "sha256": "2770b7303c070fe622db0eb46e111cc1dacca3eeeafecbe80bab144cfb8afb16"
+    },
+    {
+      "name": "lanes-8-behavior",
+      "exit_code": 1,
+      "sha256": "79f6d1c554ba05bcc6e934001c27e1d8faa0ceeda1fd886ebfebc9c9b0a33158"
+    },
+    {
+      "name": "lanes-16-elaborate",
+      "exit_code": -15,
+      "sha256": "50ab16c862e55c40297cce1de5cd6a8dd80468fa6153107b8a647053aecf45e2"
+    }
+  ],
+  "runner_environment": {
+    "PATH_prefix": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/bin",
+    "CHISEL_FIRTOOL_PATH": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/bin",
+    "DFPVU_PRESERVE_AGGREGATE": "none",
+    "COURSIER_CACHE": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/lane_probe/local/toolchain/coursier",
+    "VERILATOR_ROOT": "/home/wuxinyu/research/software/verilator_src"
+  },
+  "root_source_still_matches_snapshot": true
+}

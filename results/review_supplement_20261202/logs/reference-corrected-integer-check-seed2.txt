@@ -1,0 +1,6 @@
+seed=0xd07f32 samples_per_random_group=100000
+group=known checked=7 mismatches=0
+group=boundaries checked=64000 mismatches=0
+group=random_fraction checked=100000 mismatches=0
+group=random_raw checked=100000 mismatches=0
+total_checked=264007 mismatches=0

@@ -1,0 +1,31 @@
+  gemv: trace_shape=M128 N1 K256 replay_tile=M128 N1 K256
+LLM P32 MNK tile
+  M: 128
+  N: 1
+  K: 256
+Hardware vs SoftPosit (Verilator workload data)
+  gemv: elements=128 exact mismatches=0
+  overall: elements=128 exact mismatches=0
+Posit vs ordered FP32 (Verilator workload data; observational)
+  gemv: samples=128 finite=128 zero=0 special=0 result-special=0
+    ULP distribution: 0=128 1=0 2-4=0 >=5=0
+    max relative error=0.000000000 mean relative error=0.000000000 max absolute error=0.000000000
+  overall: samples=128 finite=128 zero=0 special=0 result-special=0
+    ULP distribution: 0=128 1=0 2-4=0 >=5=0
+    max relative error=0.000000000 mean relative error=0.000000000 max absolute error=0.000000000
+Posit vs exported pre-bias FP32 (full-K tiles only; observational)
+  gemv: samples=128 finite=128 zero=0 special=0 result-special=0
+    ULP distribution: 0=128 1=0 2-4=0 >=5=0
+    max relative error=0.000000000 mean relative error=0.000000000 max absolute error=0.000000000
+  overall: samples=128 finite=128 zero=0 special=0 result-special=0
+    ULP distribution: 0=128 1=0 2-4=0 >=5=0
+    max relative error=0.000000000 mean relative error=0.000000000 max absolute error=0.000000000
+Cycle report (Verilator workload data; not frequency/system TOPS)
+  gemv: requests=8192 mac terms=32768 cycles=8198 requests/cycle=0.999268 mac terms/cycle=3.997072 lane utilization=1.000000
+  overall: requests=8192 mac terms=32768 cycles=8198 requests/cycle=0.999268 mac terms/cycle=3.997072 lane utilization=1.000000
+Workload summary
+  trace model=synthetic signed dyadic GEMV profile=legacy-qwen3-v1 selected elements=128 MAC requests=8192 MAC terms=32768 cycles=8198 requests/cycle=0.999268 MAC terms/cycle=3.997072 lane utilization=1.000000
+Precision conclusion
+  Ordered FP32 is the numerical reference; Posit<32,2> error is relative to it.
+  P32-vs-FP32: ULP bins 0=128 1=0 2-4=0 >=5=0; max relative error=0.000000000; mean relative error=0.000000000
+  Hardware-vs-SoftPosit conformance PASS; P32 hardware accuracy conclusion is valid.

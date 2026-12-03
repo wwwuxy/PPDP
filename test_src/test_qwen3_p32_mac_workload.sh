@@ -18,6 +18,10 @@ rg -q '^  overall: elements=21 exact mismatches=0$' "$output"
 rg -q '^Workload summary$' "$output"
 rg -q '^Precision conclusion$' "$output"
 overall=$(rg '^  overall: requests=.*requests/cycle=' "$output")
+if ! rg -q 'lane utilization=0\.500000$' <<<"$overall"; then
+  printf 'K=2 fixture must use half of four-lane capacity: %s\n' "$overall" >&2
+  exit 1
+fi
 requests_per_cycle=$(sed -E 's/.*requests\/cycle=([0-9.]+).*/\1/' <<<"$overall")
 
 # The former response-serialized driver reported 0.142857 requests/cycle on

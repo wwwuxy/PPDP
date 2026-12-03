@@ -1,0 +1,22 @@
+# Sampled layer-0 linear-dot precision results
+
+The experiment measured 18 layer-0 projections (Qwen3: 7, Gemma3: 7, Phi-4-mini: 4), sampling 256 identical test coordinates per projection. Each scheme therefore has N=4,608 local linear outputs; the six schemes produce 27,648 raw result rows. All captures have observed input/weight/output dtype `torch.float32`, with little-endian binary32 storage. The golden is an independent integer-exact dot of the shared captured words. Captured framework outputs and existing BF16-forward traces are not used as golden results.
+
+The following NRMSEs pool squared errors and reference energy within each model. These deterministic measurements do not include independent-run confidence intervals.
+
+| Model (N per scheme) | P32(es2) fused MAC | FP32 FMA | BF16 + FP32 FMA | FP16 + FP32 FMA | E5M2 + FP32 FMA | INT8 + INT32 |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen3-0.6B (1,792) | 4.296e-8 | 6.881e-7 | 1.138e-3 | 1.508e-4 | 5.229e-2 | 3.845e-2 |
+| Gemma3-1B (1,792) | 4.727e-8 | 6.282e-7 | 1.150e-3 | 1.484e-4 | 5.396e-2 | 4.651e-2 |
+| Phi-4-mini (1,024) | 3.875e-8 | 7.029e-7 | 4.523e-4 | 6.303e-5 | 2.469e-2 | 1.552e-2 |
+| All models (4,608) | 4.715e-8 | 6.295e-7 | 1.144e-3 | 1.475e-4 | 5.366e-2 | 4.620e-2 |
+
+Across all samples, maximum absolute errors were respectively 4.125e-6, 5.919e-5, 4.623e-2, 7.465e-3, 2.174, and 1.821 in table-column order. All 18 individual projection NRMSEs were lower for the specified P32 ordered fused MAC than for the specified FP32 FMA; FP32/P32 NRMSE ratios ranged from 12.23 to 20.68. These are observations of this input distribution and accumulation order. P32 retains its final native result for analysis; no additional binary32 output-conversion rounding is imposed. Format differences, scaling choices, and local linear errors do not establish end-to-end model quality or general format superiority.
+
+No input conversion overflow, nonfinite operand/result, P32 input-conversion minpos/overflow clamp, or INT32 overflow occurred in the sampled computations. All sampled reference and output dots were nonzero. Across 21,168,128 sampled operand occurrences per scheme, 5,938 source operands were zero. Additional nonzero-to-zero conversions were 0 for P32/FP32/BF16, 110 for FP16, 23,140 for unscaled E5M2, and 4,367,587 for INT8. The frozen INT8 activation calibration clipped 57 sampled Qwen operand occurrences; there was no other INT8 clipping. Intermediate arithmetic exceptions and P32 saturation events were not instrumented, so the zero observed conversion/output counts do not establish their absence internally.
+
+The private corrected SoftPosit library passed the existing independent integer-only oracle on 264,007 cases with zero mismatches. Software BF16/FP16/E5M2 conversions matched PyTorch on 460,327 / 453,159 / 200,199 cases, respectively, including every finite target encoding, conversion midpoints and their binary32 neighbors, random raw binary32 words, and overflow anchors. Independent output auditing checked all 27,648 encoded results and exact errors, all 4,608 INT8 accumulators and exact-product `math.fsum` dots, 54 exact Decimal dots, all 108 projection / 24 pooled rows, and 20,008 posit input conversions. The full audit and hashes are in `verification.json`; logs retain the compiler failures encountered before choosing this snapshot's required C++ compilation and ARM floating-point control path.
+
+Limitations: a single repeated short prompt, one decoder layer, correlated coordinates, a within-sequence 32/96 calibration/test split, and pretrained weights originally stored at reduced precision. Floating baselines use serial ordered FP32 accumulation rather than accelerator tensor-core reduction trees. E5M2 has fixed scale 1; INT8 uses a simple static activation/per-channel weight max-absolute calibration, without tuning or quantization-aware training. The parent scope remains Posit arithmetic with IEEE data exchange. This supplement adds no native FP32 RTL and makes no task-accuracy, perplexity, throughput, area, or power claim.
+
+Reproduction and exact numerical semantics are in `protocol.md`. Machine-readable results are in `per-projection.{csv,json}` and `pooled.{csv,json}`; full raw predictions, exact reference integers, scales, and INT8 accumulators are in `dot-results.csv`. Raw operand hashes, actual dtypes, checkpoint token IDs, all coordinate seeds, and calibration scales are retained in `input-manifest.json`, `coordinates.csv`, and the ignored `local/samples/` bit arrays.

@@ -1,0 +1,18 @@
+cwd: /home/wuxinyu/research/DFPVU
+command: ["/tmp/dfpvu-review-pristine-validator", "--samples", "10000", "--seed", "0xdec032"]
+mismatch group=known A=0x2c000000 B=0xe8700000 C=0xf964c614 integer=0xf1104c61 linked=0xf1104c62
+mismatch group=boundaries A=0x00000002 B=0x40000000 C=0xfffffffd integer=0xfffffffd linked=0xfffffffe
+mismatch group=boundaries A=0x00000002 B=0xc0000000 C=0x00000003 integer=0x00000003 linked=0x00000002
+mismatch group=boundaries A=0x00000002 B=0x48000000 C=0x00000002 integer=0x00000003 linked=0x00000002
+mismatch group=boundaries A=0x00000002 B=0xb8000000 C=0xfffffffe integer=0xfffffffd linked=0xfffffffe
+mismatch group=random_fraction A=0xb1823fa9 B=0xb314a90c C=0xa44c8a05 integer=0x00a558cf linked=0x00a558ce
+mismatch group=random_fraction A=0xcd69adb2 B=0xbebae22a C=0xcbbb6b66 integer=0xffb01a33 linked=0xffb01a34
+mismatch group=random_fraction A=0x488b4ff1 B=0x30c5c346 C=0xc6a178f0 integer=0x003e2ddd linked=0x003e2ddc
+mismatch group=random_fraction A=0xbd8a0000 B=0xc3260000 C=0x31394f73 integer=0x42b55b9d linked=0x42b55b9c
+seed=0xdec032 samples_per_random_group=10000
+group=known checked=7 mismatches=1
+group=boundaries checked=64000 mismatches=408
+group=random_fraction checked=10000 mismatches=172
+group=random_raw checked=10000 mismatches=0
+total_checked=84007 mismatches=581
+exit_code: 1

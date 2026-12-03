@@ -1,0 +1,118 @@
+make: Entering directory '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled'
+[Makefile.conf] CONFIG := gcc
+[  0%] Building kernel/version_80ba43d26.cc
+[  0%] Building kernel/driver.o
+[  0%] Building techlibs/common/simlib_help.inc
+[  0%] Building techlibs/common/simcells_help.inc
+[  1%] Building kernel/rtlil.o
+[  1%] Building kernel/log.o
+[  1%] Building kernel/calc.o
+[  2%] Building kernel/yosys.o
+[  2%] Building kernel/binding.o
+[  2%] Building kernel/cellaigs.o
+[  3%] Building kernel/celledges.o
+[  3%] Building kernel/cost.o
+[  3%] Building kernel/satgen.o
+[  3%] Building kernel/scopeinfo.o
+[  4%] Building kernel/qcsat.o
+[  4%] Building kernel/mem.o
+[  4%] Building kernel/ffmerge.o
+[  5%] Building kernel/ff.o
+[  5%] Building kernel/yw.o
+[  5%] Building kernel/json.o
+[  6%] Building kernel/fmt.o
+kernel/fmt.cc: In member function ‘std::string Yosys::Fmt::render() const’:
+kernel/fmt.cc:837:91: warning: comparison of integer expressions of different signedness: ‘std::__cxx11::basic_string<char>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  837 |                                                         if (buf.size() % (group_size + 1) == group_size)
+      |                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+[  6%] Building kernel/fstdata.o
+[  6%] Building libs/bigint/BigIntegerAlgorithms.o
+[  6%] Building libs/bigint/BigInteger.o
+[  7%] Building libs/bigint/BigIntegerUtils.o
+[  7%] Building libs/bigint/BigUnsigned.o
+[  7%] Building libs/bigint/BigUnsignedInABase.o
+[  8%] Building libs/sha1/sha1.o
+[  8%] Building libs/json11/json11.o
+[  8%] Building libs/ezsat/ezsat.o
+[  9%] Building libs/ezsat/ezminisat.o
+[  9%] Building libs/minisat/Options.o
+[  9%] Building libs/minisat/SimpSolver.o
+In file included from libs/minisat/Sort.h:24,
+                 from libs/minisat/SimpSolver.cc:27:
+libs/minisat/Vec.h: In instantiation of ‘void Minisat::vec<T, _Size>::capacity(Size) [with T = Minisat::vec<unsigned int>; _Size = int; Size = int]’:
+libs/minisat/Vec.h:119:13:   required from ‘void Minisat::vec<T, _Size>::growTo(Size) [with T = Minisat::vec<unsigned int>; _Size = int; Size = int]’
+libs/minisat/IntMap.h:48:58:   required from ‘void Minisat::IntMap<K, V, MkIndex>::reserve(K) [with K = int; V = Minisat::vec<unsigned int>; MkIndex = Minisat::MkIndexDefault<int>]’
+libs/minisat/SolverTypes.h:338:49:   required from ‘void Minisat::OccLists<K, Vec, Deleted, MkIndex>::init(const K&) [with K = int; Vec = Minisat::vec<unsigned int>; Deleted = Minisat::SimpSolver::ClauseDeleted; MkIndex = Minisat::MkIndexDefault<int>]’
+libs/minisat/SimpSolver.cc:92:26:   required from here
+libs/minisat/Vec.h:103:33: warning: ‘void* realloc(void*, size_t)’ moving an object of non-trivially copyable type ‘class Minisat::vec<unsigned int>’; use ‘new’ and ‘delete’ instead [-Wclass-memaccess]
+  103 |     ||   (((data = (T*)::realloc(data, (cap += add) * sizeof(T))) == NULL) && errno == ENOMEM) )
+      |                        ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+libs/minisat/Vec.h:39:7: note: ‘class Minisat::vec<unsigned int>’ declared here
+   39 | class vec {
+      |       ^~~
+[ 10%] Building libs/minisat/Solver.o
+In file included from libs/minisat/Alg.h:24,
+                 from libs/minisat/Solver.cc:29:
+libs/minisat/Vec.h: In instantiation of ‘void Minisat::vec<T, _Size>::capacity(Size) [with T = Minisat::vec<Minisat::Solver::Watcher>; _Size = int; Size = int]’:
+libs/minisat/Vec.h:119:13:   required from ‘void Minisat::vec<T, _Size>::growTo(Size) [with T = Minisat::vec<Minisat::Solver::Watcher>; _Size = int; Size = int]’
+libs/minisat/IntMap.h:48:58:   required from ‘void Minisat::IntMap<K, V, MkIndex>::reserve(K) [with K = Minisat::Lit; V = Minisat::vec<Minisat::Solver::Watcher>; MkIndex = Minisat::MkIndexLit]’
+libs/minisat/SolverTypes.h:338:49:   required from ‘void Minisat::OccLists<K, Vec, Deleted, MkIndex>::init(const K&) [with K = Minisat::Lit; Vec = Minisat::vec<Minisat::Solver::Watcher>; Deleted = Minisat::Solver::WatcherDeleted; MkIndex = Minisat::MkIndexLit]’
+libs/minisat/Solver.cc:134:19:   required from here
+libs/minisat/Vec.h:103:33: warning: ‘void* realloc(void*, size_t)’ moving an object of non-trivially copyable type ‘class Minisat::vec<Minisat::Solver::Watcher>’; use ‘new’ and ‘delete’ instead [-Wclass-memaccess]
+  103 |     ||   (((data = (T*)::realloc(data, (cap += add) * sizeof(T))) == NULL) && errno == ENOMEM) )
+      |                        ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+libs/minisat/Vec.h:39:7: note: ‘class Minisat::vec<Minisat::Solver::Watcher>’ declared here
+   39 | class vec {
+      |       ^~~
+[ 10%] Building libs/minisat/System.o
+[ 10%] Building libs/fst/fstapi.o
+[ 10%] Building libs/fst/fastlz.o
+[ 11%] Building libs/fst/lz4.o
+[ 11%] Building libs/subcircuit/subcircuit.o
+[ 11%] Building frontends/aiger/aigerparse.o
+[ 12%] Building frontends/ast/ast.o
+[ 12%] Building frontends/ast/simplify.o
+In function ‘void fstWritex(fstReaderContext*, void*, int)’,
+    inlined from ‘int fstReaderIterBlocks2(void*, void (*)(void*, uint64_t, fstHandle, const unsigned char*), void (*)(void*, uint64_t, fstHandle, const unsigned char*, uint32_t), void*, FILE*)’ at libs/fst/fstapi.cc:5441:34:
+libs/fst/fstapi.cc:3198:22: warning: ‘ssize_t write(int, const void*, size_t)’ reading between 65536 and 2147483647 bytes from a region of size 16 [-Wstringop-overread]
+ 3198 |             if (write(xc->writex_fd, s, len)) {
+      |                 ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+libs/fst/fstapi.cc: In function ‘int fstReaderIterBlocks2(void*, void (*)(void*, uint64_t, fstHandle, const unsigned char*), void (*)(void*, uint64_t, fstHandle, const unsigned char*, uint32_t), void*, FILE*)’:
+libs/fst/fstapi.cc:5437:30: note: source object ‘vcd_id’ of size 16
+ 5437 |                         char vcd_id[16];
+      |                              ^~~~~~
+In file included from /usr/include/zconf.h:492,
+                 from /usr/include/zlib.h:34,
+                 from libs/fst/fstapi.h:58,
+                 from libs/fst/fstapi.cc:47:
+/usr/include/unistd.h:378:16: note: in a call to function ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘access (read_only, 2, 3)’
+  378 | extern ssize_t write (int __fd, const void *__buf, size_t __n) __wur
+      |                ^~~~~
+[ 12%] Building frontends/ast/genrtlil.o
+kernel/satgen.cc: In member function ‘bool Yosys::SatGen::importCell(Yosys::RTLIL::Cell*, int)’:
+kernel/satgen.cc:1240:67: warning: ‘undef_srst’ may be used uninitialized [-Wmaybe-uninitialized]
+ 1240 |                                         std::tie(d, undef_d) = mux(srst, undef_srst, rval, undef_rval, d, undef_d);
+      |                                                                ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/satgen.cc:1231:37: note: ‘undef_srst’ was declared here
+ 1231 |                                 int undef_srst;
+      |                                     ^~~~~~~~~~
+kernel/satgen.cc:1254:67: warning: ‘undef_ce’ may be used uninitialized [-Wmaybe-uninitialized]
+ 1254 |                                         std::tie(d, undef_d) = mux(ce, undef_ce, d, undef_d, old_q, undef_old_q);
+      |                                                                ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/satgen.cc:1245:37: note: ‘undef_ce’ was declared here
+ 1245 |                                 int undef_ce;
+      |                                     ^~~~~~~~
+kernel/satgen.cc:1268:67: warning: ‘undef_srst’ may be used uninitialized [-Wmaybe-uninitialized]
+ 1268 |                                         std::tie(d, undef_d) = mux(srst, undef_srst, rval, undef_rval, d, undef_d);
+      |                                                                ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/satgen.cc:1259:37: note: ‘undef_srst’ was declared here
+ 1259 |                                 int undef_srst;
+      |                                     ^~~~~~~~~~
+[ 13%] Building frontends/ast/dpicall.o
+frontends/ast/dpicall.cc:25:10: fatal error: ffi.h: No such file or directory
+   25 | #include <ffi.h>
+      |          ^~~~~~~
+compilation terminated.
+make: *** [Makefile:747: frontends/ast/dpicall.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: Leaving directory '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled'

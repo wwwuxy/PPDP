@@ -1,0 +1,106 @@
+export JAVA_OPTS="-Xmx16G -Xms8G -XX:+UseG1GC -XX:G1HeapRegionSize=32M -XX:MaxGCPauseMillis=200 -XX:ParallelGCThreads=8" && \
+sbt -v -no-colors \
+	-J-Xmx16G -J-Xms8G \
+	-J-XX:+UseG1GC \
+	-J-XX:G1HeapRegionSize=32M \
+	-J-XX:MaxGCPauseMillis=200 \
+	-J-XX:ParallelGCThreads=8 \
+	-Dsbt.task.timings=true \
+	-Dsbt.ci=true \
+	-DmaxThreads=8 \
+	"runMain pvu.Elaborate"
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by net.openhft.hashing.UnsafeAccess (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/zero-allocation-hashing-0.16.jar)
+WARNING: Please consider reporting this to the maintainers of class net.openhft.hashing.UnsafeAccess
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/sbt-boot/scala-2.12.20/org.scala-sbt/sbt/1.10.6/jna-5.12.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[info] welcome to sbt 1.10.6 (Ubuntu Java 25.0.3)
+[info] loading project definition from /home/wuxinyu/research/DFPVU/project
+[info] Total time: 327 ms
+[info]   dfpvu-build / Compile / compileIncremental                             : 145 ms
+[info]   dfpvu-build / update                                                   :  70 ms
+[info]   dfpvu-build / dependencyPositions                                      :  46 ms
+[info]   dfpvu-build / Compile / previousCompile                                :  18 ms
+[info]   dfpvu-build / csrProject                                               :  16 ms
+[info]   dfpvu-build / scalaCompilerBridgeScope / csrConfiguration              :  15 ms
+[info]   dfpvu-build / Compile / scalacOptions                                  :  13 ms
+[info]   dfpvu-build / Compile / unmanagedSources / allInputPathsAndAttributes  :  10 ms
+[info]   dfpvu-build / Compile / compile / compilerReporter                     :   9 ms
+[info]   streams-manager                                                        :   9 ms
+[info]   dfpvu-build / Runtime / unmanagedClasspath                             :   8 ms
+[info]   dfpvu-build / projectDescriptors                                       :   6 ms
+[info]   dfpvu-build / scalaInstance                                            :   5 ms
+[info]   dfpvu-build / csrRecursiveResolvers                                    :   5 ms
+[info]   dfpvu-build / csrFallbackDependencies                                  :   5 ms
+[info]   dfpvu-build / csrConfiguration                                         :   4 ms
+[info]   dfpvu-build / csrInterProjectDependencies                              :   4 ms
+[info]   dfpvu-build / moduleSettings                                           :   4 ms
+[info]   dfpvu-build / Compile / managedClasspath                               :   4 ms
+[info]   dfpvu-build / Runtime / managedClasspath                               :   4 ms
+[info]   dfpvu-build / Compile / copyResources                                  :   3 ms
+[info]   dfpvu-build / Compile / compile / bspReporter                          :   3 ms
+[info]   dfpvu-build / Runtime / exportedProducts                               :   3 ms
+[info]   dfpvu-build / ivyModule                                                :   3 ms
+[info]   dfpvu-build / dependencyResolution                                     :   3 ms
+[info]   dfpvu-build / Compile / unmanagedResources / inputFileStamps           :   3 ms
+[info]   dfpvu-build / Compile / earlyOutputPing                                :   3 ms
+[info]   dfpvu-build / scalaCompilerBridgeScope / dependencyResolution          :   2 ms
+[info]   Global / incOptions                                                    :   2 ms
+[info]   dfpvu-build / Compile / unmanagedJars                                  :   2 ms
+[info]   dfpvu-build / ivyConfiguration                                         :   2 ms
+[info]   dfpvu-build / Compile / discoveredSbtPlugins                           :   2 ms
+[info]   dfpvu-build / Compile / compileIncSetup                                :   2 ms
+[info]   state                                                                  :   2 ms
+[info]   dfpvu-build / transitiveUpdate                                         :   1 ms
+[info]   dfpvu-build / Compile / incOptions                                     :   1 ms
+[info]   dfpvu-build / Compile / dependencyVirtualClasspath                     :   1 ms
+[info]   dfpvu-build / Runtime / unmanagedJars                                  :   1 ms
+[info]   dfpvu-build / otherResolvers                                           :   1 ms
+[info]   dfpvu-build / Compile / compile / compileOptions                       :   1 ms
+[info]   dfpvu-build / projectResolver                                          :   1 ms
+[info]   dfpvu-build / csrResolvers                                             :   1 ms
+[info]   dfpvu-build / ivySbt                                                   :   1 ms
+[info]   dfpvu-build / Compile / classpathConfiguration                         :   1 ms
+[info]   dfpvu-build / Compile / unmanagedResources / allInputPathsAndAttributes:   1 ms
+[info]   Global / compilers                                                     :   1 ms
+[info]   dfpvu-build / csrExtraProjects                                         :   1 ms
+[info]   dfpvu-build / Compile / externalHooks                                  :   1 ms
+[info]   Global / csrLogger                                                     :   1 ms
+[info] loading settings for project root from build.sbt...
+[info] set current project to PVU (in build file:/home/wuxinyu/research/DFPVU/)
+[info] compiling 1 Scala source to /home/wuxinyu/research/DFPVU/target/scala-2.13/classes ...
+[info] done compiling
+[info] running pvu.Elaborate 
+[info] Total time: 88477 ms
+[info]   root / Compile / runMain                                        : 85513 ms
+[info]   root / Compile / compileIncremental                             :  2474 ms
+[info]   root / scalaCompilerBridgeBinaryJar                             :   306 ms
+[info]   root / Compile / previousCompile                                :   159 ms
+[info]   root / update                                                   :    61 ms
+[info]   root / Compile / bgRunMain                                      :    57 ms
+[info]   root / Compile / packageBin                                     :    48 ms
+[info]   root / Compile / compile                                        :    36 ms
+[info]   root / dependencyPositions                                      :    24 ms
+[info]   root / Compile / unmanagedSources / allInputPathsAndAttributes  :    16 ms
+[info]   root / Compile / copyResources                                  :     6 ms
+[info]   root / Compile / scalacOptions                                  :     5 ms
+[info]   root / scalaInstance                                            :     4 ms
+[info]   root / csrProject                                               :     4 ms
+[info]   root / Compile / unmanagedResources / allInputPathsAndAttributes:     2 ms
+[info]   root / Runtime / managedClasspath                               :     2 ms
+[info]   root / Compile / run / runner                                   :     2 ms
+[info]   streams-manager                                                 :     2 ms
+[info]   root / Compile / managedClasspath                               :     2 ms
+[info]   root / Compile / packageBin / mappings                          :     1 ms
+[info]   root / Compile / unmanagedSources / inputFileStamps             :     1 ms
+[info]   root / Compile / mainClass                                      :     1 ms
+[info]   root / Compile / internalDependencyClasspath                    :     1 ms
+[success] Total time: 88 s (01:28), completed Dec 2, 2026, 2:39:45 PM
+python3 clean_line.py
+原始行数: 14318
+移除最后 3 行后，剩余行数: 14315
+成功移除文件 './vsrc/PvuTop.sv' 的最后 3 行。

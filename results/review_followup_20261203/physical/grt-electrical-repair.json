@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 88.60646569542587,
+  "command": [
+    "/home/wuxinyu/research/software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/physical/grt-electrical-repair.tcl"
+  ],
+  "grt_sha256": "ecb84adeb4ee5b33495111ee90dd8b372083f7f6773b22504997c92df008021b",
+  "script_sha256": "a8a36f03dcb010029b9eecac8a6674ced106472f995fa88f52a14be5e51ae029",
+  "log_sha256": "e297c2533cd6108e42b73805a33ac23ed47743bdfa64862d4d69867017cb1618",
+  "checkpoint_sha256": "dac5ccacd8c4bc12a023bd7ee5da6783f2298470d9020675a354397bfd9dd1b9"
+}

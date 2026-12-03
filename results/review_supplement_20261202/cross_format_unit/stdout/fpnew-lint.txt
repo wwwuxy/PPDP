@@ -1,0 +1,840 @@
+['/home/wuxinyu/research/software/verilator_src/bin/verilator', '--lint-only', '--top-module', 'FPnew32x4', '-Wno-fatal', '-I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/include', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/src/cf_math_pkg.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/src/lzc.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/lfsr_sr.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_classifier.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_rounding.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_opgroup_fmt_slice.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_opgroup_block.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_top.sv', '/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/fpnew32x4.sv']
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:63:17: Ascending bit range vector: left < right of bit range: [0:5]
+                                                                                                                                       : ... note: In instance 'FPnew32x4'
+   63 |   typedef logic [0:NUM_FP_FORMATS-1][31:0] fmt_unsigned_t;  
+      |                 ^
+                   ... For warning description see https://verilator.org/warn/ASCRANGE?v=5.028
+                   ... Use "/* verilator lint_off ASCRANGE */" and lint_on around source to disable this message.
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:222:26: Ascending bit range vector: left < right of bit range: [0:4]
+                                                                                                                                        : ... note: In instance 'FPnew32x4'
+  222 |   typedef fmt_unsigned_t [0:NUM_OPGROUPS-1] opgrp_fmt_unsigned_t;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:217:23: Ascending bit range vector: left < right of bit range: [0:5]
+                                                                                                                                        : ... note: In instance 'FPnew32x4'
+  217 |   typedef unit_type_t [0:NUM_FP_FORMATS-1] fmt_unit_types_t;
+      |                       ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:220:28: Ascending bit range vector: left < right of bit range: [0:4]
+                                                                                                                                        : ... note: In instance 'FPnew32x4'
+  220 |   typedef fmt_unit_types_t [0:NUM_OPGROUPS-1] opgrp_fmt_unit_types_t;
+      |                            ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:62:17: Ascending bit range vector: left < right of bit range: [0:5]
+                                                                                                                                       : ... note: In instance 'FPnew32x4'
+   62 |   typedef logic [0:NUM_FP_FORMATS-1]       fmt_logic_t;     
+      |                 ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:111:17: Ascending bit range vector: left < right of bit range: [0:3]
+                                                                                                                                        : ... note: In instance 'FPnew32x4'
+  111 |   typedef logic [0:NUM_INT_FORMATS-1] ifmt_logic_t;  
+      |                 ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:52:28: Ascending bit range vector: left < right of bit range: [0:5]
+                                                                                                                                       : ... note: In instance 'FPnew32x4'
+   52 |   localparam fp_encoding_t [0:NUM_FP_FORMATS-1] FP_ENCODINGS  = '{
+      |                            ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_rounding.sv:108:38: Operator ADD expects 31 bits on the RHS, but RHS's VARREF 'round_up' generates 1 bits.
+                                                                                                                                                : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.i_fpnew_rounding'
+  108 |   assign abs_rounded_o = abs_value_i + round_up;
+      |                                      ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:103:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  103 |   logic                  [0:NUM_INP_REGS][2:0][WIDTH-1:0] inp_pipe_operands_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:104:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  104 |   logic                  [0:NUM_INP_REGS][2:0]            inp_pipe_is_boxed_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:105:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  105 |   fpnew_pkg::roundmode_e [0:NUM_INP_REGS]                 inp_pipe_rnd_mode_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:106:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  106 |   fpnew_pkg::operation_e [0:NUM_INP_REGS]                 inp_pipe_op_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:107:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  107 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_op_mod_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:108:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  108 |   TagType                [0:NUM_INP_REGS]                 inp_pipe_tag_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:109:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  109 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_mask_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:110:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  110 |   AuxType                [0:NUM_INP_REGS]                 inp_pipe_aux_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:111:26: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  111 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_valid_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:113:9: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                       : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  113 |   logic [0:NUM_INP_REGS] inp_pipe_ready;
+      |         ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:197:35: Operator PATMEMBER expects 8 bits on the Pattern value, but Pattern value's VARREF 'BIAS' generates 32 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  197 |         operand_a = '{sign: 1'b0, exponent: BIAS, mantissa: '0};
+      |                                   ^~~~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:208:24: Operator PATMEMBER expects 8 bits on the Pattern value, but Pattern value's VARREF 'DONT_CARE' generates 1 bits.
+  208 |         operand_a  = '{default: fpnew_pkg::DONT_CARE};
+      |                        ^~~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:208:24: Operator PATMEMBER expects 23 bits on the Pattern value, but Pattern value's VARREF 'DONT_CARE' generates 1 bits.
+  208 |         operand_a  = '{default: fpnew_pkg::DONT_CARE};
+      |                        ^~~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:209:24: Operator PATMEMBER expects 8 bits on the Pattern value, but Pattern value's VARREF 'DONT_CARE' generates 1 bits.
+  209 |         operand_b  = '{default: fpnew_pkg::DONT_CARE};
+      |                        ^~~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:209:24: Operator PATMEMBER expects 23 bits on the Pattern value, but Pattern value's VARREF 'DONT_CARE' generates 1 bits.
+  209 |         operand_b  = '{default: fpnew_pkg::DONT_CARE};
+      |                        ^~~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:210:24: Operator PATMEMBER expects 8 bits on the Pattern value, but Pattern value's VARREF 'DONT_CARE' generates 1 bits.
+  210 |         operand_c  = '{default: fpnew_pkg::DONT_CARE};
+      |                        ^~~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:210:24: Operator PATMEMBER expects 23 bits on the Pattern value, but Pattern value's VARREF 'DONT_CARE' generates 1 bits.
+  210 |         operand_c  = '{default: fpnew_pkg::DONT_CARE};
+      |                        ^~~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:286:21: Operator ASSIGNW expects 10 bits on the Assign RHS, but Assign RHS's SIGNED generates 9 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  286 |   assign exponent_a = signed'({1'b0, operand_a.exponent});
+      |                     ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:287:21: Operator ASSIGNW expects 10 bits on the Assign RHS, but Assign RHS's SIGNED generates 9 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  287 |   assign exponent_b = signed'({1'b0, operand_b.exponent});
+      |                     ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:288:21: Operator ASSIGNW expects 10 bits on the Assign RHS, but Assign RHS's SIGNED generates 9 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  288 |   assign exponent_c = signed'({1'b0, operand_c.exponent});
+      |                     ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:292:47: Operator ADD expects 10 bits on the RHS, but RHS's SIGNED generates 2 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  292 |   assign exponent_addend = signed'(exponent_c + $signed({1'b0, ~info_c.is_normal}));  
+      |                                               ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:296:50: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'exponent_a' generates 10 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  296 |                             : signed'(exponent_a + info_a.is_subnormal
+      |                                                  ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:296:50: Operator ADD expects 32 bits on the RHS, but RHS's SEL generates 1 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  296 |                             : signed'(exponent_a + info_a.is_subnormal
+      |                                                  ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:297:39: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'exponent_b' generates 10 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  297 |                                       + exponent_b + info_b.is_subnormal
+      |                                       ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:297:52: Operator ADD expects 32 bits on the RHS, but RHS's SEL generates 1 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  297 |                                       + exponent_b + info_b.is_subnormal
+      |                                                    ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:294:27: Operator ASSIGNW expects 10 bits on the Assign RHS, but Assign RHS's COND generates 32 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  294 |   assign exponent_product = (info_a.is_zero || info_b.is_zero)
+      |                           ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:310:20: Operator ASSIGN expects 7 bits on the Assign RHS, but Assign RHS's ADD generates 32 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  310 |       addend_shamt = 3 * PRECISION_BITS + 4;
+      |                    ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:313:60: Operator SUB expects 32 bits on the RHS, but RHS's VARREF 'exponent_difference' generates 10 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  313 |       addend_shamt = unsigned'(signed'(PRECISION_BITS) + 3 - exponent_difference);
+      |                                                            ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:313:20: Operator ASSIGN expects 7 bits on the Assign RHS, but Assign RHS's UNSIGNED generates 32 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  313 |       addend_shamt = unsigned'(signed'(PRECISION_BITS) + 3 - exponent_difference);
+      |                    ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:312:34: Operator LTES expects 32 bits on the LHS, but LHS's VARREF 'exponent_difference' generates 10 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  312 |     else if (exponent_difference <= signed'(PRECISION_BITS + 2))
+      |                                  ^~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:309:29: Operator LTES expects 32 bits on the LHS, but LHS's VARREF 'exponent_difference' generates 10 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  309 |     if (exponent_difference <= signed'(-2 * PRECISION_BITS - 1))
+      |                             ^~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:337:36: Operator SHIFTL expects 76 bits on the LHS, but LHS's VARREF 'product' generates 48 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  337 |   assign product_shifted = product << 2;  
+      |                                    ^~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:357:19: Operator SHIFTL expects 100 bits on the LHS, but LHS's VARREF 'mantissa_c' generates 24 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  357 |       (mantissa_c << (3 * PRECISION_BITS + 4)) >> addend_shamt;
+      |                   ^~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:375:53: Operator ADD expects 77 bits on the RHS, but RHS's VARREF 'inject_carry_in' generates 1 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  375 |   assign sum_raw = product_shifted + addend_shifted + inject_carry_in;
+      |                                                     ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:379:21: Operator ASSIGNW expects 76 bits on the Assign RHS, but Assign RHS's COND generates 77 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  379 |   assign sum        = (effective_subtraction && ~sum_carry) ? -sum_raw : sum_raw;
+      |                     ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:403:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  403 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_eff_sub_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:404:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  404 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_exp_prod_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:405:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  405 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_exp_diff_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:406:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  406 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_tent_exp_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:407:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  407 |   logic                  [0:NUM_MID_REGS][SHIFT_AMOUNT_WIDTH-1:0] mid_pipe_add_shamt_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:408:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  408 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_sticky_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:409:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  409 |   logic                  [0:NUM_MID_REGS][3*PRECISION_BITS+3:0]   mid_pipe_sum_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:410:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  410 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_final_sign_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:411:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  411 |   fpnew_pkg::roundmode_e [0:NUM_MID_REGS]                         mid_pipe_rnd_mode_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:412:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  412 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_res_is_spec_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:413:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  413 |   fp_t                   [0:NUM_MID_REGS]                         mid_pipe_spec_res_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:414:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  414 |   fpnew_pkg::status_t    [0:NUM_MID_REGS]                         mid_pipe_spec_stat_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:415:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  415 |   TagType                [0:NUM_MID_REGS]                         mid_pipe_tag_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:416:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  416 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_mask_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:417:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  417 |   AuxType                [0:NUM_MID_REGS]                         mid_pipe_aux_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:418:26: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  418 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_valid_q;
+      |                          ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:420:9: Ascending bit range vector: left < right of bit range: [0:2]
+                                                                                                                                       : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  420 |   logic [0:NUM_MID_REGS] mid_pipe_ready;
+      |         ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:524:50: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'leading_zero_count' generates 6 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  524 |         norm_shamt          = PRECISION_BITS + 2 + leading_zero_count;
+      |                                                  ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:524:29: Operator ASSIGN expects 7 bits on the Assign RHS, but Assign RHS's ADD generates 32 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  524 |         norm_shamt          = PRECISION_BITS + 2 + leading_zero_count;
+      |                             ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:525:50: Operator SUB expects 32 or 10 bits on the RHS, but RHS's VARREF 'leading_zero_count_sgn' generates 7 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  525 |         normalized_exponent = exponent_product_q - leading_zero_count_sgn + 1;  
+      |                                                  ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:529:69: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'exponent_product_q' generates 10 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  529 |         norm_shamt          = unsigned'(signed'(PRECISION_BITS) + 2 + exponent_product_q);
+      |                                                                     ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:529:29: Operator ASSIGN expects 7 bits on the Assign RHS, but Assign RHS's UNSIGNED generates 32 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  529 |         norm_shamt          = unsigned'(signed'(PRECISION_BITS) + 2 + exponent_product_q);
+      |                             ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:522:31: Operator SUB expects 32 or 10 bits on the RHS, but RHS's VARREF 'leading_zero_count_sgn' generates 7 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  522 |       if ((exponent_product_q - leading_zero_count_sgn + 1 >= 0) && !lzc_zeroes) begin
+      |                               ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:540:36: Operator SHIFTL expects 77 bits on the LHS, but LHS's VARREF 'sum_q' generates 76 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  540 |   assign sum_shifted       = sum_q << norm_shamt;
+      |                                    ^~
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:546:39: Operator ASSIGN expects 76 bits on the Assign RHS, but Assign RHS's VARREF 'sum_shifted' generates 77 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  546 |     {final_mantissa, sum_sticky_bits} = sum_shifted;
+      |                                       ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:551:41: Operator ASSIGN expects 76 bits on the Assign RHS, but Assign RHS's SHIFTR generates 77 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  551 |       {final_mantissa, sum_sticky_bits} = sum_shifted >> 1;
+      |                                         ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:558:41: Operator ASSIGN expects 76 bits on the Assign RHS, but Assign RHS's SHIFTL generates 77 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  558 |       {final_mantissa, sum_sticky_bits} = sum_shifted << 1;
+      |                                         ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:648:23: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  648 |   fp_t                [0:NUM_OUT_REGS] out_pipe_result_q;
+      |                       ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:649:23: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  649 |   fpnew_pkg::status_t [0:NUM_OUT_REGS] out_pipe_status_q;
+      |                       ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:650:23: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  650 |   TagType             [0:NUM_OUT_REGS] out_pipe_tag_q;
+      |                       ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:651:23: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  651 |   logic               [0:NUM_OUT_REGS] out_pipe_mask_q;
+      |                       ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:652:23: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  652 |   AuxType             [0:NUM_OUT_REGS] out_pipe_aux_q;
+      |                       ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:653:23: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  653 |   logic               [0:NUM_OUT_REGS] out_pipe_valid_q;
+      |                       ^
+%Warning-ASCRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:655:9: Ascending bit range vector: left < right of bit range: [0:1]
+                                                                                                                                       : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma'
+  655 |   logic [0:NUM_OUT_REGS] out_pipe_ready;
+      |         ^
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:317:7: Logical operator ASSERT expects 1 bit on the Property, but Property's VARREF 'NumIn' generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.i_arbiter'
+  317 |       assert(NumIn)
+      |       ^~~~~~
+%Warning-WIDTHTRUNC: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_opgroup_fmt_slice.sv:274:31: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's SIGNED generates 33 bits.
+                                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice'
+  274 |   assign slice_regular_result = $signed({extension_bit_o, slice_result});
+      |                               ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_opgroup_fmt_slice.sv:287:48: Operator COND expects 32 bits on the Conditional False, but Conditional False's SEL generates 10 bits.
+                                                                                                                                                         : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice'
+  287 |   assign slice_class_result = result_is_vector ? slice_vec_class_result : lane_class_mask[0];
+      |                                                ^
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:106:9: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's ENUMITEMREF 'INT8' generates 2 bits.
+                                                                                                                                          : ... note: In instance 'FPnew32x4'
+  106 |         return INT8;
+      |         ^~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv:366:25: Operator FUNCREF 'maximum' expects 32 bits on the Function Argument, but Function Argument's CASTWRAP generates 3 bits.
+                                                                                                                                           : ... note: In instance 'FPnew32x4'
+  366 |         res = unsigned'(maximum(res, fp_format_e'(i)));
+      |                         ^~~~~~~
+%Warning-WIDTHEXPAND: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/fpnew32x4.sv:47:59: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'count' generates 4 bits.
+                                                                                                                          : ... note: In instance 'FPnew32x4'
+   47 |   assign io_in_ready = (!q_valid || q_complete) && (count < Depth || dequeue) && !reset;
+      |                                                           ^
+%Warning-UNSIGNED: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:212:37: Comparison is constant due to unsigned arithmetic
+                                                                                                                                                 : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.i_arbiter'
+  212 |           assign upper_mask[i] = (i >  rr_q) ? req_d[i] : 1'b0;
+      |                                     ^
+%Warning-UNSIGNED: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/src/rr_arb_tree.sv:213:37: Comparison is constant due to unsigned arithmetic
+                                                                                                                                                 : ... note: In instance 'FPnew32x4.g_lane[0].fpu.gen_operation_groups[0].i_opgroup_block.i_arbiter'
+  213 |           assign lower_mask[i] = (i <= rr_q) ? req_d[i] : 1'b0;
+      |                                     ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:111:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_valid_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  111 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_valid_q;
+      |                                                           ^~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:124:33: ... Location of blocking assignment
+  124 |   assign inp_pipe_valid_q[0]    = in_valid_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:136:31: ... Location of nonblocking assignment
+  136 |         inp_pipe_valid_q[i+1] <= (inp_pipe_valid_q[i]);                                                      
+      |                               ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:111:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_valid_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  111 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_valid_q;
+      |                                                           ^~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:124:33: ... Location of blocking assignment
+  124 |   assign inp_pipe_valid_q[0]    = in_valid_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:136:29: ... Location of nonblocking assignment
+  136 |       inp_pipe_valid_q[i+1] <= (1'b0);                                              
+      |                             ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:103:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_operands_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  103 |   logic                  [0:NUM_INP_REGS][2:0][WIDTH-1:0] inp_pipe_operands_q;
+      |                                                           ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:116:33: ... Location of blocking assignment
+  116 |   assign inp_pipe_operands_q[0] = operands_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:140:34: ... Location of nonblocking assignment
+  140 |         inp_pipe_operands_q[i+1] <= (inp_pipe_operands_q[i]);                                                                         
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:103:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_operands_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  103 |   logic                  [0:NUM_INP_REGS][2:0][WIDTH-1:0] inp_pipe_operands_q;
+      |                                                           ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:116:33: ... Location of blocking assignment
+  116 |   assign inp_pipe_operands_q[0] = operands_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:140:32: ... Location of nonblocking assignment
+  140 |       inp_pipe_operands_q[i+1] <= ('0);                                                                 
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:104:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_is_boxed_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  104 |   logic                  [0:NUM_INP_REGS][2:0]            inp_pipe_is_boxed_q;
+      |                                                           ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:117:33: ... Location of blocking assignment
+  117 |   assign inp_pipe_is_boxed_q[0] = is_boxed_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:141:34: ... Location of nonblocking assignment
+  141 |         inp_pipe_is_boxed_q[i+1] <= (inp_pipe_is_boxed_q[i]);                                                                         
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:104:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_is_boxed_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  104 |   logic                  [0:NUM_INP_REGS][2:0]            inp_pipe_is_boxed_q;
+      |                                                           ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:117:33: ... Location of blocking assignment
+  117 |   assign inp_pipe_is_boxed_q[0] = is_boxed_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:141:32: ... Location of nonblocking assignment
+  141 |       inp_pipe_is_boxed_q[i+1] <= ('0);                                                                 
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:105:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_rnd_mode_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  105 |   fpnew_pkg::roundmode_e [0:NUM_INP_REGS]                 inp_pipe_rnd_mode_q;
+      |                                                           ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:118:33: ... Location of blocking assignment
+  118 |   assign inp_pipe_rnd_mode_q[0] = rnd_mode_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:142:34: ... Location of nonblocking assignment
+  142 |         inp_pipe_rnd_mode_q[i+1] <= (inp_pipe_rnd_mode_q[i]);                                                                         
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:105:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_rnd_mode_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  105 |   fpnew_pkg::roundmode_e [0:NUM_INP_REGS]                 inp_pipe_rnd_mode_q;
+      |                                                           ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:118:33: ... Location of blocking assignment
+  118 |   assign inp_pipe_rnd_mode_q[0] = rnd_mode_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:142:32: ... Location of nonblocking assignment
+  142 |       inp_pipe_rnd_mode_q[i+1] <= (fpnew_pkg::RNE);                                                                 
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:106:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_op_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  106 |   fpnew_pkg::operation_e [0:NUM_INP_REGS]                 inp_pipe_op_q;
+      |                                                           ^~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:119:33: ... Location of blocking assignment
+  119 |   assign inp_pipe_op_q[0]       = op_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:143:28: ... Location of nonblocking assignment
+  143 |         inp_pipe_op_q[i+1] <= (inp_pipe_op_q[i]);                                                                         
+      |                            ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:106:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_op_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  106 |   fpnew_pkg::operation_e [0:NUM_INP_REGS]                 inp_pipe_op_q;
+      |                                                           ^~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:119:33: ... Location of blocking assignment
+  119 |   assign inp_pipe_op_q[0]       = op_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:143:26: ... Location of nonblocking assignment
+  143 |       inp_pipe_op_q[i+1] <= (fpnew_pkg::FMADD);                                                                 
+      |                          ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:107:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_op_mod_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  107 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_op_mod_q;
+      |                                                           ^~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:120:33: ... Location of blocking assignment
+  120 |   assign inp_pipe_op_mod_q[0]   = op_mod_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:144:32: ... Location of nonblocking assignment
+  144 |         inp_pipe_op_mod_q[i+1] <= (inp_pipe_op_mod_q[i]);                                                                         
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:107:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_op_mod_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  107 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_op_mod_q;
+      |                                                           ^~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:120:33: ... Location of blocking assignment
+  120 |   assign inp_pipe_op_mod_q[0]   = op_mod_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:144:30: ... Location of nonblocking assignment
+  144 |       inp_pipe_op_mod_q[i+1] <= ('0);                                                                 
+      |                              ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:108:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_tag_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  108 |   TagType                [0:NUM_INP_REGS]                 inp_pipe_tag_q;
+      |                                                           ^~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:121:33: ... Location of blocking assignment
+  121 |   assign inp_pipe_tag_q[0]      = tag_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:145:29: ... Location of nonblocking assignment
+  145 |         inp_pipe_tag_q[i+1] <= (inp_pipe_tag_q[i]);                                                                         
+      |                             ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:108:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_tag_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  108 |   TagType                [0:NUM_INP_REGS]                 inp_pipe_tag_q;
+      |                                                           ^~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:121:33: ... Location of blocking assignment
+  121 |   assign inp_pipe_tag_q[0]      = tag_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:145:27: ... Location of nonblocking assignment
+  145 |       inp_pipe_tag_q[i+1] <= (TagType'('0));                                                                 
+      |                           ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:109:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_mask_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  109 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_mask_q;
+      |                                                           ^~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:122:33: ... Location of blocking assignment
+  122 |   assign inp_pipe_mask_q[0]     = mask_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:146:30: ... Location of nonblocking assignment
+  146 |         inp_pipe_mask_q[i+1] <= (inp_pipe_mask_q[i]);                                                                         
+      |                              ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:109:59: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.inp_pipe_mask_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  109 |   logic                  [0:NUM_INP_REGS]                 inp_pipe_mask_q;
+      |                                                           ^~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:122:33: ... Location of blocking assignment
+  122 |   assign inp_pipe_mask_q[0]     = mask_i;
+      |                                 ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:146:28: ... Location of nonblocking assignment
+  146 |       inp_pipe_mask_q[i+1] <= ('0);                                                                 
+      |                            ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:418:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_valid_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  418 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_valid_q;
+      |                                                                   ^~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:438:36: ... Location of blocking assignment
+  438 |   assign mid_pipe_valid_q[0]       = inp_pipe_valid_q[NUM_INP_REGS];
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:451:31: ... Location of nonblocking assignment
+  451 |         mid_pipe_valid_q[i+1] <= (mid_pipe_valid_q[i]);                                                      
+      |                               ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:418:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_valid_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  418 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_valid_q;
+      |                                                                   ^~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:438:36: ... Location of blocking assignment
+  438 |   assign mid_pipe_valid_q[0]       = inp_pipe_valid_q[NUM_INP_REGS];
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:451:29: ... Location of nonblocking assignment
+  451 |       mid_pipe_valid_q[i+1] <= (1'b0);                                              
+      |                             ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:403:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_eff_sub_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  403 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_eff_sub_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:423:36: ... Location of blocking assignment
+  423 |   assign mid_pipe_eff_sub_q[0]     = effective_subtraction;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:455:33: ... Location of nonblocking assignment
+  455 |         mid_pipe_eff_sub_q[i+1] <= (mid_pipe_eff_sub_q[i]);                                                                         
+      |                                 ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:403:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_eff_sub_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  403 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_eff_sub_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:423:36: ... Location of blocking assignment
+  423 |   assign mid_pipe_eff_sub_q[0]     = effective_subtraction;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:455:31: ... Location of nonblocking assignment
+  455 |       mid_pipe_eff_sub_q[i+1] <= ('0);                                                                 
+      |                               ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:404:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_exp_prod_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  404 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_exp_prod_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:424:36: ... Location of blocking assignment
+  424 |   assign mid_pipe_exp_prod_q[0]    = exponent_product;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:456:34: ... Location of nonblocking assignment
+  456 |         mid_pipe_exp_prod_q[i+1] <= (mid_pipe_exp_prod_q[i]);                                                                         
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:404:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_exp_prod_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  404 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_exp_prod_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:424:36: ... Location of blocking assignment
+  424 |   assign mid_pipe_exp_prod_q[0]    = exponent_product;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:456:32: ... Location of nonblocking assignment
+  456 |       mid_pipe_exp_prod_q[i+1] <= ('0);                                                                 
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:405:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_exp_diff_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  405 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_exp_diff_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:425:36: ... Location of blocking assignment
+  425 |   assign mid_pipe_exp_diff_q[0]    = exponent_difference;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:457:34: ... Location of nonblocking assignment
+  457 |         mid_pipe_exp_diff_q[i+1] <= (mid_pipe_exp_diff_q[i]);                                                                         
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:405:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_exp_diff_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  405 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_exp_diff_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:425:36: ... Location of blocking assignment
+  425 |   assign mid_pipe_exp_diff_q[0]    = exponent_difference;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:457:32: ... Location of nonblocking assignment
+  457 |       mid_pipe_exp_diff_q[i+1] <= ('0);                                                                 
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:406:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_tent_exp_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  406 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_tent_exp_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:426:36: ... Location of blocking assignment
+  426 |   assign mid_pipe_tent_exp_q[0]    = tentative_exponent;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:458:34: ... Location of nonblocking assignment
+  458 |         mid_pipe_tent_exp_q[i+1] <= (mid_pipe_tent_exp_q[i]);                                                                         
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:406:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_tent_exp_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  406 |   logic signed           [0:NUM_MID_REGS][EXP_WIDTH-1:0]          mid_pipe_tent_exp_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:426:36: ... Location of blocking assignment
+  426 |   assign mid_pipe_tent_exp_q[0]    = tentative_exponent;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:458:32: ... Location of nonblocking assignment
+  458 |       mid_pipe_tent_exp_q[i+1] <= ('0);                                                                 
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:407:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_add_shamt_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  407 |   logic                  [0:NUM_MID_REGS][SHIFT_AMOUNT_WIDTH-1:0] mid_pipe_add_shamt_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:427:36: ... Location of blocking assignment
+  427 |   assign mid_pipe_add_shamt_q[0]   = addend_shamt;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:459:35: ... Location of nonblocking assignment
+  459 |         mid_pipe_add_shamt_q[i+1] <= (mid_pipe_add_shamt_q[i]);                                                                         
+      |                                   ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:407:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_add_shamt_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  407 |   logic                  [0:NUM_MID_REGS][SHIFT_AMOUNT_WIDTH-1:0] mid_pipe_add_shamt_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:427:36: ... Location of blocking assignment
+  427 |   assign mid_pipe_add_shamt_q[0]   = addend_shamt;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:459:33: ... Location of nonblocking assignment
+  459 |       mid_pipe_add_shamt_q[i+1] <= ('0);                                                                 
+      |                                 ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:408:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_sticky_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  408 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_sticky_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:428:36: ... Location of blocking assignment
+  428 |   assign mid_pipe_sticky_q[0]      = sticky_before_add;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:460:32: ... Location of nonblocking assignment
+  460 |         mid_pipe_sticky_q[i+1] <= (mid_pipe_sticky_q[i]);                                                                         
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:408:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_sticky_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  408 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_sticky_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:428:36: ... Location of blocking assignment
+  428 |   assign mid_pipe_sticky_q[0]      = sticky_before_add;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:460:30: ... Location of nonblocking assignment
+  460 |       mid_pipe_sticky_q[i+1] <= ('0);                                                                 
+      |                              ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:409:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_sum_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  409 |   logic                  [0:NUM_MID_REGS][3*PRECISION_BITS+3:0]   mid_pipe_sum_q;
+      |                                                                   ^~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:429:36: ... Location of blocking assignment
+  429 |   assign mid_pipe_sum_q[0]         = sum;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:461:29: ... Location of nonblocking assignment
+  461 |         mid_pipe_sum_q[i+1] <= (mid_pipe_sum_q[i]);                                                                         
+      |                             ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:409:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_sum_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  409 |   logic                  [0:NUM_MID_REGS][3*PRECISION_BITS+3:0]   mid_pipe_sum_q;
+      |                                                                   ^~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:429:36: ... Location of blocking assignment
+  429 |   assign mid_pipe_sum_q[0]         = sum;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:461:27: ... Location of nonblocking assignment
+  461 |       mid_pipe_sum_q[i+1] <= ('0);                                                                 
+      |                           ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:410:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_final_sign_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  410 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_final_sign_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:430:36: ... Location of blocking assignment
+  430 |   assign mid_pipe_final_sign_q[0]  = final_sign;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:462:36: ... Location of nonblocking assignment
+  462 |         mid_pipe_final_sign_q[i+1] <= (mid_pipe_final_sign_q[i]);                                                                         
+      |                                    ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:410:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_final_sign_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  410 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_final_sign_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:430:36: ... Location of blocking assignment
+  430 |   assign mid_pipe_final_sign_q[0]  = final_sign;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:462:34: ... Location of nonblocking assignment
+  462 |       mid_pipe_final_sign_q[i+1] <= ('0);                                                                 
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:411:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_rnd_mode_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  411 |   fpnew_pkg::roundmode_e [0:NUM_MID_REGS]                         mid_pipe_rnd_mode_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:431:36: ... Location of blocking assignment
+  431 |   assign mid_pipe_rnd_mode_q[0]    = inp_pipe_rnd_mode_q[NUM_INP_REGS];
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:463:34: ... Location of nonblocking assignment
+  463 |         mid_pipe_rnd_mode_q[i+1] <= (mid_pipe_rnd_mode_q[i]);                                                                         
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:411:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_rnd_mode_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  411 |   fpnew_pkg::roundmode_e [0:NUM_MID_REGS]                         mid_pipe_rnd_mode_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:431:36: ... Location of blocking assignment
+  431 |   assign mid_pipe_rnd_mode_q[0]    = inp_pipe_rnd_mode_q[NUM_INP_REGS];
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:463:32: ... Location of nonblocking assignment
+  463 |       mid_pipe_rnd_mode_q[i+1] <= (fpnew_pkg::RNE);                                                                 
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:412:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_res_is_spec_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  412 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_res_is_spec_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:432:36: ... Location of blocking assignment
+  432 |   assign mid_pipe_res_is_spec_q[0] = result_is_special;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:464:37: ... Location of nonblocking assignment
+  464 |         mid_pipe_res_is_spec_q[i+1] <= (mid_pipe_res_is_spec_q[i]);                                                                         
+      |                                     ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:412:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_res_is_spec_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  412 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_res_is_spec_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:432:36: ... Location of blocking assignment
+  432 |   assign mid_pipe_res_is_spec_q[0] = result_is_special;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:464:35: ... Location of nonblocking assignment
+  464 |       mid_pipe_res_is_spec_q[i+1] <= ('0);                                                                 
+      |                                   ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:413:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_spec_res_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  413 |   fp_t                   [0:NUM_MID_REGS]                         mid_pipe_spec_res_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:433:36: ... Location of blocking assignment
+  433 |   assign mid_pipe_spec_res_q[0]    = special_result;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:465:34: ... Location of nonblocking assignment
+  465 |         mid_pipe_spec_res_q[i+1] <= (mid_pipe_spec_res_q[i]);                                                                         
+      |                                  ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:413:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_spec_res_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  413 |   fp_t                   [0:NUM_MID_REGS]                         mid_pipe_spec_res_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:433:36: ... Location of blocking assignment
+  433 |   assign mid_pipe_spec_res_q[0]    = special_result;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:465:32: ... Location of nonblocking assignment
+  465 |       mid_pipe_spec_res_q[i+1] <= ('0);                                                                 
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:414:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_spec_stat_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  414 |   fpnew_pkg::status_t    [0:NUM_MID_REGS]                         mid_pipe_spec_stat_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:434:36: ... Location of blocking assignment
+  434 |   assign mid_pipe_spec_stat_q[0]   = special_status;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:466:35: ... Location of nonblocking assignment
+  466 |         mid_pipe_spec_stat_q[i+1] <= (mid_pipe_spec_stat_q[i]);                                                                         
+      |                                   ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:414:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_spec_stat_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  414 |   fpnew_pkg::status_t    [0:NUM_MID_REGS]                         mid_pipe_spec_stat_q;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:434:36: ... Location of blocking assignment
+  434 |   assign mid_pipe_spec_stat_q[0]   = special_status;
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:466:33: ... Location of nonblocking assignment
+  466 |       mid_pipe_spec_stat_q[i+1] <= ('0);                                                                 
+      |                                 ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:415:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_tag_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  415 |   TagType                [0:NUM_MID_REGS]                         mid_pipe_tag_q;
+      |                                                                   ^~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:435:36: ... Location of blocking assignment
+  435 |   assign mid_pipe_tag_q[0]         = inp_pipe_tag_q[NUM_INP_REGS];
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:467:29: ... Location of nonblocking assignment
+  467 |         mid_pipe_tag_q[i+1] <= (mid_pipe_tag_q[i]);                                                                         
+      |                             ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:415:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_tag_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  415 |   TagType                [0:NUM_MID_REGS]                         mid_pipe_tag_q;
+      |                                                                   ^~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:435:36: ... Location of blocking assignment
+  435 |   assign mid_pipe_tag_q[0]         = inp_pipe_tag_q[NUM_INP_REGS];
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:467:27: ... Location of nonblocking assignment
+  467 |       mid_pipe_tag_q[i+1] <= (TagType'('0));                                                                 
+      |                           ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:416:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_mask_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  416 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_mask_q;
+      |                                                                   ^~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:436:36: ... Location of blocking assignment
+  436 |   assign mid_pipe_mask_q[0]        = inp_pipe_mask_q[NUM_INP_REGS];
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:468:30: ... Location of nonblocking assignment
+  468 |         mid_pipe_mask_q[i+1] <= (mid_pipe_mask_q[i]);                                                                         
+      |                              ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:416:67: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.mid_pipe_mask_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  416 |   logic                  [0:NUM_MID_REGS]                         mid_pipe_mask_q;
+      |                                                                   ^~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:436:36: ... Location of blocking assignment
+  436 |   assign mid_pipe_mask_q[0]        = inp_pipe_mask_q[NUM_INP_REGS];
+      |                                    ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:468:28: ... Location of nonblocking assignment
+  468 |       mid_pipe_mask_q[i+1] <= ('0);                                                                 
+      |                            ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:653:40: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.out_pipe_valid_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  653 |   logic               [0:NUM_OUT_REGS] out_pipe_valid_q;
+      |                                        ^~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:663:31: ... Location of blocking assignment
+  663 |   assign out_pipe_valid_q[0]  = mid_pipe_valid_q[NUM_MID_REGS];
+      |                               ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:675:31: ... Location of nonblocking assignment
+  675 |         out_pipe_valid_q[i+1] <= (out_pipe_valid_q[i]);                                                      
+      |                               ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:653:40: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.out_pipe_valid_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  653 |   logic               [0:NUM_OUT_REGS] out_pipe_valid_q;
+      |                                        ^~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:663:31: ... Location of blocking assignment
+  663 |   assign out_pipe_valid_q[0]  = mid_pipe_valid_q[NUM_MID_REGS];
+      |                               ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:675:29: ... Location of nonblocking assignment
+  675 |       out_pipe_valid_q[i+1] <= (1'b0);                                              
+      |                             ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:648:40: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.out_pipe_result_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  648 |   fp_t                [0:NUM_OUT_REGS] out_pipe_result_q;
+      |                                        ^~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:658:31: ... Location of blocking assignment
+  658 |   assign out_pipe_result_q[0] = result_d;
+      |                               ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:679:32: ... Location of nonblocking assignment
+  679 |         out_pipe_result_q[i+1] <= (out_pipe_result_q[i]);                                                                         
+      |                                ^~
+%Error-BLKANDNBLK: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:648:40: Unsupported: Blocked and non-blocking assignments to same variable: 'gen_operation_groups[0].i_opgroup_block.gen_parallel_slices[0].active_format.i_fmt_slice.gen_num_lanes[0].active_lane.lane_instance.i_fma.out_pipe_result_q'
+                                                                                                                                        : ... note: In instance 'FPnew32x4.g_lane[0].fpu'
+  648 |   fp_t                [0:NUM_OUT_REGS] out_pipe_result_q;
+      |                                        ^~~~~~~~~~~~~~~~~
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:658:31: ... Location of blocking assignment
+  658 |   assign out_pipe_result_q[0] = result_d;
+      |                               ^
+                   /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv:679:30: ... Location of nonblocking assignment
+  679 |       out_pipe_result_q[i+1] <= ('0);                                                                 
+      |                              ^~
+%Error: Exiting due to too many errors encountered; --error-limit=50
+
+exit_code=1

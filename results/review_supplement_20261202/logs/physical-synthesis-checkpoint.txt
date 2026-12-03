@@ -1,0 +1,256 @@
+
+-- Executing script file `results/review_supplement_20261202/physical/synth-from-checkpoint.ys' --
+
+1. Executing Liberty frontend: ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+Imported 134 cell types from liberty file.
+
+2. Executing RTLIL frontend.
+Input filename: results/review_supplement_20261202/local/physical/structural-pre-abc.il
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \PvuTop
+
+3.2. Analyzing design hierarchy..
+Top module:  \PvuTop
+Removed 0 unused modules.
+
+4. Executing ABC pass (technology mapping using ABC).
+
+4.1. Extracting gate netlist of module `\PvuTop' to `<abc-temp-dir>/input.blif'..
+Extracted 834591 gates and 845948 wires to a netlist network with 11355 inputs and 8858 outputs.
+
+4.1.1. Executing ABC.
+Running ABC command: "/home/wuxinyu/research/DFPVU/../software/yosys_install/bin/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/wuxinyu/research/DFPVU/../software/openroad_src/test/Nangate45/Nangate45_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.02 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "ANTENNA_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X2".
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X32" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC0_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC1_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X16".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "TLAT_X1".
+ABC: Library "NangateOpenCellLibrary" from "/home/wuxinyu/research/DFPVU/../software/openroad_src/test/Nangate45/Nangate45_typ.lib" has 90 cells (44 skipped: 21 seq; 6 tri-state; 8 no func; 9 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.04 sec
+ABC: Memory =   11.38 MB. Time =     0.04 sec
+ABC: Warning: Detected 2 multi-output cells (for example, "FA_X1").
+ABC: + strash 
+ABC: + dretime 
+ABC: + retime -o -D 45000 
+ABC: + map -D 45000 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.1.2. Re-integrating ABC results.
+ABC RESULTS:          AOI22_X1 cells:      173
+ABC RESULTS:          OAI22_X1 cells:       55
+ABC RESULTS:            OR4_X1 cells:      549
+ABC RESULTS:         OAI221_X1 cells:      890
+ABC RESULTS:         AOI211_X1 cells:     2356
+ABC RESULTS:           AND3_X1 cells:     2293
+ABC RESULTS:            OR3_X1 cells:      956
+ABC RESULTS:            OR2_X1 cells:     6719
+ABC RESULTS:           NOR4_X1 cells:     3919
+ABC RESULTS:           MUX2_X1 cells:    18401
+ABC RESULTS:           AND2_X1 cells:    11432
+ABC RESULTS:            INV_X1 cells:    37791
+ABC RESULTS:          NAND4_X1 cells:     8149
+ABC RESULTS:           NOR2_X1 cells:    52655
+ABC RESULTS:           XOR2_X1 cells:    16070
+ABC RESULTS:           NOR3_X1 cells:     8105
+ABC RESULTS:          AOI21_X1 cells:    40118
+ABC RESULTS:          XNOR2_X1 cells:    46488
+ABC RESULTS:           AND4_X1 cells:     2187
+ABC RESULTS:         OAI211_X1 cells:     5975
+ABC RESULTS:          NAND2_X1 cells:    98297
+ABC RESULTS:          NAND3_X1 cells:    22673
+ABC RESULTS:          OAI21_X1 cells:    58123
+ABC RESULTS:        internal signals:   825735
+ABC RESULTS:           input signals:    11355
+ABC RESULTS:          output signals:     8858
+Removing temp directory.
+Removed 0 unused cells and 325655 unused wires.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \PvuTop
+
+5.2. Analyzing design hierarchy..
+Top module:  \PvuTop
+Removed 0 unused modules.
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module PvuTop...
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== PvuTop ===
+
+   Number of wires:             515617
+   Number of wire bits:         777593
+   Number of public wires:       63840
+   Number of public wire bits:  323873
+   Number of ports:                 48
+   Number of port bits:           1507
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             453231
+     AND2_X1                     11432
+     AND3_X1                      2293
+     AND4_X1                      2187
+     AOI211_X1                    2356
+     AOI21_X1                    40118
+     AOI22_X1                      173
+     DFF_X1                       8857
+     INV_X1                      37791
+     MUX2_X1                     18401
+     NAND2_X1                    98297
+     NAND3_X1                    22673
+     NAND4_X1                     8149
+     NOR2_X1                     52655
+     NOR3_X1                      8105
+     NOR4_X1                      3919
+     OAI211_X1                    5975
+     OAI21_X1                    58123
+     OAI221_X1                     890
+     OAI22_X1                       55
+     OR2_X1                       6719
+     OR3_X1                        956
+     OR4_X1                        549
+     XNOR2_X1                    46488
+     XOR2_X1                     16070
+
+   Chip area for module '\PvuTop': 508852.148003
+     of which used for sequential elements: 40051.354000 (7.87%)
+
+{
+   "creator": "Yosys 0.44 (git sha1 80ba43d26, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)",
+   "invocation": "stat -json -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib ",
+   "modules": {
+      "\\PvuTop": {
+         "num_wires":         515617,
+         "num_wire_bits":     777593,
+         "num_pub_wires":     63840,
+         "num_pub_wire_bits": 323873,
+         "num_ports":         48,
+         "num_port_bits":     1507,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         453231,
+         "area":              508852.148003,
+         "num_cells_by_type": {
+            "AND2_X1": 11432,
+            "AND3_X1": 2293,
+            "AND4_X1": 2187,
+            "AOI211_X1": 2356,
+            "AOI21_X1": 40118,
+            "AOI22_X1": 173,
+            "DFF_X1": 8857,
+            "INV_X1": 37791,
+            "MUX2_X1": 18401,
+            "NAND2_X1": 98297,
+            "NAND3_X1": 22673,
+            "NAND4_X1": 8149,
+            "NOR2_X1": 52655,
+            "NOR3_X1": 8105,
+            "NOR4_X1": 3919,
+            "OAI211_X1": 5975,
+            "OAI21_X1": 58123,
+            "OAI221_X1": 890,
+            "OAI22_X1": 55,
+            "OR2_X1": 6719,
+            "OR3_X1": 956,
+            "OR4_X1": 549,
+            "XNOR2_X1": 46488,
+            "XOR2_X1": 16070
+         }
+      }
+   },
+      "design": {
+         "num_wires":         515617,
+         "num_wire_bits":     777593,
+         "num_pub_wires":     63840,
+         "num_pub_wire_bits": 323873,
+         "num_ports":         48,
+         "num_port_bits":     1507,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         453231,
+         "area":              508852.148003,
+         "num_cells_by_type": {
+            "AND2_X1": 11432,
+            "AND3_X1": 2293,
+            "AND4_X1": 2187,
+            "AOI211_X1": 2356,
+            "AOI21_X1": 40118,
+            "AOI22_X1": 173,
+            "DFF_X1": 8857,
+            "INV_X1": 37791,
+            "MUX2_X1": 18401,
+            "NAND2_X1": 98297,
+            "NAND3_X1": 22673,
+            "NAND4_X1": 8149,
+            "NOR2_X1": 52655,
+            "NOR3_X1": 8105,
+            "NOR4_X1": 3919,
+            "OAI211_X1": 5975,
+            "OAI21_X1": 58123,
+            "OAI221_X1": 890,
+            "OAI22_X1": 55,
+            "OR2_X1": 6719,
+            "OR3_X1": 956,
+            "OR4_X1": 549,
+            "XNOR2_X1": 46488,
+            "XOR2_X1": 16070
+         }
+      }
+}
+
+8. Executing Verilog backend.
+Dumping module `\PvuTop'.
+
+9. Executing JSON backend.

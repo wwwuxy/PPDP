@@ -1,0 +1,58 @@
+[
+  {
+    "name": "apb",
+    "repository": "https://github.com/pulp-platform/apb.git",
+    "revision": "77ddf073f194d44b9119949d2421be59789e69ae",
+    "version": "0.2.4",
+    "archive_sha256": "921cc1546cbb9311d0fc1dc05efb26511871d1272dd468f4904d4d220817bb3a"
+  },
+  {
+    "name": "common_verification",
+    "repository": "https://github.com/pulp-platform/common_verification.git",
+    "revision": "9c07fa860593b2caabd9b5681740c25fac04b878",
+    "version": "0.2.3",
+    "archive_sha256": "85ddeceb19b909bf2011a3f6a2eed4b7dc677ae942dadc48db3a9e12def6fce8"
+  },
+  {
+    "name": "common_cells",
+    "repository": "https://github.com/pulp-platform/common_cells.git",
+    "revision": "c27bce39ebb2e6bae52f60960814a2afca7bd4cb",
+    "version": "1.37.0",
+    "archive_sha256": "84557bf2574c40a5e031dbda9e1b4b90dd14a8bb7479bdaf5d240d9851a8a2a7"
+  },
+  {
+    "name": "axi",
+    "repository": "https://github.com/pulp-platform/axi.git",
+    "revision": "853ede23b2a9837951b74dbdc6d18c3eef5bac7d",
+    "version": "0.39.5",
+    "archive_sha256": "70e99b1ecd25d449ee1d54402173f39fd9cb36df42b280290aed468f83dd777b"
+  },
+  {
+    "name": "fpnew",
+    "repository": "https://github.com/pulp-platform/cvfpu.git",
+    "revision": "e5aa6a01b5bbe1675c3aa8872e1203413ded83d1",
+    "version": null,
+    "archive_sha256": "d048ba21228e4ffa12d0bc1c1f6a61baab755422b765661c103c3cddf1c77671"
+  },
+  {
+    "name": "fpu_div_sqrt_mvp",
+    "repository": "https://github.com/pulp-platform/fpu_div_sqrt_mvp.git",
+    "revision": "86e1f558b3c95e91577c41b2fc452c86b04e85ac",
+    "version": "1.0.4",
+    "archive_sha256": "2647be453d3dbb7315d7018235ab64b9178ed387c3ff0d2f48d106bac6ab2ece"
+  },
+  {
+    "name": "tech_cells_generic",
+    "repository": "https://github.com/pulp-platform/tech_cells_generic.git",
+    "revision": "7968dd6e6180df2c644636bc6d2908a49f2190cf",
+    "version": "0.2.13",
+    "archive_sha256": "771eca488cdd6bd1c96fe777cde862ed2389c29da31f99bfa079060b59c7c3a9"
+  },
+  {
+    "name": "cva6",
+    "repository": "https://github.com/pulp-platform/cva6.git",
+    "revision": "99eac9a649001bdf5b8f9da52e0ca73d5c48db1c",
+    "version": null,
+    "archive_sha256": "11289ea5c542289f0120c6e5abf81fa641ae6d53f8792e5cfeac77e43dab9463"
+  }
+]

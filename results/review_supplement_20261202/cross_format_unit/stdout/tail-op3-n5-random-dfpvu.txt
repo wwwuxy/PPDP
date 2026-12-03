@@ -1,0 +1,4 @@
+$ /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/local/dfpvu/VPvuTop /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/tail-op3-n5.bin /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/cross_format_unit/events/tail-op3-n5-random-dfpvu random
+{"boundary":"cross-format unit","mode":"random","requests":2,"accepted":2,"retired":2,"scalar_results":5,"mismatches":0,"protocol_errors":0,"first_accept_edge":1,"last_retire_edge":9,"diagnostic_cycles":9,"input_stall_cycles":0,"sink_stall_cycles":1,"add_requests":0,"add_bad_requests":0,"add_scalar_mismatches":0,"mul_requests":2,"mul_bad_requests":0,"mul_scalar_mismatches":0,"first_latency_edges":6,"source_gap_cycles":0,"output_idle_cycles":6,"exit_code":0}
+
+exit_code=0

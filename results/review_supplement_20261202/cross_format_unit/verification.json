@@ -1,0 +1,17 @@
+{
+  "native_runs": 480,
+  "active_result_events": 290720,
+  "inactive_zero_result_events": 224,
+  "fpnew_lane_transactions_checked": 145360,
+  "exact_error_rows_verified": 35816,
+  "trace_error_rows_verified": 36864,
+  "fpnew_raw_status_histogram": {
+    "0": 89164,
+    "1": 56196
+  },
+  "hashes_passed": true,
+  "calendar_result_identity_passed": true,
+  "event_tuple_and_edge_checks_passed": true,
+  "per_lane_exactly_once_and_tag_order_passed": true,
+  "error_decomposition_passed": true
+}

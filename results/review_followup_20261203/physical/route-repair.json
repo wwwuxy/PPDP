@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 935.8559128455818,
+  "command": [
+    "/home/wuxinyu/research/software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/physical/route-repair.tcl"
+  ],
+  "grt_sha256": "ecb84adeb4ee5b33495111ee90dd8b372083f7f6773b22504997c92df008021b",
+  "script_sha256": "ca9857c4be180cf7346d6c044819cc6ce02fe1e933739549e198afbe18b1acff",
+  "log_sha256": "06a12dcb96b49ec3df2321230cae830e7d587ff65c5df6f38125f959d051ec0a",
+  "checkpoint_sha256": "b3b1c79e5f27dafa8e8a5934bf4b31c1a3e532349e313fe4e8b3e18ab2d07e77"
+}

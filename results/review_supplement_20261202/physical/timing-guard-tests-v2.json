@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "case": "legacy_virtual",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": "logs/physical-guard-v2-legacy_virtual.txt",
+      "log_sha256": "b0530e3774299261497123aaa115a98b1ea4142fcd8e1c8ec24cf76d8a6fd294"
+    },
+    {
+      "case": "valid",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": "logs/physical-guard-v2-valid.txt",
+      "log_sha256": "4f1c71dacf962e924005e5359ad20f9372f9e7791d48487011aed10f0e254eb7"
+    },
+    {
+      "case": "virtual",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "log": "logs/physical-guard-v2-virtual.txt",
+      "log_sha256": "1926ec2e527badc75c1bac00cc39f1da11bf40cd3530e5b1d1d5a7fc8bbac9fc"
+    },
+    {
+      "case": "unconstrained",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "log": "logs/physical-guard-v2-unconstrained.txt",
+      "log_sha256": "13a09e5474be69d1bbb7278004d0e3d8cf60bf523922e825fc459a31ec936146"
+    },
+    {
+      "case": "no_reg_path",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "log": "logs/physical-guard-v2-no_reg_path.txt",
+      "log_sha256": "2d95676d50f3758d4ce72a2271d02bbc469263971d1c6a8f3be119b2346add28"
+    }
+  ],
+  "scripts": {
+    "test_timing_guards.py": "e27e9de3fc45c779664609b4fca81576ad4efb4d7f6446081349010adeda1f08",
+    "test-timing-guards.tcl": "8193316bcbbb29b99f749bfe12e375dd222e24cb8fa3b1021ab0724248067358",
+    "timing-guards.tcl": "74bc198aeefd847ba06f2695cf8953de67d52de2dafa87adbede6403f51f6022",
+    "timing-guard-fixture.v": "6fbe7d8c013be9cedd804cc33dea1cd335b67d37e24231544ab8890d4a140459"
+  }
+}

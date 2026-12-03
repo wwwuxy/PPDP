@@ -1,0 +1,419 @@
+{"command": ["/home/wuxinyu/research/software/bin/openroad", "-no_init", "-no_splash", "-exit", "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/physical/sta-sweep.tcl"], "stage": "mapped", "period_ns": 45}
+[INFO ORD-0030] Using 8 thread(s).
+[INFO ODB-0227] LEF file: /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_stdcell.lef, created 135 library cells
+DFPVU_SWEEP stage=mapped period_ns=7.5
+Clock                   Period          Waveform
+----------------------------------------------------
+dfpvu_vclk                7.50        0.00      3.75
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+worst slack min 0.097160
+worst slack max -135.171341
+tns max -228515.359375
+dfpvu_vclk period_min = 110.42 fmax = 9.06
+Startpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Endpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: min
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                      0.000000    0.000000    0.000000 ^ _747343_/CK (DFF_X1)
+     1    1.651345    0.009851    0.061845    0.061845 ^ _747343_/QN (DFF_X1)
+                      0.009851    0.000000    0.061845 ^ _570769_/A2 (NOR2_X1)
+     2    3.078556    0.004780    0.011881    0.073726 v _570769_/ZN (NOR2_X1)
+                      0.004780    0.000000    0.073726 v _538424_/A1 (NAND2_X1)
+     1    1.676853    0.007750    0.012288    0.086014 ^ _538424_/ZN (NAND2_X1)
+                      0.007750    0.000000    0.086014 ^ _538425_/B2 (AOI21_X1)
+     1    1.062342    0.004881    0.012762    0.098776 v _538425_/ZN (AOI21_X1)
+                      0.004881    0.000000    0.098776 v _747343_/D (DFF_X1)
+                                              0.098776   data arrival time
+
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  0.000000    0.000000   clock reconvergence pessimism
+                                              0.000000 ^ _747343_/CK (DFF_X1)
+                                  0.001616    0.001616   library hold time
+                                              0.001616   data required time
+---------------------------------------------------------------------------------------------
+                                              0.001616   data required time
+                                             -0.098776   data arrival time
+---------------------------------------------------------------------------------------------
+                                              0.097160   slack (MET)
+
+
+Startpoint: io_out_ready (input port clocked by dfpvu_vclk)
+Endpoint: _741882_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  1.500000    1.500000 v input external delay
+     2    2.296047    0.000000    0.000000    1.500000 v io_out_ready (in)
+                      0.000000    0.000000    1.500000 v _570769_/A1 (NOR2_X1)
+     2    3.299262    0.022908    0.028826    1.528826 ^ _570769_/ZN (NOR2_X1)
+                      0.022908    0.000000    1.528826 ^ _570770_/A (INV_X1)
+     3    4.611529    0.009648    0.015472    1.544298 v _570770_/ZN (INV_X1)
+                      0.009648    0.000000    1.544298 v _570771_/A (OAI211_X1)
+     1    1.599032    0.020079    0.021447    1.565745 ^ _570771_/ZN (OAI211_X1)
+                      0.020079    0.000000    1.565745 ^ _570772_/A1 (NAND2_X1)
+     6    9.188235    0.020251    0.032675    1.598420 v _570772_/ZN (NAND2_X1)
+                      0.020251    0.000000    1.598420 v _570773_/A1 (NAND2_X1)
+  2399 3764.681641    8.608589    9.052456   10.650876 ^ _570773_/ZN (NAND2_X1)
+                      8.608589    0.000000   10.650876 ^ _613829_/A (INV_X1)
+  1726 2692.052002   48.271942  118.290138  128.941010 v _613829_/ZN (INV_X1)
+                     48.271942    0.000000  128.941010 v _722359_/S (MUX2_X1)
+     1    1.062342    1.661902   13.192037  142.133057 v _722359_/Z (MUX2_X1)
+                      1.661902    0.000000  142.133057 v _741882_/D (DFF_X1)
+                                            142.133057   data arrival time
+
+                      0.000000    7.500000    7.500000   clock dfpvu_vclk (rise edge)
+                                  0.000000    7.500000   clock network delay (ideal)
+                                  0.000000    7.500000   clock reconvergence pessimism
+                                              7.500000 ^ _741882_/CK (DFF_X1)
+                                 -0.538290    6.961710   library setup time
+                                              6.961710   data required time
+---------------------------------------------------------------------------------------------
+                                              6.961710   data required time
+                                           -142.133057   data arrival time
+---------------------------------------------------------------------------------------------
+                                           -135.171341   slack (VIOLATED)
+
+
+DFPVU_SWEEP stage=mapped period_ns=20
+Clock                   Period          Waveform
+----------------------------------------------------
+dfpvu_vclk               20.00        0.00     10.00
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+worst slack min 0.097160
+worst slack max -125.171341
+tns max -180739.890625
+dfpvu_vclk period_min = 110.42 fmax = 9.06
+Startpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Endpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: min
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                      0.000000    0.000000    0.000000 ^ _747343_/CK (DFF_X1)
+     1    1.651345    0.009851    0.061845    0.061845 ^ _747343_/QN (DFF_X1)
+                      0.009851    0.000000    0.061845 ^ _570769_/A2 (NOR2_X1)
+     2    3.078556    0.004780    0.011881    0.073726 v _570769_/ZN (NOR2_X1)
+                      0.004780    0.000000    0.073726 v _538424_/A1 (NAND2_X1)
+     1    1.676853    0.007750    0.012288    0.086014 ^ _538424_/ZN (NAND2_X1)
+                      0.007750    0.000000    0.086014 ^ _538425_/B2 (AOI21_X1)
+     1    1.062342    0.004881    0.012762    0.098776 v _538425_/ZN (AOI21_X1)
+                      0.004881    0.000000    0.098776 v _747343_/D (DFF_X1)
+                                              0.098776   data arrival time
+
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  0.000000    0.000000   clock reconvergence pessimism
+                                              0.000000 ^ _747343_/CK (DFF_X1)
+                                  0.001616    0.001616   library hold time
+                                              0.001616   data required time
+---------------------------------------------------------------------------------------------
+                                              0.001616   data required time
+                                             -0.098776   data arrival time
+---------------------------------------------------------------------------------------------
+                                              0.097160   slack (MET)
+
+
+Startpoint: io_out_ready (input port clocked by dfpvu_vclk)
+Endpoint: _741882_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  4.000000    4.000000 v input external delay
+     2    2.296047    0.000000    0.000000    4.000000 v io_out_ready (in)
+                      0.000000    0.000000    4.000000 v _570769_/A1 (NOR2_X1)
+     2    3.299262    0.022908    0.028825    4.028825 ^ _570769_/ZN (NOR2_X1)
+                      0.022908    0.000000    4.028825 ^ _570770_/A (INV_X1)
+     3    4.611529    0.009648    0.015472    4.044297 v _570770_/ZN (INV_X1)
+                      0.009648    0.000000    4.044297 v _570771_/A (OAI211_X1)
+     1    1.599032    0.020079    0.021447    4.065744 ^ _570771_/ZN (OAI211_X1)
+                      0.020079    0.000000    4.065744 ^ _570772_/A1 (NAND2_X1)
+     6    9.188235    0.020251    0.032675    4.098420 v _570772_/ZN (NAND2_X1)
+                      0.020251    0.000000    4.098420 v _570773_/A1 (NAND2_X1)
+  2399 3764.681641    8.608589    9.052456   13.150875 ^ _570773_/ZN (NAND2_X1)
+                      8.608589    0.000000   13.150875 ^ _613829_/A (INV_X1)
+  1726 2692.052002   48.271942  118.290138  131.441010 v _613829_/ZN (INV_X1)
+                     48.271942    0.000000  131.441010 v _722359_/S (MUX2_X1)
+     1    1.062342    1.661902   13.192037  144.633057 v _722359_/Z (MUX2_X1)
+                      1.661902    0.000000  144.633057 v _741882_/D (DFF_X1)
+                                            144.633057   data arrival time
+
+                      0.000000   20.000000   20.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000   20.000000   clock network delay (ideal)
+                                  0.000000   20.000000   clock reconvergence pessimism
+                                             20.000000 ^ _741882_/CK (DFF_X1)
+                                 -0.538290   19.461712   library setup time
+                                             19.461712   data required time
+---------------------------------------------------------------------------------------------
+                                             19.461712   data required time
+                                           -144.633057   data arrival time
+---------------------------------------------------------------------------------------------
+                                           -125.171341   slack (VIOLATED)
+
+
+DFPVU_SWEEP stage=mapped period_ns=45
+Clock                   Period          Waveform
+----------------------------------------------------
+dfpvu_vclk               45.00        0.00     22.50
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+worst slack min 0.097160
+worst slack max -105.171326
+tns max -125532.976562
+dfpvu_vclk period_min = 110.42 fmax = 9.06
+Startpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Endpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: min
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                      0.000000    0.000000    0.000000 ^ _747343_/CK (DFF_X1)
+     1    1.651345    0.009851    0.061845    0.061845 ^ _747343_/QN (DFF_X1)
+                      0.009851    0.000000    0.061845 ^ _570769_/A2 (NOR2_X1)
+     2    3.078556    0.004780    0.011881    0.073726 v _570769_/ZN (NOR2_X1)
+                      0.004780    0.000000    0.073726 v _538424_/A1 (NAND2_X1)
+     1    1.676853    0.007750    0.012288    0.086014 ^ _538424_/ZN (NAND2_X1)
+                      0.007750    0.000000    0.086014 ^ _538425_/B2 (AOI21_X1)
+     1    1.062342    0.004881    0.012762    0.098776 v _538425_/ZN (AOI21_X1)
+                      0.004881    0.000000    0.098776 v _747343_/D (DFF_X1)
+                                              0.098776   data arrival time
+
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  0.000000    0.000000   clock reconvergence pessimism
+                                              0.000000 ^ _747343_/CK (DFF_X1)
+                                  0.001616    0.001616   library hold time
+                                              0.001616   data required time
+---------------------------------------------------------------------------------------------
+                                              0.001616   data required time
+                                             -0.098776   data arrival time
+---------------------------------------------------------------------------------------------
+                                              0.097160   slack (MET)
+
+
+Startpoint: io_out_ready (input port clocked by dfpvu_vclk)
+Endpoint: _741882_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  9.000000    9.000000 v input external delay
+     2    2.296047    0.000000    0.000000    9.000000 v io_out_ready (in)
+                      0.000000    0.000000    9.000000 v _570769_/A1 (NOR2_X1)
+     2    3.299262    0.022908    0.028826    9.028826 ^ _570769_/ZN (NOR2_X1)
+                      0.022908    0.000000    9.028826 ^ _570770_/A (INV_X1)
+     3    4.611529    0.009648    0.015472    9.044298 v _570770_/ZN (INV_X1)
+                      0.009648    0.000000    9.044298 v _570771_/A (OAI211_X1)
+     1    1.599032    0.020079    0.021447    9.065744 ^ _570771_/ZN (OAI211_X1)
+                      0.020079    0.000000    9.065744 ^ _570772_/A1 (NAND2_X1)
+     6    9.188235    0.020251    0.032675    9.098420 v _570772_/ZN (NAND2_X1)
+                      0.020251    0.000000    9.098420 v _570773_/A1 (NAND2_X1)
+  2399 3764.681641    8.608589    9.052455   18.150875 ^ _570773_/ZN (NAND2_X1)
+                      8.608589    0.000000   18.150875 ^ _613829_/A (INV_X1)
+  1726 2692.052002   48.271942  118.290138  136.441010 v _613829_/ZN (INV_X1)
+                     48.271942    0.000000  136.441010 v _722359_/S (MUX2_X1)
+     1    1.062342    1.661902   13.192037  149.633041 v _722359_/Z (MUX2_X1)
+                      1.661902    0.000000  149.633041 v _741882_/D (DFF_X1)
+                                            149.633041   data arrival time
+
+                      0.000000   45.000000   45.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000   45.000000   clock network delay (ideal)
+                                  0.000000   45.000000   clock reconvergence pessimism
+                                             45.000000 ^ _741882_/CK (DFF_X1)
+                                 -0.538290   44.461712   library setup time
+                                             44.461712   data required time
+---------------------------------------------------------------------------------------------
+                                             44.461712   data required time
+                                           -149.633041   data arrival time
+---------------------------------------------------------------------------------------------
+                                           -105.171326   slack (VIOLATED)
+
+
+DFPVU_SWEEP stage=mapped period_ns=60
+Clock                   Period          Waveform
+----------------------------------------------------
+dfpvu_vclk               60.00        0.00     30.00
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+worst slack min 0.097160
+worst slack max -93.171326
+tns max -100752.750000
+dfpvu_vclk period_min = 110.42 fmax = 9.06
+Startpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Endpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: min
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                      0.000000    0.000000    0.000000 ^ _747343_/CK (DFF_X1)
+     1    1.651345    0.009851    0.061845    0.061845 ^ _747343_/QN (DFF_X1)
+                      0.009851    0.000000    0.061845 ^ _570769_/A2 (NOR2_X1)
+     2    3.078556    0.004780    0.011881    0.073726 v _570769_/ZN (NOR2_X1)
+                      0.004780    0.000000    0.073726 v _538424_/A1 (NAND2_X1)
+     1    1.676853    0.007750    0.012288    0.086014 ^ _538424_/ZN (NAND2_X1)
+                      0.007750    0.000000    0.086014 ^ _538425_/B2 (AOI21_X1)
+     1    1.062342    0.004881    0.012762    0.098776 v _538425_/ZN (AOI21_X1)
+                      0.004881    0.000000    0.098776 v _747343_/D (DFF_X1)
+                                              0.098776   data arrival time
+
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  0.000000    0.000000   clock reconvergence pessimism
+                                              0.000000 ^ _747343_/CK (DFF_X1)
+                                  0.001616    0.001616   library hold time
+                                              0.001616   data required time
+---------------------------------------------------------------------------------------------
+                                              0.001616   data required time
+                                             -0.098776   data arrival time
+---------------------------------------------------------------------------------------------
+                                              0.097160   slack (MET)
+
+
+Startpoint: io_out_ready (input port clocked by dfpvu_vclk)
+Endpoint: _741882_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                 12.000000   12.000000 v input external delay
+     2    2.296047    0.000000    0.000000   12.000000 v io_out_ready (in)
+                      0.000000    0.000000   12.000000 v _570769_/A1 (NOR2_X1)
+     2    3.299262    0.022908    0.028826   12.028826 ^ _570769_/ZN (NOR2_X1)
+                      0.022908    0.000000   12.028826 ^ _570770_/A (INV_X1)
+     3    4.611529    0.009648    0.015472   12.044297 v _570770_/ZN (INV_X1)
+                      0.009648    0.000000   12.044297 v _570771_/A (OAI211_X1)
+     1    1.599032    0.020079    0.021447   12.065744 ^ _570771_/ZN (OAI211_X1)
+                      0.020079    0.000000   12.065744 ^ _570772_/A1 (NAND2_X1)
+     6    9.188235    0.020251    0.032675   12.098419 v _570772_/ZN (NAND2_X1)
+                      0.020251    0.000000   12.098419 v _570773_/A1 (NAND2_X1)
+  2399 3764.681641    8.608589    9.052456   21.150875 ^ _570773_/ZN (NAND2_X1)
+                      8.608589    0.000000   21.150875 ^ _613829_/A (INV_X1)
+  1726 2692.052002   48.271942  118.290131  139.441010 v _613829_/ZN (INV_X1)
+                     48.271942    0.000000  139.441010 v _722359_/S (MUX2_X1)
+     1    1.062342    1.661902   13.192037  152.633041 v _722359_/Z (MUX2_X1)
+                      1.661902    0.000000  152.633041 v _741882_/D (DFF_X1)
+                                            152.633041   data arrival time
+
+                      0.000000   60.000000   60.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000   60.000000   clock network delay (ideal)
+                                  0.000000   60.000000   clock reconvergence pessimism
+                                             60.000000 ^ _741882_/CK (DFF_X1)
+                                 -0.538290   59.461712   library setup time
+                                             59.461712   data required time
+---------------------------------------------------------------------------------------------
+                                             59.461712   data required time
+                                           -152.633041   data arrival time
+---------------------------------------------------------------------------------------------
+                                            -93.171326   slack (VIOLATED)
+
+
+DFPVU_SWEEP stage=mapped period_ns=100
+Clock                   Period          Waveform
+----------------------------------------------------
+dfpvu_vclk              100.00        0.00     50.00
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+worst slack min 0.097160
+worst slack max -61.171337
+tns max -57702.523438
+dfpvu_vclk period_min = 110.42 fmax = 9.06
+Startpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Endpoint: _747343_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: min
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                      0.000000    0.000000    0.000000 ^ _747343_/CK (DFF_X1)
+     1    1.651345    0.009851    0.061845    0.061845 ^ _747343_/QN (DFF_X1)
+                      0.009851    0.000000    0.061845 ^ _570769_/A2 (NOR2_X1)
+     2    3.078556    0.004780    0.011881    0.073726 v _570769_/ZN (NOR2_X1)
+                      0.004780    0.000000    0.073726 v _538424_/A1 (NAND2_X1)
+     1    1.676853    0.007750    0.012288    0.086014 ^ _538424_/ZN (NAND2_X1)
+                      0.007750    0.000000    0.086014 ^ _538425_/B2 (AOI21_X1)
+     1    1.062342    0.004881    0.012762    0.098776 v _538425_/ZN (AOI21_X1)
+                      0.004881    0.000000    0.098776 v _747343_/D (DFF_X1)
+                                              0.098776   data arrival time
+
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  0.000000    0.000000   clock reconvergence pessimism
+                                              0.000000 ^ _747343_/CK (DFF_X1)
+                                  0.001616    0.001616   library hold time
+                                              0.001616   data required time
+---------------------------------------------------------------------------------------------
+                                              0.001616   data required time
+                                             -0.098776   data arrival time
+---------------------------------------------------------------------------------------------
+                                              0.097160   slack (MET)
+
+
+Startpoint: io_out_ready (input port clocked by dfpvu_vclk)
+Endpoint: _741882_ (rising edge-triggered flip-flop clocked by dfpvu_vclk)
+Path Group: dfpvu_vclk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                 20.000000   20.000000 v input external delay
+     2    2.296047    0.000000    0.000000   20.000000 v io_out_ready (in)
+                      0.000000    0.000000   20.000000 v _570769_/A1 (NOR2_X1)
+     2    3.299262    0.022908    0.028825   20.028826 ^ _570769_/ZN (NOR2_X1)
+                      0.022908    0.000000   20.028826 ^ _570770_/A (INV_X1)
+     3    4.611529    0.009648    0.015472   20.044298 v _570770_/ZN (INV_X1)
+                      0.009648    0.000000   20.044298 v _570771_/A (OAI211_X1)
+     1    1.599032    0.020079    0.021448   20.065744 ^ _570771_/ZN (OAI211_X1)
+                      0.020079    0.000000   20.065744 ^ _570772_/A1 (NAND2_X1)
+     6    9.188235    0.020251    0.032676   20.098421 v _570772_/ZN (NAND2_X1)
+                      0.020251    0.000000   20.098421 v _570773_/A1 (NAND2_X1)
+  2399 3764.681641    8.608589    9.052455   29.150877 ^ _570773_/ZN (NAND2_X1)
+                      8.608589    0.000000   29.150877 ^ _613829_/A (INV_X1)
+  1726 2692.052002   48.271942  118.290131  147.441010 v _613829_/ZN (INV_X1)
+                     48.271942    0.000000  147.441010 v _722359_/S (MUX2_X1)
+     1    1.062342    1.661902   13.192037  160.633041 v _722359_/Z (MUX2_X1)
+                      1.661902    0.000000  160.633041 v _741882_/D (DFF_X1)
+                                            160.633041   data arrival time
+
+                      0.000000  100.000000  100.000000   clock dfpvu_vclk (rise edge)
+                                  0.000000  100.000000   clock network delay (ideal)
+                                  0.000000  100.000000   clock reconvergence pessimism
+                                            100.000000 ^ _741882_/CK (DFF_X1)
+                                 -0.538290   99.461700   library setup time
+                                             99.461700   data required time
+---------------------------------------------------------------------------------------------
+                                             99.461700   data required time
+                                           -160.633041   data arrival time
+---------------------------------------------------------------------------------------------
+                                            -61.171337   slack (VIOLATED)
+
+

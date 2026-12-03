@@ -1,0 +1,14 @@
+[
+  {
+    "case": "protocol",
+    "phase": "fma-fixed",
+    "exit_code": 2,
+    "log": "logs/fma-fixed-protocol.txt",
+    "config": "configs/fma-fixed-protocol.config",
+    "config_sha256": "b71e2d660fdb434162dc8fc1d8d2c218c56187a761ec06290d933844f6c5528e",
+    "binary_sha256": "4d7945a2658c68219c16cab067b5f49c1b13d2779895d618e48cb658689d86cf",
+    "rtl_sha256": "be51845931df14f5d7c06d5a1d1b59cfda223ed1fa80fe386a95eaaf3758db51",
+    "started_epoch": 1796193738.9149652,
+    "finished_epoch": 1796193769.7721057
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "requests": 6004,
+  "scalar_results": 24016,
+  "random_requests_per_seed_per_op": 1000,
+  "smoke_requests": 4,
+  "seeds": [
+    "0x46503332",
+    "0x524e4530",
+    "0x54414945"
+  ],
+  "excluded_entries": 465,
+  "domain": "finite_normal_inputs_and_finite_normal_nonzero_output",
+  "rounding": "RNE",
+  "encoding": "<16I, 64 bytes, lane 0 first"
+}
