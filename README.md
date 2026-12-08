@@ -12,9 +12,8 @@ PPDP（Packed Posit Decoder Projections）面向小批量语言模型解码。
 
 ## 关键结果
 
-以下数据来自 FCS 投稿
-*PPDP: Packed Posit Decoder Projections with Quality-Matched Format
-Comparisons*，仓库内 `results/` 目录保存对应的复现证据。
+PPDP 引擎与同任务格式对照的关键实验结果如下，复现证据保存在仓库
+`results/` 目录。
 
 - 打包 Posit16 使完整参数文件体积几乎减半：Qwen3-0.6B 从 2,273.78 MiB
   降至 1,136.91 MiB，GPT-2 从 474.71 MiB 降至 237.36 MiB。
@@ -151,9 +150,11 @@ build.sbt, build.sc   sbt 与 Mill 构建配置
 - 修改 C++ 用例选择后执行 `make config.h`，再运行 `make run`。
 - 生成的 Verilator 产物位于 `obj_dir/`；生成 RTL 位于 `vsrc/`。提交前请确认是否
   有意纳入这些生成文件。
-- 目前仓库未提供贡献指南、分支策略、代码格式配置或许可证文件。提交贡献前请先与
+- 目前仓库未提供贡献指南、分支策略或代码格式配置。提交贡献前请先与
   维护者确认相应要求。
 
 ## 许可证
 
-本仓库当前未包含许可证声明。使用、复制或分发前请联系项目维护者确认授权条款。
+本项目采用非商业许可：学术研究、教学与个人学习可自由使用；任何商业
+使用（包括产品开发、销售、商业服务或企业内部商业运营）须事先获得
+版权持有人书面授权。完整条款见 [LICENSE](LICENSE)。
