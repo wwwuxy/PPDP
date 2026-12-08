@@ -1,0 +1,24 @@
+{
+  "paper_pages": 9,
+  "figure_number": 5,
+  "figure_page": 4,
+  "all_figure_labels_equal_to_previous_manuscript": true,
+  "main_figure_exports_reproduced_byte_for_byte": 3,
+  "other_figure_exports_byte_identical": 36,
+  "figure": {
+    "size_pt": [
+      514.8,
+      347.04
+    ],
+    "dpi": 450,
+    "embedded_fonts": true,
+    "sha256": {
+      "pdf": "5b33a9ace64f491e7e64bd75e721d8d256f74bdb0579f9d431e4ef351fada4da",
+      "svg": "14aea3d951a2d0eeeb0a776bc10d728912867e3b4954ade5fb3439b593ea16ed",
+      "png": "b97be206e2aa3f94b131050652284369da4cbc311f6bf62600aaa0832dafc077"
+    }
+  },
+  "pdf_and_svg_have_no_raster_images": true,
+  "manuscript_sha256": "a94c1b4d76bfe0f82bcd5a9aa5f55d4fab824f984fc3fffe871d53214e184d94",
+  "package_sha256": "a82b2e33510096b762ef7504a7a57031de926d49e44c72b50980a383b2d69111"
+}

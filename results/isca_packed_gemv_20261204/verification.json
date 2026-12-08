@@ -1,0 +1,111 @@
+{
+  "rtl_cases": {
+    "packed_sweep": 420,
+    "full_projection": 24,
+    "qwen_layer0": 48
+  },
+  "output_words": 127104,
+  "cva6_firmware_cases": 34,
+  "cva6_output_words": 1088,
+  "int8_rtl_cases": 60,
+  "int8_output_words": 13120,
+  "qwen32x3072": [
+    {
+      "p16": 25495,
+      "p16-expanded": 25495,
+      "fp16": 25433,
+      "bf16": 25433,
+      "fp32": 25433,
+      "interval": 1,
+      "p16_fill_drain": 43103
+    },
+    {
+      "p16": 26265,
+      "p16-expanded": 50841,
+      "fp16": 26211,
+      "bf16": 26211,
+      "fp32": 50779,
+      "interval": 2,
+      "p16_fill_drain": 56161
+    },
+    {
+      "p16": 52381,
+      "p16-expanded": 101533,
+      "fp16": 52329,
+      "bf16": 52329,
+      "fp32": 101481,
+      "interval": 4,
+      "p16_fill_drain": 81517
+    },
+    {
+      "p16": 104617,
+      "p16-expanded": 202921,
+      "fp16": 104577,
+      "bf16": 104577,
+      "fp32": 202881,
+      "interval": 8,
+      "p16_fill_drain": 132233
+    },
+    {
+      "p16": 209089,
+      "p16-expanded": 405697,
+      "fp16": 209073,
+      "bf16": 209073,
+      "fp32": 405681,
+      "interval": 16,
+      "p16_fill_drain": 233665
+    }
+  ],
+  "power_stage": "grt-hold",
+  "routed_engine_power": [
+    {
+      "interval": 1,
+      "sha256": "ef86f97becdab871e000830f28f65f03aaac134db264ccf8c76e3cf58b06af02",
+      "read_break_even_pj": 121.44523249863278,
+      "energy_nj": {
+        "p16": 682.9825837066,
+        "p16-expanded": 701.3198202542001,
+        "fp16": 543.8088747459999,
+        "bf16": 545.2251508954,
+        "fp32": 558.622665628
+      }
+    },
+    {
+      "interval": 2,
+      "sha256": "9cd469d797bd801042f2844a905fb86fb82694417e61c9f0355aa8cf903cfbcd",
+      "read_break_even_pj": -324.11490960605465,
+      "energy_nj": {
+        "p16": 699.0879405984,
+        "p16-expanded": 1259.1097794089999,
+        "fp16": 558.26804215,
+        "bf16": 559.62815818,
+        "fp32": 1030.981608035
+      }
+    },
+    {
+      "interval": 4,
+      "sha256": "d8e206ef21b6c771b612cde819c84cc9bba71df752f3eee3070807f8c6a0f5a8",
+      "read_break_even_pj": -633.8821639957032,
+      "energy_nj": {
+        "p16": 1239.2624499444,
+        "p16-expanded": 2297.1507506089997,
+        "fp16": 1011.3761529558001,
+        "bf16": 1013.1516604123999,
+        "fp32": 1888.357785876
+      }
+    }
+  ],
+  "p16_vs_fp32_pj_per_additional_128bit_weight_beat": {
+    "total_pj": 115.96205257839847,
+    "dynamic_pj": 55.26597036584178
+  },
+  "scope": "verified matched-endpoint arithmetic and exchange power plus a parametric per-beat term",
+  "files_sha256": {
+    "packed_sweep/cycles.csv": "a7b46d2d8fc46ccbaf7d054e7095ea18d4903a134b2ccd28db8fcc2c5381d0cb",
+    "full_projection/cycles.csv": "467651de18e296e550d28b6227ff41843117dbf65a607c43a2d9e9fba66b43ab",
+    "qwen_layer0/cycles.csv": "b5325b843724946ccc30df600ff6805ed2e506b7bb610648979b6d4cc9cbae0b",
+    "ppa/summary.json": "3f72fa0a6e48de5d414f88f79128cf77bc4235eb93b3b22019862d84ac50c2fe",
+    "task-qwen3/summary.json": "90116bd2747197d745b45dfc67bf7a11f45299987c8feb01e4895097abbacbab",
+    "task-gpt2/summary.json": "3269f053b6c090077fc032d1388700de2e941add8daac30ad005579212e85047"
+  }
+}

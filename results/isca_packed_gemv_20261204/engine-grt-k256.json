@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "posit",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "parasitics": "global route estimated",
+    "clock_period_ns": 20,
+    "area_um2": 210278,
+    "setup_wns_ns": 6.727945,
+    "hold_wns_ns": 0.065744,
+    "electrical_violations": 9,
+    "sha256": {
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-pair/netlist.v": "005c25948e2f43fbccc7ae96d5aa305bf0841d333db6c68aa956afd98080e9e3",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-pair/grt.v": "8a8c4385dc4e58a5d9af0695fa64a5160aa0d624e1b16fe24bd39cb4f3cfaf01",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-pair/grt.odb": "7508437d0e958aeaea2cf7fa37d38d7e72d1f304346e3f4436e2aa6b6224108e",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-posit-k256-pair-grt.log": "959854480bc5090e572fa64d7f84d406b660a972f9e01899d796a874c2e483ba",
+      "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd"
+    }
+  },
+  {
+    "variant": "ieee",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "parasitics": "global route estimated",
+    "clock_period_ns": 20,
+    "area_um2": 150913,
+    "setup_wns_ns": 11.851596,
+    "hold_wns_ns": 0.089729,
+    "electrical_violations": 1,
+    "sha256": {
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-pair/netlist.v": "10f5aae773401c782a0743af4a4db6283fdc26fa617256231ad01bdc981d151f",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-pair/grt.v": "7e7ff1da48457b5c597d92bde9a3c7a0c4aec608804f73db0916eed40eca3b34",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-pair/grt.odb": "8ff14d6caa7694cb46b1ac3824ecbf445eb82554079661771381fe50c128f01c",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-ieee-k256-pair-grt.log": "5a2804ac70405a04a6ce5bcc615b1cdbd13e542297e4654b94063b07384ce7c7",
+      "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd"
+    }
+  }
+]

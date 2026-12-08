@@ -1,0 +1,499 @@
+{
+  "model": "gpt2",
+  "checkpoint": "/home/wuxinyu/.cache/huggingface/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "source_file_bytes": 548105171,
+  "source_checkpoint_sha256": {
+    "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+  },
+  "device": "NVIDIA GB10",
+  "torch": "2.14.1+cu132",
+  "transformers": "5.24.1",
+  "threads": 8,
+  "aliases": {
+    "lm_head.weight": "transformer.wte.weight"
+  },
+  "parameter_count": 124439808,
+  "window_file_sha256": "50b6d6e1c6b0d092714db9784c3866667c9a438b88df09fa0f054d2e2bbcf9be",
+  "corpus_sha256": "bbf94c53a05abe9ee670d3b6343608095822c85e26de37c70b24fc571964574a",
+  "roundtrip_checked_parameters": 124439808,
+  "fp32": {
+    "path": "parameters-fp32.safetensors",
+    "bytes": 497774272,
+    "payload_bytes": 497759232,
+    "header_bytes": 15040,
+    "sha256": "c23c27becf867239a40ad7e768c168590849d2d7f0920162000a33775d08b7a1",
+    "tensors": 148
+  },
+  "posit16": {
+    "path": "parameters-posit16.safetensors",
+    "bytes": 248894584,
+    "payload_bytes": 248879616,
+    "header_bytes": 14968,
+    "sha256": "b746a2c407904af806dcf56a1eb199f73fc5e47dd0620fbe7bf1bf1e5bfe71bb",
+    "tensors": 148
+  },
+  "fp32_kv": {
+    "batch": 1,
+    "prompt_tokens": 128,
+    "dtype": "float32",
+    "layers": 12,
+    "tensor_bytes": 9437184,
+    "storage_bytes": 9437184,
+    "entries": [
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      }
+    ]
+  },
+  "posit16_kv": {
+    "batch": 1,
+    "prompt_tokens": 128,
+    "dtype": "float32",
+    "layers": 12,
+    "tensor_bytes": 9437184,
+    "storage_bytes": 9437184,
+    "entries": [
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      },
+      {
+        "shape": [
+          1,
+          12,
+          128,
+          64
+        ],
+        "bytes": 393216
+      }
+    ]
+  },
+  "quality": {
+    "predictions": 8160,
+    "fp32_ppl": 44.28360406867906,
+    "posit16_ppl": 44.28429782952579,
+    "ppl_change_percent": 0.0015666314007270763,
+    "ppl_upper_percent": 0.007568961658431967,
+    "accuracy_change_pp": 0.0,
+    "accuracy_lower_pp": -0.03676470588235294,
+    "passes_margins": true,
+    "top1_changes": 14,
+    "mean_kl": 4.504789911594974e-06
+  }
+}

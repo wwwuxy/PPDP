@@ -1,0 +1,37 @@
+MISMATCH op=3 tag=9 port=io_posit_o_0 expected=0x59000000 actual=0x52000000
+MISMATCH op=3 tag=10 port=io_posit_o_0 expected=0x79f80800 actual=0x78f01000
+MISMATCH op=3 tag=11 port=io_posit_o_0 expected=0x59000000 actual=0x52000000
+MISMATCH op=3 tag=11 port=io_posit_o_1 expected=0x8607f800 actual=0x870ff000
+MISMATCH op=3 tag=12 port=io_posit_o_0 expected=0x79f80800 actual=0x78f01000
+MISMATCH op=3 tag=13 port=io_posit_o_0 expected=0x59000000 actual=0x52000000
+MISMATCH op=3 tag=13 port=io_posit_o_1 expected=0x8607f800 actual=0x870ff000
+MISMATCH op=3 tag=13 port=io_posit_o_2 expected=0x8a2f8000 actual=0x8c5f0000
+MISMATCH op=3 tag=14 port=io_posit_o_0 expected=0x79f80800 actual=0x78f01000
+MISMATCH op=3 tag=14 port=io_posit_o_2 expected=0x7703c000 actual=0x74078000
+MISMATCH op=3 tag=15 port=io_posit_o_0 expected=0x59000000 actual=0x52000000
+MISMATCH op=3 tag=15 port=io_posit_o_1 expected=0x8607f800 actual=0x870ff000
+MISMATCH op=3 tag=15 port=io_posit_o_2 expected=0x8a2f8000 actual=0x8c5f0000
+MISMATCH op=3 tag=15 port=io_posit_o_3 expected=0x6f080000 actual=0x6a100000
+MISMATCH op=3 tag=16 port=io_posit_o_0 expected=0x79f80800 actual=0x78f01000
+MISMATCH op=3 tag=16 port=io_posit_o_2 expected=0x7703c000 actual=0x74078000
+MISMATCH op=3 tag=16 port=io_posit_o_3 expected=0x7bfc0200 actual=0x7af80400
+MISMATCH op=5 tag=17 port=io_posit_dot_o expected=0x59000000 actual=0x40000000
+MISMATCH op=5 tag=18 port=io_posit_dot_o expected=0x79f80800 actual=0x78f01000
+MISMATCH op=5 tag=19 port=io_posit_dot_o expected=0x86084000 actual=0x87100000
+MISMATCH op=5 tag=20 port=io_posit_dot_o expected=0x79f81800 actual=0x78f03000
+MISMATCH op=5 tag=21 port=io_posit_dot_o expected=0x85e59c00 actual=0x86eaf800
+MISMATCH op=5 tag=22 port=io_posit_dot_o expected=0x7a2c4800 actual=0x79189000
+MISMATCH op=5 tag=23 port=io_posit_dot_o expected=0x85e92000 actual=0x86ee0000
+MISMATCH op=5 tag=24 port=io_posit_dot_o expected=0x7c248980 actual=0x7b422600
+MISMATCH op=11 tag=25 port=io_posit_dot_o expected=0x60000000 actual=0x58000000
+MISMATCH op=11 tag=26 port=io_posit_dot_o expected=0x79f60000 actual=0x78ec0000
+MISMATCH op=11 tag=27 port=io_posit_dot_o expected=0x86087800 actual=0x87107000
+MISMATCH op=11 tag=28 port=io_posit_dot_o expected=0x79f61000 actual=0x78ec2000
+MISMATCH op=11 tag=29 port=io_posit_dot_o expected=0x85e5b800 actual=0x86eb3000
+MISMATCH op=11 tag=30 port=io_posit_dot_o expected=0x7a2b4400 actual=0x79168800
+MISMATCH op=11 tag=31 port=io_posit_dot_o expected=0x85e93c00 actual=0x86ee3800
+MISMATCH op=11 tag=32 port=io_posit_dot_o expected=0x7c246900 actual=0x7b41a400
+OP 1 words=20 mismatches=0
+OP 3 words=20 mismatches=17
+OP 5 words=8 mismatches=8
+OP 11 words=8 mismatches=8

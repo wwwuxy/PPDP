@@ -1,0 +1,30 @@
+[
+  {
+    "variant": "fp32",
+    "labels": 248,
+    "mean_nll": 4.690318116076659,
+    "ppl": 108.8878132623455,
+    "correct": 58,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 256,
+      "mlp.c_proj": 256,
+      "attn.c_attn": 256,
+      "attn.c_proj": 256
+    }
+  },
+  {
+    "variant": "int8pow2",
+    "labels": 248,
+    "mean_nll": 4.6908904621409855,
+    "ppl": 108.95015261185824,
+    "correct": 57,
+    "top1_changes_vs_ordered_fp32": 2,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 256,
+      "mlp.c_proj": 256,
+      "attn.c_attn": 256,
+      "attn.c_proj": 256
+    }
+  }
+]

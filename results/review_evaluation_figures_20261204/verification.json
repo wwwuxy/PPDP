@@ -1,0 +1,212 @@
+{
+  "status": "pass",
+  "main_figure_count": 12,
+  "supplementary_figure_count": 1,
+  "manuscript_pages": 9,
+  "manuscript_sha256": "35bc330d20ccea5347933560ad15b3bbeaa2463b272ad087b08f3fb027ebd101",
+  "figure_bundle_sha256": "9f962f21e48403958947d537547f659596adfaa00607cb37b1117e5ec4d447c8",
+  "matplotlib": "3.6.3",
+  "roundtrip_byte_identical_exports": 39,
+  "figures": {
+    "fig01_ieee_layouts": {
+      "size_pt": [
+        252.0,
+        92.88
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "e75eaf612f833d2bc53feee70425dcee54045a0a4ca5edf2eca46b9fff175db3",
+        "svg": "e647d1503f40531e79e09c72d87028de7bb339bc0ce89453a48ab6cafbc0fa24",
+        "png": "556187c8d44c7c45b3e4350784dc222faef00d6bce7183f6ad66de24ead6b0e3"
+      }
+    },
+    "fig02_posit_layout": {
+      "size_pt": [
+        252.0,
+        92.16
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "d2e9494b56442f064c5b71057b83682a42445d141686e1b3b3a67b85cf10680c",
+        "svg": "aefdd6232eb7850aec57e086431e091b23aced26ee542125739d1a4a5f97a6f9",
+        "png": "b155786a9ff52c03637e99a2f1be23b68f7d37c5a4bcf63624e5601f74e1faa9"
+      }
+    },
+    "fig03_posit16_decode": {
+      "size_pt": [
+        252.0,
+        83.52
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "2f313c93db43886e821e751e4cd34623cf61fb82c2b2fbd581b22e54303d51d7",
+        "svg": "c99f1fcd0f5e84d3e35528b783a01280b821d5c4196c5e9ff7077430286163e8",
+        "png": "c4b1b418329f3b1d0c7f81b1baf1e4a340abe0341c67bba86e86e42e6f3516e0"
+      }
+    },
+    "fig04_rvv_lmul": {
+      "size_pt": [
+        252.0,
+        120.24
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "4d3b7a594b275df05f9d21a7a8001d2ab1b8b8196402c7559fe531197f3e6c37",
+        "svg": "ed59d7aef0681154bbc64959bc0d506eba045ed58a82119791a21ad30452fad3",
+        "png": "349809677235b534389bb17cb0987d7108ae8357d3663f23ab055ca3db793438"
+      }
+    },
+    "fig05_architecture": {
+      "size_pt": [
+        514.8,
+        347.04
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "5c1d6d156b9b14d146f39599ed84e79dd15ee913709a666db866465648ab7dca",
+        "svg": "ee92a1725a46dbf5396fc54c49a7b4ee835b40dc1736a1e4edf4e2e80c3cc06a",
+        "png": "d3bad7f7b4d55db5317efa839082e344db2aecc1034ff6c5407fd3ff4e13c822"
+      }
+    },
+    "fig06_generic_booth": {
+      "size_pt": [
+        252.0,
+        146.16
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "f5d61a06074276be0b4ccb501507144b96b33fac9a08ed5c7c17d277957c0f2c",
+        "svg": "0aa5066c9a65c3786e51719e8ddb0c49c2370ac6a7c28c1783260d8bc4078978",
+        "png": "7f4a55c792b3f46df66d5a457c52f42123bf52672b593fc58ace3df7cd0823e8"
+      }
+    },
+    "fig07_projection_nrmse": {
+      "size_pt": [
+        252.0,
+        142.56
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "d510e61239e457da6e68d0f2ba09375b1c86cdf1f79e68a1319aeea7da92fe5f",
+        "svg": "5e8858c3bdee59b3a3860ba989b33faf9190d191f56d7ea30d22f545bef6e873",
+        "png": "25135077cba948d4ff4382c7cb920bf91df576ed4c70c2d6a3f3ba58f42d2ccf"
+      }
+    },
+    "fig08_endpoint_throughput": {
+      "size_pt": [
+        252.0,
+        141.84
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "284ec290d0aea84cd7966d3966030b89e709ef0cc8089b7e2a16f0469cb5fd7d",
+        "svg": "714d5590aac1afb650fa4e364b3a48766e8590a09e4b28bfce809eaa6c3855cc",
+        "png": "ed62777cbebf9381dc000cfbbec4cfdb0827a4c07aa60c38cb39c7f4792cc57d"
+      }
+    },
+    "fig09_system_gemv": {
+      "size_pt": [
+        252.0,
+        151.2
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "345077b975d8f65111ddf868e9fb552063cf017628dda7b774754988fc084e5b",
+        "svg": "e8ad6ffbe5015b3a06214a92a5cd35bcb31eabec082fb9d6e6487335b980d4a6",
+        "png": "eaa0d8806002af871913fac7766d8ad84f8000cfc17356ce02c7362196555659"
+      }
+    },
+    "fig10_design_ablations": {
+      "size_pt": [
+        514.8,
+        146.88
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "7531a55b6dbf7949d66df0a5af6e11640c03b2b935c0705a97230d49094efa1d",
+        "svg": "59af67913da0147edc0265d57f2c9f5fb78dd7182023fef6d36a5f6a5e56fdbd",
+        "png": "73669d75987df6d9a8c7234b35bdbd50fe8dc6a60e1bfb40d608e36e548a65f9"
+      }
+    },
+    "fig11_task_sensitivity": {
+      "size_pt": [
+        252.0,
+        147.6
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "80af13cb948cf3c185613b75314928eaca28436aa8a8a4efeb9c72377cf0d3fb",
+        "svg": "7ba1531730c52e413065490f0522fb6977f9a09c69c0e5086c579966803e5c15",
+        "png": "bb3f071ab7cb50629fd54e8d8d792dce97d6f0e0a854db73cb76d86d79143ca4"
+      }
+    },
+    "fig12_physical": {
+      "size_pt": [
+        514.8,
+        141.12
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "4818734e08494184630ccbaa29d265c63a5452dd20751c4fd22a18b4ff6ccd8a",
+        "svg": "4f16d78b45b8f6e7d90f51d96828bdf3c1beb813b209c015d1b71c5964e95e82",
+        "png": "2c987635a31bb30ac9a7ca002f679999479c7660415cb32497febf396a7ee14d"
+      }
+    },
+    "fig_s1_quire_depth": {
+      "size_pt": [
+        514.8,
+        152.64
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "bec3fd2ba811b5ca357916daed3de1b735bd380728f52c3abfd93f88a4feb956",
+        "svg": "c0e4c189eac6e45f3f84167c8406cb25222259b98f8e41dd38a98cbe1690337e",
+        "png": "84d4ae5d191d9f7b0a8f034fe7fe3599bfb558549b1920a52e554c3922b231a6"
+      }
+    }
+  },
+  "input_sha256": {
+    "DFPVU/results/review_supplement_20261202/accuracy/pooled.csv": "312b01d267463875f8d96237b926efc9b54930aeea09ce826c7c12d94a8b0a61",
+    "DFPVU/results/review_supplement_20261202/cross_format_unit/summary.csv": "4a5cc0c0916823f9e08886574c8e8ebd240fcacbbe771374598288929527b9ac",
+    "DFPVU/results/review_system_20261203/system-cycles.csv": "7345d9a8820f253d86a0511df1b82269ef0443541c7969e2fbea5f871ec4ee4d",
+    "DFPVU/results/review_system_20261203/system-verification.json": "0ef68cdca714c4f2d0e5fa24d01537618f4c045728c198ebd8284c6eaf274e4c",
+    "DFPVU/results/review_followup_20261203/production_gemm/gemm-results.csv": "fd0d4900bfa7e1f25f3f2791c3e762d3a7422dabdf89e1380be9531cfbdff3ed",
+    "DFPVU/results/review_system_20261203/prefix_ablation/results.csv": "a4663f48a87bae95de4c7243e8c2e2b422b2dae8de517c2f85292c71227e2744",
+    "DFPVU/results/review_system_20261203/quire_cost/verification.json": "e5c25bc05be638b07090a1406bf59bcbd949a247ff1acf35c9efd9e57a04f412",
+    "DFPVU/results/review_followup_20261203/task_accuracy/layer0_linear-summary.csv": "e1f0510bdb191a35dcb04e9cfca7afde470841c2f13d8fbc73b823c539ab768d",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/down_proj-summary.csv": "fbeaab32d5dce6067c538164063f8c8b6448bfe9aae5d64787e34b471297f726",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/mmlu-summary.csv": "f88954c55d96c0827aa160a7b1a0e3cfb5b74bc91403667373d5ece50c5084ad",
+    "DFPVU/results/review_supplement_20261203_tied_ppa/logs/physical-grt.txt": "fd5d3ebf79aa5b764d63aba5721e17972bd0d29db1ba262347b4da7b4bb990d6",
+    "DFPVU/results/review_followup_20261203/logs/physical-grt.txt": "233ceef4d3373a6d75647a5be752447f41d36e0757aeed7cb50e7526a5b44c9b",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-extracted.txt": "c79e260adf5c90909bf3913bd2b711e012b6a2ef84ffb4cb0f4b7cbbdcc4098b",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-repair.txt": "06a12dcb96b49ec3df2321230cae830e7d587ff65c5df6f38125f959d051ec0a",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-resume.txt": "c118c382101f8ed5b6c40a65362aca467bb399a947de8b79a4b8e6bbec194d6c",
+    "DFPVU/results/review_system_20261203/prefix_ablation/quire-prefix-summary.csv": "8028b72659ef518fbb9009f648b1740b484bf96672847174bd039441112f9a66",
+    "DFPVU/results/review_system_20261203/quire_cost/measurement.json": "95607ed9d3fb54648e5895b572bba67ea9148183cecc793e4327eb27d0affa12"
+  },
+  "redesigned_figures": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    "S1"
+  ],
+  "manuscript_figure_labels_match_previous": true,
+  "all_non_evaluation_exports_unchanged": true,
+  "checked_rendered_numbers_and_labels": true
+}

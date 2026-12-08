@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "posit",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "parasitics": "global route estimated",
+    "clock_period_ns": 20,
+    "area_um2": 213141,
+    "setup_wns_ns": 5.857153,
+    "hold_wns_ns": 0.083347,
+    "electrical_violations": 6,
+    "sha256": {
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-cross-tile-sparse/netlist.v": "8b4cf33531a632d10542c8c348d55d561e25bcf891401cd985a7700f17858fa5",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-cross-tile-sparse/grt.v": "e1f2e379ba99693a41d7d21c3c0f67e6c8bb4dc7255842fc8217da31f1e026e8",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-cross-tile-sparse/grt.odb": "014dd0e577fa99481354e7562140f7acc544bdd8b0390a87607316a1447061c8",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-posit-k256-cross-tile-sparse-grt.log": "d6a88e8578db93a9c9b9ddee6dbb9ad3a001302f853908a31ee94baf6b6128ab",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-cross-tile-sparse/place.tcl": "0bd61ba9b93427ccb29d05ea7b8ead522ea434b3902bb06fac06d1edcab06770"
+    }
+  },
+  {
+    "variant": "ieee",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "parasitics": "global route estimated",
+    "clock_period_ns": 20,
+    "area_um2": 153566,
+    "setup_wns_ns": 11.29293,
+    "hold_wns_ns": 0.090521,
+    "electrical_violations": 7,
+    "sha256": {
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-cross-tile-sparse/netlist.v": "aa2e18d0f1d959d07b3b4df937b7181dfc1047201477e4cebadf677f99b37101",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-cross-tile-sparse/grt.v": "84e3d2f43cbd427bab5b06bf5b8585337d956feaf8f3ef83590f3125a42603cd",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-cross-tile-sparse/grt.odb": "4ade4684836373264fbb002e4d4b7ddd7870a48afed38bab69de48b100934ef6",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-ieee-k256-cross-tile-sparse-grt.log": "f77c23f9cf713eef1b9bc0e435e1c3c58801bc095f51164d7bc047288cf082ba",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-cross-tile-sparse/place.tcl": "0bd61ba9b93427ccb29d05ea7b8ead522ea434b3902bb06fac06d1edcab06770"
+    }
+  }
+]

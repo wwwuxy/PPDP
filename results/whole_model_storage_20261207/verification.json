@@ -1,0 +1,14 @@
+{
+  "gpt2": {
+    "result_sha256": "d1b19549331f706494ab557ac64922bfb76c4e7b251ecd8298fba2d2ab11129f",
+    "quality_windows_sha256": "15aa993b469fb30554ddae9d42082151c042af2ca3ce54b02ff3cc9a29840e3e",
+    "parameters": 124439808,
+    "predictions": 8160
+  },
+  "qwen3": {
+    "result_sha256": "f644bc8bd1e65a8a55ed2c734cf42a5a32d6e62630651c3b39c5ad875a8f5fd9",
+    "quality_windows_sha256": "0ac5e6d96b6709217397853e9b0e83ed399b8d6d23c0bdcbd86b6717d390cd92",
+    "parameters": 596049920,
+    "predictions": 2032
+  }
+}

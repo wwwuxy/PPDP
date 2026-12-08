@@ -1,0 +1,58 @@
+[
+  {
+    "variant": "fp32",
+    "labels": 1008,
+    "mean_nll": 4.738510349661031,
+    "ppl": 114.26386163788652,
+    "correct": 245,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 1024,
+      "mlp.c_proj": 1024,
+      "attn.c_attn": 1024,
+      "attn.c_proj": 1024
+    }
+  },
+  {
+    "variant": "p16",
+    "labels": 1008,
+    "mean_nll": 4.738505623143355,
+    "ppl": 114.2633215690011,
+    "correct": 245,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 1024,
+      "mlp.c_proj": 1024,
+      "attn.c_attn": 1024,
+      "attn.c_proj": 1024
+    }
+  },
+  {
+    "variant": "fp16",
+    "labels": 1008,
+    "mean_nll": 4.738507418462394,
+    "ppl": 114.26352670830194,
+    "correct": 245,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 1024,
+      "mlp.c_proj": 1024,
+      "attn.c_attn": 1024,
+      "attn.c_proj": 1024
+    }
+  },
+  {
+    "variant": "int8pow2",
+    "labels": 1008,
+    "mean_nll": 4.739738869704993,
+    "ppl": 114.40432334455417,
+    "correct": 246,
+    "top1_changes_vs_ordered_fp32": 10,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 1024,
+      "mlp.c_proj": 1024,
+      "attn.c_attn": 1024,
+      "attn.c_proj": 1024
+    }
+  }
+]

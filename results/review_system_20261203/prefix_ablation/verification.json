@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "gemm_cases": 80,
+  "gemm_same_work_groups": 20,
+  "gemm_expected_negative_controls": 16,
+  "quire_rows": 960,
+  "quire_model_length_groups": 15
+}

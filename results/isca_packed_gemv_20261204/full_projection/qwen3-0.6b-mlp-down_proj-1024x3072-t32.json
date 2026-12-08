@@ -1,0 +1,122 @@
+{
+  "label": "qwen3-0.6b-mlp-down_proj-1024x3072-t32",
+  "model": "qwen3-0.6b",
+  "projection": "mlp.down_proj",
+  "token": 32,
+  "m": 1024,
+  "k": 3072,
+  "full_projection": true,
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/006_mlp_down_proj.input.f32": "c2e5a22332c7ebaa8966d4ed92361d3f5ee4aa6a9a86923796fcf38ad0304352",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/006_mlp_down_proj.weight.f32": "1a4470759335ea09faeb88c696f092daf4d3b5c867f89010083db5bd607598e7",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/metadata.json": "f72d6d03a083b20521496754f7dca8319e94e194ccf766254ac9f9c460bc0f6f"
+  },
+  "arms": [
+    {
+      "arm": "p16",
+      "format": 1,
+      "posit": true,
+      "weight_bytes": 6291456,
+      "activation_bytes": 12288,
+      "output_bytes": 4096,
+      "weight_nrmse": 4.5047631907745397e-10,
+      "nrmse": 6.062819142371543e-08,
+      "nrmse_vs_ordered_ieee": 8.182471213011085e-07,
+      "sha256": "450c4c9b466af86f0e408027cbb38e5f6e94046021e5ce4ca8f1226573d0d66d",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-1024x3072-t32/p16.bin"
+    },
+    {
+      "arm": "p16-expanded",
+      "format": 0,
+      "posit": true,
+      "weight_bytes": 12582912,
+      "activation_bytes": 12288,
+      "output_bytes": 4096,
+      "weight_nrmse": 4.5047631907745397e-10,
+      "nrmse": 6.062819142371543e-08,
+      "nrmse_vs_ordered_ieee": 8.182471213011085e-07,
+      "sha256": "f15c72c7cb85b114341e84320def5b36892103b3325c275e407c79c8c4aac175",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-1024x3072-t32/p16-expanded.bin"
+    },
+    {
+      "arm": "fp16",
+      "format": 2,
+      "posit": false,
+      "weight_bytes": 6291456,
+      "activation_bytes": 12288,
+      "output_bytes": 4096,
+      "weight_nrmse": 1.1584056579326293e-08,
+      "nrmse": 8.13245746523158e-07,
+      "nrmse_vs_ordered_ieee": 1.9504527457812057e-08,
+      "sha256": "f8210b61812d41abc92c840105d3372daed0c365ebbddf4bb0c355b78f59b4cd",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-1024x3072-t32/fp16.bin"
+    },
+    {
+      "arm": "fp16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 12582912,
+      "activation_bytes": 12288,
+      "output_bytes": 4096,
+      "weight_nrmse": 1.1584056579326293e-08,
+      "nrmse": 8.13245746523158e-07,
+      "nrmse_vs_ordered_ieee": 1.9504527457812057e-08,
+      "sha256": "7a83e82b51458f11987983ab3170d068c0282025f75154c0eb656480b48a9905",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-1024x3072-t32/fp16-expanded.bin"
+    },
+    {
+      "arm": "bf16",
+      "format": 3,
+      "posit": false,
+      "weight_bytes": 6291456,
+      "activation_bytes": 12288,
+      "output_bytes": 4096,
+      "weight_nrmse": 0.0,
+      "nrmse": 8.126261163235965e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "7a0cc1f72303945c2d10e432a4abbc682c1956317129a1f8f6c59ba83822c2f9",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-1024x3072-t32/bf16.bin"
+    },
+    {
+      "arm": "bf16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 12582912,
+      "activation_bytes": 12288,
+      "output_bytes": 4096,
+      "weight_nrmse": 0.0,
+      "nrmse": 8.126261163235965e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "ff0d0d28b6d5aca139f875aacb20fdcb564bf000df8b5efaa8d77a805287028e",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-1024x3072-t32/bf16-expanded.bin"
+    },
+    {
+      "arm": "fp32",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 12582912,
+      "activation_bytes": 12288,
+      "output_bytes": 4096,
+      "weight_nrmse": 0.0,
+      "nrmse": 8.126261163235965e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "ff0d0d28b6d5aca139f875aacb20fdcb564bf000df8b5efaa8d77a805287028e",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-1024x3072-t32/fp32.bin"
+    }
+  ],
+  "low_bit_software_controls": [
+    {
+      "arm": "int8-software",
+      "weight_nrmse": 0.00973084777066395,
+      "nrmse": 0.0088224797122667,
+      "weight_bytes_including_scales": 3149824
+    },
+    {
+      "arm": "int4-software",
+      "weight_nrmse": 0.17624267087492032,
+      "nrmse": 0.15268327290251554,
+      "weight_bytes_including_scales": 1576960
+    }
+  ]
+}

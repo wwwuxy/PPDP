@@ -1,0 +1,40 @@
+{
+  "grt_estimated": {
+    "lowest_setup_hold_pass_period_ns": 20.0,
+    "passes_setup_hold_at_45ns": true,
+    "electrical_checks_at_45ns": {
+      "slew_violations": 0,
+      "capacitance_violations": 86,
+      "fanout_violations": 0
+    }
+  },
+  "route_attempt_exit": 0,
+  "detailed_route": {
+    "geom_drvs": 20729,
+    "connected": true,
+    "antenna_violations": 0
+  },
+  "extracted": {
+    "lowest_setup_hold_pass_period_ns": 20.5,
+    "passes_setup_hold_at_45ns": true,
+    "electrical_checks_at_45ns": {
+      "slew_violations": 8,
+      "capacitance_violations": 604,
+      "fanout_violations": 0
+    }
+  },
+  "resumed_route": {
+    "geom_drvs": 0,
+    "connected": true,
+    "antenna_violations": 0
+  },
+  "resumed_extracted": {
+    "lowest_setup_hold_pass_period_ns": 20.5,
+    "passes_setup_hold_at_45ns": true,
+    "electrical_checks_at_45ns": {
+      "slew_violations": 8,
+      "capacitance_violations": 617,
+      "fanout_violations": 0
+    }
+  }
+}

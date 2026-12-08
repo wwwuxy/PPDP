@@ -1,0 +1,122 @@
+{
+  "label": "gpt2-mlp-down_proj-768x3072-t32",
+  "model": "gpt2",
+  "projection": "mlp.down_proj",
+  "token": 32,
+  "m": 768,
+  "k": 3072,
+  "full_projection": true,
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/006_mlp_down_proj.input.f32": "32afc0e6d25768d10bff152daccec6b8f3505d972274ee4813a38cbbd377599d",
+    "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/006_mlp_down_proj.weight.f32": "be48798c8ecc8a354f37536f28d3b2c74a31f450d353b3513359bb2e86359934",
+    "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/metadata.json": "a8e264365e34734520824073ff060dec50759ce4c2779401d3a26c56521c76a5"
+  },
+  "arms": [
+    {
+      "arm": "p16",
+      "format": 1,
+      "posit": true,
+      "weight_bytes": 4718592,
+      "activation_bytes": 12288,
+      "output_bytes": 3072,
+      "weight_nrmse": 0.00011378666377453715,
+      "nrmse": 0.00012662085731295758,
+      "nrmse_vs_ordered_ieee": 0.0001264820848737328,
+      "sha256": "bdc39f6ea382a3a2a22cf14a2cdd3040c5e56ed59458297b359f40a09c5bd285",
+      "path": "local/fixtures/gpt2-mlp-down_proj-768x3072-t32/p16.bin"
+    },
+    {
+      "arm": "p16-expanded",
+      "format": 0,
+      "posit": true,
+      "weight_bytes": 9437184,
+      "activation_bytes": 12288,
+      "output_bytes": 3072,
+      "weight_nrmse": 0.00011378666377453715,
+      "nrmse": 0.00012662085731295758,
+      "nrmse_vs_ordered_ieee": 0.0001264820848737328,
+      "sha256": "63b4739b59735cf221e1bd22c36a9755b4676ce7b5697c3c16f7532725c461ab",
+      "path": "local/fixtures/gpt2-mlp-down_proj-768x3072-t32/p16-expanded.bin"
+    },
+    {
+      "arm": "fp16",
+      "format": 2,
+      "posit": false,
+      "weight_bytes": 4718592,
+      "activation_bytes": 12288,
+      "output_bytes": 3072,
+      "weight_nrmse": 0.00020656852042456894,
+      "nrmse": 0.0002479093167361693,
+      "nrmse_vs_ordered_ieee": 0.0002478253256254865,
+      "sha256": "f3fecdce63aacf008b225da5a5869da71a1d751a3f324795bdbc6b36c96820b9",
+      "path": "local/fixtures/gpt2-mlp-down_proj-768x3072-t32/fp16.bin"
+    },
+    {
+      "arm": "fp16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 9437184,
+      "activation_bytes": 12288,
+      "output_bytes": 3072,
+      "weight_nrmse": 0.00020656852042456894,
+      "nrmse": 0.0002479093167361693,
+      "nrmse_vs_ordered_ieee": 0.0002478253256254865,
+      "sha256": "86af2ce8ebdfc39d4f8de3582525737e80a5fafcdbcc5be4e39f074f0b81c694",
+      "path": "local/fixtures/gpt2-mlp-down_proj-768x3072-t32/fp16-expanded.bin"
+    },
+    {
+      "arm": "bf16",
+      "format": 3,
+      "posit": false,
+      "weight_bytes": 4718592,
+      "activation_bytes": 12288,
+      "output_bytes": 3072,
+      "weight_nrmse": 0.0016793984814681237,
+      "nrmse": 0.0019974353980203655,
+      "nrmse_vs_ordered_ieee": 0.001997520650392231,
+      "sha256": "43c8d3926bbabdc8fe68c275e9fbeb1d8fe751fb0fbdc6a3b5f8422726fb44f1",
+      "path": "local/fixtures/gpt2-mlp-down_proj-768x3072-t32/bf16.bin"
+    },
+    {
+      "arm": "bf16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 9437184,
+      "activation_bytes": 12288,
+      "output_bytes": 3072,
+      "weight_nrmse": 0.0016793984814681237,
+      "nrmse": 0.0019974353980203655,
+      "nrmse_vs_ordered_ieee": 0.001997520650392231,
+      "sha256": "3e8b434213559be029f6813aa4395e4097a70707aebcc3beae7e3447ddd1b07a",
+      "path": "local/fixtures/gpt2-mlp-down_proj-768x3072-t32/bf16-expanded.bin"
+    },
+    {
+      "arm": "fp32",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 9437184,
+      "activation_bytes": 12288,
+      "output_bytes": 3072,
+      "weight_nrmse": 0.0,
+      "nrmse": 1.2257908610669181e-06,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "025976ef9948e864b5f0164c66b52f8dcd7837a0725b2cd00234b2c60cef2be0",
+      "path": "local/fixtures/gpt2-mlp-down_proj-768x3072-t32/fp32.bin"
+    }
+  ],
+  "low_bit_software_controls": [
+    {
+      "arm": "int8-software",
+      "weight_nrmse": 0.02005395264829236,
+      "nrmse": 0.022070594776190465,
+      "weight_bytes_including_scales": 2362368
+    },
+    {
+      "arm": "int4-software",
+      "weight_nrmse": 0.2449682069052107,
+      "nrmse": 0.4043898692884645,
+      "weight_bytes_including_scales": 1182720
+    }
+  ]
+}

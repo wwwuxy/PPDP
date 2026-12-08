@@ -1,0 +1,14 @@
+{
+  "check": "flattened Verilog statements match after reverting equivalent masters and collapsing inserted buffers",
+  "gate_instances": 383100,
+  "equivalent_resizes": 549,
+  "collapsed_buffers": 53,
+  "evidence_sha256": {
+    "DFPVU/results/review_ara_ppa_20261204/timing/local/base-gates.v": "bfab6b3d117a2c4f9a13d190cff38fa3828e4bd015936628bc0bd35f0cf132c2",
+    "DFPVU/results/review_ara_ppa_20261204/timing/local/targeted-gates.v": "54498651344f7267d903dd17875fe38bff440b7af950a1e6206b59e76ec340ba",
+    "DFPVU/results/review_ara_ppa_20261204/timing/targeted-repair.log": "e40305e277ec814096fc4411139b29ceff47546169eea181886e9e4f11f7b847",
+    "DFPVU/results/review_ara_ppa_20261204/timing/export-equivalence.tcl": "fd31d9624786b9b1065d2b05997e3b221e285be99bf4bffdd1e9058737720f30",
+    "DFPVU/results/review_ara_ppa_20261204/timing/export-base.log": "9457877637b0ba28920730a277ff039a542c1c37fdfcbdd3745d4f349a5ac860",
+    "DFPVU/results/review_ara_ppa_20261204/timing/export-targeted.log": "d950b9e9f58f36f68554db84536b00f9e507eaa3534c7566f7d6f0d4caffd537"
+  }
+}

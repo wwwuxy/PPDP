@@ -1,0 +1,37 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "timeout",
+    "--kill-after=15s",
+    "360s",
+    "software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "DFPVU/results/review_ara_ppa_20261204/timing/corrected-grt-sweep.tcl"
+  ],
+  "cwd": "/home/wuxinyu/research",
+  "environment": {
+    "DFPVU_CORRECTED_GRT_DB": "DFPVU/results/review_ara_ppa_20261204/full_core/local/physical/grt.odb",
+    "DFPVU_CORRECTED_ROUTE_ITERS": "1"
+  },
+  "elapsed_seconds": 218.2058500405401,
+  "exit_code": 0,
+  "stage_completion_marker": true,
+  "inputs_sha256": {
+    "DFPVU/results/review_ara_ppa_20261204/full_core/local/physical/grt.odb": "779af6cf8b7b9b088657845e21c993abb92fbad3f6aed1779a43304ead27836d",
+    "software/bin/openroad": "fe449a83974727597a3e937e83baa63988db19ac753cb9f71f0b3b94533f00da",
+    "DFPVU/results/review_ara_ppa_20261204/timing/corrected-grt-sweep.tcl": "8bd5c44479bf056b35d91108289fb88320cb1007b3e0975bf60c3b28228e952b",
+    "DFPVU/results/review_ara_ppa_20261204/timing/run-corrected.py": "76a923faf555a7ff43a698546246b13d752fe87e07046eec9ae0c294386a2c9f",
+    "DFPVU/openroad/nangate45/constraint.sdc": "c5021c122ff5a28f51640f38e2d5b2bf4d0e8debcdec802d4807d6a785b30f2a",
+    "DFPVU/results/review_followup_20261203/physical/timing-guards.tcl": "74bc198aeefd847ba06f2695cf8953de67d52de2dafa87adbede6403f51f6022",
+    "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "software/openroad_src/test/Nangate45/Nangate45.rc": "0ece6b835601a7b2cab08a2ef638befd6f6f70c86f1ad2a683489713e5717e09",
+    "DFPVU/results/review_ara_ppa_20261204/full_core/local/physical/PvuTop-mapped.v": "6bb77757132628cd9f26457c0cfaacf2c5353a8246457f77b0f2f6e78588cb9d"
+  },
+  "outputs_sha256": {
+    "DFPVU/results/review_ara_ppa_20261204/timing/corrected-grt-sweep.log": "99b3a49b98afd7b42557e6079e2201c72befe5d40541391e7e1a4938438fb134",
+    "DFPVU/results/review_ara_ppa_20261204/timing/corrected-grt-sweep.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

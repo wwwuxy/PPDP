@@ -1,0 +1,144 @@
+{
+  "clock_ns": 20,
+  "periodic_interval": 4,
+  "return_latency": 12,
+  "parasitics": "placement-rc",
+  "arms": [
+    {
+      "model": "qwen3-0.6b",
+      "arm": "int8",
+      "endpoint": "int8",
+      "rows": 32,
+      "k": 256,
+      "token": 32,
+      "batch": 1,
+      "weight_scale_exponent_range": [
+        -10,
+        -9
+      ],
+      "counters": {
+        "cycles": 2441,
+        "interval": 4,
+        "memory_latency": 12,
+        "streaming": 1,
+        "weight_reads": 516,
+        "vector_reads": 64,
+        "scale_reads": 4,
+        "writes": 8,
+        "mac_groups": 2048,
+        "exchange_groups": 0,
+        "overlap_cycles": 496,
+        "next_tile_reads": 0,
+        "next_tile_reads_with_mac": 0,
+        "vector_cycles": 266,
+        "weight_cycles": 2143,
+        "write_cycles": 32,
+        "mismatches": 0
+      },
+      "power_w": {
+        "internal": 0.005581245292,
+        "switching": 0.00251966482,
+        "leakage": 0.003357028821,
+        "total": 0.0114579387
+      },
+      "total_pj": 559376.567334,
+      "annotation": {
+        "connected_pins": 334366,
+        "known_pins_emitted": 334366,
+        "unknown_pins_omitted": 0,
+        "duration_ps": 48820000
+      },
+      "pin_coverage": 0.9975863354963825,
+      "sha256": {
+        "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+        "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/006_mlp_down_proj.input.f32": "c2e5a22332c7ebaa8966d4ed92361d3f5ee4aa6a9a86923796fcf38ad0304352",
+        "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/006_mlp_down_proj.weight.f32": "1a4470759335ea09faeb88c696f092daf4d3b5c867f89010083db5bd607598e7",
+        "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/metadata.json": "f72d6d03a083b20521496754f7dca8319e94e194ccf766254ac9f9c460bc0f6f",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/grt.odb": "9972cdbb11800112f8518cdd756fbc6aa5bfd5ec0dfa2547799592bc4db992b7",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/grt.v": "79064bca892f103cd1f3896feee29ee0a5a4656ca9e30ebe6e9f268451a799c0",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/grt.json": "75b606b38eb20d163942c86b7282215a283bd57042e4eebf06d08aaf9c677caa",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/simulate": "cbc329945e6c6ace2b9035ef5312ffd6b1ffa0140eeebb826db8973fefba71ad",
+        "DFPVU/results/isca_packed_gemv_20261204/int8/local/followup/Vcompare_top": "d3e4e9f6f85a599571a23ec58ee8143da559dcdde55b57e43cb295aad11cc118",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/int8.circuit": "a1e8b3db015a06d93bacf4e96cb326153ee1a5d81f43dd5cd5f705e987c66dc2",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power_placement.tcl": "58f8420ceeb471a8786ea188913932e9edfe7b1df5d624aee9a1c383039ccd05",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/qwen3-int8.bin": "8cb30541546f269c7c3034fb3d210a184f4832bb3ba222bf61fafc360ab513e9",
+        "DFPVU/results/isca_packed_gemv_20261204/int8/build-followup.json": "dcb716ada441d550c58b7757d3c557cca79fe61d732b6d59bb5fe0194b186c1a",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-qwen3-int8-rtl.log": "02b6bbd018107fde219ff98dd4e3aa457321ce6f0576c2228b9816549b74dbe2",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-qwen3-int8-gate.log": "02b6bbd018107fde219ff98dd4e3aa457321ce6f0576c2228b9816549b74dbe2",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-qwen3-int8-power.log": "865a6f73da63e32783079fbd05ffcd68ccd9c6f78faefbc8ff297b9f5a9bbcdb",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/qwen3-int8.saif.gz": "16b8f50cd36b657db690812a3276eeba7eed4b6d9a44b7088578add0e1b653b7",
+        "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+        "DFPVU/results/isca_packed_gemv_20261204/gate_engine.hpp": "daa0e10d0f7f842d20b7e188211c02c98cd5cfc685b1ef77e47453debbcd6d70",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/replay_calibration.py": "8fb017caf294437542fa4c8e4c0b77cd6c2f89278cd868109ac613fc45e5ea3e"
+      }
+    },
+    {
+      "model": "gpt2",
+      "arm": "int8",
+      "endpoint": "int8",
+      "rows": 32,
+      "k": 256,
+      "token": 32,
+      "batch": 1,
+      "weight_scale_exponent_range": [
+        -8,
+        -6
+      ],
+      "counters": {
+        "cycles": 2441,
+        "interval": 4,
+        "memory_latency": 12,
+        "streaming": 1,
+        "weight_reads": 516,
+        "vector_reads": 64,
+        "scale_reads": 4,
+        "writes": 8,
+        "mac_groups": 2048,
+        "exchange_groups": 0,
+        "overlap_cycles": 496,
+        "next_tile_reads": 0,
+        "next_tile_reads_with_mac": 0,
+        "vector_cycles": 266,
+        "weight_cycles": 2143,
+        "write_cycles": 32,
+        "mismatches": 0
+      },
+      "power_w": {
+        "internal": 0.005584056955,
+        "switching": 0.002537585795,
+        "leakage": 0.00335979159,
+        "total": 0.01148143504
+      },
+      "total_pj": 560523.6586528,
+      "annotation": {
+        "connected_pins": 334366,
+        "known_pins_emitted": 334366,
+        "unknown_pins_omitted": 0,
+        "duration_ps": 48820000
+      },
+      "pin_coverage": 0.9975863354963825,
+      "sha256": {
+        "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+        "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/006_mlp_down_proj.input.f32": "32afc0e6d25768d10bff152daccec6b8f3505d972274ee4813a38cbbd377599d",
+        "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/006_mlp_down_proj.weight.f32": "be48798c8ecc8a354f37536f28d3b2c74a31f450d353b3513359bb2e86359934",
+        "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/metadata.json": "a8e264365e34734520824073ff060dec50759ce4c2779401d3a26c56521c76a5",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/grt.odb": "9972cdbb11800112f8518cdd756fbc6aa5bfd5ec0dfa2547799592bc4db992b7",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/grt.v": "79064bca892f103cd1f3896feee29ee0a5a4656ca9e30ebe6e9f268451a799c0",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/grt.json": "75b606b38eb20d163942c86b7282215a283bd57042e4eebf06d08aaf9c677caa",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/simulate": "cbc329945e6c6ace2b9035ef5312ffd6b1ffa0140eeebb826db8973fefba71ad",
+        "DFPVU/results/isca_packed_gemv_20261204/int8/local/followup/Vcompare_top": "d3e4e9f6f85a599571a23ec58ee8143da559dcdde55b57e43cb295aad11cc118",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/int8.circuit": "a1e8b3db015a06d93bacf4e96cb326153ee1a5d81f43dd5cd5f705e987c66dc2",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power_placement.tcl": "58f8420ceeb471a8786ea188913932e9edfe7b1df5d624aee9a1c383039ccd05",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/gpt2-int8.bin": "634cf0e266941c70d889e9e225e5b76c745806bf11c427fd49b3f62fc23b98cc",
+        "DFPVU/results/isca_packed_gemv_20261204/int8/build-followup.json": "dcb716ada441d550c58b7757d3c557cca79fe61d732b6d59bb5fe0194b186c1a",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-gpt2-int8-rtl.log": "02b6bbd018107fde219ff98dd4e3aa457321ce6f0576c2228b9816549b74dbe2",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-gpt2-int8-gate.log": "02b6bbd018107fde219ff98dd4e3aa457321ce6f0576c2228b9816549b74dbe2",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-gpt2-int8-power.log": "2ddfe25c1f930120fdeca597d3e8fb65d03569ae84827f35d625c02db7d68892",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/gpt2-int8.saif.gz": "5fa8685f79b1b913492d192fc2c4104a4bf79d2afa32aeadb03bad82467114e2",
+        "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+        "DFPVU/results/isca_packed_gemv_20261204/gate_engine.hpp": "daa0e10d0f7f842d20b7e188211c02c98cd5cfc685b1ef77e47453debbcd6d70",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/replay_calibration.py": "8fb017caf294437542fa4c8e4c0b77cd6c2f89278cd868109ac613fc45e5ea3e"
+      }
+    }
+  ]
+}

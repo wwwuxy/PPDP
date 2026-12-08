@@ -1,0 +1,122 @@
+{
+  "label": "qwen3-0.6b-mlp-down_proj-8x12-t32",
+  "model": "qwen3-0.6b",
+  "projection": "mlp.down_proj",
+  "token": 32,
+  "m": 8,
+  "k": 12,
+  "full_projection": false,
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/006_mlp_down_proj.input.f32": "c2e5a22332c7ebaa8966d4ed92361d3f5ee4aa6a9a86923796fcf38ad0304352",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/006_mlp_down_proj.weight.f32": "1a4470759335ea09faeb88c696f092daf4d3b5c867f89010083db5bd607598e7",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/metadata.json": "f72d6d03a083b20521496754f7dca8319e94e194ccf766254ac9f9c460bc0f6f"
+  },
+  "arms": [
+    {
+      "arm": "p16",
+      "format": 1,
+      "posit": true,
+      "weight_bytes": 192,
+      "activation_bytes": 48,
+      "output_bytes": 32,
+      "weight_nrmse": 0.0,
+      "nrmse": 2.6407973284684334e-08,
+      "nrmse_vs_ordered_ieee": 1.0921389415367862e-07,
+      "sha256": "c130a0f59173e170db6cb7c35daa17bf2064ed1a4f332c1ca4c96738f2178b12",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-8x12-t32/p16.bin"
+    },
+    {
+      "arm": "p16-expanded",
+      "format": 0,
+      "posit": true,
+      "weight_bytes": 384,
+      "activation_bytes": 48,
+      "output_bytes": 32,
+      "weight_nrmse": 0.0,
+      "nrmse": 2.6407973284684334e-08,
+      "nrmse_vs_ordered_ieee": 1.0921389415367862e-07,
+      "sha256": "75052905ad8f4a9fef9d6c352c90764c33163aa1b8cb4d4659356f8d3977eb7d",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-8x12-t32/p16-expanded.bin"
+    },
+    {
+      "arm": "fp16",
+      "format": 2,
+      "posit": false,
+      "weight_bytes": 192,
+      "activation_bytes": 48,
+      "output_bytes": 32,
+      "weight_nrmse": 0.0,
+      "nrmse": 1.0753021621239124e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "ae3b67cb9b6392f6e55c6b091b9740330ab3fa743fb8a39162ca7a26031ab843",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-8x12-t32/fp16.bin"
+    },
+    {
+      "arm": "fp16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 384,
+      "activation_bytes": 48,
+      "output_bytes": 32,
+      "weight_nrmse": 0.0,
+      "nrmse": 1.0753021621239124e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "f2640e2c373885fefeaffa7868cf4f9b804339726b46091d9a890a5fa666f4ec",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-8x12-t32/fp16-expanded.bin"
+    },
+    {
+      "arm": "bf16",
+      "format": 3,
+      "posit": false,
+      "weight_bytes": 192,
+      "activation_bytes": 48,
+      "output_bytes": 32,
+      "weight_nrmse": 0.0,
+      "nrmse": 1.0753021621239124e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "96ed98c18039ea88f644dac83aeac8d3320ed72def2baacf47b08d25015c7250",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-8x12-t32/bf16.bin"
+    },
+    {
+      "arm": "bf16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 384,
+      "activation_bytes": 48,
+      "output_bytes": 32,
+      "weight_nrmse": 0.0,
+      "nrmse": 1.0753021621239124e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "f2640e2c373885fefeaffa7868cf4f9b804339726b46091d9a890a5fa666f4ec",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-8x12-t32/bf16-expanded.bin"
+    },
+    {
+      "arm": "fp32",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 384,
+      "activation_bytes": 48,
+      "output_bytes": 32,
+      "weight_nrmse": 0.0,
+      "nrmse": 1.0753021621239124e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "f2640e2c373885fefeaffa7868cf4f9b804339726b46091d9a890a5fa666f4ec",
+      "path": "local/fixtures/qwen3-0.6b-mlp-down_proj-8x12-t32/fp32.bin"
+    }
+  ],
+  "low_bit_software_controls": [
+    {
+      "arm": "int8-software",
+      "weight_nrmse": 0.004928203862568803,
+      "nrmse": 0.0033646176183803394,
+      "weight_bytes_including_scales": 128
+    },
+    {
+      "arm": "int4-software",
+      "weight_nrmse": 0.10444581769243616,
+      "nrmse": 0.09181083474703662,
+      "weight_bytes_including_scales": 80
+    }
+  ]
+}

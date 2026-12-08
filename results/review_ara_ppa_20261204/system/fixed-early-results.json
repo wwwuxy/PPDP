@@ -1,0 +1,123 @@
+{
+  "binary_sha256": "de40696be22bfef423eb6e6d6a021f246b1594e0d8080b05326e5de51b603368",
+  "results": [
+    {
+      "cohort": "main",
+      "name": "ara-fixed-m1",
+      "exit_code": 0,
+      "log": "logs/fixed-early-main-ara-fixed-m1.txt",
+      "elf_sha256": "0abbdc29ee755125715026ba302a20d55a7d591af4839a4a3fc4ab48368a6bb9",
+      "log_sha256": "d5dfb0894af67abc935af0b9d31fc40a1315fcf7e4e4c9a83a7e625292f9accd",
+      "verified": true,
+      "cycles": 22835,
+      "vl": 128,
+      "VLEN_bits": 4096,
+      "mismatches": 0,
+      "checksum": 3866214341,
+      "csr_commit_window": [
+        441,
+        23276
+      ],
+      "csr_pcs": [
+        "0x800001ae",
+        "0x800001ce"
+      ],
+      "retired_instructions": {
+        "scalar": 659,
+        "rvv_config": 1,
+        "rvv_other_arithmetic_or_move": 257,
+        "rvv_vle32": 258,
+        "rvv_vfmacc_vv": 128,
+        "rvv_unordered_sum": 128
+      },
+      "trace_sha256": "b87d0df32e5d66329386cf61c87f121a155cf11ac0ced043f6c3c4c58b9924ed"
+    },
+    {
+      "cohort": "main",
+      "name": "ara-fixed-m2",
+      "exit_code": 2,
+      "log": "logs/fixed-early-main-ara-fixed-m2.txt",
+      "elf_sha256": "1b7e2cafcfe9cadc301dbe56e859b4170627f5cf697b9432524eb9ef3e8e6718",
+      "log_sha256": "e7a147ca0ed11dd8a4c48944639eb05fb8a8c6879037690cca590a61cc73f439",
+      "verified": false,
+      "failure": "No arithmetic result",
+      "tohost": [
+        "2"
+      ]
+    },
+    {
+      "cohort": "small",
+      "name": "ara-fixed-m1",
+      "exit_code": 0,
+      "log": "logs/fixed-early-small-ara-fixed-m1.txt",
+      "elf_sha256": "32546ccbd5e5e0e99c0a6e3ce9e8d04ac843e61a687c8ad34c0574c6c3e7efa9",
+      "log_sha256": "0370a5862c65dbcde40c934efe25f51fbf87b21f757e09ddc77bfc438be0539e",
+      "verified": true,
+      "cycles": 4103,
+      "vl": 128,
+      "VLEN_bits": 4096,
+      "mismatches": 0,
+      "checksum": 1015989317,
+      "csr_commit_window": [
+        428,
+        4531
+      ],
+      "csr_pcs": [
+        "0x800001aa",
+        "0x800001ca"
+      ],
+      "retired_instructions": {
+        "scalar": 146,
+        "rvv_config": 1,
+        "rvv_other_arithmetic_or_move": 65,
+        "rvv_vle32": 33,
+        "rvv_unordered_sum": 32
+      },
+      "trace_sha256": "aadd73930bdfc99a335f5b636b8594f81642d3d23c59332bb4e98f9671214582"
+    },
+    {
+      "cohort": "long",
+      "name": "ara-fixed-m1",
+      "exit_code": 0,
+      "log": "logs/fixed-early-long-ara-fixed-m1.txt",
+      "elf_sha256": "157053b7e26e9c44cfb0990d1e3837e1eba615bb5ffae23ea6acd406368256c8",
+      "log_sha256": "38e378229b75bd868f3381fc7286159359f4516c623f32d825f004fcca98755d",
+      "verified": true,
+      "cycles": 63740,
+      "vl": 128,
+      "VLEN_bits": 4096,
+      "mismatches": 0,
+      "checksum": 2665524677,
+      "csr_commit_window": [
+        441,
+        64181
+      ],
+      "csr_pcs": [
+        "0x800001ae",
+        "0x800001ce"
+      ],
+      "retired_instructions": {
+        "scalar": 1433,
+        "rvv_config": 1,
+        "rvv_other_arithmetic_or_move": 257,
+        "rvv_vle32": 1032,
+        "rvv_vfmacc_vv": 896,
+        "rvv_unordered_sum": 128
+      },
+      "trace_sha256": "6cf0f9dab706be03934d6175b8efca26630e827f760dece4ce81639dd94dbcb7"
+    },
+    {
+      "cohort": "long",
+      "name": "ara-fixed-m8",
+      "exit_code": 2,
+      "log": "logs/fixed-early-long-ara-fixed-m8.txt",
+      "elf_sha256": "56a190a5478f16ced9645d8ed58876840a1cd20316c3752ca26e16fcf84839cc",
+      "log_sha256": "d24761f643d3e792f4542edeff1dd0bed77437c1e222710d8f84607d20fbd53e",
+      "verified": false,
+      "failure": "No arithmetic result",
+      "tohost": [
+        "2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "macro": "fakeram45_1024x32",
+  "voltage": 1.1,
+  "temperature_c": 25,
+  "word_bits": 128,
+  "banks_for_1_mib": 64,
+  "clock_ns": 20,
+  "macro_output_clk_to_q_ns": 0.349,
+  "power_w_for_four_active_macros": {
+    "internal": 0.002422572114,
+    "switching": 0.0,
+    "leakage": 0.006428319961,
+    "total": 0.008850892074
+  },
+  "clock_internal_pj_per_enabled_word": 48.45144228,
+  "scope": "Four 32-bit test macros, no address/data switching; no decoder, mux, or clock gating overhead",
+  "sha256": {
+    "software/openroad_src/test/Nangate45/fakeram45_1024x32.lib": "3ad3a173563919ec2a303073b8fbbe9e1803cdab10b3760f29e62a831bb425fd",
+    "software/openroad_src/test/Nangate45/fakeram45_1024x32.lef": "81a6ede77bac064eb5153be4d227fd4196f14a719ccc77d6203782d86b50859d",
+    "DFPVU/results/isca_packed_gemv_20261204/followup/local/sram/sram.v": "1cf87840c5f008415e55c98594960bfcc6e827b666886e422a483c8dc804e99c",
+    "DFPVU/results/isca_packed_gemv_20261204/followup/local/sram/power.tcl": "2e2f94572a17ad8157e075d7b363d3c0514fad86c522dc35471c377cb6d897a7",
+    "DFPVU/results/isca_packed_gemv_20261204/followup/sram-power.log": "1f03ab518141d6070ea272a2a4a1dfd965f9ad09a1837deb7a3827be641f7639"
+  }
+}

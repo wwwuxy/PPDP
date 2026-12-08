@@ -1,0 +1,27 @@
+{
+  "artifact_checks": "pass",
+  "production_rtl_sha256": "5b6d33a72e71914251a8567af27b8fd5b00c63267a15130057102ef986dd15e3",
+  "system_rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+  "protocol_cases": 2296,
+  "production_driver_runs": 18,
+  "full_linear_outputs": 576,
+  "cycle_speedups": {
+    "32x128": 2.003862660944206,
+    "128x256": 1.71831564131136,
+    "128x1024": 1.4359271697715397
+  },
+  "integer_prefix_verified_lane_counts": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "differential_cases_per_wide_lane_count": 2048,
+  "six_format_gemma_labels": 1520,
+  "gemma_mmlu_questions": 48,
+  "prefix_experiment_runs": 80,
+  "quire_exact_and_ordered_trace_terms": 18176,
+  "manuscript_pdf_sha256": "ed0c724a712ffca605054974aeed50de987a61a2795c9101f6b0820e3478a4f1",
+  "manuscript_pages": 8
+}

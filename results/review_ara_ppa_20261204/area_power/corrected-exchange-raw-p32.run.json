@@ -1,0 +1,66 @@
+{
+  "command": [
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys",
+    "-m",
+    "/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so",
+    "-Q",
+    "-T",
+    "-s",
+    "/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/area_power/corrected-exchange-raw-p32.ys"
+  ],
+  "exit_code": 0,
+  "log_sha256": "15a08e6dbf89b64d5ae26471551018c0563a9756c25e4d18e58b682be78c849c",
+  "area_um2": 72000.348,
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "DFPVU/results/review_system_20261203/exchange_cost/raw-p32.sv": "103281516cf5165719cf2296dc34b0d54bf28e161e8fffce3fc998c9f852b3cc",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/corrected-exchange-raw-p32.ys": "672f8ceff52cd293c0337f29e9e198e3900f88fc99d646b13036023172b19f8e",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/corrected-exchange-raw-p32.stat.json": "550ed36c3f976ea687c8df244596f2741ba4c886ce994e9cd4c2289de93baff7",
+    "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys": "3dffdab16c30a6a99e2c5d69f03dd9c42e8a5c7466a6f64f4b0389b2eb28ccab",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so": "1dfba742bffc121d2b6853182641c06b20d013ab8c5e5e67cc0bfc4915c7845f",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/local/corrected/exchange/raw-p32/netlist.json": "8db2e4f1729ef59b72a145b8c0f687042fe3ba97a1f97779be35a8e9c9d346ea"
+  },
+  "input_sha256": {
+    "exact-add": {
+      "DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/tail-op1-n1024.bin": "02270c68edc3e03a6ad0a80ca3fd9dd3a1aa8a8eab688cc359ccdae8bc2fc1e3",
+      "DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/exact-op1-43525531.bin": "795b39e114bc2eaaa9a0d198fd3bb2bb0463a44c595564b05877c0b205a6f3d0",
+      "DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/exact-op1-43525532.bin": "6fad9bc39eeb9a75b504475c38f292fc637747c6501275a2462f6791b514543b",
+      "DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/exact-op1-43525533.bin": "b2f8b9e9a109dd4ba53f9e52460ca3b02af9a9ca5b14f13c7b48d16ecb4cc6f4"
+    },
+    "exact-mul": {
+      "DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/tail-op3-n1024.bin": "155e808a8c0b0c625a3d171026a51d4adbbf3bfc19232fac47f947e53dadc472",
+      "DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/exact-op3-43525531.bin": "6d22411e5920e6cc56e428d52e45b16e151edfde1f45f3bc4548697dcd208062",
+      "DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/exact-op3-43525532.bin": "03ade35c2fdae96e84eefafba9d25f9f64ef98a77d41c6bfcc46f9e189f366be",
+      "DFPVU/results/review_supplement_20261202/cross_format_unit/inputs/exact-op3-43525533.bin": "fbfa41b13925cb31daea4b902648a01241bcdf7d9f6ba4c662ec24458203a113"
+    }
+  },
+  "verified_gate_transactions": {
+    "exact-add": {
+      "cycles": 1030,
+      "transactions": 1024,
+      "results": 4096,
+      "add_results": 4096,
+      "mul_results": 0,
+      "conversion_results": 0,
+      "min_latency_edges": 6,
+      "max_latency_edges": 6,
+      "input_stalls": 0,
+      "mismatches": 0,
+      "duration_ps": 46350000
+    },
+    "exact-mul": {
+      "cycles": 1030,
+      "transactions": 1024,
+      "results": 4096,
+      "add_results": 0,
+      "mul_results": 4096,
+      "conversion_results": 0,
+      "min_latency_edges": 6,
+      "max_latency_edges": 6,
+      "input_stalls": 0,
+      "mismatches": 0,
+      "duration_ps": 46350000
+    }
+  }
+}

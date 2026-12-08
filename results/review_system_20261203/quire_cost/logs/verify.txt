@@ -1,0 +1,5 @@
+/home/wuxinyu/research/DFPVU/results/review_system_20261203/quire_cost/local/obj/VUpdateProbe /home/wuxinyu/research/DFPVU/results/review_system_20261203/quire_cost/local/reference-chains.txt
+gemma3-1b length=6912 full-state bit-exact
+phi4-mini length=8192 full-state bit-exact
+qwen3-0.6b length=3072 full-state bit-exact
+directed=2025 randomized=16384 trace_chains=3 trace_terms=18176 status=PASS

@@ -1,0 +1,1229 @@
+{
+  "model": "gpt2",
+  "window_index": 0,
+  "prompt_tokens": 32,
+  "tokens": [
+    284,
+    6065,
+    28599,
+    705,
+    6764,
+    286,
+    7326,
+    84,
+    28599,
+    764,
+    34071,
+    1168,
+    831,
+    373,
+    262,
+    717,
+    284,
+    3465,
+    262,
+    32483,
+    286,
+    10343,
+    13333,
+    705,
+    82,
+    13293,
+    837,
+    3597,
+    287,
+    807,
+    1485,
+    326,
+    465,
+    18476
+  ],
+  "batch": 1,
+  "interval": 4,
+  "latency": 12,
+  "streaming": 1,
+  "scope": "FP32 cached prompt; all first-layer linear projections on the next token; other operations on CPU",
+  "versions": {
+    "torch": "2.14.1+cu132",
+    "numpy": "1.26.4",
+    "transformers": "5.24.1"
+  },
+  "inputs": {
+    "replay": {
+      "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-run.py",
+      "sha256": "198350b4a29248b53db5152e117555d11e79ad0876b518359c535e1b4d91e3a5"
+    },
+    "original_decoder_replay": {
+      "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder_replay.py",
+      "sha256": "b1845ca9b392ea1ed2f0c4039a4d389be5891be03a9e63520bfabc05c8598f25"
+    },
+    "bf16_fixture": {
+      "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/bench_batch.py",
+      "sha256": "291fddeb2c3b315963aecff282fd9cd61fbb0aa97a88427f0c3a30ad3da58063"
+    },
+    "int8_fixture": {
+      "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/int8/measure.py",
+      "sha256": "82364cda70d688a52b2e42edd0f360ce5c4b5f543d69a6fda9e99c4d35b2b266"
+    },
+    "int8_quantizer": {
+      "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/int8/quantize.py",
+      "sha256": "081d140faf8d96f92b37c3b62f46d68be3e0778c6f67c4e18bad1550eb23a844"
+    },
+    "oracle_wrapper": {
+      "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/fixtures.py",
+      "sha256": "7608547e4925c76254beb8993b5edeb8219b254fefc954b92bf6fe3662c16ec7"
+    },
+    "oracle": {
+      "path": "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so",
+      "sha256": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631"
+    },
+    "windows": {
+      "path": "/home/wuxinyu/research/DFPVU/results/review_p16_precision_20261204/gpt2/windows.json",
+      "sha256": "50b6d6e1c6b0d092714db9784c3866667c9a438b88df09fa0f054d2e2bbcf9be"
+    },
+    "weights": {
+      "path": "/home/wuxinyu/.cache/huggingface/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safetensors",
+      "sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+    },
+    "config": {
+      "path": "/home/wuxinyu/.cache/huggingface/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/config.json",
+      "sha256": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4"
+    }
+  },
+  "simulators": [
+    {
+      "tag": "batch1",
+      "build": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/build-batch1.json",
+        "sha256": "6f3f4bdcf75ef8263cd7ce8f9377a4853a1283bf331c13a526086184e9ef0a8d"
+      },
+      "binary": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/local/batch1/Vcompare_top",
+        "sha256": "d427aa94cfe3e873e76b7536eff34138b700919f525370dac1fa91c1098f1fc7"
+      }
+    },
+    {
+      "tag": "batch1-fast",
+      "build": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/build-batch1-fast.json",
+        "sha256": "5f2af8ab2b52a22e5776747593893069141c1068c9ec4ef096a12bc150ab3501"
+      },
+      "binary": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/local/batch1-fast/Vcompare_top",
+        "sha256": "bea477134cd99b014fafcb233d320327e31c4e1f4245dcdfb9c17f64fcdfc8fc"
+      }
+    },
+    {
+      "tag": "int8-followup",
+      "build": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/int8/build-followup.json",
+        "sha256": "dcb716ada441d550c58b7757d3c557cca79fe61d732b6d59bb5fe0194b186c1a"
+      },
+      "binary": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/int8/local/followup/Vcompare_top",
+        "sha256": "d3e4e9f6f85a599571a23ec58ee8143da559dcdde55b57e43cb295aad11cc118"
+      }
+    },
+    {
+      "tag": "int8-original",
+      "build": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/int8/build.json",
+        "sha256": "cbf08819e6b4c003d76319ba07eadcff3697e4f920908fa6fd8fe384bd24b18a"
+      },
+      "binary": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/int8/local/obj/Vcompare_top",
+        "sha256": "ae249c6cb3ac6af8a9eb3dae508c73633f87e0d1194c31b1265b3d5d88c813bc"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "p16",
+      "scheduler": "cross-tile prefetch",
+      "target": [
+        18476
+      ],
+      "predicted": [
+        366
+      ],
+      "nll": 5.9400835037231445,
+      "perplexity": 379.96665684396663,
+      "archived_replay": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/results.json",
+        "sha256": "57ad22e589ef20f31daa032422b24b5089b36e49b88725cab077c3a6b66c564b"
+      },
+      "projections": [
+        {
+          "name": "attn.c_attn",
+          "rows": 2304,
+          "depth": 768,
+          "weight_bytes": 3538944,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-p16-attn-c_attn.bin",
+            "sha256": "72145515fa7c1485d9308430fbf929f1de5eebfaa089b7a9dfa8d3f51286d824"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-p16-attn-c_attn-i4.log",
+                "sha256": "ce1d19eb9e4d2939e97ff3cb689658343313758b8e8aaae059eb6fa7fe6400a3"
+              },
+              "counters": {
+                "cycles": 887849,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 221184,
+                "vector_reads": 192,
+                "writes": 576,
+                "mac_groups": 442368,
+                "exchange_groups": 768,
+                "overlap_cycles": 861,
+                "next_tile_reads": 2009,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 784,
+                "weight_cycles": 881881,
+                "write_cycles": 5184,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "attn.c_proj",
+          "rows": 768,
+          "depth": 768,
+          "weight_bytes": 1179648,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-p16-attn-c_proj.bin",
+            "sha256": "734f54b04db8419c77467a03ff87742a58cb5256d86aaf4c76d73f70398bc1d6"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-p16-attn-c_proj-i4.log",
+                "sha256": "687e0b06bb440f6b4ca86eb930928dc0509973149d92df79a928c469af95942f"
+              },
+              "counters": {
+                "cycles": 296489,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 73728,
+                "vector_reads": 192,
+                "writes": 192,
+                "mac_groups": 147456,
+                "exchange_groups": 384,
+                "overlap_cycles": 285,
+                "next_tile_reads": 665,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 784,
+                "weight_cycles": 293977,
+                "write_cycles": 1728,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_fc",
+          "rows": 3072,
+          "depth": 768,
+          "weight_bytes": 4718592,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-p16-mlp-c_fc.bin",
+            "sha256": "096ae0add31bebdf53ee80f80c9f201c0e73d55084dea7af8a1863c38f80d104"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-p16-mlp-c_fc-i4.log",
+                "sha256": "ce5e65675fc5738be60fce6acc90e029e906d156933e3673f50b385254be0a73"
+              },
+              "counters": {
+                "cycles": 1183529,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 294912,
+                "vector_reads": 192,
+                "writes": 768,
+                "mac_groups": 589824,
+                "exchange_groups": 960,
+                "overlap_cycles": 1149,
+                "next_tile_reads": 2681,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 784,
+                "weight_cycles": 1175833,
+                "write_cycles": 6912,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_proj",
+          "rows": 768,
+          "depth": 3072,
+          "weight_bytes": 4718592,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-p16-mlp-c_proj.bin",
+            "sha256": "1859c13539a141bb6983894efde2edfd4a061b0a366d76bac78c96e5744ce992"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-p16-mlp-c_proj-i4.log",
+                "sha256": "a284a09b4fa9dba1f9b7f2f06007abd47470a4f96c6f47bf2ba0b1a571fc4dd0"
+              },
+              "counters": {
+                "cycles": 1183529,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 294912,
+                "vector_reads": 768,
+                "writes": 192,
+                "mac_groups": 589824,
+                "exchange_groups": 960,
+                "overlap_cycles": 285,
+                "next_tile_reads": 665,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 3088,
+                "weight_cycles": 1178713,
+                "write_cycles": 1728,
+                "mismatches": 0
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "archived-cross-tile": {
+          "cycles": 3551396,
+          "weight_reads": 884736,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "mac_groups": 1769472
+        }
+      }
+    },
+    {
+      "arm": "fp16",
+      "scheduler": "cross-tile prefetch",
+      "target": [
+        18476
+      ],
+      "predicted": [
+        366
+      ],
+      "nll": 5.940089225769043,
+      "perplexity": 379.96883103683734,
+      "archived_replay": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/results.json",
+        "sha256": "57ad22e589ef20f31daa032422b24b5089b36e49b88725cab077c3a6b66c564b"
+      },
+      "projections": [
+        {
+          "name": "attn.c_attn",
+          "rows": 2304,
+          "depth": 768,
+          "weight_bytes": 3538944,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-fp16-attn-c_attn.bin",
+            "sha256": "d3337d1d89718c4095a98ecb2efafc122a8d6b3d5eaa41b23fb16fec4fa39722"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-fp16-attn-c_attn-i4.log",
+                "sha256": "d8db5a0bbd75726ef2ef452db2e8e0645a464d6bb6dcde63322f02a8449a7730"
+              },
+              "counters": {
+                "cycles": 887833,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 221184,
+                "vector_reads": 192,
+                "writes": 576,
+                "mac_groups": 442368,
+                "exchange_groups": 0,
+                "overlap_cycles": 574,
+                "next_tile_reads": 1148,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 885327,
+                "write_cycles": 1728,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "attn.c_proj",
+          "rows": 768,
+          "depth": 768,
+          "weight_bytes": 1179648,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-fp16-attn-c_proj.bin",
+            "sha256": "e3064d8cfa90d411f88bbcfe46eda5fdf75bfb0c753d6f49dd1742e85111c75a"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-fp16-attn-c_proj-i4.log",
+                "sha256": "af598640e2c5b672c77a33ebbdb478ab6a57afceeff80a3438d6451f45d489c2"
+              },
+              "counters": {
+                "cycles": 296473,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 73728,
+                "vector_reads": 192,
+                "writes": 192,
+                "mac_groups": 147456,
+                "exchange_groups": 0,
+                "overlap_cycles": 190,
+                "next_tile_reads": 380,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 295119,
+                "write_cycles": 576,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_fc",
+          "rows": 3072,
+          "depth": 768,
+          "weight_bytes": 4718592,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-fp16-mlp-c_fc.bin",
+            "sha256": "62b2652e2950bba88fbb4abb1baf660b3c1904678cb5c7187611f043881c3562"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-fp16-mlp-c_fc-i4.log",
+                "sha256": "609fbe7740ffffc5246b53fe7c822f62d2d465c9a6d19327110345a2098e64f3"
+              },
+              "counters": {
+                "cycles": 1183513,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 294912,
+                "vector_reads": 192,
+                "writes": 768,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 766,
+                "next_tile_reads": 1532,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 1180431,
+                "write_cycles": 2304,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_proj",
+          "rows": 768,
+          "depth": 3072,
+          "weight_bytes": 4718592,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-fp16-mlp-c_proj.bin",
+            "sha256": "ce3265c237a4e917b03353cd5e7955a404c7dda2f15a9fbcd794b2c570e30af3"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-fp16-mlp-c_proj-i4.log",
+                "sha256": "1ab7f71633d67e0e23b50bdc7afdd33f3ed4c833f96a50a7a30f122cb4dca3d9"
+              },
+              "counters": {
+                "cycles": 1183513,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 294912,
+                "vector_reads": 768,
+                "writes": 192,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 190,
+                "next_tile_reads": 380,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 3082,
+                "weight_cycles": 1179855,
+                "write_cycles": 576,
+                "mismatches": 0
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "archived-cross-tile": {
+          "cycles": 3551332,
+          "weight_reads": 884736,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "mac_groups": 1769472
+        }
+      }
+    },
+    {
+      "arm": "fp32",
+      "scheduler": "cross-tile prefetch",
+      "target": [
+        18476
+      ],
+      "predicted": [
+        366
+      ],
+      "nll": 5.940117359161377,
+      "perplexity": 379.9795209994074,
+      "archived_replay": {
+        "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/results.json",
+        "sha256": "57ad22e589ef20f31daa032422b24b5089b36e49b88725cab077c3a6b66c564b"
+      },
+      "projections": [
+        {
+          "name": "attn.c_attn",
+          "rows": 2304,
+          "depth": 768,
+          "weight_bytes": 7077888,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-fp32-attn-c_attn.bin",
+            "sha256": "02cecd55e21893d06ce71409a88075b76686ae4a8f691e32a8c6363e193ae6b5"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-fp32-attn-c_attn-i4.log",
+                "sha256": "6a8631761335c59b97b629393e2c29b153c79b4a64e8494396bd623c6bbaa7c4"
+              },
+              "counters": {
+                "cycles": 1772569,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 442368,
+                "vector_reads": 192,
+                "writes": 576,
+                "mac_groups": 442368,
+                "exchange_groups": 0,
+                "overlap_cycles": 0,
+                "next_tile_reads": 1148,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 1769775,
+                "write_cycles": 2016,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "attn.c_proj",
+          "rows": 768,
+          "depth": 768,
+          "weight_bytes": 2359296,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-fp32-attn-c_proj.bin",
+            "sha256": "7acb8bd565496e2b784e6710ea612192e44a6268c7f9e0e63acb09e9904f2a4c"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-fp32-attn-c_proj-i4.log",
+                "sha256": "a372ded5a53b38ece1a940d8de189fc55a89cc31f5e5ef7235d5d3b0f2c0a899"
+              },
+              "counters": {
+                "cycles": 591385,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 147456,
+                "vector_reads": 192,
+                "writes": 192,
+                "mac_groups": 147456,
+                "exchange_groups": 0,
+                "overlap_cycles": 0,
+                "next_tile_reads": 380,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 589935,
+                "write_cycles": 672,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_fc",
+          "rows": 3072,
+          "depth": 768,
+          "weight_bytes": 9437184,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-fp32-mlp-c_fc.bin",
+            "sha256": "233fa3ef28fe9a05d3302acfd767412ea7499f8bc8741c231b0fafe6870cf00c"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-fp32-mlp-c_fc-i4.log",
+                "sha256": "fb3448a65125141068712b74196ee1259ba79037edc0c45f1dcd80ed839a6e46"
+              },
+              "counters": {
+                "cycles": 2363161,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 589824,
+                "vector_reads": 192,
+                "writes": 768,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 0,
+                "next_tile_reads": 1532,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 2359695,
+                "write_cycles": 2688,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_proj",
+          "rows": 768,
+          "depth": 3072,
+          "weight_bytes": 9437184,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/local/decoder-gpt2/b1-fp32-mlp-c_proj.bin",
+            "sha256": "36e44c9a94cd05fd29fd464849641f82120f2e89adb53567092c875ad8fe1c35"
+          },
+          "simulations": [
+            {
+              "tag": "archived-cross-tile",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/decoder-gpt2/b1-fp32-mlp-c_proj-i4.log",
+                "sha256": "f18a08af367f36ed314329dfc04468d395d0586d2854b03af90da546c61bbd88"
+              },
+              "counters": {
+                "cycles": 2363161,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 589824,
+                "vector_reads": 768,
+                "writes": 192,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 0,
+                "next_tile_reads": 380,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 3082,
+                "weight_cycles": 2359407,
+                "write_cycles": 672,
+                "mismatches": 0
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "archived-cross-tile": {
+          "cycles": 7090276,
+          "weight_reads": 1769472,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "mac_groups": 1769472
+        }
+      }
+    },
+    {
+      "arm": "bf16",
+      "scheduler": "cross-tile prefetch",
+      "target": [
+        18476
+      ],
+      "predicted": [
+        366
+      ],
+      "nll": 5.939340591430664,
+      "perplexity": 379.68447977325,
+      "projections": [
+        {
+          "name": "attn.c_attn",
+          "rows": 2304,
+          "depth": 768,
+          "weight_bytes": 3538944,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/local/layer-gpt2/bf16-attn-c_attn.bin",
+            "sha256": "8264e113b977881bb6c377c8ab679b9f19a03701c07ecdbcf5514312d68968e5"
+          },
+          "simulations": [
+            {
+              "tag": "batch1",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/bf16-attn-c_attn-batch1.log",
+                "sha256": "d8db5a0bbd75726ef2ef452db2e8e0645a464d6bb6dcde63322f02a8449a7730"
+              },
+              "counters": {
+                "cycles": 887833,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 221184,
+                "vector_reads": 192,
+                "writes": 576,
+                "mac_groups": 442368,
+                "exchange_groups": 0,
+                "overlap_cycles": 574,
+                "next_tile_reads": 1148,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 885327,
+                "write_cycles": 1728,
+                "mismatches": 0
+              }
+            },
+            {
+              "tag": "batch1-fast",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/bf16-attn-c_attn-batch1-fast.log",
+                "sha256": "d8db5a0bbd75726ef2ef452db2e8e0645a464d6bb6dcde63322f02a8449a7730"
+              },
+              "counters": {
+                "cycles": 887833,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 221184,
+                "vector_reads": 192,
+                "writes": 576,
+                "mac_groups": 442368,
+                "exchange_groups": 0,
+                "overlap_cycles": 574,
+                "next_tile_reads": 1148,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 885327,
+                "write_cycles": 1728,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "attn.c_proj",
+          "rows": 768,
+          "depth": 768,
+          "weight_bytes": 1179648,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/local/layer-gpt2/bf16-attn-c_proj.bin",
+            "sha256": "8d636253eafb7b86508c36eb6fe0d7ba935f6a366c8f7a93d68d63540744d1ee"
+          },
+          "simulations": [
+            {
+              "tag": "batch1",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/bf16-attn-c_proj-batch1.log",
+                "sha256": "af598640e2c5b672c77a33ebbdb478ab6a57afceeff80a3438d6451f45d489c2"
+              },
+              "counters": {
+                "cycles": 296473,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 73728,
+                "vector_reads": 192,
+                "writes": 192,
+                "mac_groups": 147456,
+                "exchange_groups": 0,
+                "overlap_cycles": 190,
+                "next_tile_reads": 380,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 295119,
+                "write_cycles": 576,
+                "mismatches": 0
+              }
+            },
+            {
+              "tag": "batch1-fast",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/bf16-attn-c_proj-batch1-fast.log",
+                "sha256": "af598640e2c5b672c77a33ebbdb478ab6a57afceeff80a3438d6451f45d489c2"
+              },
+              "counters": {
+                "cycles": 296473,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 73728,
+                "vector_reads": 192,
+                "writes": 192,
+                "mac_groups": 147456,
+                "exchange_groups": 0,
+                "overlap_cycles": 190,
+                "next_tile_reads": 380,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 295119,
+                "write_cycles": 576,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_fc",
+          "rows": 3072,
+          "depth": 768,
+          "weight_bytes": 4718592,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/local/layer-gpt2/bf16-mlp-c_fc.bin",
+            "sha256": "535aff6eb57830a4ad2630fcc67cfa276de363d54072d7f3bdaf7ca3fab4d88b"
+          },
+          "simulations": [
+            {
+              "tag": "batch1",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/bf16-mlp-c_fc-batch1.log",
+                "sha256": "609fbe7740ffffc5246b53fe7c822f62d2d465c9a6d19327110345a2098e64f3"
+              },
+              "counters": {
+                "cycles": 1183513,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 294912,
+                "vector_reads": 192,
+                "writes": 768,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 766,
+                "next_tile_reads": 1532,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 1180431,
+                "write_cycles": 2304,
+                "mismatches": 0
+              }
+            },
+            {
+              "tag": "batch1-fast",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/bf16-mlp-c_fc-batch1-fast.log",
+                "sha256": "609fbe7740ffffc5246b53fe7c822f62d2d465c9a6d19327110345a2098e64f3"
+              },
+              "counters": {
+                "cycles": 1183513,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 294912,
+                "vector_reads": 192,
+                "writes": 768,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 766,
+                "next_tile_reads": 1532,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 1180431,
+                "write_cycles": 2304,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_proj",
+          "rows": 768,
+          "depth": 3072,
+          "weight_bytes": 4718592,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/local/layer-gpt2/bf16-mlp-c_proj.bin",
+            "sha256": "7ea13947a6a2c339f9a6086b6bdb5a38f0a44a0599e2873e1d6f187a14eea186"
+          },
+          "simulations": [
+            {
+              "tag": "batch1",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/bf16-mlp-c_proj-batch1.log",
+                "sha256": "1ab7f71633d67e0e23b50bdc7afdd33f3ed4c833f96a50a7a30f122cb4dca3d9"
+              },
+              "counters": {
+                "cycles": 1183513,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 294912,
+                "vector_reads": 768,
+                "writes": 192,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 190,
+                "next_tile_reads": 380,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 3082,
+                "weight_cycles": 1179855,
+                "write_cycles": 576,
+                "mismatches": 0
+              }
+            },
+            {
+              "tag": "batch1-fast",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/bf16-mlp-c_proj-batch1-fast.log",
+                "sha256": "1ab7f71633d67e0e23b50bdc7afdd33f3ed4c833f96a50a7a30f122cb4dca3d9"
+              },
+              "counters": {
+                "cycles": 1183513,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 294912,
+                "vector_reads": 768,
+                "writes": 192,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 190,
+                "next_tile_reads": 380,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 3082,
+                "weight_cycles": 1179855,
+                "write_cycles": 576,
+                "mismatches": 0
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "batch1": {
+          "cycles": 3551332,
+          "weight_reads": 884736,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "mac_groups": 1769472
+        },
+        "batch1-fast": {
+          "cycles": 3551332,
+          "weight_reads": 884736,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "mac_groups": 1769472
+        }
+      }
+    },
+    {
+      "arm": "int8pow2",
+      "scheduler": "tile-local streaming",
+      "target": [
+        18476
+      ],
+      "predicted": [
+        366
+      ],
+      "nll": 5.943361282348633,
+      "perplexity": 381.2141468112414,
+      "projections": [
+        {
+          "name": "attn.c_attn",
+          "rows": 2304,
+          "depth": 768,
+          "weight_bytes": 1774080,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/local/layer-gpt2/int8pow2-attn-c_attn.bin",
+            "sha256": "3ca50e6acb4814b526447cf021377ed72880c9fc88a05d145b3dd07d6e4d48ec"
+          },
+          "simulations": [
+            {
+              "tag": "int8-followup",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/int8pow2-attn-c_attn-int8-followup.log",
+                "sha256": "1de994bfe0755e519c093e8c31697c08947d56a3e59b2feb169cb2ef408aba2a"
+              },
+              "counters": {
+                "cycles": 452361,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 110880,
+                "vector_reads": 192,
+                "scale_reads": 288,
+                "writes": 576,
+                "mac_groups": 442368,
+                "exchange_groups": 0,
+                "overlap_cycles": 109440,
+                "next_tile_reads": 0,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 449279,
+                "write_cycles": 2304,
+                "mismatches": 0
+              }
+            },
+            {
+              "tag": "int8-original",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/int8pow2-attn-c_attn-int8-original.log",
+                "sha256": "88d3ff2dbbab4fc7b5ceeec66d70aec1e571d5a40d1a977e232aa70e291d86b4"
+              },
+              "counters": {
+                "cycles": 452361,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 110880,
+                "vector_reads": 192,
+                "scale_reads": 288,
+                "writes": 576,
+                "mac_groups": 442368,
+                "exchange_groups": 0,
+                "overlap_cycles": 109440,
+                "vector_cycles": 778,
+                "weight_cycles": 449279,
+                "write_cycles": 2304,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "attn.c_proj",
+          "rows": 768,
+          "depth": 768,
+          "weight_bytes": 591360,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/local/layer-gpt2/int8pow2-attn-c_proj.bin",
+            "sha256": "f95cdb4c370993b3ffc1553f900233e16ffbf3d860d4b07e178a86c677ed9ee6"
+          },
+          "simulations": [
+            {
+              "tag": "int8-followup",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/int8pow2-attn-c_proj-int8-followup.log",
+                "sha256": "beeb627c9ea1d450675296091f12012114d8f462635e4dbe6cb0c3d8f17172a0"
+              },
+              "counters": {
+                "cycles": 151305,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 36960,
+                "vector_reads": 192,
+                "scale_reads": 96,
+                "writes": 192,
+                "mac_groups": 147456,
+                "exchange_groups": 0,
+                "overlap_cycles": 36480,
+                "next_tile_reads": 0,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 149759,
+                "write_cycles": 768,
+                "mismatches": 0
+              }
+            },
+            {
+              "tag": "int8-original",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/int8pow2-attn-c_proj-int8-original.log",
+                "sha256": "135fd62c3f5720fe8c84182ccc00168bb49fb1ba31c250c885215e23c3bf7d3f"
+              },
+              "counters": {
+                "cycles": 151305,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 36960,
+                "vector_reads": 192,
+                "scale_reads": 96,
+                "writes": 192,
+                "mac_groups": 147456,
+                "exchange_groups": 0,
+                "overlap_cycles": 36480,
+                "vector_cycles": 778,
+                "weight_cycles": 149759,
+                "write_cycles": 768,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_fc",
+          "rows": 3072,
+          "depth": 768,
+          "weight_bytes": 2365440,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/local/layer-gpt2/int8pow2-mlp-c_fc.bin",
+            "sha256": "034d4d482fcd77ac0aa47e5996e7f31f90a8f3f4b209304edb04022d29996322"
+          },
+          "simulations": [
+            {
+              "tag": "int8-followup",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/int8pow2-mlp-c_fc-int8-followup.log",
+                "sha256": "9adbf8c37d07540fbdd45b1f2564aedd1d991e2891d44a1625d0bb46f38880b9"
+              },
+              "counters": {
+                "cycles": 602889,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 147840,
+                "vector_reads": 192,
+                "scale_reads": 384,
+                "writes": 768,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 145920,
+                "next_tile_reads": 0,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 778,
+                "weight_cycles": 599039,
+                "write_cycles": 3072,
+                "mismatches": 0
+              }
+            },
+            {
+              "tag": "int8-original",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/int8pow2-mlp-c_fc-int8-original.log",
+                "sha256": "e29ba22b0c81e0565743b2efed255d17aa42960d01f68368528131059eb69602"
+              },
+              "counters": {
+                "cycles": 602889,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 147840,
+                "vector_reads": 192,
+                "scale_reads": 384,
+                "writes": 768,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 145920,
+                "vector_cycles": 778,
+                "weight_cycles": 599039,
+                "write_cycles": 3072,
+                "mismatches": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "mlp.c_proj",
+          "rows": 768,
+          "depth": 3072,
+          "weight_bytes": 2360832,
+          "fixture": {
+            "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/local/layer-gpt2/int8pow2-mlp-c_proj.bin",
+            "sha256": "b18ad49fdfbf7308dea703da934562e0c417d2353d700b370ef8473f49521ace"
+          },
+          "simulations": [
+            {
+              "tag": "int8-followup",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/int8pow2-mlp-c_proj-int8-followup.log",
+                "sha256": "b6c15bf4be36c0abd112350c951fa110972fa057e5ba60531049f6bb6f5d5bd8"
+              },
+              "counters": {
+                "cycles": 595977,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 147552,
+                "vector_reads": 768,
+                "scale_reads": 96,
+                "writes": 192,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 147072,
+                "next_tile_reads": 0,
+                "next_tile_reads_with_mac": 0,
+                "vector_cycles": 3082,
+                "weight_cycles": 592127,
+                "write_cycles": 768,
+                "mismatches": 0
+              }
+            },
+            {
+              "tag": "int8-original",
+              "log": {
+                "path": "/home/wuxinyu/research/DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/int8pow2-mlp-c_proj-int8-original.log",
+                "sha256": "f0f3a6004ecedcbe69d98d133e44d21a5321a0277c78c0aa326e19b1955bf7df"
+              },
+              "counters": {
+                "cycles": 595977,
+                "interval": 4,
+                "memory_latency": 12,
+                "streaming": 1,
+                "weight_reads": 147552,
+                "vector_reads": 768,
+                "scale_reads": 96,
+                "writes": 192,
+                "mac_groups": 589824,
+                "exchange_groups": 0,
+                "overlap_cycles": 147072,
+                "vector_cycles": 3082,
+                "weight_cycles": 592127,
+                "write_cycles": 768,
+                "mismatches": 0
+              }
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "int8-followup": {
+          "cycles": 1802532,
+          "weight_reads": 443232,
+          "scale_reads": 864,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "mac_groups": 1769472
+        },
+        "int8-original": {
+          "cycles": 1802532,
+          "weight_reads": 443232,
+          "scale_reads": 864,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "mac_groups": 1769472
+        }
+      }
+    }
+  ]
+}

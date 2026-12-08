@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "posit",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "parasitics": "global route estimated",
+    "clock_period_ns": 20,
+    "area_um2": 210028,
+    "setup_wns_ns": 6.445189,
+    "hold_wns_ns": 0.064008,
+    "electrical_violations": 5,
+    "sha256": {
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-serial-chains/netlist.v": "58218c957372655b96050c0e0e76989cd17b4e24d10f45d7d261aa6f854e1078",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-serial-chains/grt.v": "ffe74ab645b6ee9203870e530d68e521e723736f71b47e0d7617c8c92f842769",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-serial-chains/grt.odb": "f4ed199930f6eeba84c54bb470a23789b4512c6042fb8b6f0bc4339379b57c02",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-posit-k256-serial-chains-grt.log": "ae8ea49d1c2b3d9fd796ad72886df290d79977b43942936be7b48ad8e22bc1c8",
+      "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd"
+    }
+  },
+  {
+    "variant": "ieee",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "parasitics": "global route estimated",
+    "clock_period_ns": 20,
+    "area_um2": 150955,
+    "setup_wns_ns": 12.105143,
+    "hold_wns_ns": 0.088854,
+    "electrical_violations": 1,
+    "sha256": {
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-serial-chains/netlist.v": "b371003ba835a00dd6beecfff56b79a8aead5603dd381f94bdb3620deea04d69",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-serial-chains/grt.v": "53400b8b23ed3b590414e83d209b35a108de6b54bb4e1fd068400b73ed7499ea",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-serial-chains/grt.odb": "65edcce3b9d2832bec664b80a789bc4c8b06c26135c5b8d4ddb8d092598fe41f",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-ieee-k256-serial-chains-grt.log": "05d14a3cc496e921a6fb303cca0e4a29e5c9b2b5b9dcb5b7defb4e53e79efcfe",
+      "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd"
+    }
+  }
+]

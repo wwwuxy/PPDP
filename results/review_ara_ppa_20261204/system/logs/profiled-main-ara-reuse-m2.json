@@ -1,0 +1,13 @@
+{
+  "cohort": "main",
+  "name": "ara-reuse-m2",
+  "exit_code": 2,
+  "log": "logs/profiled-main-ara-reuse-m2.txt",
+  "elf_sha256": "44005ab7ec36c457a7f6a7d32b05d59fc65812b6a41571b1ef4b91a573e1f0a8",
+  "log_sha256": "30ab9a2d02067106b4508c3a591fc8cc4e8b8b05b8d968bc1e63d25c90d20063",
+  "verified": false,
+  "failure": "No arithmetic result",
+  "tohost": [
+    "2"
+  ]
+}

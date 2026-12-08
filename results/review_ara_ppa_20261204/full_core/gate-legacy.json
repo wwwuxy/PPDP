@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "log_sha256": "1d88d94cfb82a40306f40cafecf7f41455d661fe7af460321c42206c82fc6f38",
+  "mapped_json_sha256": "78f55056a04f506a4c3f91e2ce46bbb15c1d177e5f96271118894a24be53470d",
+  "gate_engine_sha256": "476e5ff3ad109fc6dcf52be98e4f326bcf6b7e3199f1e3297b4c04e06cf692fe",
+  "test_sha256": "cf7ce522443668af4429d844a350cbccdcf15a37091cf8743482efccfe9ef066"
+}

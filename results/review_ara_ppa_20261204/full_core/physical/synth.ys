@@ -1,0 +1,21 @@
+read_slang --top PvuTop /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv
+hierarchy -check -top PvuTop
+synth -top PvuTop -flatten -noabc -noshare -run begin:coarse
+opt -fast -full
+memory_map
+opt -full
+write_rtlil /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/full_core/local/physical/coarse.il
+techmap
+opt_expr
+opt_clean
+dfflibmap -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+write_rtlil /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/full_core/local/physical/structural-pre-abc.il
+read_liberty -lib ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+abc -fast -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib -D 45000
+clean
+hilomap -singleton -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z
+check -mapped -assert
+stat -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+tee -o /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/full_core/physical/synth-structural-stat.json stat -json -liberty ../software/openroad_src/test/Nangate45/Nangate45_typ.lib
+write_verilog -noattr -noexpr /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/full_core/local/physical/PvuTop-mapped.v
+write_json /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/full_core/local/physical/PvuTop-mapped.json

@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "verify-map": {
+      "status": 0,
+      "netlist_sha256": "6bb77757132628cd9f26457c0cfaacf2c5353a8246457f77b0f2f6e78588cb9d",
+      "log": "map.txt",
+      "log_sha256": "92356d67f9c4f5beb8d8f81d25f019f79190becb7ebc7c773edcf2ff86470e78"
+    },
+    "floorplan": {
+      "status": 0,
+      "log": "floorplan.txt",
+      "log_sha256": "52fdd4001af172b4b4d36f15f4a0a0cba191a18e9e840ecc2348c23e84eccb2f",
+      "checkpoint_sha256": "a102398f31bccb0231f672c425a521544d966f6777851492ffe4dd4781273842"
+    },
+    "place": {
+      "status": 0,
+      "log": "place.txt",
+      "log_sha256": "353278975c9c55b7920eb3ee5f78a35ce6ed4666ac27d631fd14f10ace30f0c1",
+      "checkpoint_sha256": "eb7bb593e15a92f364ae65eaf031c0a7ad302cd5c27b8d33fca0e60e388c6db9"
+    },
+    "cts": {
+      "status": 0,
+      "log": "cts.txt",
+      "log_sha256": "41ca31da2825d4a7df50bfc52782e23eddc5a42db8650db49121f9db7fe8161c",
+      "checkpoint_sha256": "f617f00d4b1c8a2e07ec5003a0db1da652e5d696d6b7b8a035cd38f3ec8cfca7"
+    },
+    "grt": {
+      "status": 0,
+      "log": "grt.txt",
+      "log_sha256": "1752c89cc579efa839cc37b4e99fd2e0ac583472df59a221a02ee90ca71a06bf",
+      "checkpoint_sha256": "779af6cf8b7b9b088657845e21c993abb92fbad3f6aed1779a43304ead27836d"
+    }
+  },
+  "inputs": {
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys": "3dffdab16c30a6a99e2c5d69f03dd9c42e8a5c7466a6f64f4b0389b2eb28ccab",
+    "/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so": "1dfba742bffc121d2b6853182641c06b20d013ab8c5e5e67cc0bfc4915c7845f",
+    "/home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "/home/wuxinyu/research/DFPVU/openroad/nangate45/constraint.sdc": "c5021c122ff5a28f51640f38e2d5b2bf4d0e8debcdec802d4807d6a785b30f2a"
+  }
+}

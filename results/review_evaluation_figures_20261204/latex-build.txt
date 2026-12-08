@@ -1,0 +1,833 @@
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 9 March 2026. Version 4.88.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="/tmp/dfpvu-evaluation-figures.mmfGJ6"  "IEEE-conference-template-062824.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./IEEE-conference-template-062824.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-08-10>
+(./IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/cite/cite.sty)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsmath.s
+ty
+For additional information on amsmath, use the `?' option.
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amstext.s
+ty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsgen.st
+y))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsbsy.st
+y)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsopn.st
+y))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/amssymb.
+sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/amsfonts
+.sty))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/graphicx
+.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/keyval.s
+ty)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/graphics
+.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/trig.sty
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-cfg/grap
+hics.cfg)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-def/pdft
+ex.def)))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/base/textcomp.sty
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-cfg/colo
+r.cfg)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/mathcolo
+r.ltx))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/pifont.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/upzd.fd)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/upsy.fd))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/l3kernel/l3backen
+d-pdftex.def)
+(/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux)
+-- Lines per column: 56 (exact).
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/context/base/mkii/supp-
+pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/epstopdf-pkg/epst
+opdf-base.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/latexconfig/epsto
+pdf-sys.cfg))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+Underfull \hbox (badness 2790) in paragraph at lines 39--41
+\OT1/ptm/b/n/9 ac-tions carry for-mat se-lec-tion and an active-lane pre-fix
+(./chapters/01-introduction.tex
+
+LaTeX Warning: Citation `micikevicius2018mixedprecision' on page 1 undefined on
+ input line 3.
+
+
+LaTeX Warning: Citation `jouppi2017tpu' on page 1 undefined on input line 3.
+
+
+LaTeX Warning: Citation `ieee754' on page 1 undefined on input line 3.
+
+
+LaTeX Warning: Citation `posits2019' on page 1 undefined on input line 3.
+
+
+LaTeX Warning: Citation `positstandard2022' on page 1 undefined on input line 3
+.
+
+
+LaTeX Warning: Reference `sec:evaluation' on page 1 undefined on input line 3.
+
+
+LaTeX Warning: Citation `unifiedvmac' on page 1 undefined on input line 5.
+
+
+LaTeX Warning: Citation `percival' on page 1 undefined on input line 5.
+
+
+LaTeX Warning: Citation `mallasen2024bigpercival' on page 1 undefined on input 
+line 5.
+
+
+Underfull \hbox (badness 3612) in paragraph at lines 7--8
+[]\OT1/ptm/m/n/10 DFPVU ac-cepts tagged ready/valid re-quests car-ry-ing
+) (./chapters/02-background.tex
+
+LaTeX Warning: Citation `ieee754' on page 1 undefined on input line 6.
+
+
+LaTeX Warning: Reference `fig:ieee-layouts' on page 1 undefined on input line 6
+.
+
+
+LaTeX Warning: Citation `posits2019' on page 1 undefined on input line 15.
+
+
+LaTeX Warning: Reference `fig:posit-layout' on page 1 undefined on input line 1
+5.
+
+[1{/home/wuxinyu/research/software/texlive/texmf-var/fonts/map/pdftex/updmap/pd
+ftex.map}{/home/wuxinyu/research/software/texlive/texmf-dist/fonts/enc/dvips/ba
+se/8r.enc} <./figures/current/fig01_ieee_layouts.pdf> <./figures/current/fig02_
+posit_layout.pdf>]
+Underfull \hbox (badness 1603) in paragraph at lines 37--39
+\OT1/ptm/m/n/10 The all-zero word is zero; Posit32 not-a-real (NaR) is
+
+LaTeX Warning: Reference `fig:posit16-example' on page 2 undefined on input lin
+e 40.
+
+
+LaTeX Warning: Citation `softposit' on page 2 undefined on input line 53.
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+
+
+LaTeX Warning: Citation `riscvv' on page 2 undefined on input line 57.
+
+
+LaTeX Warning: Reference `fig:rvv-lmul' on page 2 undefined on input line 57.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--73
+[]\OT1/ptm/m/n/10 Elaboration fixes ports, lane repli-ca-tion, re-duc-tion
+
+Underfull \hbox (badness 4328) in paragraph at lines 72--73
+\OT1/ptm/m/n/10 struc-ture, and IEEE de-cod-ing. The mea-sured in-stance
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--73
+\OT1/ptm/m/n/10 sets \OT1/pcr/m/n/10 MAX_POSIT_WIDTH=32\OT1/ptm/m/n/10 , \OT1/p
+cr/m/n/10 MAX_VECTOR_SIZE=4\OT1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 3907) in paragraph at lines 72--73
+\OT1/pcr/m/n/10 MAX_ALIGN_WIDTH=30\OT1/ptm/m/n/10 , \OT1/pcr/m/n/10 ES=2\OT1/pt
+m/m/n/10 , and \OT1/pcr/m/n/10 FLOAT_MODE=3\OT1/ptm/m/n/10 ;
+) (./chapters/03-related-work.tex
+
+LaTeX Warning: Citation `unifiedvmac' on page 2 undefined on input line 4.
+
+
+LaTeX Warning: Citation `percival' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation `mallasen2024bigpercival' on page 2 undefined on input 
+line 6.
+
+
+LaTeX Warning: Reference `table1' on page 2 undefined on input line 8.
+
+
+LaTeX Warning: Citation `ara' on page 2 undefined on input line 8.
+
+
+LaTeX Warning: Citation `unifiedvmac' on page 2 undefined on input line 19.
+
+
+LaTeX Warning: Citation `percival' on page 2 undefined on input line 20.
+
+
+LaTeX Warning: Citation `mallasen2024bigpercival' on page 2 undefined on input 
+line 21.
+
+
+Underfull \hbox (badness 1708) in paragraph at lines 22--22
+[]\OT1/ptm/m/n/9 Posit32 arith-metic, bi-nary32 ex-
+) (./chapters/04-architecture.tex
+
+LaTeX Warning: Reference `sec:discussion' on page 2 undefined on input line 4.
+
+[2 <./figures/current/fig03_posit16_decode.pdf> <./figures/current/fig04_rvv_lm
+ul.pdf>]
+
+LaTeX Warning: Reference `fig:dfpvu-current-architecture' on page 3 undefined o
+n input line 8.
+
+
+LaTeX Warning: Reference `fig:generic-booth-csa' on page 3 undefined on input l
+ine 27.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 38--39
+[]\OT1/ptm/m/n/10 Conversion fol-lows decode--special-case--round--encode.
+[3] [4 <./figures/current/fig05_architecture.pdf> <./figures/current/fig06_gene
+ric_booth.pdf>]) (./chapters/05-methodology.tex
+
+LaTeX Warning: Reference `eq:dfpvu-mac-request' on page 5 undefined on input li
+ne 14.
+
+
+LaTeX Warning: Citation `softposit' on page 5 undefined on input line 14.
+
+
+LaTeX Warning: Citation `positstandard2022' on page 5 undefined on input line 1
+4.
+
+
+LaTeX Warning: Reference `eq:dfpvu-gemm-mapping' on page 5 undefined on input l
+ine 30.
+
+
+LaTeX Warning: Citation `fpnew' on page 5 undefined on input line 32.
+
+
+Underfull \hbox (badness 4254) in paragraph at lines 32--33
+[]\OT1/ptm/m/n/10 The cross-format ex-per-i-ment di-rectly drives DF-PVU
+[5]
+
+LaTeX Warning: Reference `fig:dfpvu-current-architecture' on page 6 undefined o
+n input line 36.
+
+
+LaTeX Warning: Reference `fig:dfpvu-current-architecture' on page 6 undefined o
+n input line 36.
+
+) (./chapters/06-evaluation.tex
+
+LaTeX Warning: Reference `tab:correctness' on page 6 undefined on input line 6.
+
+
+
+LaTeX Warning: Reference `tab:lane-utilization' on page 6 undefined on input li
+ne 33.
+
+
+LaTeX Warning: Reference `eq:dfpvu-gemm-mapping' on page 6 undefined on input l
+ine 33.
+
+
+LaTeX Warning: Reference `fig:projection-nrmse' on page 6 undefined on input li
+ne 64.
+
+[6]
+
+LaTeX Warning: Reference `fig:cross-format-throughput' on page 7 undefined on i
+nput line 77.
+
+
+LaTeX Warning: Reference `tab:cross-format-cycles' on page 7 undefined on input
+ line 77.
+
+
+LaTeX Warning: Reference `fig:cross-format-throughput' on page 7 undefined on i
+nput line 87.
+
+
+LaTeX Warning: Reference `fig:shared-gemv' on page 7 undefined on input line 10
+7.
+
+
+LaTeX Warning: Reference `fig:design-ablations' on page 7 undefined on input li
+ne 118.
+
+
+LaTeX Warning: Reference `fig:design-ablations' on page 7 undefined on input li
+ne 118.
+
+
+LaTeX Warning: Reference `fig:design-ablations' on page 7 undefined on input li
+ne 118.
+
+
+LaTeX Warning: Reference `fig:task-sensitivity' on page 7 undefined on input li
+ne 129.
+
+
+LaTeX Warning: Citation `hendrycks2021mmlu' on page 7 undefined on input line 1
+29.
+
+[7 <./figures/current/fig07_projection_nrmse.pdf> <./figures/current/fig08_endp
+oint_throughput.pdf> <./figures/current/fig09_system_gemv.pdf>]
+
+LaTeX Warning: Reference `fig:physical-progress' on page 8 undefined on input l
+ine 146.
+
+) (./chapters/07-discussion.tex
+
+LaTeX Warning: Citation `percival' on page 8 undefined on input line 5.
+
+
+LaTeX Warning: Citation `mallasen2024bigpercival' on page 8 undefined on input 
+line 5.
+
+) (./chapters/08-conclusion.tex [8 <./figures/current/fig10_design_ablations.pd
+f> <./figures/current/fig11_task_sensitivity.pdf>])
+(./IEEE-conference-template-062824.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 68--71
+[]\OT1/ptm/m/it/8 IEEE Stan-dard for Floating-Point Arith-metic\OT1/ptm/m/n/8 ,
+
+
+Underfull \hbox (badness 3343) in paragraph at lines 68--71
+\OT1/ptm/m/n/8 IEEE Std. 754-2019, 2019. [On-line]. Avail-able:
+[9 <./figures/current/fig12_physical.pdf>])
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[10] (/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</home/wuxinyu/research/sof
+tware/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/wuxin
+yu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.p
+fb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmmi5.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmmi6.pfb></home/wuxinyu/research/software/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/wuxinyu/research/software/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/wuxinyu/resea
+rch/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></home
+/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r10.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmr5.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmr6.pfb></home/wuxinyu/research/software/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/wuxinyu/research/software
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/wuxinyu/rese
+arch/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></ho
+me/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy7.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy8.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy9.pfb></home/wuxinyu/research/software/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></home/wuxinyu/research/so
+ftware/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/wuxinyu/res
+earch/software/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/wuxin
+yu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></hom
+e/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb
+></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmr
+i8a.pfb>
+Output written on /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template
+-062824.pdf (10 pages, 562670 bytes).
+Transcript written on /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-temp
+late-062824.log.
+Latexmk: Getting log file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.log'
+Latexmk: Examining '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.fls'
+Latexmk: Examining '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.log'
+Latexmk: Found input bbl file 'IEEE-conference-template-062824.bbl'
+Latexmk: References changed.
+Latexmk: Log file says output to '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl' for 'pdflatex'
+Create bibtex /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824'...
+Rule 'bibtex /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824' forced or previously required:
+    Reason or flag: 'Initial set up of rule'
+
+------------
+Run number 1 of rule 'bibtex /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824'
+------------
+Latexmk: Change directory to '/tmp/dfpvu-evaluation-figures.mmfGJ6/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/home/wuxinyu/research/paper-latex/ipdps:/tmp/dfpvu-evaluation-figures.mmfGJ6:'
+  BSTINPUTS='/home/wuxinyu/research/paper-latex/ipdps:'.
+------------
+Running 'bibtex  "IEEE-conference-template-062824.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: IEEE-conference-template-062824.aux
+The style file: IEEEtran.bst
+Database file #1: references.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+Latexmk: Change directory back to '/home/wuxinyu/research/paper-latex/ipdps'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux
+  /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="/tmp/dfpvu-evaluation-figures.mmfGJ6"  "IEEE-conference-template-062824.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./IEEE-conference-template-062824.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-08-10>
+(./IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/cite/cite.sty)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsmath.s
+ty
+For additional information on amsmath, use the `?' option.
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amstext.s
+ty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsgen.st
+y))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsbsy.st
+y)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsopn.st
+y))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/amssymb.
+sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/amsfonts
+.sty))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/graphicx
+.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/keyval.s
+ty)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/graphics
+.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/trig.sty
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-cfg/grap
+hics.cfg)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-def/pdft
+ex.def)))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/base/textcomp.sty
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-cfg/colo
+r.cfg)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/mathcolo
+r.ltx))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/pifont.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/upzd.fd)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/upsy.fd))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/l3kernel/l3backen
+d-pdftex.def)
+(/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux)
+-- Lines per column: 56 (exact).
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/context/base/mkii/supp-
+pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/epstopdf-pkg/epst
+opdf-base.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/latexconfig/epsto
+pdf-sys.cfg))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+Underfull \hbox (badness 2790) in paragraph at lines 39--41
+\OT1/ptm/b/n/9 ac-tions carry for-mat se-lec-tion and an active-lane pre-fix
+(./chapters/01-introduction.tex
+Underfull \hbox (badness 3612) in paragraph at lines 7--8
+[]\OT1/ptm/m/n/10 DFPVU ac-cepts tagged ready/valid re-quests car-ry-ing
+) (./chapters/02-background.tex [1{/home/wuxinyu/research/software/texlive/texm
+f-var/fonts/map/pdftex/updmap/pdftex.map}{/home/wuxinyu/research/software/texli
+ve/texmf-dist/fonts/enc/dvips/base/8r.enc} <./figures/current/fig01_ieee_layout
+s.pdf> <./figures/current/fig02_posit_layout.pdf>]
+Underfull \hbox (badness 1603) in paragraph at lines 37--39
+\OT1/ptm/m/n/10 The all-zero word is zero; Posit32 not-a-real (NaR) is
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--73
+[]\OT1/ptm/m/n/10 Elaboration fixes ports, lane repli-ca-tion, re-duc-tion
+
+Underfull \hbox (badness 4328) in paragraph at lines 72--73
+\OT1/ptm/m/n/10 struc-ture, and IEEE de-cod-ing. The mea-sured in-stance
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--73
+\OT1/ptm/m/n/10 sets \OT1/pcr/m/n/10 MAX_POSIT_WIDTH=32\OT1/ptm/m/n/10 , \OT1/p
+cr/m/n/10 MAX_VECTOR_SIZE=4\OT1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 3907) in paragraph at lines 72--73
+\OT1/pcr/m/n/10 MAX_ALIGN_WIDTH=30\OT1/ptm/m/n/10 , \OT1/pcr/m/n/10 ES=2\OT1/pt
+m/m/n/10 , and \OT1/pcr/m/n/10 FLOAT_MODE=3\OT1/ptm/m/n/10 ;
+) (./chapters/03-related-work.tex
+Underfull \hbox (badness 1708) in paragraph at lines 22--22
+[]\OT1/ptm/m/n/9 Posit32 arith-metic, bi-nary32 ex-
+) (./chapters/04-architecture.tex [2 <./figures/current/fig03_posit16_decode.pd
+f> <./figures/current/fig04_rvv_lmul.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 38--39
+[]\OT1/ptm/m/n/10 Conversion fol-lows decode--special-case--round--encode.
+[3] [4 <./figures/current/fig05_architecture.pdf> <./figures/current/fig06_gene
+ric_booth.pdf>]) (./chapters/05-methodology.tex
+
+LaTeX Warning: Citation `fpnew' on page 5 undefined on input line 32.
+
+
+Underfull \hbox (badness 4254) in paragraph at lines 32--33
+[]\OT1/ptm/m/n/10 The cross-format ex-per-i-ment di-rectly drives DF-PVU
+[5]) (./chapters/06-evaluation.tex [6]
+
+LaTeX Warning: Citation `hendrycks2021mmlu' on page 7 undefined on input line 1
+29.
+
+[7 <./figures/current/fig07_projection_nrmse.pdf> <./figures/current/fig08_endp
+oint_throughput.pdf> <./figures/current/fig09_system_gemv.pdf>])
+(./chapters/07-discussion.tex) (./chapters/08-conclusion.tex [8 <./figures/curr
+ent/fig10_design_ablations.pdf> <./figures/current/fig11_task_sensitivity.pdf>]
+) (/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 54--57
+[]\OT1/ptm/m/it/8 IEEE Stan-dard for Floating-Point Arith-metic\OT1/ptm/m/n/8 ,
+
+
+Underfull \hbox (badness 3343) in paragraph at lines 54--57
+\OT1/ptm/m/n/8 IEEE Std. 754-2019, 2019. [On-line]. Avail-able:
+)
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[9 <./figures/current/fig12_physical.pdf>]
+(/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</home/wuxinyu/research/sof
+tware/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/wuxin
+yu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.p
+fb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmmi5.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmmi6.pfb></home/wuxinyu/research/software/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/wuxinyu/research/software/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/wuxinyu/resea
+rch/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></home
+/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r10.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmr5.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmr6.pfb></home/wuxinyu/research/software/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/wuxinyu/research/software
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/wuxinyu/rese
+arch/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></ho
+me/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy7.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy8.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy9.pfb></home/wuxinyu/research/software/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></home/wuxinyu/research/so
+ftware/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/wuxinyu/res
+earch/software/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/wuxin
+yu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></hom
+e/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb
+></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmr
+i8a.pfb>
+Output written on /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template
+-062824.pdf (9 pages, 554561 bytes).
+Transcript written on /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-temp
+late-062824.log.
+Latexmk: Getting log file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.log'
+Latexmk: Examining '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.fls'
+Latexmk: Examining '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.log'
+Latexmk: Found input bbl file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl'
+Latexmk: Found input bbl file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl'
+Latexmk: Found input bbl file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl'
+Latexmk: References changed.
+Latexmk: Log file says output to '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824'...
+Rule 'bibtex /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824':  Reasons for rerun
+Changed files or newly in use/created:
+  /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux
+
+------------
+Run number 2 of rule 'bibtex /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824'
+------------
+Latexmk: Change directory to '/tmp/dfpvu-evaluation-figures.mmfGJ6/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/home/wuxinyu/research/paper-latex/ipdps:/tmp/dfpvu-evaluation-figures.mmfGJ6:'
+  BSTINPUTS='/home/wuxinyu/research/paper-latex/ipdps:'.
+------------
+Running 'bibtex  "IEEE-conference-template-062824.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: IEEE-conference-template-062824.aux
+The style file: IEEEtran.bst
+Database file #1: references.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+Latexmk: Change directory back to '/home/wuxinyu/research/paper-latex/ipdps'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux
+
+------------
+Run number 3 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="/tmp/dfpvu-evaluation-figures.mmfGJ6"  "IEEE-conference-template-062824.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./IEEE-conference-template-062824.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-08-10>
+(./IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/cite/cite.sty)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsmath.s
+ty
+For additional information on amsmath, use the `?' option.
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amstext.s
+ty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsgen.st
+y))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsbsy.st
+y)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsmath/amsopn.st
+y))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/amssymb.
+sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/amsfonts
+.sty))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/graphicx
+.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/keyval.s
+ty)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/graphics
+.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/trig.sty
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-cfg/grap
+hics.cfg)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-def/pdft
+ex.def)))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/base/textcomp.sty
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics-cfg/colo
+r.cfg)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/graphics/mathcolo
+r.ltx))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/pifont.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/upzd.fd)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/upsy.fd))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/l3kernel/l3backen
+d-pdftex.def)
+(/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux)
+-- Lines per column: 56 (exact).
+
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/context/base/mkii/supp-
+pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/epstopdf-pkg/epst
+opdf-base.sty
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/latexconfig/epsto
+pdf-sys.cfg))
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+Underfull \hbox (badness 2790) in paragraph at lines 39--41
+\OT1/ptm/b/n/9 ac-tions carry for-mat se-lec-tion and an active-lane pre-fix
+(./chapters/01-introduction.tex
+Underfull \hbox (badness 3612) in paragraph at lines 7--8
+[]\OT1/ptm/m/n/10 DFPVU ac-cepts tagged ready/valid re-quests car-ry-ing
+) (./chapters/02-background.tex [1{/home/wuxinyu/research/software/texlive/texm
+f-var/fonts/map/pdftex/updmap/pdftex.map}{/home/wuxinyu/research/software/texli
+ve/texmf-dist/fonts/enc/dvips/base/8r.enc} <./figures/current/fig01_ieee_layout
+s.pdf> <./figures/current/fig02_posit_layout.pdf>]
+Underfull \hbox (badness 1603) in paragraph at lines 37--39
+\OT1/ptm/m/n/10 The all-zero word is zero; Posit32 not-a-real (NaR) is
+(/home/wuxinyu/research/software/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--73
+[]\OT1/ptm/m/n/10 Elaboration fixes ports, lane repli-ca-tion, re-duc-tion
+
+Underfull \hbox (badness 4328) in paragraph at lines 72--73
+\OT1/ptm/m/n/10 struc-ture, and IEEE de-cod-ing. The mea-sured in-stance
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--73
+\OT1/ptm/m/n/10 sets \OT1/pcr/m/n/10 MAX_POSIT_WIDTH=32\OT1/ptm/m/n/10 , \OT1/p
+cr/m/n/10 MAX_VECTOR_SIZE=4\OT1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 3907) in paragraph at lines 72--73
+\OT1/pcr/m/n/10 MAX_ALIGN_WIDTH=30\OT1/ptm/m/n/10 , \OT1/pcr/m/n/10 ES=2\OT1/pt
+m/m/n/10 , and \OT1/pcr/m/n/10 FLOAT_MODE=3\OT1/ptm/m/n/10 ;
+) (./chapters/03-related-work.tex
+Underfull \hbox (badness 1708) in paragraph at lines 22--22
+[]\OT1/ptm/m/n/9 Posit32 arith-metic, bi-nary32 ex-
+) (./chapters/04-architecture.tex [2 <./figures/current/fig03_posit16_decode.pd
+f> <./figures/current/fig04_rvv_lmul.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 38--39
+[]\OT1/ptm/m/n/10 Conversion fol-lows decode--special-case--round--encode.
+[3] [4 <./figures/current/fig05_architecture.pdf> <./figures/current/fig06_gene
+ric_booth.pdf>]) (./chapters/05-methodology.tex
+Underfull \hbox (badness 4254) in paragraph at lines 32--33
+[]\OT1/ptm/m/n/10 The cross-format ex-per-i-ment di-rectly drives DF-PVU
+[5]) (./chapters/06-evaluation.tex [6] [7 <./figures/current/fig07_projection_n
+rmse.pdf> <./figures/current/fig08_endpoint_throughput.pdf> <./figures/current/
+fig09_system_gemv.pdf>]) (./chapters/07-discussion.tex)
+(./chapters/08-conclusion.tex [8 <./figures/current/fig10_design_ablations.pdf>
+ <./figures/current/fig11_task_sensitivity.pdf>])
+(/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 54--57
+[]\OT1/ptm/m/it/8 IEEE Stan-dard for Floating-Point Arith-metic\OT1/ptm/m/n/8 ,
+
+
+Underfull \hbox (badness 3343) in paragraph at lines 54--57
+\OT1/ptm/m/n/8 IEEE Std. 754-2019, 2019. [On-line]. Avail-able:
+)
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[9 <./figures/current/fig12_physical.pdf>]
+(/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.aux) )
+(see the transcript file for additional information)</home/wuxinyu/research/sof
+tware/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/wuxin
+yu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.p
+fb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmmi5.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmmi6.pfb></home/wuxinyu/research/software/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/wuxinyu/research/software/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/wuxinyu/resea
+rch/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></home
+/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r10.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmr5.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmr6.pfb></home/wuxinyu/research/software/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/wuxinyu/research/software
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/wuxinyu/rese
+arch/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></ho
+me/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy7.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy8.pfb></home/wuxinyu/research/software/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy9.pfb></home/wuxinyu/research/software/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></home/wuxinyu/research/so
+ftware/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/wuxinyu/res
+earch/software/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/wuxin
+yu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></hom
+e/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb
+></home/wuxinyu/research/software/texlive/texmf-dist/fonts/type1/urw/times/utmr
+i8a.pfb>
+Output written on /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template
+-062824.pdf (9 pages, 554132 bytes).
+Transcript written on /tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-temp
+late-062824.log.
+Latexmk: Getting log file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.log'
+Latexmk: Examining '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.fls'
+Latexmk: Examining '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.log'
+Latexmk: Found input bbl file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl'
+Latexmk: Log file says output to '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file '/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: All targets (/tmp/dfpvu-evaluation-figures.mmfGJ6/IEEE-conference-template-062824.pdf) are up-to-date
+

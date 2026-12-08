@@ -1,0 +1,150 @@
+{
+  "clock_ns": 20,
+  "max_k": 256,
+  "batch": 1,
+  "fixture": "qwen3-0.6b-mlp-down_proj-32x256-t32",
+  "periodic_interval": 1,
+  "parasitics": "placement-rc",
+  "return_latency": 12,
+  "arms": [
+    {
+      "endpoint": "posit",
+      "arm": "p16",
+      "counters": {
+        "cycles": 10439,
+        "interval": 1,
+        "memory_latency": 12,
+        "streaming": 1,
+        "weight_reads": 1024,
+        "vector_reads": 64,
+        "writes": 8,
+        "mac_groups": 2048,
+        "exchange_groups": 72,
+        "overlap_cycles": 20,
+        "next_tile_reads": 0,
+        "next_tile_reads_with_mac": 0,
+        "vector_cycles": 83,
+        "weight_cycles": 10292,
+        "write_cycles": 64,
+        "mismatches": 0
+      },
+      "power_w": {
+        "internal": 0.005842888262,
+        "switching": 0.002031434095,
+        "leakage": 0.004738313146,
+        "total": 0.01261263527
+      },
+      "total_pj": 2633265.9916706,
+      "annotation": {
+        "connected_pins": 504862,
+        "known_pins_emitted": 504862,
+        "unknown_pins_omitted": 0,
+        "duration_ps": 208780000
+      },
+      "pin_coverage": 0.9983567104943117,
+      "sha256": {
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-serial-chains/grt.odb": "f4ed199930f6eeba84c54bb470a23789b4512c6042fb8b6f0bc4339379b57c02",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-serial-chains/grt.v": "ffe74ab645b6ee9203870e530d68e521e723736f71b47e0d7617c8c92f842769",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power_placement.tcl": "58f8420ceeb471a8786ea188913932e9edfe7b1df5d624aee9a1c383039ccd05",
+        "DFPVU/results/isca_packed_gemv_20261204/gate_engine.hpp": "daa0e10d0f7f842d20b7e188211c02c98cd5cfc685b1ef77e47453debbcd6d70",
+        "DFPVU/results/isca_packed_gemv_20261204/local/fixtures/qwen3-0.6b-mlp-down_proj-32x256-t32/p16.bin": "31ca9b544a3bbd386971d8d4b5f4b61ca70865834de90a61eb9909b83587cb97",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power-serial-chains-placement-rc/engine-p16-interval1-gate.log": "6d2259b54361e09fc1ff04214a60b2d93cd0797464c9504616c430de5de202c2",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power-serial-chains-placement-rc/engine-p16-interval1-power.log": "23020f911f40ccaa2e7472e1299a11b9f5d6e7ffd4c390ee820a8190dfaa76c5",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-power/serial-chains-placement-rc/p16-interval1.saif.gz": "7d14615e21ec285f108526cddf68e9b86f124a64bde233677e105f41735d3f54"
+      }
+    },
+    {
+      "endpoint": "ieee",
+      "arm": "fp16",
+      "counters": {
+        "cycles": 10377,
+        "interval": 1,
+        "memory_latency": 12,
+        "streaming": 1,
+        "weight_reads": 1024,
+        "vector_reads": 64,
+        "writes": 8,
+        "mac_groups": 2048,
+        "exchange_groups": 0,
+        "overlap_cycles": 20,
+        "next_tile_reads": 0,
+        "next_tile_reads_with_mac": 0,
+        "vector_cycles": 77,
+        "weight_cycles": 10292,
+        "write_cycles": 8,
+        "mismatches": 0
+      },
+      "power_w": {
+        "internal": 0.005313900765,
+        "switching": 0.001802178449,
+        "leakage": 0.003286691615,
+        "total": 0.01040277071
+      },
+      "total_pj": 2158991.0331534,
+      "annotation": {
+        "connected_pins": 326709,
+        "known_pins_emitted": 326709,
+        "unknown_pins_omitted": 0,
+        "duration_ps": 207540000
+      },
+      "pin_coverage": 0.9977187774846086,
+      "sha256": {
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-serial-chains/grt.odb": "65edcce3b9d2832bec664b80a789bc4c8b06c26135c5b8d4ddb8d092598fe41f",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-serial-chains/grt.v": "53400b8b23ed3b590414e83d209b35a108de6b54bb4e1fd068400b73ed7499ea",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power_placement.tcl": "58f8420ceeb471a8786ea188913932e9edfe7b1df5d624aee9a1c383039ccd05",
+        "DFPVU/results/isca_packed_gemv_20261204/gate_engine.hpp": "daa0e10d0f7f842d20b7e188211c02c98cd5cfc685b1ef77e47453debbcd6d70",
+        "DFPVU/results/isca_packed_gemv_20261204/local/fixtures/qwen3-0.6b-mlp-down_proj-32x256-t32/fp16.bin": "f86e7ec16d3a01f97030c7346f3257dd42c2921d871f1aa0028858cbe268ddc2",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power-serial-chains-placement-rc/engine-fp16-interval1-gate.log": "14ba77d0f3085143b0082dd501f36d713ebd83f5ee657a19cb40aa4460773f47",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power-serial-chains-placement-rc/engine-fp16-interval1-power.log": "1e1930aecd24dfe33ea1413c5814b00daa1cf37c10199dfba92fc62f446b36b9",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-power/serial-chains-placement-rc/fp16-interval1.saif.gz": "f3869a3d347437c5a55e3991f188efc267ce5b3dd6e5e4faa3f569fe06e2553f"
+      }
+    },
+    {
+      "endpoint": "ieee",
+      "arm": "fp32",
+      "counters": {
+        "cycles": 10377,
+        "interval": 1,
+        "memory_latency": 12,
+        "streaming": 1,
+        "weight_reads": 2048,
+        "vector_reads": 64,
+        "writes": 8,
+        "mac_groups": 2048,
+        "exchange_groups": 0,
+        "overlap_cycles": 20,
+        "next_tile_reads": 0,
+        "next_tile_reads_with_mac": 0,
+        "vector_cycles": 77,
+        "weight_cycles": 10292,
+        "write_cycles": 8,
+        "mismatches": 0
+      },
+      "power_w": {
+        "internal": 0.005550248548,
+        "switching": 0.001834953669,
+        "leakage": 0.003282227553,
+        "total": 0.01066743024
+      },
+      "total_pj": 2213918.4720095997,
+      "annotation": {
+        "connected_pins": 326709,
+        "known_pins_emitted": 326709,
+        "unknown_pins_omitted": 0,
+        "duration_ps": 207540000
+      },
+      "pin_coverage": 0.9977187774846086,
+      "sha256": {
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-serial-chains/grt.odb": "65edcce3b9d2832bec664b80a789bc4c8b06c26135c5b8d4ddb8d092598fe41f",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-serial-chains/grt.v": "53400b8b23ed3b590414e83d209b35a108de6b54bb4e1fd068400b73ed7499ea",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power_placement.tcl": "58f8420ceeb471a8786ea188913932e9edfe7b1df5d624aee9a1c383039ccd05",
+        "DFPVU/results/isca_packed_gemv_20261204/gate_engine.hpp": "daa0e10d0f7f842d20b7e188211c02c98cd5cfc685b1ef77e47453debbcd6d70",
+        "DFPVU/results/isca_packed_gemv_20261204/local/fixtures/qwen3-0.6b-mlp-down_proj-32x256-t32/fp32.bin": "939803a9e09d405dd97c2163539ae455aa20bf8cb3e74b821b449c4b4596e079",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power-serial-chains-placement-rc/engine-fp32-interval1-gate.log": "095c2274f1d5e4c240593e975e60701fd778100ae25129367901bb91197aa157",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/power-serial-chains-placement-rc/engine-fp32-interval1-power.log": "ddbb759b88a368a23b07713c9a8ba85e1da23d2454acfe0b57456baea2584147",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-power/serial-chains-placement-rc/fp32-interval1.saif.gz": "9b7db064d5bbfca982c75b58535d7d06057ad27284d947321be8a4e52f6bb1fe"
+      }
+    }
+  ],
+  "p16_fp32_break_even_read_pj": 409.51906216894577
+}

@@ -1,0 +1,44 @@
+{
+  "label": "gpt2-mlp-down_proj-32x3072-t32",
+  "model": "gpt2",
+  "m": 32,
+  "k": 3072,
+  "full_projection": false,
+  "projection": "mlp.down_proj",
+  "token": 32,
+  "scale_exponent_range": [
+    -8,
+    -6
+  ],
+  "weight_nrmse": 0.01809552080266089,
+  "nrmse": 0.018954511069088593,
+  "nrmse_vs_ordered_ieee": 0.018954462541817506,
+  "arms": [
+    {
+      "arm": "int8-pow2",
+      "format": 3,
+      "file": "local/fixtures/gpt2-mlp-down_proj-32x3072-t32/int8-pow2.bin",
+      "sha256": "3d3c26391edbc4d2989a4afd2d8c652acc26b76a0616a333f0442ffeaa218edb",
+      "weight_bytes": 98368,
+      "scale_bytes": 64,
+      "activation_bytes": 12288,
+      "output_bytes": 128
+    },
+    {
+      "arm": "int8-pow2-expanded",
+      "format": 0,
+      "file": "local/fixtures/gpt2-mlp-down_proj-32x3072-t32/int8-pow2-expanded.bin",
+      "sha256": "6645218e11cf8a89d995f2980a450c6984a0c9c737611d2a4c8eaf3ef0018c82",
+      "weight_bytes": 393216,
+      "scale_bytes": 0,
+      "activation_bytes": 12288,
+      "output_bytes": 128
+    }
+  ],
+  "inputs": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/006_mlp_down_proj.input.f32": "32afc0e6d25768d10bff152daccec6b8f3505d972274ee4813a38cbbd377599d",
+    "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/006_mlp_down_proj.weight.f32": "be48798c8ecc8a354f37536f28d3b2c74a31f450d353b3513359bb2e86359934",
+    "DFPVU/results/isca_packed_gemv_20261204/local/trace/gpt2/metadata.json": "a8e264365e34734520824073ff060dec50759ce4c2779401d3a26c56521c76a5"
+  }
+}

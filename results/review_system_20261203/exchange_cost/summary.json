@@ -1,0 +1,42 @@
+[
+  {
+    "name": "raw-p32",
+    "exit_code": 0,
+    "args": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys",
+      "-m",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/build/slang.so",
+      "-Q",
+      "-T",
+      "-s",
+      "/home/wuxinyu/research/DFPVU/results/review_system_20261203/exchange_cost/raw-p32.ys"
+    ],
+    "log_sha256": "58b5a6c6c3383f96d4bfaff471f5a99602d43191a73293db28b7e0eda68f8be6",
+    "wrapper_sha256": "103281516cf5165719cf2296dc34b0d54bf28e161e8fffce3fc998c9f852b3cc",
+    "library_sha256": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "area_um2": 122856.09,
+    "cells": 102559,
+    "stats_sha256": "8349557b8ecf2595e5956b89162971bf022a5cfb5d88bacb6e3581f7093141ac"
+  },
+  {
+    "name": "with-exchange",
+    "exit_code": 0,
+    "args": [
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys",
+      "-m",
+      "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-slang/build/slang.so",
+      "-Q",
+      "-T",
+      "-s",
+      "/home/wuxinyu/research/DFPVU/results/review_system_20261203/exchange_cost/with-exchange.ys"
+    ],
+    "log_sha256": "ecfc61b663737bca1c3726073f3a66798e793e50b3ef16a1fd0da168ad685765",
+    "wrapper_sha256": "a3ba72f708eefa3e0c4c8c223e8d581132da2c34096b64ada51cf97f3f71c854",
+    "library_sha256": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "area_um2": 138513.914,
+    "cells": 118383,
+    "stats_sha256": "484f572da8427a503db4f4b27a681ccfaeb878b7faf9a7d54438423710c8959f"
+  }
+]

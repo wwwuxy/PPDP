@@ -1,0 +1,25 @@
+{
+  "endpoint": "dfpvu",
+  "mode": "add",
+  "command": [
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys",
+    "-m",
+    "/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so",
+    "-Q",
+    "-T",
+    "-s",
+    "/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/area_power/corrected-dfpvu-add.ys"
+  ],
+  "exit_code": 0,
+  "log_sha256": "3416f7f665a4094235adcbaacb66518d81473873a28f49e5461eb0b8f9ec41e8",
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/corrected-dfpvu-add.sv": "20d40b7fde9f534c8d276c5837296813ae09667dced706eef57d008b82cc8a9f",
+    "DFPVU/results/review_followup_20261203/addmul/dfpvu.ys": "ce709ef5ba5729cf18a1ecee292382f3d0d1220c5cc49663db564df2fec80443",
+    "DFPVU/results/review_followup_20261203/addmul/dfpvu-wrapper.sv": "ed2fc66373531c7e4bd33f903cbba5048aeac79c81a87bd13096f8c9fa5ac8a6",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/corrected-dfpvu-add.ys": "b290add54ab4c44c58b42e58b95ae643a27ae803955bcf3c8fb0d89ad96fc30a",
+    "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys": "3dffdab16c30a6a99e2c5d69f03dd9c42e8a5c7466a6f64f4b0389b2eb28ccab",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so": "1dfba742bffc121d2b6853182641c06b20d013ab8c5e5e67cc0bfc4915c7845f"
+  }
+}

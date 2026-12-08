@@ -1,0 +1,16 @@
+{
+  "lane_count": 16,
+  "firtool_option": "--disable-opt",
+  "steps": [
+    {
+      "stage": "elaborate",
+      "command": [
+        "make",
+        "verilog"
+      ],
+      "exit_code": 124,
+      "log": "logs/lanes-16-debug-elaborate.txt",
+      "log_sha256": "34c0c30adfe03f30db03b130988e2f17937e1d8e01a5690dcccfa868fdc0759e"
+    }
+  ]
+}

@@ -1,0 +1,1188 @@
+{
+  "corner": {
+    "library": "Nangate45 typical",
+    "voltage_v": 1.1,
+    "temperature_c": 25,
+    "liberty_sha256": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895"
+  },
+  "area": {
+    "corrected-dfpvu-add": {
+      "area_um2": 43396.836,
+      "cells": 33798,
+      "verification": {
+        "workload": "exact-add",
+        "results": 4096,
+        "cycles": 1030
+      }
+    },
+    "corrected-dfpvu-mul": {
+      "area_um2": 42401.996,
+      "cells": 34249,
+      "verification": {
+        "workload": "exact-mul",
+        "results": 4096,
+        "cycles": 1030
+      }
+    },
+    "corrected-dfpvu-addmul": {
+      "area_um2": 71948.478,
+      "cells": 59550,
+      "verification": {
+        "workload": "trace-mix",
+        "results": 6144,
+        "cycles": 1542
+      }
+    },
+    "corrected-fpnew-retry-add": {
+      "area_um2": 69077.274,
+      "cells": 51983,
+      "verification": {
+        "workload": "exact-add",
+        "results": 4096,
+        "cycles": 1030
+      }
+    },
+    "corrected-fpnew-retry-mul": {
+      "area_um2": 62811.644,
+      "cells": 46641,
+      "verification": {
+        "workload": "exact-mul",
+        "results": 4096,
+        "cycles": 1030
+      }
+    },
+    "corrected-fpnew-retry-addmul": {
+      "area_um2": 68841.864,
+      "cells": 51799,
+      "verification": {
+        "workload": "trace-mix",
+        "results": 6144,
+        "cycles": 1542
+      }
+    }
+  },
+  "power_estimates": [
+    {
+      "endpoint": "dfpvu",
+      "stage": "mapped",
+      "workload": "exact-add",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0004174483474,
+          "switching": 3.967413795e-05,
+          "leakage": 0.0001985567214,
+          "total": 0.0006556792068
+        },
+        "Combinational": {
+          "internal": 0.0001606408914,
+          "switching": 0.000183425509,
+          "leakage": 0.001501404098,
+          "total": 0.001845470513
+        },
+        "Clock": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0005781009095,
+          "switching": 0.0002230995742,
+          "leakage": 0.001699862187,
+          "total": 0.002501062583
+        }
+      },
+      "dynamic_w": 0.0008012004836999999,
+      "dynamic_pj_per_result": 9.06631895007202,
+      "leakage_pj_per_result": 19.235501066271972,
+      "total_pj_per_result": 28.301819023937988,
+      "annotated_pins": 201432,
+      "unannotated_pins": 0,
+      "pin_coverage": 1.0,
+      "worst_setup_slack_ns": 17.705975,
+      "worst_hold_slack_ns": 0.094218,
+      "reported_electrical_violations": 4791,
+      "design_area_um2": 71950,
+      "sha256": {
+        "corrected-dfpvu-addmul-mapped-exact-add-power.log": "4fd0052f1513a53ba347f4da38f42c9f072903ee001ba8f9e4eb932d9a18e77d",
+        "local/corrected/dfpvu/addmul/netlist.v": "3d4eabe3691a424500879f2dc9472efe3be1b2b0872c24e6df1ba5f028174e95"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "stage": "mapped",
+      "workload": "exact-mul",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0004158090742,
+          "switching": 3.892073073e-05,
+          "leakage": 0.00019845918,
+          "total": 0.0006531889667
+        },
+        "Combinational": {
+          "internal": 0.0001966510899,
+          "switching": 0.0001829375542,
+          "leakage": 0.00148944254,
+          "total": 0.001869031228
+        },
+        "Clock": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0006124770152,
+          "switching": 0.0002218583686,
+          "leakage": 0.001687802025,
+          "total": 0.002522137482
+        }
+      },
+      "dynamic_w": 0.0008343353838,
+      "dynamic_pj_per_result": 9.441270761506347,
+      "leakage_pj_per_result": 19.099029262390136,
+      "total_pj_per_result": 28.54030085222168,
+      "annotated_pins": 201432,
+      "unannotated_pins": 0,
+      "pin_coverage": 1.0,
+      "worst_setup_slack_ns": 17.705975,
+      "worst_hold_slack_ns": 0.094218,
+      "reported_electrical_violations": 4791,
+      "design_area_um2": 71950,
+      "sha256": {
+        "corrected-dfpvu-addmul-mapped-exact-mul-power.log": "dcc3943ac4e6615ff9e2cc64afde73735ec2bf067abe2dc980bb85472498d5ed",
+        "local/corrected/dfpvu/addmul/netlist.v": "3d4eabe3691a424500879f2dc9472efe3be1b2b0872c24e6df1ba5f028174e95"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "stage": "mapped",
+      "workload": "trace-mix",
+      "results": 6144,
+      "cycles": 1542,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.00047844855,
+          "switching": 0.0001367959776,
+          "leakage": 0.0002019452804,
+          "total": 0.000817189808
+        },
+        "Combinational": {
+          "internal": 0.0008404239779,
+          "switching": 0.0007531096344,
+          "leakage": 0.001464476692,
+          "total": 0.003058010247
+        },
+        "Clock": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.001318890136,
+          "switching": 0.0008899052045,
+          "leakage": 0.001666402677,
+          "total": 0.003875198076
+        }
+      },
+      "dynamic_w": 0.0022087953405,
+      "dynamic_pj_per_result": 24.946013782111816,
+      "leakage_pj_per_result": 18.8202607026416,
+      "total_pj_per_result": 43.76627514544922,
+      "annotated_pins": 201432,
+      "unannotated_pins": 0,
+      "pin_coverage": 1.0,
+      "worst_setup_slack_ns": 17.705975,
+      "worst_hold_slack_ns": 0.094218,
+      "reported_electrical_violations": 4791,
+      "design_area_um2": 71950,
+      "sha256": {
+        "corrected-dfpvu-addmul-mapped-trace-mix-power.log": "2c43ad644c194df034d42c8332e1ec8ac4f1d0af9899b27beb5005d46bc36245",
+        "local/corrected/dfpvu/addmul/netlist.v": "3d4eabe3691a424500879f2dc9472efe3be1b2b0872c24e6df1ba5f028174e95"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "mapped",
+      "workload": "exact-add",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0005747218383,
+          "switching": 3.393266888e-05,
+          "leakage": 0.0003008008935,
+          "total": 0.0009094554116
+        },
+        "Combinational": {
+          "internal": 0.000311677024,
+          "switching": 0.0002027645533,
+          "leakage": 0.001206006738,
+          "total": 0.001720448257
+        },
+        "Clock": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0008864300908,
+          "switching": 0.0002366973495,
+          "leakage": 0.001506789238,
+          "total": 0.002629916649
+        }
+      },
+      "dynamic_w": 0.0011231274403,
+      "dynamic_pj_per_result": 12.709217982886964,
+      "leakage_pj_per_result": 17.050703413403323,
+      "total_pj_per_result": 29.759921064733888,
+      "annotated_pins": 172843,
+      "unannotated_pins": 0,
+      "pin_coverage": 1.0,
+      "worst_setup_slack_ns": 10.536823,
+      "worst_hold_slack_ns": 0.091948,
+      "reported_electrical_violations": 3746,
+      "design_area_um2": 68843,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-mapped-exact-add-power.log": "452028abb5d775e5c34697c52a1b684848d3ac51909bb5acf0b0cca1ea6e7a13",
+        "local/corrected/fpnew-retry/addmul/netlist.v": "6c53377a9540b85444108501d4c44085b0bc4a7cc0d9c758d5cc9d3847dff435"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "mapped",
+      "workload": "exact-mul",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0005722724018,
+          "switching": 3.537972225e-05,
+          "leakage": 0.0003015080292,
+          "total": 0.0009091601241
+        },
+        "Combinational": {
+          "internal": 0.0003926522622,
+          "switching": 0.000212998013,
+          "leakage": 0.001190889976,
+          "total": 0.001796540222
+        },
+        "Clock": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0009649522835,
+          "switching": 0.0002483785211,
+          "leakage": 0.001492388896,
+          "total": 0.002705719788
+        }
+      },
+      "dynamic_w": 0.0012133308046,
+      "dynamic_pj_per_result": 13.729951853811036,
+      "leakage_pj_per_result": 16.887750324609375,
+      "total_pj_per_result": 30.61770316743164,
+      "annotated_pins": 172843,
+      "unannotated_pins": 0,
+      "pin_coverage": 1.0,
+      "worst_setup_slack_ns": 10.536823,
+      "worst_hold_slack_ns": 0.091948,
+      "reported_electrical_violations": 3746,
+      "design_area_um2": 68843,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-mapped-exact-mul-power.log": "21c15eb8b7a278d69098ac06e7f9a2e6a2d68b341d2a48e3c8f673151d99a4fb",
+        "local/corrected/fpnew-retry/addmul/netlist.v": "6c53377a9540b85444108501d4c44085b0bc4a7cc0d9c758d5cc9d3847dff435"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "mapped",
+      "workload": "trace-mix",
+      "results": 6144,
+      "cycles": 1542,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0006037083804,
+          "switching": 6.659726205e-05,
+          "leakage": 0.000304124289,
+          "total": 0.0009744298877
+        },
+        "Combinational": {
+          "internal": 0.0007713295054,
+          "switching": 0.0004609799362,
+          "leakage": 0.001189205446,
+          "total": 0.002421515062
+        },
+        "Clock": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.001375024789,
+          "switching": 0.0005275760777,
+          "leakage": 0.001493345946,
+          "total": 0.003395946696
+        }
+      },
+      "dynamic_w": 0.0019026008667,
+      "dynamic_pj_per_result": 21.487870140024903,
+      "leakage_pj_per_result": 16.865767446767578,
+      "total_pj_per_result": 38.35363626878907,
+      "annotated_pins": 172843,
+      "unannotated_pins": 0,
+      "pin_coverage": 1.0,
+      "worst_setup_slack_ns": 10.536823,
+      "worst_hold_slack_ns": 0.091948,
+      "reported_electrical_violations": 3746,
+      "design_area_um2": 68843,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-mapped-trace-mix-power.log": "a5624019b3ebf9abf16179caecea651da258f1c5761893025e8caa4f556f5e66",
+        "local/corrected/fpnew-retry/addmul/netlist.v": "6c53377a9540b85444108501d4c44085b0bc4a7cc0d9c758d5cc9d3847dff435"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "stage": "grt",
+      "workload": "exact-add",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0004116030468,
+          "switching": 4.250457641e-05,
+          "leakage": 0.0001985567214,
+          "total": 0.000652664341
+        },
+        "Combinational": {
+          "internal": 0.0001555572526,
+          "switching": 0.0002675627766,
+          "leakage": 0.001556031406,
+          "total": 0.001979151508
+        },
+        "Clock": {
+          "internal": 0.0001235767704,
+          "switching": 0.0001559209632,
+          "leakage": 2.842000504e-05,
+          "total": 0.0003079177404
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0006907406496,
+          "switching": 0.0004659883562,
+          "leakage": 0.001782914274,
+          "total": 0.002939643338
+        }
+      },
+      "dynamic_w": 0.0011567290058,
+      "dynamic_pj_per_result": 13.089450541706544,
+      "leakage_pj_per_result": 20.17531166989746,
+      "total_pj_per_result": 33.26476287019043,
+      "annotated_pins": 203700,
+      "unannotated_pins": 177,
+      "pin_coverage": 0.999131829485425,
+      "worst_setup_slack_ns": 26.817741,
+      "worst_hold_slack_ns": 0.098854,
+      "reported_electrical_violations": 2,
+      "design_area_um2": 73868,
+      "sha256": {
+        "corrected-dfpvu-addmul-grt-exact-add-power.log": "d0077c05d6c1a7087a16b8cae20c5378946a1c35d764767cd091ada3f4f67c54",
+        "local/corrected/dfpvu/addmul/grt.v": "7d0999b7f753f84dfe7f08f236ff2e3f34aec53c12a7a7829ee4e5732310d09a",
+        "local/corrected/dfpvu/addmul/grt.odb": "25cd31116095a758fde1cd67a564f64522ec72867decde54b6438884392a9da5"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "stage": "grt",
+      "workload": "exact-mul",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0004102534149,
+          "switching": 4.055570389e-05,
+          "leakage": 0.00019845918,
+          "total": 0.0006492682733
+        },
+        "Combinational": {
+          "internal": 0.0001853634894,
+          "switching": 0.0002628568618,
+          "leakage": 0.001543816994,
+          "total": 0.001992037287
+        },
+        "Clock": {
+          "internal": 0.0001235767704,
+          "switching": 0.0001559209632,
+          "leakage": 2.842000504e-05,
+          "total": 0.0003079177404
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0007191965124,
+          "switching": 0.0004593336489,
+          "leakage": 0.001770601259,
+          "total": 0.00294913142
+        }
+      },
+      "dynamic_w": 0.0011785301613,
+      "dynamic_pj_per_result": 13.336150628968506,
+      "leakage_pj_per_result": 20.03597860220947,
+      "total_pj_per_result": 33.372129227783205,
+      "annotated_pins": 203700,
+      "unannotated_pins": 177,
+      "pin_coverage": 0.999131829485425,
+      "worst_setup_slack_ns": 26.817741,
+      "worst_hold_slack_ns": 0.098854,
+      "reported_electrical_violations": 2,
+      "design_area_um2": 73868,
+      "sha256": {
+        "corrected-dfpvu-addmul-grt-exact-mul-power.log": "a763a605eaa60f2cd7ecbcb96b0b450c8f61781b2585afcdb34ca2af2a6cfe2f",
+        "local/corrected/dfpvu/addmul/grt.v": "7d0999b7f753f84dfe7f08f236ff2e3f34aec53c12a7a7829ee4e5732310d09a",
+        "local/corrected/dfpvu/addmul/grt.odb": "25cd31116095a758fde1cd67a564f64522ec72867decde54b6438884392a9da5"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "stage": "grt",
+      "workload": "trace-mix",
+      "results": 6144,
+      "cycles": 1542,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0004664298904,
+          "switching": 0.0001357754954,
+          "leakage": 0.0002019452804,
+          "total": 0.0008041507099
+        },
+        "Combinational": {
+          "internal": 0.00074065238,
+          "switching": 0.001055892324,
+          "leakage": 0.001519236015,
+          "total": 0.003315780777
+        },
+        "Clock": {
+          "internal": 0.0001235767704,
+          "switching": 0.0001559209632,
+          "leakage": 2.842000504e-05,
+          "total": 0.0003079177404
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.001330661471,
+          "switching": 0.001347589307,
+          "leakage": 0.00174958678,
+          "total": 0.004427837674
+        }
+      },
+      "dynamic_w": 0.002678250778,
+      "dynamic_pj_per_result": 30.248017819892578,
+      "leakage_pj_per_result": 19.75973741279297,
+      "total_pj_per_result": 50.007756542783206,
+      "annotated_pins": 203700,
+      "unannotated_pins": 177,
+      "pin_coverage": 0.999131829485425,
+      "worst_setup_slack_ns": 26.817741,
+      "worst_hold_slack_ns": 0.098854,
+      "reported_electrical_violations": 2,
+      "design_area_um2": 73868,
+      "sha256": {
+        "corrected-dfpvu-addmul-grt-trace-mix-power.log": "e4b4f707498e2d4bb6861f148f23c58e7ca220adb14ba6ab23620c95c8ce576b",
+        "local/corrected/dfpvu/addmul/grt.v": "7d0999b7f753f84dfe7f08f236ff2e3f34aec53c12a7a7829ee4e5732310d09a",
+        "local/corrected/dfpvu/addmul/grt.odb": "25cd31116095a758fde1cd67a564f64522ec72867decde54b6438884392a9da5"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "grt",
+      "workload": "exact-add",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0005696144653,
+          "switching": 2.488594691e-05,
+          "leakage": 0.0003008368658,
+          "total": 0.0008953372599
+        },
+        "Combinational": {
+          "internal": 0.0001683074952,
+          "switching": 0.0003116895386,
+          "leakage": 0.001267418964,
+          "total": 0.001747415983
+        },
+        "Clock": {
+          "internal": 0.000160299518,
+          "switching": 0.0002129746572,
+          "leakage": 3.750578981e-05,
+          "total": 0.0004107799614
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0008982240106,
+          "switching": 0.0005495497608,
+          "leakage": 0.001605749363,
+          "total": 0.003053523134
+        }
+      },
+      "dynamic_w": 0.0014477737714000002,
+      "dynamic_pj_per_result": 16.382889234470216,
+      "leakage_pj_per_result": 18.170528070080564,
+      "total_pj_per_result": 34.553417300024414,
+      "annotated_pins": 175653,
+      "unannotated_pins": 254,
+      "pin_coverage": 0.9985560551882529,
+      "worst_setup_slack_ns": 26.77177,
+      "worst_hold_slack_ns": 0.096392,
+      "reported_electrical_violations": 0,
+      "design_area_um2": 71144,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-grt-exact-add-power.log": "b9172815cf2aca4f81a80eb9e59d1bd8c6146aadd18404bf1ee5fdbc21f32a38",
+        "local/corrected/fpnew-retry/addmul/grt.v": "8f1c710a090966312b2096aea2907e40fd40cf7e70b8203cf52cb80a07902b07",
+        "local/corrected/fpnew-retry/addmul/grt.odb": "636f4eea56687e8a48385c26eb98159870d74827d926fb1e04ba9139ed4deca4"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "grt",
+      "workload": "exact-mul",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.000567257579,
+          "switching": 2.635252167e-05,
+          "leakage": 0.0003015440016,
+          "total": 0.0008951540804
+        },
+        "Combinational": {
+          "internal": 0.0001941308437,
+          "switching": 0.0003279061348,
+          "leakage": 0.001252856455,
+          "total": 0.001774893375
+        },
+        "Clock": {
+          "internal": 0.000160299518,
+          "switching": 0.0002129746572,
+          "leakage": 3.750578981e-05,
+          "total": 0.0004107799614
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0009216908365,
+          "switching": 0.0005672331899,
+          "leakage": 0.001591903274,
+          "total": 0.003080827184
+        }
+      },
+      "dynamic_w": 0.0014889240264,
+      "dynamic_pj_per_result": 16.84854214444336,
+      "leakage_pj_per_result": 18.013846862768553,
+      "total_pj_per_result": 34.862387690039064,
+      "annotated_pins": 175653,
+      "unannotated_pins": 254,
+      "pin_coverage": 0.9985560551882529,
+      "worst_setup_slack_ns": 26.77177,
+      "worst_hold_slack_ns": 0.096392,
+      "reported_electrical_violations": 0,
+      "design_area_um2": 71144,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-grt-exact-mul-power.log": "44ec7e83801a3300c0b8d6eabee57fed384f764e139c145f50f6ed0ede3417dd",
+        "local/corrected/fpnew-retry/addmul/grt.v": "8f1c710a090966312b2096aea2907e40fd40cf7e70b8203cf52cb80a07902b07",
+        "local/corrected/fpnew-retry/addmul/grt.odb": "636f4eea56687e8a48385c26eb98159870d74827d926fb1e04ba9139ed4deca4"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "grt",
+      "workload": "trace-mix",
+      "results": 6144,
+      "cycles": 1542,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0005991118378,
+          "switching": 6.951875548e-05,
+          "leakage": 0.0003041602613,
+          "total": 0.0009727908764
+        },
+        "Combinational": {
+          "internal": 0.0004391366674,
+          "switching": 0.0006752087502,
+          "leakage": 0.00125149393,
+          "total": 0.002365839202
+        },
+        "Clock": {
+          "internal": 0.000160299518,
+          "switching": 0.0002129746572,
+          "leakage": 3.750578981e-05,
+          "total": 0.0004107799614
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.001198537648,
+          "switching": 0.0009577025776,
+          "leakage": 0.001593182329,
+          "total": 0.003749422496
+        }
+      },
+      "dynamic_w": 0.0021562402256,
+      "dynamic_pj_per_result": 24.35245918853906,
+      "leakage_pj_per_result": 17.993314096567385,
+      "total_pj_per_result": 42.34577262328125,
+      "annotated_pins": 175653,
+      "unannotated_pins": 254,
+      "pin_coverage": 0.9985560551882529,
+      "worst_setup_slack_ns": 26.77177,
+      "worst_hold_slack_ns": 0.096392,
+      "reported_electrical_violations": 0,
+      "design_area_um2": 71144,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-grt-trace-mix-power.log": "1991d52fd057891fb953ee9100886d9c7c3f7c0521650d9b08ec80c5e1a4bcf2",
+        "local/corrected/fpnew-retry/addmul/grt.v": "8f1c710a090966312b2096aea2907e40fd40cf7e70b8203cf52cb80a07902b07",
+        "local/corrected/fpnew-retry/addmul/grt.odb": "636f4eea56687e8a48385c26eb98159870d74827d926fb1e04ba9139ed4deca4"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "stage": "routed",
+      "workload": "exact-add",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0004116331984,
+          "switching": 4.531158265e-05,
+          "leakage": 0.0001985567214,
+          "total": 0.0006555014988
+        },
+        "Combinational": {
+          "internal": 0.0001563233382,
+          "switching": 0.0002789194114,
+          "leakage": 0.001556031406,
+          "total": 0.001991274068
+        },
+        "Clock": {
+          "internal": 0.0001230729104,
+          "switching": 0.0001558761433,
+          "leakage": 2.842000504e-05,
+          "total": 0.0003073690459
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0006910323864,
+          "switching": 0.0004801069445,
+          "leakage": 0.001782914274,
+          "total": 0.002954053693
+        }
+      },
+      "dynamic_w": 0.0011711393309,
+      "dynamic_pj_per_result": 13.252516598441161,
+      "leakage_pj_per_result": 20.17531166989746,
+      "total_pj_per_result": 33.427829265271,
+      "annotated_pins": 203700,
+      "unannotated_pins": 177,
+      "pin_coverage": 0.999131829485425,
+      "worst_setup_slack_ns": 26.812033,
+      "worst_hold_slack_ns": 0.098527,
+      "reported_electrical_violations": 26,
+      "design_area_um2": 73868,
+      "sha256": {
+        "corrected-dfpvu-addmul-routed-exact-add-power.log": "98229d372aa28b901570d34455318c58f6e7cc052b9b9d85ab1cb90c35dc935f",
+        "local/corrected/dfpvu/addmul/routed.v": "7d0999b7f753f84dfe7f08f236ff2e3f34aec53c12a7a7829ee4e5732310d09a",
+        "local/corrected/dfpvu/addmul/routed.odb": "2753dd297a8714bcbe3cfa1e70dd0b62786fb43747be4889da13475cd96c04f3",
+        "local/corrected/dfpvu/addmul/routed.spef": "46fa9edee83610d62046fe7c359d45f36f9260983a56d677874d9a3cebc3309b",
+        "corrected-dfpvu-addmul-routed-prepare.log": "74db1a810c5a470547f8ffafcf8f8026f96f4677e0d04e072f14d4079d9c9553"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "stage": "routed",
+      "workload": "exact-mul",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0004102850799,
+          "switching": 4.324272595e-05,
+          "leakage": 0.00019845918,
+          "total": 0.0006519869785
+        },
+        "Combinational": {
+          "internal": 0.0001860472839,
+          "switching": 0.0002727929968,
+          "leakage": 0.001543816994,
+          "total": 0.002002657391
+        },
+        "Clock": {
+          "internal": 0.0001230729104,
+          "switching": 0.0001558761433,
+          "leakage": 2.842000504e-05,
+          "total": 0.0003073690459
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0007194082136,
+          "switching": 0.0004719116841,
+          "leakage": 0.001770601259,
+          "total": 0.00296192104
+        }
+      },
+      "dynamic_w": 0.0011913198977,
+      "dynamic_pj_per_result": 13.480878236912842,
+      "leakage_pj_per_result": 20.03597860220947,
+      "total_pj_per_result": 33.516855518554685,
+      "annotated_pins": 203700,
+      "unannotated_pins": 177,
+      "pin_coverage": 0.999131829485425,
+      "worst_setup_slack_ns": 26.812033,
+      "worst_hold_slack_ns": 0.098527,
+      "reported_electrical_violations": 26,
+      "design_area_um2": 73868,
+      "sha256": {
+        "corrected-dfpvu-addmul-routed-exact-mul-power.log": "cae8bb1296b3e39aadbf386cd5a3239a42ce421c98bb0a8bc077bc7b5f972996",
+        "local/corrected/dfpvu/addmul/routed.v": "7d0999b7f753f84dfe7f08f236ff2e3f34aec53c12a7a7829ee4e5732310d09a",
+        "local/corrected/dfpvu/addmul/routed.odb": "2753dd297a8714bcbe3cfa1e70dd0b62786fb43747be4889da13475cd96c04f3",
+        "local/corrected/dfpvu/addmul/routed.spef": "46fa9edee83610d62046fe7c359d45f36f9260983a56d677874d9a3cebc3309b",
+        "corrected-dfpvu-addmul-routed-prepare.log": "74db1a810c5a470547f8ffafcf8f8026f96f4677e0d04e072f14d4079d9c9553"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "stage": "routed",
+      "workload": "trace-mix",
+      "results": 6144,
+      "cycles": 1542,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0004664938606,
+          "switching": 0.0001448017283,
+          "leakage": 0.0002019452804,
+          "total": 0.0008132408839
+        },
+        "Combinational": {
+          "internal": 0.0007443787181,
+          "switching": 0.001095960615,
+          "leakage": 0.001519236015,
+          "total": 0.00335957529
+        },
+        "Clock": {
+          "internal": 0.0001230729104,
+          "switching": 0.0001558761433,
+          "leakage": 2.842000504e-05,
+          "total": 0.0003073690459
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.001333948341,
+          "switching": 0.001396637992,
+          "leakage": 0.00174958678,
+          "total": 0.00448017288
+        }
+      },
+      "dynamic_w": 0.002730586333,
+      "dynamic_pj_per_result": 30.839092715961915,
+      "leakage_pj_per_result": 19.75973741279297,
+      "total_pj_per_result": 50.598827497265624,
+      "annotated_pins": 203700,
+      "unannotated_pins": 177,
+      "pin_coverage": 0.999131829485425,
+      "worst_setup_slack_ns": 26.812033,
+      "worst_hold_slack_ns": 0.098527,
+      "reported_electrical_violations": 26,
+      "design_area_um2": 73868,
+      "sha256": {
+        "corrected-dfpvu-addmul-routed-trace-mix-power.log": "032ec2cadc6afa8f99dee1be247cc7ac3690510cdebdb59b625707210db7f6e3",
+        "local/corrected/dfpvu/addmul/routed.v": "7d0999b7f753f84dfe7f08f236ff2e3f34aec53c12a7a7829ee4e5732310d09a",
+        "local/corrected/dfpvu/addmul/routed.odb": "2753dd297a8714bcbe3cfa1e70dd0b62786fb43747be4889da13475cd96c04f3",
+        "local/corrected/dfpvu/addmul/routed.spef": "46fa9edee83610d62046fe7c359d45f36f9260983a56d677874d9a3cebc3309b",
+        "corrected-dfpvu-addmul-routed-prepare.log": "74db1a810c5a470547f8ffafcf8f8026f96f4677e0d04e072f14d4079d9c9553"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "routed",
+      "workload": "exact-add",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0005696248263,
+          "switching": 2.660423161e-05,
+          "leakage": 0.0003008368658,
+          "total": 0.000897065911
+        },
+        "Combinational": {
+          "internal": 0.0001690866629,
+          "switching": 0.0003240419319,
+          "leakage": 0.001267418964,
+          "total": 0.001760547515
+        },
+        "Clock": {
+          "internal": 0.0001600843971,
+          "switching": 0.0002131856891,
+          "leakage": 3.750578981e-05,
+          "total": 0.0004107758577
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0008987995097,
+          "switching": 0.0005638321745,
+          "leakage": 0.001605749363,
+          "total": 0.003068380989
+        }
+      },
+      "dynamic_w": 0.0014626316841999999,
+      "dynamic_pj_per_result": 16.551020156901853,
+      "leakage_pj_per_result": 18.170528070080564,
+      "total_pj_per_result": 34.72154756839599,
+      "annotated_pins": 175653,
+      "unannotated_pins": 254,
+      "pin_coverage": 0.9985560551882529,
+      "worst_setup_slack_ns": 26.76391,
+      "worst_hold_slack_ns": 0.097941,
+      "reported_electrical_violations": 11,
+      "design_area_um2": 71144,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-routed-exact-add-power.log": "444fd0a3052fb3e25dab698def96aa6ed40fc80ae46ace58ecf272e86012fde5",
+        "local/corrected/fpnew-retry/addmul/routed.v": "8f1c710a090966312b2096aea2907e40fd40cf7e70b8203cf52cb80a07902b07",
+        "local/corrected/fpnew-retry/addmul/routed.odb": "610590f92d09a532e2d87fdb6bc8f7698df3dbc357cdd327b14ee965786d753c",
+        "local/corrected/fpnew-retry/addmul/routed.spef": "05d7a50e397a008ad3a66a021e4ea337d5a3638826120b7814079611ef997efe",
+        "corrected-fpnew-retry-addmul-routed-prepare.log": "4ee5ea939fc792c6d42a574c0b242738ea2b4c7572f878d53223711a1100a276"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "routed",
+      "workload": "exact-mul",
+      "results": 4096,
+      "cycles": 1030,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0005672677071,
+          "switching": 2.8066097e-05,
+          "leakage": 0.0003015440016,
+          "total": 0.000896877842
+        },
+        "Combinational": {
+          "internal": 0.0001950795267,
+          "switching": 0.0003411663347,
+          "leakage": 0.001252856455,
+          "total": 0.001789102331
+        },
+        "Clock": {
+          "internal": 0.0001600843971,
+          "switching": 0.0002131856891,
+          "leakage": 3.750578981e-05,
+          "total": 0.0004107758577
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.0009224354289,
+          "switching": 0.0005824187538,
+          "leakage": 0.001591903274,
+          "total": 0.003096757457
+        }
+      },
+      "dynamic_w": 0.0015048541827,
+      "dynamic_pj_per_result": 17.028806486363525,
+      "leakage_pj_per_result": 18.013846862768553,
+      "total_pj_per_result": 35.042653352526855,
+      "annotated_pins": 175653,
+      "unannotated_pins": 254,
+      "pin_coverage": 0.9985560551882529,
+      "worst_setup_slack_ns": 26.76391,
+      "worst_hold_slack_ns": 0.097941,
+      "reported_electrical_violations": 11,
+      "design_area_um2": 71144,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-routed-exact-mul-power.log": "de84056382a52f21b8a2f19ffe05eaf0ecbfc0c7a89a47cb4118040ce1e280c8",
+        "local/corrected/fpnew-retry/addmul/routed.v": "8f1c710a090966312b2096aea2907e40fd40cf7e70b8203cf52cb80a07902b07",
+        "local/corrected/fpnew-retry/addmul/routed.odb": "610590f92d09a532e2d87fdb6bc8f7698df3dbc357cdd327b14ee965786d753c",
+        "local/corrected/fpnew-retry/addmul/routed.spef": "05d7a50e397a008ad3a66a021e4ea337d5a3638826120b7814079611ef997efe",
+        "corrected-fpnew-retry-addmul-routed-prepare.log": "4ee5ea939fc792c6d42a574c0b242738ea2b4c7572f878d53223711a1100a276"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "stage": "routed",
+      "workload": "trace-mix",
+      "results": 6144,
+      "cycles": 1542,
+      "clock_ns": 45,
+      "power_w": {
+        "Sequential": {
+          "internal": 0.0005991303478,
+          "switching": 7.481208013e-05,
+          "leakage": 0.0003041602613,
+          "total": 0.0009781026747
+        },
+        "Combinational": {
+          "internal": 0.0004410539404,
+          "switching": 0.0007013726281,
+          "leakage": 0.00125149393,
+          "total": 0.00239392044
+        },
+        "Clock": {
+          "internal": 0.0001600843971,
+          "switching": 0.0002131856891,
+          "leakage": 3.750578981e-05,
+          "total": 0.0004107758577
+        },
+        "Macro": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Pad": {
+          "internal": 0.0,
+          "switching": 0.0,
+          "leakage": 0.0,
+          "total": 0.0
+        },
+        "Total": {
+          "internal": 0.00120025943,
+          "switching": 0.0009893684182,
+          "leakage": 0.001593182329,
+          "total": 0.003782810178
+        }
+      },
+      "dynamic_w": 0.0021896278482000002,
+      "dynamic_pj_per_result": 24.729537172297853,
+      "leakage_pj_per_result": 17.993314096567385,
+      "total_pj_per_result": 42.72285127790039,
+      "annotated_pins": 175653,
+      "unannotated_pins": 254,
+      "pin_coverage": 0.9985560551882529,
+      "worst_setup_slack_ns": 26.76391,
+      "worst_hold_slack_ns": 0.097941,
+      "reported_electrical_violations": 11,
+      "design_area_um2": 71144,
+      "sha256": {
+        "corrected-fpnew-retry-addmul-routed-trace-mix-power.log": "bdbddc82fb41035ed34ef045d2a5fe527a5326740dbf23b40027f8db002cebcd",
+        "local/corrected/fpnew-retry/addmul/routed.v": "8f1c710a090966312b2096aea2907e40fd40cf7e70b8203cf52cb80a07902b07",
+        "local/corrected/fpnew-retry/addmul/routed.odb": "610590f92d09a532e2d87fdb6bc8f7698df3dbc357cdd327b14ee965786d753c",
+        "local/corrected/fpnew-retry/addmul/routed.spef": "05d7a50e397a008ad3a66a021e4ea337d5a3638826120b7814079611ef997efe",
+        "corrected-fpnew-retry-addmul-routed-prepare.log": "4ee5ea939fc792c6d42a574c0b242738ea2b4c7572f878d53223711a1100a276"
+      }
+    }
+  ]
+}

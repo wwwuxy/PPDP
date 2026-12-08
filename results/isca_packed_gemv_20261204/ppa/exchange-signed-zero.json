@@ -1,0 +1,81 @@
+{
+  "variant": "exchange",
+  "stage": "mapped",
+  "workload": "signed",
+  "initialization": "zero",
+  "simulation": {
+    "cycles": 528,
+    "input_cycles": 528,
+    "groups": 512,
+    "word_results_checked": 2048,
+    "fused_steps": 0,
+    "to_posit_groups": 256,
+    "to_ieee_groups": 256,
+    "min_latency_edges": 6,
+    "max_latency_edges": 6,
+    "mismatches": 0,
+    "duration_ps": 10560000
+  },
+  "simulator_annotation": {
+    "connected_pins": 56908,
+    "known_pins_emitted": 56908,
+    "unknown_pins_omitted": 0,
+    "duration_ps": 10560000
+  },
+  "sta_annotation": {
+    "pins_annotated": 56908,
+    "pins_unannotated": 0,
+    "unconnected_cts_dummy_outputs": []
+  },
+  "power_w": {
+    "Sequential": {
+      "internal": 0.0004965923144,
+      "switching": 1.907448677e-05,
+      "leakage": 0.0001093501269,
+      "total": 0.0006250169245
+    },
+    "Combinational": {
+      "internal": 0.0001749209041,
+      "switching": 0.000238382243,
+      "leakage": 0.0003653995809,
+      "total": 0.000778702728
+    },
+    "Clock": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 0.0006715121563,
+      "switching": 0.0002574567334,
+      "leakage": 0.000474755012,
+      "total": 0.001403723843
+    }
+  },
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/exchange/netlist.json": "2d089b8fceb3d35f4e7c16ea5c51894aafa77657dde626955371cd369359ae3d",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/activity.py": "7a91f054cc927cb75b1e209793c36beb96b57513c8419979c44174bd31d97445",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/gate.cpp": "f57f8ee66ffcb4a546b393b39b81674e86c23a2d303ada70058c93d0a8cafb60",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/gate": "d5ef88def7ca5896d334691e81dfb37db2af98b3739c40aca557487a94e31ca7",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/stimulus.py": "a874854e497440f86782232b0f6b2d38efe4307f9cc2394cdff9a29e7355938d",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/activity.py": "47ecf53e31ff82fbaf5e5b1e0256548747a22ae00008ded4e609b2ffbfd0e48e",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/simulate.cpp": "845687fe226cb1985076abe159b14b3b4710199f6fd7175c1208193013574704",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/timing.tcl": "5024c0af2ad99d1e0f2525d7855e25efb5ad6271f01d1ea21989d77476cca191",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/exchange/signed-zero/stimulus.txt": "bc5da8af2429812a496ef394c17058219c0847ea6597563deedfaa53a7b12826",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/exchange/signed-zero/activity.saif.gz": "26ee70b5c4a6c6ca6e6967dcf8fc71e3449ffefbbe53e5c5d4cf0f773a81e29d"
+  }
+}

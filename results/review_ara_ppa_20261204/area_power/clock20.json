@@ -1,0 +1,121 @@
+{
+  "base_summary_sha256": "e36b5f9d4bc11ed657480b8a72ef490aa6418c8a41173d7487533e0a7e52c7ea",
+  "tcl_sha256": "3e5c10c63780007226f77128cfe735d2d619a8b7284b6abc5710db8a5ceed07e",
+  "method": "post-route RC; fixed cycle-level switching trace rescaled to common period",
+  "rows": [
+    {
+      "endpoint": "dfpvu",
+      "workload": "exact-add",
+      "clock_ns": 20,
+      "verified_zero_delay_results": 4096,
+      "cycles": 1030,
+      "duration_us": 20.6,
+      "total_power_mw": 4.417966586,
+      "total_pj_per_result": 22.219265544824214,
+      "setup_wns_ns": 11.812034,
+      "hold_wns_ns": 0.098527,
+      "electrical_violations": 26,
+      "log": "clock20-dfpvu-exact-add.log",
+      "sha256": {
+        "local/corrected/dfpvu/addmul/routed-exact-add.saif.gz": "f0c329ad3057107c74eb9aee585fd3940f85cf34104075cf9190d9f4395ccb2e",
+        "local/clock20/dfpvu-exact-add.saif.gz": "1b6370e0930c4769ac05e68858060d525c98f26ea6bb88b4d80913cd4da7837b",
+        "clock20-dfpvu-exact-add.log": "260f740e0e771fd3cd4e98ff504a940649811b87125fb23bedd7786788231a31"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "workload": "exact-mul",
+      "clock_ns": 20,
+      "verified_zero_delay_results": 4096,
+      "cycles": 1030,
+      "duration_us": 20.6,
+      "total_power_mw": 4.451069515,
+      "total_pj_per_result": 22.385750002197266,
+      "setup_wns_ns": 11.812034,
+      "hold_wns_ns": 0.098527,
+      "electrical_violations": 26,
+      "log": "clock20-dfpvu-exact-mul.log",
+      "sha256": {
+        "local/corrected/dfpvu/addmul/routed-exact-mul.saif.gz": "cf0d85b271adfc54c10f73735003f7ed36e9c4d3bc8970a07b321984471f5d4a",
+        "local/clock20/dfpvu-exact-mul.saif.gz": "c7d3d7db4ec6fcd4507c0e980ca1a9b18e3b337056f12b3dae637fee4c9de7c0",
+        "clock20-dfpvu-exact-mul.log": "f489bff703ef0064d2edfa8c35542ac42ec1bc4bdd0afe7d3e5b6507b944d46a"
+      }
+    },
+    {
+      "endpoint": "dfpvu",
+      "workload": "trace-mix",
+      "clock_ns": 20,
+      "verified_zero_delay_results": 6144,
+      "cycles": 1542,
+      "duration_us": 30.84,
+      "total_power_mw": 7.893385366,
+      "total_pj_per_result": 39.62109451292969,
+      "setup_wns_ns": 11.812034,
+      "hold_wns_ns": 0.098527,
+      "electrical_violations": 26,
+      "log": "clock20-dfpvu-trace-mix.log",
+      "sha256": {
+        "local/corrected/dfpvu/addmul/routed-trace-mix.saif.gz": "4bf62ed4ae2927e514e625c376818a1015a66e9b3e2ff58754357c408fd4f3e7",
+        "local/clock20/dfpvu-trace-mix.saif.gz": "a7343aee5f24aa9376941efc753f91a8748f93ea3343e63b8e27a0342e35d4f2",
+        "clock20-dfpvu-trace-mix.log": "727b3f5ae721c638fed803cfc92130122229fd7d1eca3f86d1023d4299e2c4ae"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "workload": "exact-add",
+      "clock_ns": 20,
+      "verified_zero_delay_results": 4096,
+      "cycles": 1030,
+      "duration_us": 20.6,
+      "total_power_mw": 4.896666854999999,
+      "total_pj_per_result": 24.626791311767576,
+      "setup_wns_ns": 11.763912,
+      "hold_wns_ns": 0.097941,
+      "electrical_violations": 11,
+      "log": "clock20-fpnew-retry-exact-add.log",
+      "sha256": {
+        "local/corrected/fpnew-retry/addmul/routed-exact-add.saif.gz": "f7d34f3945e95e2ea677d30cbb11ba7ca512dbfb9e9ad42c81515b0c551c361c",
+        "local/clock20/fpnew-retry-exact-add.saif.gz": "2426e5ef4f92572b547470ff9c99c996a5c40d985e9528fc66caa29bfe22efdf",
+        "clock20-fpnew-retry-exact-add.log": "a3c1cceed2eaf5dce4a8530881eef54a2687a295284a04d767265891977870f0"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "workload": "exact-mul",
+      "clock_ns": 20,
+      "verified_zero_delay_results": 4096,
+      "cycles": 1030,
+      "duration_us": 20.6,
+      "total_power_mw": 4.9778129909999995,
+      "total_pj_per_result": 25.0348993199707,
+      "setup_wns_ns": 11.763912,
+      "hold_wns_ns": 0.097941,
+      "electrical_violations": 11,
+      "log": "clock20-fpnew-retry-exact-mul.log",
+      "sha256": {
+        "local/corrected/fpnew-retry/addmul/routed-exact-mul.saif.gz": "70759f00d564a5a7e62c765443527945c79595eb5fe80b6c620ae52e513f7db3",
+        "local/clock20/fpnew-retry-exact-mul.saif.gz": "ab37623d4b4ba01be367902b221bac5676b1b994a66bdd6fde9b68638eeb101c",
+        "clock20-fpnew-retry-exact-mul.log": "872dc890a087b780df6bf205806f4e61006dac2bb5f3dd425520014ce495b113"
+      }
+    },
+    {
+      "endpoint": "fpnew-retry",
+      "workload": "trace-mix",
+      "clock_ns": 20,
+      "verified_zero_delay_results": 6144,
+      "cycles": 1542,
+      "duration_us": 30.84,
+      "total_power_mw": 6.519680376999999,
+      "total_pj_per_result": 32.72573939236328,
+      "setup_wns_ns": 11.763912,
+      "hold_wns_ns": 0.097941,
+      "electrical_violations": 11,
+      "log": "clock20-fpnew-retry-trace-mix.log",
+      "sha256": {
+        "local/corrected/fpnew-retry/addmul/routed-trace-mix.saif.gz": "29e4a72eb219998cccfe680abb221273ff52c42122572f9961479a96a178e0db",
+        "local/clock20/fpnew-retry-trace-mix.saif.gz": "a01baba881c103e456d0caa840b45dbd4a96389576d3363082f3950a178d1438",
+        "clock20-fpnew-retry-trace-mix.log": "355292007961dfe0f4ce81139de3b5f477c231280fe90720a2a09ba88fa1c948"
+      }
+    }
+  ]
+}

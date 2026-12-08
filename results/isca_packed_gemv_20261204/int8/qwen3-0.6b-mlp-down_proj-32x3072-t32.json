@@ -1,0 +1,44 @@
+{
+  "label": "qwen3-0.6b-mlp-down_proj-32x3072-t32",
+  "model": "qwen3-0.6b",
+  "m": 32,
+  "k": 3072,
+  "full_projection": false,
+  "projection": "mlp.down_proj",
+  "token": 32,
+  "scale_exponent_range": [
+    -10,
+    -9
+  ],
+  "weight_nrmse": 0.02021142514724542,
+  "nrmse": 0.01288274969722071,
+  "nrmse_vs_ordered_ieee": 0.012882805348667321,
+  "arms": [
+    {
+      "arm": "int8-pow2",
+      "format": 3,
+      "file": "local/fixtures/qwen3-0.6b-mlp-down_proj-32x3072-t32/int8-pow2.bin",
+      "sha256": "0814ce9dbfa6dbea2b0a6cffcfe0039f70816662bc3e50898363d4f1c10f2355",
+      "weight_bytes": 98368,
+      "scale_bytes": 64,
+      "activation_bytes": 12288,
+      "output_bytes": 128
+    },
+    {
+      "arm": "int8-pow2-expanded",
+      "format": 0,
+      "file": "local/fixtures/qwen3-0.6b-mlp-down_proj-32x3072-t32/int8-pow2-expanded.bin",
+      "sha256": "91a4251bf26c8ad50d89659848484e54d1492deb07ec6fb53c31865736151d1f",
+      "weight_bytes": 393216,
+      "scale_bytes": 0,
+      "activation_bytes": 12288,
+      "output_bytes": 128
+    }
+  ],
+  "inputs": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/006_mlp_down_proj.input.f32": "c2e5a22332c7ebaa8966d4ed92361d3f5ee4aa6a9a86923796fcf38ad0304352",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/006_mlp_down_proj.weight.f32": "1a4470759335ea09faeb88c696f092daf4d3b5c867f89010083db5bd607598e7",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/metadata.json": "f72d6d03a083b20521496754f7dca8319e94e194ccf766254ac9f9c460bc0f6f"
+  }
+}

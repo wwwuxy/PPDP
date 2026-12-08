@@ -1,0 +1,81 @@
+{
+  "cohort": "main",
+  "name": "ara-output",
+  "exit_code": 0,
+  "log": "logs/profiled-main-ara-output.txt",
+  "elf_sha256": "1a474ae7bd71d4fbb943ce92d8b0aa777e4a83e51312a826e1386c0355ef5462",
+  "log_sha256": "4db91d16d911ebc48e4c21ab8234777eb714a0d2cf619ae1f323a2ee209d0b65",
+  "verified": true,
+  "cycles": 252705,
+  "vl": 1,
+  "VLEN_bits": 4096,
+  "mismatches": 0,
+  "checksum": 3866214341,
+  "csr_commit_window": [
+    419,
+    253124
+  ],
+  "csr_pcs": [
+    "0x8000012e",
+    "0x8000016c"
+  ],
+  "retired_instructions": {
+    "scalar": 88578,
+    "rvv_config": 2,
+    "rvv_other_arithmetic_or_move": 32896,
+    "rvv_vle32": 4096,
+    "rvv_store_e32": 128
+  },
+  "trace_sha256": "39dda6f4a364834ee2a746d87370bea368bf08b771ea43a39652404ec5dc8d40",
+  "counters": {
+    "sram_req": 19842,
+    "sram_we": 1571,
+    "ara_busy": 220845,
+    "cpu_ara_valid": 55210,
+    "cpu_ara_ready": 37122,
+    "sequencer_valid": 53362,
+    "sequencer_ready": 236463,
+    "rvv_ar": 4096,
+    "rvv_r": 4096,
+    "rvv_w": 128,
+    "rvv_load_complete": 4096,
+    "vrf_read_lanes": 66048,
+    "vrf_write_lanes": 49280,
+    "mfpu_consume_lanes": 32768,
+    "engine_req": 0,
+    "engine_gnt": 0,
+    "engine_we": 0,
+    "engine_rvalid": 0,
+    "pvu_valid": 0,
+    "pvu_ready": 252705,
+    "pvu_out": 0,
+    "engine_row_dep": 0,
+    "sram_axi_read": 19697,
+    "sram_axi_write": 145,
+    "cpu_ara_accept": 37122,
+    "cpu_ara_wait": 18088,
+    "sequencer_accept": 37120,
+    "sequencer_wait": 16242,
+    "engine_arbitration_wait": 0,
+    "engine_writes": 0,
+    "engine_reads": 0,
+    "read_exchange_overlap": 0,
+    "pvu_input_wait": 0
+  },
+  "dfpvu_phase_cycles": {
+    "idle": 252705
+  },
+  "ara_cycle_activity": {
+    "ara_idle": 31860,
+    "other_busy": 105906,
+    "vrf": 78140,
+    "rvv_read": 194,
+    "mfpu_input": 29435,
+    "rvv_read+vrf": 3837,
+    "vrf+mfpu_input": 3268,
+    "rvv_read+mfpu_input": 65
+  },
+  "first_pvu_issue": null,
+  "last_pvu_retire": null,
+  "events_sha256": "2b8065f90f93f137f2247540de2721918df4e11c03f9c60a8778504446ebd4eb"
+}

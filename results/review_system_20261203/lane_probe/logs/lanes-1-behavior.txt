@@ -1,0 +1,5 @@
+$ /home/wuxinyu/research/DFPVU/results/review_system_20261203/lane_probe/local/lanes-1/obj_dir/VPvuTop /home/wuxinyu/research/DFPVU/results/review_system_20261203/lane_probe/local/lanes-1/actual.csv
+{"cases":4,"mismatches":0,"protocol_errors":0,"exit_code":0}
+
+process_exit_code=0
+exit_code=0

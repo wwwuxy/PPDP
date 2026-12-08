@@ -1,0 +1,1 @@
+{"model_count": 3, "independent_round_checks": 960, "full_prior_checks": 192}

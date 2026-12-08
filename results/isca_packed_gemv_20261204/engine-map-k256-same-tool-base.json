@@ -1,0 +1,63 @@
+[
+  {
+    "variant": "posit",
+    "configuration": "base",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "activation_bits": 8192,
+    "raw_fifo_bits": 4096,
+    "storage_implementation": "standard-cell flops; external memory excluded",
+    "parasitics": "cell-only",
+    "clock_period_ns": 20,
+    "area_um2": 199022.796,
+    "cells": 139228,
+    "setup_wns_ns": -508.160278,
+    "hold_wns_ns": 0.021834,
+    "sha256": {
+      "DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv": "d041881364692e0e62ac69a6e04228d38923419d8011e67840d6cbeeca043f7b",
+      "DFPVU/results/review_supplement_20261202/local/followup-division-production/vsrc/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+      "DFPVU/results/isca_packed_gemv_20261204/ordered_mac.sv": "7979e70b1cf7a6711aa2b47232bb8d3e1c25ca3d8b39effd8edb7a04e654b4ce",
+      "DFPVU/results/isca_packed_gemv_20261204/posit_exchange.sv": "ddd695643b82777347678235f22fa84b01a1fa3ff33f2875ce8b5cdfd03adbb3",
+      "DFPVU/results/isca_packed_gemv_20261204/packed_gemv.sv": "4f8b7ab880ffc5178e8d6efb7269b29d384e3230425f4d18112b6b531b6f9931",
+      "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+      "DFPVU/results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so": "1dfba742bffc121d2b6853182641c06b20d013ab8c5e5e67cc0bfc4915c7845f",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-same-tool-base/map.ys": "fc8483c77f2ec77b574b35385ba88158b214f515c7b51ee1ff677ee1384815c6",
+      "DFPVU/results/isca_packed_gemv_20261204/ppa/timing.tcl": "5024c0af2ad99d1e0f2525d7855e25efb5ad6271f01d1ea21989d77476cca191",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-same-tool-base/netlist.v": "0d0e01dd519727b473af4c616df879b10d653f76ea6616b6381fd9f3be7c1360",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-posit-k256-same-tool-base-map.log": "2e3ca30c16befd95fb774a0d96a680f886f5c6d76ae52a26a94015de9ba565be",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-posit-k256-same-tool-base-sta.log": "e551de15a07cf7478075d6b70f521b4a4e4c6c80762792648cd9e784d23a4f3b"
+    }
+  },
+  {
+    "variant": "ieee",
+    "configuration": "base",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "activation_bits": 8192,
+    "raw_fifo_bits": 4096,
+    "storage_implementation": "standard-cell flops; external memory excluded",
+    "parasitics": "cell-only",
+    "clock_period_ns": 20,
+    "area_um2": 141925.896,
+    "cells": 88161,
+    "setup_wns_ns": -404.516113,
+    "hold_wns_ns": 0.021834,
+    "sha256": {
+      "DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/src/cf_math_pkg.sv": "d986ff4e1079a600dd760416b36f539b36a29c67c3bdbdf10b9be0663447676a",
+      "DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/common_cells/src/lzc.sv": "f0a1d2d56db0990c0e86b6528c780b6424c4c84bcb5a9e88646038a73072a043",
+      "DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_pkg.sv": "d041881364692e0e62ac69a6e04228d38923419d8011e67840d6cbeeca043f7b",
+      "DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_classifier.sv": "cfff43772aea7d918cb0ab3c2e0e996ea34b8740d8edb43f359582ce9978546f",
+      "DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_rounding.sv": "b7ca1dcbe08ccd4eb0da15c4d514f1c23cc35be98d0363e832d518ebf4b3c543",
+      "DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/fpnew/src/fpnew_fma.sv": "f46700037a6f9efe9b74855d3d21ebaeaf42f5dd522b9e812bbc56ad7193ec71",
+      "DFPVU/results/isca_packed_gemv_20261204/ordered_mac.sv": "7979e70b1cf7a6711aa2b47232bb8d3e1c25ca3d8b39effd8edb7a04e654b4ce",
+      "DFPVU/results/isca_packed_gemv_20261204/packed_gemv.sv": "4f8b7ab880ffc5178e8d6efb7269b29d384e3230425f4d18112b6b531b6f9931",
+      "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+      "DFPVU/results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so": "1dfba742bffc121d2b6853182641c06b20d013ab8c5e5e67cc0bfc4915c7845f",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-same-tool-base/map.ys": "a5385190176849dac91815f20c37e0033da29b6e0581169b5e0509336257d08a",
+      "DFPVU/results/isca_packed_gemv_20261204/ppa/timing.tcl": "5024c0af2ad99d1e0f2525d7855e25efb5ad6271f01d1ea21989d77476cca191",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-same-tool-base/netlist.v": "5d2e74a81808bc8fbcb3e790f912b473247ec822a19f82cdcd31bd4b1ee6af02",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-ieee-k256-same-tool-base-map.log": "a9dc4e57ecc3c028fdcfbff51e26cbe236ffb2acfaf386795ddfcbf559bba04d",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-ieee-k256-same-tool-base-sta.log": "54e6694b4ca6bd55acfb7c18dc0d6d008b212695f97ab7ce2803600c9b782299"
+    }
+  }
+]

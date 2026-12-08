@@ -1,0 +1,250 @@
+/home/wuxinyu/research/software/verilator_src/bin/verilator -f /home/wuxinyu/research/DFPVU/results/review_system_20261203/local/obj/sources.f -GNrLanes=4 -GVLEN=4096 -O3 -Wno-fatal -Wno-PINCONNECTEMPTY -Wno-BLKANDNBLK -Wno-CASEINCOMPLETE -Wno-CMPCONST -Wno-LATCH -Wno-LITENDIAN -Wno-UNOPTFLAT -Wno-UNPACKED -Wno-UNSIGNED -Wno-WIDTH -Wno-WIDTHCONCAT -Wno-ENUMVALUE -Wno-COMBDLY /home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/waiver.vlt --Mdir /home/wuxinyu/research/DFPVU/results/review_system_20261203/local/obj -Itb/dpi --compiler clang -CFLAGS -DTOPLEVEL_NAME=ara_tb_verilator -CFLAGS -DNR_LANES=4 -CFLAGS -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_dpi/cpp -CFLAGS -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_verilator/cpp -CFLAGS -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_simutil_verilator/cpp -LDFLAGS -lelf --exe /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_dpi/cpp/dpi_memutil.cc /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_dpi/cpp/sv_scoped.cc /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_verilator/cpp/verilator_memutil.cc /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_simutil_verilator/cpp/verilated_toplevel.cc /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_simutil_verilator/cpp/verilator_sim_ctrl.cc /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/ara_tb.cpp --cc --top-module ara_tb_verilator
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/cache_subsystem/wt_dcache_wbuffer.sv:596:37: Extracting 8 bits from only 1 bit number
+                                                                                                                                                                : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_wbuffer'
+  596 |               wbuffer_d[wr_ptr].user[k*8+:8] = req_port_i.data_wuser[k*8+:8];
+      |                                     ^
+                   ... For warning description see https://verilator.org/warn/SELRANGE?v=5.028
+                   ... Use "/* verilator lint_off SELRANGE */" and lint_on around source to disable this message.
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/cache_subsystem/wt_dcache_wbuffer.sv:596:69: Extracting 8 bits from only 1 bit number
+                                                                                                                                                                : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.gen_cache_wt.i_cache_subsystem.i_wt_dcache.i_wt_dcache_wbuffer'
+  596 |               wbuffer_d[wr_ptr].user[k*8+:8] = req_port_i.data_wuser[k*8+:8];
+      |                                                                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:689:69: Selection index out of range: 2:2 outside 1:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  689 |         if (OPERANDS_PER_INSTR == 3 && ~x_issue_resp_i.register_read[2]) begin
+      |                                                                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:703:18: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  703 |         stall_raw[1] = 1'b1;
+      |                  ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:711:18: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  711 |         stall_raw[1] = 1'b1;
+      |                  ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:722:18: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  722 |         stall_raw[1] = 1'b1;
+      |                  ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:966:20: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  966 |         issue_ack_o[1] = 1'b0;
+      |                    ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/ex_stage.sv:293:27: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                       : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.ex_stage_i'
+  293 |       if (one_cycle_select[1]) begin
+      |                           ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/ex_stage.sv:387:23: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                       : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.ex_stage_i'
+  387 |       if (mult_valid_i[1]) begin
+      |                       ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/ex_stage.sv:423:26: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                       : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.ex_stage_i'
+  423 |           if (fpu_valid_i[1]) begin
+      |                          ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/ex_stage.sv:520:22: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                       : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.ex_stage_i'
+  520 |       if (lsu_valid_i[1]) begin
+      |                      ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:316:15: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  316 |       fus_busy[1] = fus_busy[0];
+      |               ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:319:15: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  319 |       fus_busy[1].csr = 1'b1;
+      |               ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:321:15: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  321 |       fus_busy[1].cvxif = 1'b1;
+      |               ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:324:23: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  324 |         NONE: fus_busy[1].none = 1'b1;
+      |                       ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:328:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  328 |             fus_busy[1].alu = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:329:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  329 |             fus_busy[1].ctrl_flow = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:330:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  330 |             fus_busy[1].csr = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:332:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  332 |             fus_busy[1].load = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:334:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  334 |             fus_busy[1].store = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:338:23: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  338 |               fus_busy[1].alu = 1'b1;
+      |                       ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:339:23: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  339 |               fus_busy[1].ctrl_flow = 1'b1;
+      |                       ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:340:23: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  340 |               fus_busy[1].csr = 1'b1;
+      |                       ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:343:23: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  343 |               fus_busy[1] = '1;
+      |                       ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:349:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  349 |             fus_busy[1].alu2 = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:352:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  352 |             fus_busy[1].fpu = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:353:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  353 |             fus_busy[1].fpu_vec = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:355:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  355 |             fus_busy[1].alu = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:356:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  356 |             fus_busy[1].ctrl_flow = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:357:21: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  357 |             fus_busy[1].csr = 1'b1;
+      |                     ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:362:19: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  362 |           fus_busy[1] = '1;
+      |                   ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:364:23: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  364 |         MULT: fus_busy[1].mult = 1'b1;
+      |                       ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:366:19: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  366 |           fus_busy[1].fpu = 1'b1;
+      |                   ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:367:19: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  367 |           fus_busy[1].fpu_vec = 1'b1;
+      |                   ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:370:19: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  370 |           fus_busy[1].load  = 1'b1;
+      |                   ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:371:19: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  371 |           fus_busy[1].store = 1'b1;
+      |                   ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:698:25: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  698 |       if (!issue_instr_i[1].use_zimm && (!CVA6Cfg.FpPresent || (is_rs1_fpr(
+      |                         ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:699:28: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  699 |               issue_instr_i[1].op
+      |                            ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:702:31: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  702 |           ))) && issue_instr_i[1].rs1 == issue_instr_i[0].rd && issue_instr_i[1].rs1 != '0) begin
+      |                               ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:702:78: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  702 |           ))) && issue_instr_i[1].rs1 == issue_instr_i[0].rd && issue_instr_i[1].rs1 != '0) begin
+      |                                                                              ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:707:28: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  707 |               issue_instr_i[1].op
+      |                            ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:710:31: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  710 |           ))) && issue_instr_i[1].rs2 == issue_instr_i[0].rd && issue_instr_i[1].rs2 != '0) begin
+      |                               ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:710:78: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  710 |           ))) && issue_instr_i[1].rs2 == issue_instr_i[0].rd && issue_instr_i[1].rs2 != '0) begin
+      |                                                                              ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:716:28: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  716 |               issue_instr_i[1].op
+      |                            ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:719:52: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  719 |           ) && issue_instr_i[0].rd == issue_instr_i[1].result[REG_ADDR_SIZE-1:0] :
+      |                                                    ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:720:28: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                  : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+  720 |               issue_instr_i[1].op == OFFLOAD && OPERANDS_PER_INSTR == 3 ?
+      |                            ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1047:24: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1047 |           issue_instr_i[1].result[4:0], issue_instr_i[1].rs2[4:0], issue_instr_i[1].rs1[4:0]
+      |                        ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1047:54: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1047 |           issue_instr_i[1].result[4:0], issue_instr_i[1].rs2[4:0], issue_instr_i[1].rs1[4:0]
+      |                                                      ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1047:81: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1047 |           issue_instr_i[1].result[4:0], issue_instr_i[1].rs2[4:0], issue_instr_i[1].rs1[4:0]
+      |                                                                                 ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1127:24: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1127 |       if (issue_instr_i[1].fu == CTRL_FLOW) begin
+      |                        ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1128:46: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1128 |         pc_n                  = issue_instr_i[1].pc;
+      |                                              ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1129:46: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1129 |         is_compressed_instr_n = issue_instr_i[1].is_compressed;
+      |                                              ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1130:46: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1130 |         branch_predict_n      = issue_instr_i[1].bp;
+      |                                              ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1162:26: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1162 |         if (issue_instr_i[1].fu == CTRL_FLOW) begin
+      |                          ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1163:49: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1163 |           pc_o                  <= issue_instr_i[1].pc;
+      |                                                 ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1164:49: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1164 |           is_compressed_instr_o <= issue_instr_i[1].is_compressed;
+      |                                                 ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/issue_read_operands.sv:1165:49: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                                   : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.issue_stage_i.i_issue_read_operands'
+ 1165 |           branch_predict_o      <= issue_instr_i[1].bp;
+      |                                                 ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/ex_stage.sv:294:35: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                       : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.ex_stage_i'
+  294 |         one_cycle_data = fu_data_i[1];
+      |                                   ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/ex_stage.sv:388:30: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                       : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.ex_stage_i'
+  388 |         mult_data = fu_data_i[1];
+      |                              ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/ex_stage.sv:424:33: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                       : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.ex_stage_i'
+  424 |             fpu_data = fu_data_i[1];
+      |                                 ^
+%Warning-SELRANGE: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/deps/cva6/core/ex_stage.sv:521:30: Selection index out of range: 1:1 outside 0:0
+                                                                                                                                       : ... note: In instance 'ara_tb_verilator.dut.i_ara_soc.i_system.i_ariane.ex_stage_i'
+  521 |         lsu_data  = fu_data_i[1];
+      |                              ^
+- V e r i l a t i o n   R e p o r t: Verilator 5.028 2024-08-21 rev UNKNOWN.REV
+- Verilator: Built from 1444.863 MB sources in 559 modules, into 848.432 MB in 342 C++ files needing 1.020 MB
+- Verilator: Walltime 45.854 s (elab=1.576, cvt=38.748, bld=0.000); cpu 45.668 s on 1 threads; alloced 4115.691 MB

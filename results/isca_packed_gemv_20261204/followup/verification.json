@@ -1,0 +1,661 @@
+{
+  "quality": [
+    {
+      "model": "qwen3",
+      "windows": 8,
+      "positions": 504,
+      "delta_ppl_percent": 0.04949702692842327,
+      "delta_accuracy_pp": 0.1984126984126984,
+      "top1_changes": 4,
+      "upper_ppl_percent": 0.43500893190174666,
+      "lower_accuracy_pp": 0.0,
+      "passed": true
+    },
+    {
+      "model": "gpt2",
+      "windows": 16,
+      "positions": 1008,
+      "delta_ppl_percent": 0.12340073228828373,
+      "delta_accuracy_pp": 0.0992063492063492,
+      "top1_changes": 10,
+      "upper_ppl_percent": 0.36152731924050624,
+      "lower_accuracy_pp": 0.0,
+      "passed": true
+    }
+  ],
+  "rtl": {
+    "paired_rtl_runs": 2520,
+    "serial_control_runs": 30,
+    "output_words": 71520,
+    "main": [
+      {
+        "k": 12,
+        "interval": 1,
+        "next_tile_reads": 36,
+        "next_tile_reads_with_mac": 35,
+        "cross_tile": 211,
+        "tile_local": 250,
+        "fill_drain": 298,
+        "same_value_expanded": 250,
+        "serial_chains": null
+      },
+      {
+        "k": 12,
+        "interval": 4,
+        "next_tile_reads": 21,
+        "next_tile_reads_with_mac": 0,
+        "cross_tile": 277,
+        "tile_local": 361,
+        "fill_drain": 457,
+        "same_value_expanded": 553,
+        "serial_chains": null
+      },
+      {
+        "k": 256,
+        "interval": 1,
+        "next_tile_reads": 96,
+        "next_tile_reads_with_mac": 93,
+        "cross_tile": 2224,
+        "tile_local": 2263,
+        "fill_drain": 3679,
+        "same_value_expanded": 2263,
+        "serial_chains": 10439
+      },
+      {
+        "k": 256,
+        "interval": 4,
+        "next_tile_reads": 21,
+        "next_tile_reads_with_mac": 0,
+        "cross_tile": 4425,
+        "tile_local": 4509,
+        "fill_drain": 6893,
+        "same_value_expanded": 8605,
+        "serial_chains": 10637
+      },
+      {
+        "k": 3072,
+        "interval": 1,
+        "next_tile_reads": 96,
+        "next_tile_reads_with_mac": 93,
+        "cross_tile": 25456,
+        "tile_local": 25495,
+        "fill_drain": 43103,
+        "same_value_expanded": 25495,
+        "serial_chains": 123783
+      },
+      {
+        "k": 3072,
+        "interval": 4,
+        "next_tile_reads": 21,
+        "next_tile_reads_with_mac": 0,
+        "cross_tile": 52297,
+        "tile_local": 52381,
+        "fill_drain": 81517,
+        "same_value_expanded": 101533,
+        "serial_chains": 126093
+      },
+      {
+        "k": 6912,
+        "interval": 1,
+        "next_tile_reads": 96,
+        "next_tile_reads_with_mac": 93,
+        "cross_tile": 57136,
+        "tile_local": 57175,
+        "fill_drain": 96863,
+        "same_value_expanded": 57175,
+        "serial_chains": null
+      },
+      {
+        "k": 6912,
+        "interval": 4,
+        "next_tile_reads": 21,
+        "next_tile_reads_with_mac": 0,
+        "cross_tile": 117577,
+        "tile_local": 117661,
+        "fill_drain": 183277,
+        "same_value_expanded": 228253,
+        "serial_chains": null
+      }
+    ]
+  },
+  "gates": [
+    {
+      "implementation": "batch2-placement-rc",
+      "batch": 2,
+      "interval": 1,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 2035253.4356,
+        "fp16": 1742130.9780547998,
+        "fp32": 1772149.1931304
+      },
+      "cycles": {
+        "p16": 4400,
+        "fp16": 4282,
+        "fp32": 4282
+      },
+      "gate_cases": 3,
+      "source": "power-batch2-placement-rc/engine-power-k256-interval1.json"
+    },
+    {
+      "implementation": "batch2-placement-rc",
+      "batch": 2,
+      "interval": 4,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 2155560.2409992,
+        "fp16": 1859397.7596372,
+        "fp32": 3239369.9601443997
+      },
+      "cycles": {
+        "p16": 4781,
+        "fp16": 4713,
+        "fp32": 8793
+      },
+      "gate_cases": 3,
+      "source": "power-batch2-placement-rc/engine-power-k256.json"
+    },
+    {
+      "implementation": "batch4-placement-rc",
+      "batch": 4,
+      "interval": 1,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 6927717.1581024,
+        "fp16": 6198373.556529599,
+        "fp32": 6243775.467698
+      },
+      "cycles": {
+        "p16": 8752,
+        "fp16": 8522,
+        "fp32": 8522
+      },
+      "gate_cases": 3,
+      "source": "power-batch4-placement-rc/engine-power-k256-interval1.json"
+    },
+    {
+      "implementation": "batch4-placement-rc",
+      "batch": 4,
+      "interval": 4,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 7320778.7208287995,
+        "fp16": 6597156.949312001,
+        "fp32": 6642251.440725001
+      },
+      "cycles": {
+        "p16": 9517,
+        "fp16": 9385,
+        "fp32": 9385
+      },
+      "gate_cases": 3,
+      "source": "power-batch4-placement-rc/engine-power-k256.json"
+    },
+    {
+      "implementation": "cross-tile-placement-rc",
+      "batch": 1,
+      "interval": 1,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 665161.0768319999,
+        "fp16": 528881.1555868001,
+        "fp32": 546852.5410372
+      },
+      "cycles": {
+        "p16": 2224,
+        "fp16": 2162,
+        "fp32": 2162
+      },
+      "gate_cases": 3,
+      "source": "power-cross-tile-placement-rc/engine-power-k256-interval1.json"
+    },
+    {
+      "implementation": "cross-tile-placement-rc",
+      "batch": 1,
+      "interval": 4,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 1206470.363865,
+        "fp16": 986118.597784,
+        "fp32": 1854385.6269959998
+      },
+      "cycles": {
+        "p16": 4425,
+        "fp16": 4409,
+        "fp32": 8505
+      },
+      "gate_cases": 3,
+      "source": "power-cross-tile-placement-rc/engine-power-k256.json"
+    },
+    {
+      "implementation": "same-tool-base-placement-rc",
+      "batch": 1,
+      "interval": 1,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 667194.426567,
+        "fp16": 533460.908462,
+        "fp32": 548337.3424452
+      },
+      "cycles": {
+        "p16": 2263,
+        "fp16": 2201,
+        "fp32": 2201
+      },
+      "gate_cases": 3,
+      "source": "power-same-tool-base-placement-rc/engine-power-k256-interval1.json"
+    },
+    {
+      "implementation": "same-tool-base-placement-rc",
+      "batch": 1,
+      "interval": 4,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 1214545.8452040001,
+        "fp16": 994747.213426,
+        "fp32": 1862080.3800275999
+      },
+      "cycles": {
+        "p16": 4509,
+        "fp16": 4457,
+        "fp32": 8553
+      },
+      "gate_cases": 3,
+      "source": "power-same-tool-base-placement-rc/engine-power-k256.json"
+    },
+    {
+      "implementation": "serial-chains-placement-rc",
+      "batch": 1,
+      "interval": 1,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 2633265.9916706,
+        "fp16": 2158991.0331534,
+        "fp32": 2213918.4720095997
+      },
+      "cycles": {
+        "p16": 10439,
+        "fp16": 10377,
+        "fp32": 10377
+      },
+      "gate_cases": 3,
+      "source": "power-serial-chains-placement-rc/engine-power-k256-interval1.json"
+    },
+    {
+      "implementation": "serial-chains-placement-rc",
+      "batch": 1,
+      "interval": 4,
+      "parasitics": "placement-rc",
+      "energy_pj": {
+        "p16": 2676370.0196134,
+        "fp16": 2198186.192894,
+        "fp32": 2253226.9050442
+      },
+      "cycles": {
+        "p16": 10637,
+        "fp16": 10601,
+        "fp32": 10601
+      },
+      "gate_cases": 3,
+      "source": "power-serial-chains-placement-rc/engine-power-k256.json"
+    }
+  ],
+  "system": [
+    {
+      "k": 256,
+      "interval": 1,
+      "ara_cycles": 5830,
+      "p16_cycles": 2323,
+      "shared_clock_speedup": 2.509685751183814,
+      "equal_time_frequency_ratio": 0.3984562607204117,
+      "fp16_cycles": 2257,
+      "fp32_cycles": 2257,
+      "p16_fp16_cycle_ratio": 1.0292423571112095,
+      "accepted_sram_reads_saved": 1028,
+      "accepted_sram_writes_saved": 24,
+      "calibration_parasitics": "placement-rc",
+      "model_clock_ns": 20,
+      "calibrated_engine_pj": 665161.0768319999,
+      "macro_clock_pj_per_accepted_access": 48.45144228,
+      "minimum_unmeasured_ara_minus_p16_host_nj_macro_clock": 614.1901595534399,
+      "minimum_unmeasured_ara_minus_p16_host_nj": {
+        "0": 665.1610768319999,
+        "50": 612.5610768319999,
+        "100": 559.9610768319999,
+        "200": 454.76107683199996
+      }
+    },
+    {
+      "k": 256,
+      "interval": 4,
+      "ara_cycles": 12264,
+      "p16_cycles": 4530,
+      "shared_clock_speedup": 2.7072847682119203,
+      "equal_time_frequency_ratio": 0.36937377690802353,
+      "fp16_cycles": 4508,
+      "fp32_cycles": 8600,
+      "p16_fp16_cycle_ratio": 1.0048802129547472,
+      "accepted_sram_reads_saved": 1028,
+      "accepted_sram_writes_saved": 24,
+      "calibration_parasitics": "placement-rc",
+      "model_clock_ns": 20,
+      "calibrated_engine_pj": 1206470.363865,
+      "macro_clock_pj_per_accepted_access": 48.45144228,
+      "minimum_unmeasured_ara_minus_p16_host_nj_macro_clock": 1155.49944658644,
+      "minimum_unmeasured_ara_minus_p16_host_nj": {
+        "0": 1206.4703638649999,
+        "50": 1153.870363865,
+        "100": 1101.270363865,
+        "200": 996.070363865
+      }
+    },
+    {
+      "k": 3072,
+      "interval": 1,
+      "ara_cycles": 36837,
+      "p16_cycles": 25555,
+      "shared_clock_speedup": 1.441479162590491,
+      "equal_time_frequency_ratio": 0.6937318456986182,
+      "fp16_cycles": 25489,
+      "fp32_cycles": 25489,
+      "p16_fp16_cycle_ratio": 1.0025893522696065,
+      "accepted_sram_reads_saved": 12315,
+      "accepted_sram_writes_saved": 24
+    },
+    {
+      "k": 3072,
+      "interval": 4,
+      "ara_cycles": 112528,
+      "p16_cycles": 52402,
+      "shared_clock_speedup": 2.147398954238388,
+      "equal_time_frequency_ratio": 0.4656796530641263,
+      "fp16_cycles": 52380,
+      "fp32_cycles": 101528,
+      "p16_fp16_cycle_ratio": 1.0004200076365024,
+      "accepted_sram_reads_saved": 12315,
+      "accepted_sram_writes_saved": 24
+    }
+  ],
+  "batch_runs": 192,
+  "refinement_runs": 48,
+  "refinement_output_words": 3584,
+  "decoded_projections": {
+    "gpt2": [
+      {
+        "arm": "p16",
+        "batch": 1,
+        "interval": 1,
+        "projection_cycles": 1788224,
+        "modeled_projection_us_at_20ns": 35764.48,
+        "weight_bytes": 14155776,
+        "predicted": [
+          366
+        ],
+        "target": [
+          18476
+        ],
+        "ppl": 379.96665684396663,
+        "scenario_engine_uj": 534.827788424832,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "p16",
+        "batch": 1,
+        "interval": 4,
+        "projection_cycles": 3551396,
+        "modeled_projection_us_at_20ns": 71027.92,
+        "weight_bytes": 14155776,
+        "predicted": [
+          366
+        ],
+        "target": [
+          18476
+        ],
+        "ppl": 379.96665684396663,
+        "scenario_engine_uj": 968.2833953330409,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp16",
+        "batch": 1,
+        "interval": 1,
+        "projection_cycles": 1776104,
+        "modeled_projection_us_at_20ns": 35522.08,
+        "weight_bytes": 14155776,
+        "predicted": [
+          366
+        ],
+        "target": [
+          18476
+        ],
+        "ppl": 379.96883103683734,
+        "scenario_engine_uj": 434.4810064580656,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp16",
+        "batch": 1,
+        "interval": 4,
+        "projection_cycles": 3551332,
+        "modeled_projection_us_at_20ns": 71026.64,
+        "weight_bytes": 14155776,
+        "predicted": [
+          366
+        ],
+        "target": [
+          18476
+        ],
+        "ppl": 379.96883103683734,
+        "scenario_engine_uj": 794.2922504208319,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp32",
+        "batch": 1,
+        "interval": 1,
+        "projection_cycles": 1776104,
+        "modeled_projection_us_at_20ns": 35522.08,
+        "weight_bytes": 28311552,
+        "predicted": [
+          366
+        ],
+        "target": [
+          18476
+        ],
+        "ppl": 379.9795209994074,
+        "scenario_engine_uj": 449.2446741657424,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp32",
+        "batch": 1,
+        "interval": 4,
+        "projection_cycles": 7090276,
+        "modeled_projection_us_at_20ns": 141805.52,
+        "weight_bytes": 28311552,
+        "predicted": [
+          366
+        ],
+        "target": [
+          18476
+        ],
+        "ppl": 379.9795209994074,
+        "scenario_engine_uj": 1545.9266203215388,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "p16",
+        "batch": 4,
+        "interval": 4,
+        "projection_cycles": 7158260,
+        "modeled_projection_us_at_20ns": 143165.2,
+        "weight_bytes": 14155776,
+        "predicted": [
+          366,
+          373,
+          338,
+          422
+        ],
+        "target": [
+          18476,
+          373,
+          550,
+          284
+        ],
+        "ppl": 39.659991654834904,
+        "scenario_engine_uj": 5506.360984150464,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp16",
+        "batch": 4,
+        "interval": 4,
+        "projection_cycles": 7130596,
+        "modeled_projection_us_at_20ns": 142611.92,
+        "weight_bytes": 14155776,
+        "predicted": [
+          366,
+          373,
+          338,
+          422
+        ],
+        "target": [
+          18476,
+          373,
+          550,
+          284
+        ],
+        "ppl": 39.659921328285755,
+        "scenario_engine_uj": 5012.430575826996,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp32",
+        "batch": 4,
+        "interval": 4,
+        "projection_cycles": 7130596,
+        "modeled_projection_us_at_20ns": 142611.92,
+        "weight_bytes": 28311552,
+        "predicted": [
+          366,
+          373,
+          338,
+          422
+        ],
+        "target": [
+          18476,
+          373,
+          550,
+          284
+        ],
+        "ppl": 39.65974758087543,
+        "scenario_engine_uj": 5046.69276017346,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      }
+    ],
+    "qwen3": [
+      {
+        "arm": "p16",
+        "batch": 1,
+        "interval": 1,
+        "projection_cycles": 3965664,
+        "modeled_projection_us_at_20ns": 79313.28,
+        "weight_bytes": 31457280,
+        "predicted": [
+          330
+        ],
+        "target": [
+          330
+        ],
+        "ppl": 6.788277674624685,
+        "scenario_engine_uj": 1186.063550626752,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "p16",
+        "batch": 1,
+        "interval": 4,
+        "projection_cycles": 7887135,
+        "modeled_projection_us_at_20ns": 157742.7,
+        "weight_bytes": 31457280,
+        "predicted": [
+          330
+        ],
+        "target": [
+          330
+        ],
+        "ppl": 6.788277674624685,
+        "scenario_engine_uj": 2150.416866283023,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp16",
+        "batch": 1,
+        "interval": 1,
+        "projection_cycles": 3944118,
+        "modeled_projection_us_at_20ns": 78882.36,
+        "weight_bytes": 31457280,
+        "predicted": [
+          330
+        ],
+        "target": [
+          330
+        ],
+        "ppl": 6.788246924115497,
+        "scenario_engine_uj": 964.8333420956053,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp16",
+        "batch": 1,
+        "interval": 4,
+        "projection_cycles": 7887023,
+        "modeled_projection_us_at_20ns": 157740.46,
+        "weight_bytes": 31457280,
+        "predicted": [
+          330
+        ],
+        "target": [
+          330
+        ],
+        "ppl": 6.788246924115497,
+        "scenario_engine_uj": 1764.014529700648,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp32",
+        "batch": 1,
+        "interval": 1,
+        "projection_cycles": 3944118,
+        "modeled_projection_us_at_20ns": 78882.36,
+        "weight_bytes": 62914560,
+        "predicted": [
+          330
+        ],
+        "target": [
+          330
+        ],
+        "ppl": 6.788204844697077,
+        "scenario_engine_uj": 997.6183859623308,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      },
+      {
+        "arm": "fp32",
+        "batch": 1,
+        "interval": 4,
+        "projection_cycles": 15751343,
+        "modeled_projection_us_at_20ns": 315026.86,
+        "weight_bytes": 62914560,
+        "predicted": [
+          330
+        ],
+        "target": [
+          330
+        ],
+        "ppl": 6.788204844697077,
+        "scenario_engine_uj": 3434.340278081605,
+        "scenario_assumption": "K=256 post-CTS activity power held constant for the full-K linear replays"
+      }
+    ]
+  }
+}

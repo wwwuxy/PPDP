@@ -1,0 +1,82 @@
+{
+  "cohort": "small",
+  "name": "ara-fixed-m1",
+  "exit_code": 0,
+  "log": "logs/profiled-small-ara-fixed-m1.txt",
+  "elf_sha256": "32546ccbd5e5e0e99c0a6e3ce9e8d04ac843e61a687c8ad34c0574c6c3e7efa9",
+  "log_sha256": "fe5f7895ad759fa4784be964a9abbf6c0f0a7b0b49db7f71651b3269ac336cad",
+  "verified": true,
+  "cycles": 4103,
+  "vl": 128,
+  "VLEN_bits": 4096,
+  "mismatches": 0,
+  "checksum": 1015989317,
+  "csr_commit_window": [
+    428,
+    4531
+  ],
+  "csr_pcs": [
+    "0x800001aa",
+    "0x800001ca"
+  ],
+  "retired_instructions": {
+    "scalar": 146,
+    "rvv_config": 1,
+    "rvv_other_arithmetic_or_move": 65,
+    "rvv_vle32": 33,
+    "rvv_unordered_sum": 32
+  },
+  "trace_sha256": "aadd73930bdfc99a335f5b636b8594f81642d3d23c59332bb4e98f9671214582",
+  "counters": {
+    "sram_req": 1097,
+    "sram_we": 313,
+    "ara_busy": 3678,
+    "cpu_ara_valid": 3701,
+    "cpu_ara_ready": 131,
+    "sequencer_valid": 3635,
+    "sequencer_ready": 598,
+    "rvv_ar": 33,
+    "rvv_r": 1056,
+    "rvv_w": 0,
+    "rvv_load_complete": 33,
+    "vrf_read_lanes": 5664,
+    "vrf_write_lanes": 2720,
+    "mfpu_consume_lanes": 4096,
+    "engine_req": 0,
+    "engine_gnt": 0,
+    "engine_we": 0,
+    "engine_rvalid": 0,
+    "pvu_valid": 0,
+    "pvu_ready": 4103,
+    "pvu_out": 0,
+    "engine_row_dep": 0,
+    "sram_axi_read": 1065,
+    "sram_axi_write": 32,
+    "cpu_ara_accept": 131,
+    "cpu_ara_wait": 3570,
+    "sequencer_accept": 130,
+    "sequencer_wait": 3505,
+    "engine_arbitration_wait": 0,
+    "engine_writes": 0,
+    "engine_reads": 0,
+    "read_exchange_overlap": 0,
+    "pvu_input_wait": 0
+  },
+  "dfpvu_phase_cycles": {
+    "idle": 4103
+  },
+  "ara_cycle_activity": {
+    "ara_idle": 425,
+    "other_busy": 1806,
+    "vrf": 208,
+    "rvv_read": 20,
+    "rvv_read+vrf": 620,
+    "rvv_read+mfpu_input": 32,
+    "rvv_read+vrf+mfpu_input": 384,
+    "mfpu_input": 256,
+    "vrf+mfpu_input": 352
+  },
+  "first_pvu_issue": null,
+  "last_pvu_retire": null,
+  "events_sha256": "b0c710f9b81eea9b95eb22ceb254eb6dd44ece117aad0a75ac398c6815b24d21"
+}

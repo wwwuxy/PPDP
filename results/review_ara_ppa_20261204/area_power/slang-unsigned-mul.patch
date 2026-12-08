@@ -1,0 +1,11 @@
+--- a/src/builder.cc
++++ b/src/builder.cc
+@@ -371,7 +371,7 @@
+ 		int as = a.size(), bs = b.size();
+ 		while (as > 0 && a[as - 1] == RTLIL::S0) as--;
+ 		while (bs > 0 && b[bs - 1] == RTLIL::S0) bs--;
+-		msb_zeroes = std::max(0, y_width - (as + bs - 1));
++		msb_zeroes = std::max(0, y_width - (as + bs));
+ 	}
+ 
+ 	auto [id, y] = add_y_wire(y_width - msb_zeroes);

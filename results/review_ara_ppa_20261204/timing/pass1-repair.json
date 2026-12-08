@@ -1,0 +1,44 @@
+{
+  "cwd": "/home/wuxinyu/research",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "timeout",
+    "--kill-after=15s",
+    "360s",
+    "software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "DFPVU/results/review_ara_ppa_20261204/timing/electrical-closure.tcl"
+  ],
+  "environment": {
+    "DFPVU_TIMING_MODE": "repair",
+    "DFPVU_TIMING_TAG": "pass1",
+    "DFPVU_TIMING_INPUT_DB": "DFPVU/results/review_followup_20261203/local/physical/route-resume.odb",
+    "DFPVU_CAP_MARGIN": "2",
+    "DFPVU_SLEW_MARGIN": "2",
+    "DFPVU_ROUTE_ITERS": "15",
+    "DFPVU_TIMING_INPUT_SPEF": "DFPVU/results/review_followup_20261203/local/physical/route-resume.spef"
+  },
+  "exit_code": 1,
+  "elapsed_seconds": null,
+  "stage_completion_marker": false,
+  "inputs_sha256": {
+    "DFPVU/results/review_followup_20261203/local/physical/route-resume.odb": "c49862828b18fcd6a612b0c84c292643b39c3b887a4eb613789bc99882856b3e",
+    "software/bin/openroad": "fe449a83974727597a3e937e83baa63988db19ac753cb9f71f0b3b94533f00da",
+    "DFPVU/results/review_ara_ppa_20261204/timing/electrical-closure.tcl": "7cf322885d14ea8df0f8d87d061ea67fe26cc09449880aaa0d9e8ae3c3561b37",
+    "DFPVU/results/review_ara_ppa_20261204/timing/run.py": "a8e439fec2207504c34ab6a74aee38372fa61fe0736a765093e71ea803ec05bb",
+    "DFPVU/openroad/nangate45/constraint.sdc": "c5021c122ff5a28f51640f38e2d5b2bf4d0e8debcdec802d4807d6a785b30f2a",
+    "DFPVU/results/review_followup_20261203/physical/timing-guards.tcl": "74bc198aeefd847ba06f2695cf8953de67d52de2dafa87adbede6403f51f6022",
+    "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "software/openroad_src/test/Nangate45/Nangate45.rc": "0ece6b835601a7b2cab08a2ef638befd6f6f70c86f1ad2a683489713e5717e09",
+    "software/openroad_src/test/Nangate45/Nangate45.rcx_rules": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+    "DFPVU/results/review_followup_20261203/local/physical/route-resume.spef": "b211afc6ff92c0873164e76fbd108fa7cba480368702357606fa9b9e20549ac4"
+  },
+  "outputs_sha256": {
+    "DFPVU/results/review_ara_ppa_20261204/timing/pass1-repair.log": "fa0682571c33844a95fb3b7a15022c36e73e2811243c5ada8488449858f39a17",
+    "DFPVU/results/review_ara_ppa_20261204/timing/pass1-repair.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "provenance_note": "Initial run used this command without DFPVU_ROUTE_ITERS in the environment. This unused repair parameter is included for replay consistency."
+}

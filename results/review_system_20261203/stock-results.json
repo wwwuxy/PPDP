@@ -1,0 +1,94 @@
+[
+  {
+    "name": "ara-output",
+    "verified": true,
+    "values": {
+      "cycles": 252705,
+      "vl": 1,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "exit_code": 0,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "1000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/ara-output.elf,elf"
+    ],
+    "log": "logs/stock-ara-output.txt",
+    "log_sha256": "4ec994ecc21397d6fc0d98b54b4acacfb855cad948a940ec0ed3c0a478d4d7a5",
+    "elf_sha256": "1a474ae7bd71d4fbb943ce92d8b0aa777e4a83e51312a826e1386c0355ef5462",
+    "executable_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74"
+  },
+  {
+    "name": "ara-vl4",
+    "verified": true,
+    "values": {
+      "cycles": 234478,
+      "vl": 4,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "exit_code": 0,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "1000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/ara-vl4.elf,elf"
+    ],
+    "log": "logs/stock-ara-vl4.txt",
+    "log_sha256": "7f2d6e13f308a5a0f54103199a82252734c19f8ab7e9f0fef30baac744128cc3",
+    "elf_sha256": "0e3faf77d7b80fea4df870786126cee516c9580da51ff84b7026d85363a65a9e",
+    "executable_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74"
+  },
+  {
+    "name": "ara-vl128",
+    "verified": true,
+    "values": {
+      "cycles": 153587,
+      "vl": 128,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "exit_code": 0,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "1000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/ara-vl128.elf,elf"
+    ],
+    "log": "logs/stock-ara-vl128.txt",
+    "log_sha256": "954166f8dde241460856fb0bea625bd70f7acdd16ce4ed52077149aefd622dfb",
+    "elf_sha256": "ecaaff9fda54ac434ba032c72ec7d133d41db2c462cdcaf535e4b1d35095ba81",
+    "executable_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74"
+  },
+  {
+    "name": "ara-vl128-unordered",
+    "verified": true,
+    "values": {
+      "cycles": 29299,
+      "vl": 128,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "exit_code": 0,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/Vara_tb_verilator",
+      "-c",
+      "1000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/ara-vl128-unordered.elf,elf"
+    ],
+    "log": "logs/stock-ara-vl128-unordered.txt",
+    "log_sha256": "8d45ceb9bec874e1096f42d635b46b3724582c7e8fc7701b8f37934b06d36084",
+    "elf_sha256": "04173d52765f46f5d549d574940cde4568b5de0062d2062c607ed585be6c4a96",
+    "executable_sha256": "3b6799564a19638108243a0c8e2b3ca2750d5282562bc83a99f02a9843401e74"
+  }
+]

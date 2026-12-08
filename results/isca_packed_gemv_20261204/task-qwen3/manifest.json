@@ -1,0 +1,31 @@
+{
+  "model": "qwen3",
+  "checkpoint": "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/models/Qwen3-0.6B",
+  "checkpoint_sha256": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "reference_library_sha256": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+  "window_manifest_sha256": "edd8ce846ae5924de515786517cbbd842aacb51e64effa7ca50e4b640991049b",
+  "indices": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    15
+  ],
+  "length": 32,
+  "modules": [
+    "mlp.gate_proj",
+    "mlp.up_proj",
+    "mlp.down_proj",
+    "self_attn.q_proj",
+    "self_attn.k_proj",
+    "self_attn.v_proj",
+    "self_attn.o_proj"
+  ],
+  "scope": "First decoder layer projection replacements in a complete forward pass",
+  "summary_sha256": "90116bd2747197d745b45dfc67bf7a11f45299987c8feb01e4895097abbacbab"
+}

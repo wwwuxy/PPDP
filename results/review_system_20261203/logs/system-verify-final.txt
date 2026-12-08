@@ -1,0 +1,34 @@
+{
+  "verified": true,
+  "same_elf_negative_control_exit": 3,
+  "selected_baseline": "ara-vl128-unordered",
+  "serial_dfpvu_cycles": 33557,
+  "streamed_dfpvu_cycles": 17051,
+  "gemv": [
+    {
+      "M": 32,
+      "K": 128,
+      "fp32_bits_checked_per_kernel": 32,
+      "ara_cycles": 4669,
+      "dfpvu_cycles": 2330,
+      "cycle_speedup": 2.003862660944206
+    },
+    {
+      "M": 128,
+      "K": 256,
+      "fp32_bits_checked_per_kernel": 128,
+      "ara_cycles": 29299,
+      "dfpvu_cycles": 17051,
+      "cycle_speedup": 1.71831564131136
+    },
+    {
+      "M": 128,
+      "K": 1024,
+      "fp32_bits_checked_per_kernel": 128,
+      "ara_cycles": 95347,
+      "dfpvu_cycles": 66401,
+      "cycle_speedup": 1.4359271697715397
+    }
+  ],
+  "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6"
+}

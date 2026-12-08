@@ -1,0 +1,34 @@
+{
+  "build_command": [
+    "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+    "--cc",
+    "--exe",
+    "--build",
+    "--top-module",
+    "PvuTop",
+    "--Mdir",
+    "/home/wuxinyu/research/DFPVU/results/review_system_20261203/prefix_ablation/local/obj",
+    "-j",
+    "4",
+    "-Wno-fatal",
+    "-CFLAGS",
+    "-std=c++17 -O2 -DSOFTPOSIT_FAST_INT64 -DINLINE_LEVEL=5 -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/include -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/SoftPosit-rne-corrected/source/8086-SSE -I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/SoftPosit-rne-corrected/build/Linux-x86_64-GCC",
+    "-LDFLAGS",
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/softposit-native/libsoftposit-ref.a",
+    "/home/wuxinyu/research/DFPVU/results/review_system_20261203/prefix_ablation/local/PvuTop.sv",
+    "/home/wuxinyu/research/DFPVU/results/review_system_20261203/prefix_ablation/local/csrc/main_matrix_gemm_p32.cpp"
+  ],
+  "build_log_sha256": "57f2d2023a7691ef97d60cd881eb8bad9fd9cfc3926538837c8a564bac8e5e1f",
+  "inputs": {
+    "results/review_supplement_20261202/local/followup-final-gemm/csrc/main_matrix_gemm_p32.cpp": "239340ed73cd75178972245acb226aab2ba7a7b9d666bcd0f1200d32cf2612bd",
+    "results/review_system_20261203/prefix_ablation/local/csrc/main_matrix_gemm_p32.cpp": "aeb76faedddcb3c2a920967c1af5410ba11aa31fb58b74e684e9958ab7c5f02f",
+    "results/review_system_20261203/prefix_ablation/local/config.h": "a7bee1c45bcc82d8d93c1feecc9aaea4879ddb91a155727a658e29ee41a163ad",
+    "results/review_system_20261203/prefix_ablation/local/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "results/review_supplement_20261202/local/softposit-native/libsoftposit-ref.a": "ceec1fb1917dcb88daf5b2e2bfc8fdbdd9d1b7e95ff3f2cd7b3003ceff6e7393",
+    "results/review_system_20261203/prefix_ablation/local/obj/VPvuTop": "f91a84a0f98ac3e1e876c67cd400d888e73a10b91d5f2b76218d33c435483934",
+    "../software/verilator_src/bin/verilator": "3114c8d9f1ef746f3c287fe8f13e212db8df8648f2cea9c0c2af8860bf7b739c"
+  },
+  "cases": 80,
+  "negative_controls": 16,
+  "csv_sha256": "a4663f48a87bae95de4c7243e8c2e2b422b2dae8de517c2f85292c71227e2744"
+}

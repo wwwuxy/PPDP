@@ -1,0 +1,18 @@
+{
+  "scope": "legacy mapped standalone PvuTop single-corner signal routing and extracted STA",
+  "arithmetic_matches_frozen_rtl": false,
+  "multiplier_width_audit": "multiplier-width-audit.json",
+  "stages": {
+    "baseline": {
+      "route_drvs": 0,
+      "antenna_violations": 0,
+      "setup_hold_lowest_tested_pass_period_ns": 20.18,
+      "all_monitored_checks_pass_at_45ns": false
+    }
+  },
+  "shared_frozen_rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+  "latency_source_sha256": {
+    "results/review_followup_20261203/gemm-results.csv": "6e94d2a579f5f0190423bb6d0f05552a1f817752f5d0a938c8753bd23550c9c0",
+    "results/review_system_20261203/system-cycles.csv": "7345d9a8820f253d86a0511df1b82269ef0443541c7969e2fbea5f871ec4ee4d"
+  }
+}

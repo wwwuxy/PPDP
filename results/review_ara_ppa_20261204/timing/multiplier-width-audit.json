@@ -1,0 +1,126 @@
+{
+  "qualification": "The measured physical checkpoint is a diagnostic of the legacy miscompiled netlist.",
+  "multiplications": [
+    {
+      "synthesis_cell": "$651",
+      "frozen_RTL_source": "results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv:13443.32-13443.81",
+      "coarse_RTLIL_cell_line": 403889,
+      "coarse_RTLIL_tied_MSB_line": 662179,
+      "unsigned_operand_effective_widths": [
+        28,
+        28
+      ],
+      "correct_result_width": 56,
+      "coarse_cell_result_width": 55,
+      "product_MSB_value": 0,
+      "signal": "\\rawMulProduct"
+    },
+    {
+      "synthesis_cell": "$683",
+      "frozen_RTL_source": "results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv:13472.34-13472.83",
+      "coarse_RTLIL_cell_line": 425971,
+      "coarse_RTLIL_tied_MSB_line": 662180,
+      "unsigned_operand_effective_widths": [
+        28,
+        28
+      ],
+      "correct_result_width": 56,
+      "coarse_cell_result_width": 55,
+      "product_MSB_value": 0,
+      "signal": "\\rawMulProduct_1"
+    },
+    {
+      "synthesis_cell": "$716",
+      "frozen_RTL_source": "results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv:13502.34-13502.83",
+      "coarse_RTLIL_cell_line": 440403,
+      "coarse_RTLIL_tied_MSB_line": 662181,
+      "unsigned_operand_effective_widths": [
+        28,
+        28
+      ],
+      "correct_result_width": 56,
+      "coarse_cell_result_width": 55,
+      "product_MSB_value": 0,
+      "signal": "\\rawMulProduct_2"
+    },
+    {
+      "synthesis_cell": "$747",
+      "frozen_RTL_source": "results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv:13531.34-13531.83",
+      "coarse_RTLIL_cell_line": 459210,
+      "coarse_RTLIL_tied_MSB_line": 662182,
+      "unsigned_operand_effective_widths": [
+        28,
+        28
+      ],
+      "correct_result_width": 56,
+      "coarse_cell_result_width": 55,
+      "product_MSB_value": 0,
+      "signal": "\\rawMulProduct_3"
+    },
+    {
+      "synthesis_cell": "$91635",
+      "frozen_RTL_source": "results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv:8299.5-8300.63",
+      "coarse_RTLIL_cell_line": 543823,
+      "coarse_RTLIL_tied_MSB_line": 661971,
+      "unsigned_operand_effective_widths": [
+        28,
+        28
+      ],
+      "correct_result_width": 56,
+      "coarse_cell_result_width": 55,
+      "product_MSB_value": 0,
+      "signal": "\\rawDotFmaCore.rawProduct"
+    },
+    {
+      "synthesis_cell": "$93608",
+      "frozen_RTL_source": "results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv:8299.5-8300.63",
+      "coarse_RTLIL_cell_line": 558224,
+      "coarse_RTLIL_tied_MSB_line": 662166,
+      "unsigned_operand_effective_widths": [
+        28,
+        28
+      ],
+      "correct_result_width": 56,
+      "coarse_cell_result_width": 55,
+      "product_MSB_value": 0,
+      "signal": "\\rawDotFmaReduce.rawProduct"
+    },
+    {
+      "synthesis_cell": "$96020",
+      "frozen_RTL_source": "results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv:8299.5-8300.63",
+      "coarse_RTLIL_cell_line": 571921,
+      "coarse_RTLIL_tied_MSB_line": 662101,
+      "unsigned_operand_effective_widths": [
+        28,
+        28
+      ],
+      "correct_result_width": 56,
+      "coarse_cell_result_width": 55,
+      "product_MSB_value": 0,
+      "signal": "\\rawDotFmaNormalize.rawProduct"
+    },
+    {
+      "synthesis_cell": "$97156",
+      "frozen_RTL_source": "results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv:8299.5-8300.63",
+      "coarse_RTLIL_cell_line": 579256,
+      "coarse_RTLIL_tied_MSB_line": 662036,
+      "unsigned_operand_effective_widths": [
+        28,
+        28
+      ],
+      "correct_result_width": 56,
+      "coarse_cell_result_width": 55,
+      "product_MSB_value": 0,
+      "signal": "\\rawDotFmaEncode.rawProduct"
+    }
+  ],
+  "frozen_RTL_witness": "Posit32 1.5 x 1.5 + 0 gives bit 55 = 1 and payload 0x49000000",
+  "source_sha256": {
+    "DFPVU/results/review_followup_20261203/local/physical/coarse.il": "89ca3781410c0b28e11820c9da1c533ef597a16417bba58a8dbee102bae99f27",
+    "DFPVU/results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+    "DFPVU/results/review_ara_ppa_20261204/timing/verify-mul-width.py": "a8554273f6c2bfe7d47cd636c2cc7eb63e49420d08396c7ac01116b4b5f7fd48",
+    "DFPVU/results/review_ara_ppa_20261204/timing/mul-width-witness.log": "bced13bef8c602d626abecddee069c34a780d14427aed09071951466ed2e76d6",
+    "DFPVU/results/review_ara_ppa_20261204/timing/mul-width-build.log": "4760e9b88f6ca2a23f0d0f4afb1b69ba2cb7ebed4567ee80c0f135a5ee24f053",
+    "DFPVU/results/review_ara_ppa_20261204/timing/mul-width-witness.sv": "6346f8e71908fd3457ff2d8cf6761b066f42d0844177832c3f515a60e719772e"
+  }
+}

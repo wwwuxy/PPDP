@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "fresh_rerun": [
+    "gemma3-1b length=6912 full-state bit-exact",
+    "phi4-mini length=8192 full-state bit-exact",
+    "qwen3-0.6b length=3072 full-state bit-exact",
+    "directed=2025 randomized=16384 trace_chains=3 trace_terms=18176 status=PASS"
+  ],
+  "mapped": [
+    {
+      "top": "Ordered32Accumulator",
+      "bits": 32,
+      "area_um2": 15935.528,
+      "setup_slack_ns": 26.819229
+    },
+    {
+      "top": "Quire512Accumulator",
+      "bits": 512,
+      "area_um2": 19103.854,
+      "setup_slack_ns": 21.761189
+    }
+  ],
+  "area_delta_pct": 19.882152634038853
+}

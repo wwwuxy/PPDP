@@ -1,0 +1,299 @@
+{
+  "scope": "All first-layer linear commands in the fixed cached-decode replay.",
+  "engine_scenario": "Per-model short-block average engine power held constant across projected cycles.",
+  "engine_scenario_excludes": [
+    "longer-K activation storage and layout changes",
+    "per-projection activity changes",
+    "all host and nonlinear operations"
+  ],
+  "sram_calibration": {
+    "DFPVU/results/isca_packed_gemv_20261204/followup/sram-power.json": "f5ac7b34b6910f7bd1776b74a276be6b49ec73f4fe03b988c9a0b67c1e14686d"
+  },
+  "sram_pj_per_128_bit_access": 48.45144228,
+  "first_layer": {
+    "gpt2": {
+      "p16": {
+        "model": "gpt2",
+        "arm": "p16",
+        "cycles": 3551396,
+        "weight_bytes": 14155776,
+        "scheduler": "cross-tile prefetch",
+        "projections": 4,
+        "primary_rtl": "archived-cross-tile",
+        "traffic": {
+          "weight_reads": 884736,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "cycles": 3551396
+        },
+        "calibration_prefix_token_ids_match_layer": true,
+        "engine_calibration_pj_per_cycle": 275.0658244,
+        "conditional_engine_pj": 976867668.5108624,
+        "sram_clock_internal": {
+          "reads": 886080,
+          "writes": 1728,
+          "accepted_accesses": 887808,
+          "model_pj": 43015578.06772224
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/results.json": "19a20dbc6fcbcccca40f17304b10ee0c480336b224dfe493495bd10cdd176f8c"
+        }
+      },
+      "fp16": {
+        "model": "gpt2",
+        "arm": "fp16",
+        "cycles": 3551332,
+        "weight_bytes": 14155776,
+        "scheduler": "cross-tile prefetch",
+        "projections": 4,
+        "primary_rtl": "archived-cross-tile",
+        "traffic": {
+          "weight_reads": 884736,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "cycles": 3551332
+        },
+        "calibration_prefix_token_ids_match_layer": true,
+        "engine_calibration_pj_per_cycle": 225.7198282,
+        "conditional_engine_pj": 801606048.9211624,
+        "sram_clock_internal": {
+          "reads": 886080,
+          "writes": 1728,
+          "accepted_accesses": 887808,
+          "model_pj": 43015578.06772224
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/results.json": "19a20dbc6fcbcccca40f17304b10ee0c480336b224dfe493495bd10cdd176f8c"
+        }
+      },
+      "bf16": {
+        "model": "gpt2",
+        "arm": "bf16",
+        "cycles": 3551332,
+        "weight_bytes": 14155776,
+        "scheduler": "cross-tile prefetch",
+        "projections": 4,
+        "primary_rtl": "batch1",
+        "traffic": {
+          "weight_reads": 884736,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "cycles": 3551332
+        },
+        "calibration_prefix_token_ids_match_layer": true,
+        "engine_calibration_pj_per_cycle": 225.66189980000001,
+        "conditional_engine_pj": 801400325.9405336,
+        "sram_clock_internal": {
+          "reads": 886080,
+          "writes": 1728,
+          "accepted_accesses": 887808,
+          "model_pj": 43015578.06772224
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/results.json": "19a20dbc6fcbcccca40f17304b10ee0c480336b224dfe493495bd10cdd176f8c"
+        }
+      },
+      "int8pow2": {
+        "model": "gpt2",
+        "arm": "int8pow2",
+        "cycles": 1802532,
+        "weight_bytes": 7091712,
+        "scheduler": "tile-local streaming",
+        "projections": 4,
+        "primary_rtl": "int8-followup",
+        "traffic": {
+          "weight_reads": 443232,
+          "scale_reads": 864,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "cycles": 1802532
+        },
+        "calibration_prefix_token_ids_match_layer": true,
+        "engine_calibration_pj_per_cycle": 229.62870080000002,
+        "conditional_engine_pj": 413913081.31042564,
+        "sram_clock_internal": {
+          "reads": 444576,
+          "writes": 1728,
+          "accepted_accesses": 446304,
+          "model_pj": 21624072.49533312
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/results.json": "19a20dbc6fcbcccca40f17304b10ee0c480336b224dfe493495bd10cdd176f8c"
+        }
+      },
+      "fp32": {
+        "model": "gpt2",
+        "arm": "fp32",
+        "cycles": 7090276,
+        "weight_bytes": 28311552,
+        "scheduler": "cross-tile prefetch",
+        "projections": 4,
+        "primary_rtl": "archived-cross-tile",
+        "traffic": {
+          "weight_reads": 1769472,
+          "scale_reads": 0,
+          "vector_reads": 1344,
+          "writes": 1728,
+          "cycles": 7090276
+        },
+        "calibration_prefix_token_ids_match_layer": true,
+        "engine_calibration_pj_per_cycle": 221.8528836,
+        "conditional_engine_pj": 1572998176.1198738,
+        "sram_clock_internal": {
+          "reads": 1770816,
+          "writes": 1728,
+          "accepted_accesses": 1772544,
+          "model_pj": 85882313.30476032
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-gpt2/results.json": "19a20dbc6fcbcccca40f17304b10ee0c480336b224dfe493495bd10cdd176f8c"
+        }
+      }
+    },
+    "qwen3": {
+      "p16": {
+        "model": "qwen3",
+        "arm": "p16",
+        "cycles": 7887135,
+        "weight_bytes": 31457280,
+        "scheduler": "cross-tile prefetch",
+        "projections": 7,
+        "primary_rtl": "archived-cross-tile",
+        "traffic": {
+          "weight_reads": 1966080,
+          "scale_reads": 0,
+          "vector_reads": 2560,
+          "writes": 3072,
+          "cycles": 7887135
+        },
+        "calibration_prefix_token_ids_match_layer": false,
+        "engine_calibration_pj_per_cycle": 272.6486698,
+        "conditional_engine_pj": 2150416866.283023,
+        "sram_clock_internal": {
+          "reads": 1968640,
+          "writes": 3072,
+          "accepted_accesses": 1971712,
+          "model_pj": 95532290.16078337
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-qwen3/results.json": "fd0a6759a304b8f9d112701b72d48547322054fa3d1e7819fd146dffe8b084f4"
+        }
+      },
+      "fp16": {
+        "model": "qwen3",
+        "arm": "fp16",
+        "cycles": 7887023,
+        "weight_bytes": 31457280,
+        "scheduler": "cross-tile prefetch",
+        "projections": 7,
+        "primary_rtl": "archived-cross-tile",
+        "traffic": {
+          "weight_reads": 1966080,
+          "scale_reads": 0,
+          "vector_reads": 2560,
+          "writes": 3072,
+          "cycles": 7887023
+        },
+        "calibration_prefix_token_ids_match_layer": false,
+        "engine_calibration_pj_per_cycle": 223.66037599999999,
+        "conditional_engine_pj": 1764014529.7006478,
+        "sram_clock_internal": {
+          "reads": 1968640,
+          "writes": 3072,
+          "accepted_accesses": 1971712,
+          "model_pj": 95532290.16078337
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-qwen3/results.json": "fd0a6759a304b8f9d112701b72d48547322054fa3d1e7819fd146dffe8b084f4"
+        }
+      },
+      "bf16": {
+        "model": "qwen3",
+        "arm": "bf16",
+        "cycles": 7887023,
+        "weight_bytes": 31457280,
+        "scheduler": "cross-tile prefetch",
+        "projections": 7,
+        "primary_rtl": "batch1",
+        "traffic": {
+          "weight_reads": 1966080,
+          "scale_reads": 0,
+          "vector_reads": 2560,
+          "writes": 3072,
+          "cycles": 7887023
+        },
+        "calibration_prefix_token_ids_match_layer": false,
+        "engine_calibration_pj_per_cycle": 225.04787900000002,
+        "conditional_engine_pj": 1774957797.7742171,
+        "sram_clock_internal": {
+          "reads": 1968640,
+          "writes": 3072,
+          "accepted_accesses": 1971712,
+          "model_pj": 95532290.16078337
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-qwen3/results.json": "fd0a6759a304b8f9d112701b72d48547322054fa3d1e7819fd146dffe8b084f4"
+        }
+      },
+      "int8pow2": {
+        "model": "qwen3",
+        "arm": "int8pow2",
+        "cycles": 3991615,
+        "weight_bytes": 15753216,
+        "scheduler": "tile-local streaming",
+        "projections": 7,
+        "primary_rtl": "int8-followup",
+        "traffic": {
+          "weight_reads": 984576,
+          "scale_reads": 1536,
+          "vector_reads": 2560,
+          "writes": 3072,
+          "cycles": 3991615
+        },
+        "calibration_prefix_token_ids_match_layer": false,
+        "engine_calibration_pj_per_cycle": 229.15877400000002,
+        "conditional_engine_pj": 914713599.6800101,
+        "sram_clock_internal": {
+          "reads": 987136,
+          "writes": 3072,
+          "accepted_accesses": 990208,
+          "model_pj": 47977005.75719424
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-qwen3/results.json": "fd0a6759a304b8f9d112701b72d48547322054fa3d1e7819fd146dffe8b084f4"
+        }
+      },
+      "fp32": {
+        "model": "qwen3",
+        "arm": "fp32",
+        "cycles": 15751343,
+        "weight_bytes": 62914560,
+        "scheduler": "cross-tile prefetch",
+        "projections": 7,
+        "primary_rtl": "batch1-fast",
+        "traffic": {
+          "weight_reads": 3932160,
+          "scale_reads": 0,
+          "vector_reads": 2560,
+          "writes": 3072,
+          "cycles": 15751343
+        },
+        "calibration_prefix_token_ids_match_layer": false,
+        "engine_calibration_pj_per_cycle": 218.03475919999997,
+        "conditional_engine_pj": 3434340278.081605,
+        "sram_clock_internal": {
+          "reads": 3934720,
+          "writes": 3072,
+          "accepted_accesses": 3937792,
+          "model_pj": 190791701.79864576
+        },
+        "layer_result": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/layer-qwen3/results.json": "fd0a6759a304b8f9d112701b72d48547322054fa3d1e7819fd146dffe8b084f4"
+        }
+      }
+    }
+  }
+}

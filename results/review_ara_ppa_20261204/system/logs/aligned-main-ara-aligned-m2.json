@@ -1,0 +1,82 @@
+{
+  "cohort": "main",
+  "name": "ara-aligned-m2",
+  "exit_code": 0,
+  "log": "logs/aligned-main-ara-aligned-m2.txt",
+  "elf_sha256": "b07e62bcd45436b47bb820497ab6b49a23fc40fba9f1dfc89f5f05c257f49a3a",
+  "log_sha256": "f327404a3c6ebb9397be850b631de9c9648846b170db6921e62cbf7f4601eb02",
+  "verified": true,
+  "cycles": 22322,
+  "vl": 256,
+  "VLEN_bits": 4096,
+  "mismatches": 0,
+  "checksum": 3866214341,
+  "csr_commit_window": [
+    428,
+    22750
+  ],
+  "csr_pcs": [
+    "0x800001aa",
+    "0x800001ca"
+  ],
+  "retired_instructions": {
+    "scalar": 530,
+    "rvv_config": 1,
+    "rvv_other_arithmetic_or_move": 385,
+    "rvv_vle32": 129,
+    "rvv_unordered_sum": 128
+  },
+  "trace_sha256": "72ace4de49a767e5336a7c782043b8dc252f89d3d0ade83df5de24fa7366da90",
+  "counters": {
+    "sram_req": 8395,
+    "sram_we": 1267,
+    "ara_busy": 20926,
+    "cpu_ara_valid": 20917,
+    "cpu_ara_ready": 643,
+    "sequencer_valid": 20660,
+    "sequencer_ready": 2304,
+    "rvv_ar": 161,
+    "rvv_r": 8256,
+    "rvv_w": 0,
+    "rvv_load_complete": 129,
+    "vrf_read_lanes": 48628,
+    "vrf_write_lanes": 33328,
+    "mfpu_consume_lanes": 32768,
+    "engine_req": 0,
+    "engine_gnt": 0,
+    "engine_we": 0,
+    "engine_rvalid": 0,
+    "pvu_valid": 0,
+    "pvu_ready": 22322,
+    "pvu_out": 0,
+    "engine_row_dep": 0,
+    "sram_axi_read": 8267,
+    "sram_axi_write": 128,
+    "cpu_ara_accept": 643,
+    "cpu_ara_wait": 20274,
+    "sequencer_accept": 642,
+    "sequencer_wait": 20018,
+    "engine_arbitration_wait": 0,
+    "engine_writes": 0,
+    "engine_reads": 0,
+    "read_exchange_overlap": 0,
+    "pvu_input_wait": 0
+  },
+  "dfpvu_phase_cycles": {
+    "idle": 22322
+  },
+  "ara_cycle_activity": {
+    "ara_idle": 1396,
+    "other_busy": 7279,
+    "vrf": 911,
+    "rvv_read+vrf": 4502,
+    "rvv_read": 42,
+    "rvv_read+mfpu_input": 33,
+    "rvv_read+vrf+mfpu_input": 3679,
+    "mfpu_input": 897,
+    "vrf+mfpu_input": 3583
+  },
+  "first_pvu_issue": null,
+  "last_pvu_retire": null,
+  "events_sha256": "8b0659cc72857b3deb9baa18de8b04a3b965d4a33027cb0c7ad385eb3a1770a0"
+}

@@ -1,0 +1,83 @@
+{
+  "rtl_sha256": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+  "engine_sha256": "d9b2e0c6523143fc98677971ddfd79764c23ad0f5ca06bbf312e7711b7795645",
+  "substitutions": {
+    "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/small-memory-sram/ara_soc.sv": {
+      "before": "4772b303998e671d77959b86956dff3e3667170317eb10c4e8fbe2d2699ea31c",
+      "after": "37f8b367e8ec33e2ab2f7e24e1f7420c7237ffe5dc17fc84383c18e14c1573cc"
+    },
+    "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/src/ctrl_registers.sv": {
+      "before": "17fa647282641871ccdd602dfd3bcc4250f03f086af994e465157e46a4412b47",
+      "after": "07b88e7d0eaa7a373999049908a063083c2e19efd5c7275b2cd398059328fb84"
+    }
+  },
+  "steps": {
+    "verilate": {
+      "exit_code": 0,
+      "command": [
+        "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+        "-f",
+        "/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/stream/sources.f",
+        "-GNrLanes=4",
+        "-GVLEN=4096",
+        "-O3",
+        "-Wno-fatal",
+        "-Wno-PINCONNECTEMPTY",
+        "-Wno-BLKANDNBLK",
+        "-Wno-CASEINCOMPLETE",
+        "-Wno-CMPCONST",
+        "-Wno-LATCH",
+        "-Wno-LITENDIAN",
+        "-Wno-UNOPTFLAT",
+        "-Wno-UNPACKED",
+        "-Wno-UNSIGNED",
+        "-Wno-WIDTH",
+        "-Wno-WIDTHCONCAT",
+        "-Wno-ENUMVALUE",
+        "-Wno-COMBDLY",
+        "/home/wuxinyu/research/DFPVU/results/review_followup_20261203/ara_kernel/local/waiver.vlt",
+        "--Mdir",
+        "/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/stream",
+        "-Itb/dpi",
+        "--compiler",
+        "clang",
+        "-CFLAGS",
+        "-DTOPLEVEL_NAME=ara_tb_verilator",
+        "-CFLAGS",
+        "-DNR_LANES=4",
+        "-CFLAGS",
+        "-I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_dpi/cpp",
+        "-CFLAGS",
+        "-I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_verilator/cpp",
+        "-CFLAGS",
+        "-I/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_simutil_verilator/cpp",
+        "-LDFLAGS",
+        "-lelf",
+        "--exe",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_dpi/cpp/dpi_memutil.cc",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_dpi/cpp/sv_scoped.cc",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_memutil_verilator/cpp/verilator_memutil.cc",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_simutil_verilator/cpp/verilated_toplevel.cc",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/lowrisc_dv_verilator_simutil_verilator/cpp/verilator_sim_ctrl.cc",
+        "/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/ara/hardware/tb/verilator/ara_tb.cpp",
+        "--cc",
+        "--top-module",
+        "ara_tb_verilator"
+      ],
+      "log": "logs/stream-verilate.txt",
+      "log_sha256": "7080e7ef600ce2786e71118985e51e91c83a732c5c823071491dd75e3ab2ce05"
+    },
+    "compile": {
+      "exit_code": 0,
+      "command": [
+        "make",
+        "-j12",
+        "-f",
+        "Vara_tb_verilator.mk"
+      ],
+      "log": "logs/stream-compile.txt",
+      "log_sha256": "12f438e3fbfbca71439d49504df5b453a8db4e8db20e6c5ca76c1769c275a878"
+    }
+  },
+  "executable_sha256": "de40696be22bfef423eb6e6d6a021f246b1594e0d8080b05326e5de51b603368"
+}

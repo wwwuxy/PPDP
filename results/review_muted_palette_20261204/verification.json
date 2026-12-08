@@ -1,0 +1,212 @@
+{
+  "status": "pass",
+  "main_figure_count": 12,
+  "supplementary_figure_count": 1,
+  "manuscript_pages": 9,
+  "manuscript_sha256": "33dc89918948a0b5eedaf3beaa6143d1adb116699d474179a2dcec26d444201b",
+  "figure_bundle_sha256": "deff3c406c2867a59de207529feab1be60b4f71c7df768eafe9124638003553c",
+  "matplotlib": "3.6.3",
+  "roundtrip_byte_identical_exports": 39,
+  "figures": {
+    "fig01_ieee_layouts": {
+      "size_pt": [
+        252.0,
+        92.88
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "1463211c43c54a853b43179da04c60561949260ad9d359f15eff1f76134a96a1",
+        "svg": "5dc13fcc6aed17278556aed72f69b7744a16786038cddc78f525359e20448df5",
+        "png": "228d79febd0bd04c71a4b5e88d0dc94c5968c71f074dc8bff2b16d0e598f7aeb"
+      }
+    },
+    "fig02_posit_layout": {
+      "size_pt": [
+        252.0,
+        92.16
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "046e3f8fa61e3092c4eb9480e550a940bf27587d0264fef99e18b1d3b47c53f7",
+        "svg": "2e4eafe8f12ca0ae1e674935c3b1644334367c398a2a7770146c62b6b7722d16",
+        "png": "353dc6c09abc965aada1fb053ea74800bb545a6a5f2f10c822bc4bfab999ea15"
+      }
+    },
+    "fig03_posit16_decode": {
+      "size_pt": [
+        252.0,
+        83.52
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "432c5789415971d2a16325cc08f07482e1168ad3d47cabaf145ce0117e63e4e8",
+        "svg": "9c959bbda676702e8ffd5f2d78f7799012b326829d3b9898121ea921eb00127a",
+        "png": "5ef762dd3f60d314fdb381edb4cee4db179b3b729cf71baca8b7e03131929124"
+      }
+    },
+    "fig04_rvv_lmul": {
+      "size_pt": [
+        252.0,
+        120.24
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "5bc6b6c86cfa06358e74a627a0bb2bacf13b70c7a6ccd1369b977daf0faea703",
+        "svg": "a32c1e6954991f49e62ec3bb9eead3d1aff11057b44f01f0bbfeb8836b7cd1ac",
+        "png": "0d8473636be5621a7160ef09b3cb62579decf56262bbc569975e01be6effe945"
+      }
+    },
+    "fig05_architecture": {
+      "size_pt": [
+        514.8,
+        347.04
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "69cabac22654d573448bb5736636e6625fa45d1cd854e1c0eaee644e9ca25d2a",
+        "svg": "a93584c0e7fe90316b99c0cdcfd459210fd3a522bd869828a17022a0e1fe095a",
+        "png": "072ca42d25c7337b9fe5b0a6b7cef93b94e35fdc659f2ab3c5d59afbb2082cdd"
+      }
+    },
+    "fig06_generic_booth": {
+      "size_pt": [
+        252.0,
+        146.16
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "2cfc18771c75791c14787b8abc7f962af7b3f7d03a92506ddb6def2606e56045",
+        "svg": "3621bff97ef6f1b0f56725cac0e9d508672e141f3ed5bd9f24b3be11cb683dfa",
+        "png": "9554e0ba12dbfe62e9499c522bf4f44fe1d02baed59ff4f48839f4d7e32f1ef8"
+      }
+    },
+    "fig07_projection_nrmse": {
+      "size_pt": [
+        252.0,
+        142.56
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "7f69c33817551a1f17585579517456bf40430b4acd65270550fe56b577645d3b",
+        "svg": "c8f4c69751e08ab88d877cb967fe3c43aec4c433384338e9834242c790ff6550",
+        "png": "ff29817d06d833d4600e7f81269a8a1b06f756b395cb2e65885e1d994065a335"
+      }
+    },
+    "fig08_endpoint_throughput": {
+      "size_pt": [
+        252.0,
+        141.84
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "09a0ff97ef7051bbb12803b58897a5c97e562338a6bc272a44e544c5ad2d8654",
+        "svg": "036628f25ebf89424ee6d291936ec2148bc3ab007a4096eb5e68a59f2a8e5867",
+        "png": "8d29e67d52e81822be9470e50a3ad01611f71a1d0cd01278aa28ebc6da406136"
+      }
+    },
+    "fig09_system_gemv": {
+      "size_pt": [
+        252.0,
+        151.2
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "031d8e2e919d691def04c9932e6154f34d6f2900ecf06ff766930c94ad591d7d",
+        "svg": "2898643774c8a31ef3d534539cec846574861a95b2eb27cee297af8e116a7db4",
+        "png": "a95642fd14aefb5b5b410d79c2e1968e8392fb34a789074c8d5297e10e2fe488"
+      }
+    },
+    "fig10_design_ablations": {
+      "size_pt": [
+        514.8,
+        146.88
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "83bdaf9e24e76e80ef9862c66c9b30bd796ac6e7415b54a0b5df975a3ff01c25",
+        "svg": "56c187688257a8742577279069c0b9bf77726dd75afba732f80cc5f7aa0499c7",
+        "png": "5375613f6e7c9600548fd7b0e9c2d7badef05c72117a09ee76d7df16b6ad6563"
+      }
+    },
+    "fig11_task_sensitivity": {
+      "size_pt": [
+        252.0,
+        147.6
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "65b40ae7408c958a1e508dbb11d3ed8fcffc6e7991d425fd0eb9bb954b7b6a3d",
+        "svg": "7f289e4fa587fc54bfa346c89268af2a56843c4b01e91b4abbfad416b822c322",
+        "png": "4f1164b6452624106e4499247e17417f475617bffe65cb42830ed84947146e71"
+      }
+    },
+    "fig12_physical": {
+      "size_pt": [
+        514.8,
+        141.12
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "75bd32d18d63d3b0f85425b883a9f5cd11c1baf5ac2a1a9c4e1c4b733078e588",
+        "svg": "fbaa6940ac388e75b8a4dcb45dbf72548c7ce7c24940f27f5d80b3576ed4f806",
+        "png": "29573db152e083e9ed1dbd3c8524052ea36e45d2b389954fb2250a1e3e8a3e82"
+      }
+    },
+    "fig_s1_quire_depth": {
+      "size_pt": [
+        514.8,
+        152.64
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "10a42c37895496a0f09ace6a62d10af154cb8de6ce3fcf4775dcb179c61d4c9d",
+        "svg": "88be280add6a659ac30138df8ab44d091cda572efb89499b4920556d52276121",
+        "png": "7ceae498e01198173e6d2074003a144caa871c2c1423990de24f9bf35bd66dcf"
+      }
+    }
+  },
+  "input_sha256": {
+    "DFPVU/results/review_supplement_20261202/accuracy/pooled.csv": "312b01d267463875f8d96237b926efc9b54930aeea09ce826c7c12d94a8b0a61",
+    "DFPVU/results/review_supplement_20261202/cross_format_unit/summary.csv": "4a5cc0c0916823f9e08886574c8e8ebd240fcacbbe771374598288929527b9ac",
+    "DFPVU/results/review_system_20261203/system-cycles.csv": "7345d9a8820f253d86a0511df1b82269ef0443541c7969e2fbea5f871ec4ee4d",
+    "DFPVU/results/review_system_20261203/system-verification.json": "0ef68cdca714c4f2d0e5fa24d01537618f4c045728c198ebd8284c6eaf274e4c",
+    "DFPVU/results/review_followup_20261203/production_gemm/gemm-results.csv": "fd0d4900bfa7e1f25f3f2791c3e762d3a7422dabdf89e1380be9531cfbdff3ed",
+    "DFPVU/results/review_system_20261203/prefix_ablation/results.csv": "a4663f48a87bae95de4c7243e8c2e2b422b2dae8de517c2f85292c71227e2744",
+    "DFPVU/results/review_system_20261203/quire_cost/verification.json": "e5c25bc05be638b07090a1406bf59bcbd949a247ff1acf35c9efd9e57a04f412",
+    "DFPVU/results/review_followup_20261203/task_accuracy/layer0_linear-summary.csv": "e1f0510bdb191a35dcb04e9cfca7afde470841c2f13d8fbc73b823c539ab768d",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/down_proj-summary.csv": "fbeaab32d5dce6067c538164063f8c8b6448bfe9aae5d64787e34b471297f726",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/mmlu-summary.csv": "f88954c55d96c0827aa160a7b1a0e3cfb5b74bc91403667373d5ece50c5084ad",
+    "DFPVU/results/review_supplement_20261203_tied_ppa/logs/physical-grt.txt": "fd5d3ebf79aa5b764d63aba5721e17972bd0d29db1ba262347b4da7b4bb990d6",
+    "DFPVU/results/review_followup_20261203/logs/physical-grt.txt": "233ceef4d3373a6d75647a5be752447f41d36e0757aeed7cb50e7526a5b44c9b",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-extracted.txt": "c79e260adf5c90909bf3913bd2b711e012b6a2ef84ffb4cb0f4b7cbbdcc4098b",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-repair.txt": "06a12dcb96b49ec3df2321230cae830e7d587ff65c5df6f38125f959d051ec0a",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-resume.txt": "c118c382101f8ed5b6c40a65362aca467bb399a947de8b79a4b8e6bbec194d6c",
+    "DFPVU/results/review_system_20261203/prefix_ablation/quire-prefix-summary.csv": "8028b72659ef518fbb9009f648b1740b484bf96672847174bd039441112f9a66",
+    "DFPVU/results/review_system_20261203/quire_cost/measurement.json": "95607ed9d3fb54648e5895b572bba67ea9148183cecc793e4327eb27d0affa12"
+  },
+  "recolored_exports": 39,
+  "unchanged_manuscript_text": true,
+  "unchanged_figure_dimensions_and_labels": true,
+  "unchanged_experiment_inputs": true,
+  "key_text_contrast_ratios": {
+    "white on DFPVU bars": 5.78,
+    "blue on its panel tint": 4.7,
+    "brown on its panel tint": 4.71,
+    "sage on its panel tint": 4.55,
+    "heatmap at its darkest": 6.27,
+    "secondary text on gray": 6.31
+  }
+}

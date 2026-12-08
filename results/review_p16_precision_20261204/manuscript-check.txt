@@ -1,0 +1,642 @@
+       DFPVU: An RVV-Facing Dual-Format
+Floating-Point Vector Arithmetic Unit for Posit and
+                     IEEE 754
+                                                        Anonymous Authors
+
+   Abstract—DFPVU is a vector arithmetic unit for Posit32                              bit 31                                                    bit 0
+computation and IEEE 754 binary32 exchange. Tagged trans-
+actions carry format selection and an active-lane prefix               binary32        s Exponent (8)                       Fraction (23)
+through ready/valid flow control. Lane-sized, ordered multiply–
+accumulate (MAC) requests support general matrix multiplica-                           bit 15                                                    bit 0
+tion using returned Posit32 accumulators. The four-lane design
+                                                                       binary16         s       Exponent (5)                  Fraction (10)
+passes 2,296 supported-scope checks and 150 trace-derived cases
+from three language models, including selected reductions up to
+8,192 terms. For 4,096 exact-domain addition or multiplication                         s = sign (1 bit)
+elements, DFPVU and a four-lane binary32 reference each
+deliver 3.977 elements per cycle with continuous supply. In                   Fig. 1. IEEE 754 field layouts for binary32 and binary16.
+a common CVA6 simulation shell, DFPVU accessed through
+memory-mapped commands achieves a 1.44–2.00× cycle speedup                             Example field lengths for N = 16, es = 2
+over the measured four-lane Ara kernel on three matrix–vector
+sizes. Extracted signal timing at 45 ns has positive setup and hold    Short            s R=2 E=2                              F = 11
+slack, with remaining electrical violations.                           regime
+   Index Terms—RISC-V Vector Extension, Posit arithmetic,
+IEEE 754, vector processing, floating-point conversion, quantiza-      Long
+tion, matrix multiplication                                                             s           R=6              E=2                   F=7
+                                                                       regime
+
+                                                                                       s sign    R regime      E exponent     F fraction
+                       I. I NTRODUCTION
+   Mixed-precision systems choose numeric representations             Fig. 2. Posit sign–regime–exponent–fraction organization; regime and fraction
+                                                                      widths vary with the value.
+according to an operation’s accuracy, storage, and throughput
+requirements [1], [2]. IEEE 754 remains a common inter-
+                                                                      stalls. A pipelined array can therefore interleave independent
+change format [3], while Posit’s tapered encoding assigns more
+                                                                      output chains and exclude inactive lanes from the final group.
+significand bits to values near one [4], [5]. Explicit interchange
+                                                                          We validate the implemented four-lane instance with exact
+lets a caller retain IEEE binary32 at its data boundary while
+                                                                      operations, traced inputs, and sustained request streams. The
+selecting Posit32 for local arithmetic. This choice is data-
+                                                                      evaluation characterizes (i) bit-exact correctness and the origin
+dependent. In our samples of linear projections from three
+                                                                      of earlier mismatches, (ii) how reduction length and pipeline
+language models, ordered Posit32 accumulation gives a lower
+                                                                      fill affect useful work, (iii) numerical error, task sensitivity, and
+error than ordered binary32 accumulation at the same input
+                                                                      cycle counts at defined boundaries, and (iv) measured physical
+coordinates. Section VI measures that effect alongside four
+                                                                      constraints from mapping through extraction.
+lower-precision formats.
+   Existing dual-format vector arithmetic already supports
+shared computation and format conversion [6]. Posit-enabled                  II. BACKGROUND AND D ESIGN R EQUIREMENTS
+RISC-V cores also provide native Posit instructions and exact         A. IEEE 754 and Posit Number Representations
+quire accumulators [7], [8]. We study how an arithmetic unit
+can preserve a request’s format, active-lane count, and identity         IEEE 754 uses fixed sign, biased-exponent, and fraction
+when conversion and dependent reductions share a pipeline             fields with defined special values and rounding [3]. Figure 1
+subject to stalls. These are execution concerns at the arithmetic     shows the binary32 (FP32) layout used for DFPVU’s IEEE
+boundary of a RISC-V Vector Extension (RVV) system.                   exchange and the narrower binary16 (FP16) layout.
+   DFPVU accepts tagged ready/valid requests carrying                    A posit has a sign, variable-length regime, an exponent of
+operands, format selection, and a low-lane active prefix. The         at most es bits, and a remaining fraction [4]. Figure 2 shows
+caller partitions the reduction dimension of general matrix           why decoding and encoding must account for value-dependent
+multiplication (GEMM) into lane-sized groups and uses each            field boundaries.
+group’s returned Posit32 accumulator as the next group’s input.          For a nonzero finite Posit⟨N, es⟩, a negative word is two’s-
+The unit preserves each request’s controls and tag through            complemented before magnitude decoding. If r0 is the first
+   s
+                                                                                 C. Transaction and Configuration Boundaries
+                   Regime             Exp.               Fraction
+                                                                                    A ready/valid request captures operands, selectors, active-
+   0       1   1   1    1    1   0    1    1    1   1    0    1   0   1    0     lane count, accumulator, and tag; the response returns its
+                                                                                 tag and operation with the result and remains stable under
+ s=0               k=4                e=3               ϕ = 106/128
+                                                                                 backpressure. These handshakes bound evaluation cycles.
+                            Decoded value 958,464                                   Elaboration fixes ports, lane replication, reduction
+                                                                                 structure, and IEEE decoding. The measured instance
+                                                                                 sets MAX_POSIT_WIDTH=32, MAX_VECTOR_SIZE=4,
+           Fig. 3. Decode of 01111101111010102 as Posit⟨16, 2⟩.
+                                                                                 MAX_ALIGN_WIDTH=30, ES=2, and FLOAT_MODE=3;
+                                                                                 request fields select generated operations, formats, widths,
+ LMUL                  v0        v1            v2        v3       Group bits
+                                                                                 conversions, and active-prefix length.
+    1/2                                                           VLEN/2            Explicit conversion, active-prefix reduction, captured state,
+                                                                                 and backpressure-safe responses form the execution contract
+       1                                                          VLEN
+                                                                                 evaluated below.
+       2                                                          2 VLEN                             III. R ELATED W ORK
+
+       4
+                                                                                    Crespo et al.’s unified vector multiply–accumulate (VMAC)
+                                                                  4 VLEN
+                                                                                 unit already supports native Posit and IEEE floating-point
+                       Included in the group                                     arithmetic, inter-format operations, and conversion [6]. Its
+                                                                                 single-instruction, multiple-data (SIMD) datapath packs one
+Fig. 4. RVV architectural register grouping for integer and fractional LMUL.     32-bit, two 16-bit, or four 8-bit elements into 32 bits, with
+                                                                                 runtime Posit exponent-size selection. Its scaled 128-bit quire
+regime bit and m its run length, excluding the opposite-valued                   guarantees exact accumulation for the standard 8-bit Posit
+terminator, then                                                                 configuration analyzed by the authors. DFPVU replicates four
+                        {︄                                                       32-bit lanes in the measured instance and uses a low-lane
+                          m − 1, r0 = 1,
+                   k=                                       (1)                  prefix to admit partial groups of those lanes. Posit32 is the
+                          −m,       r0 = 0.                                      arithmetic format, and separate requests convert to and from
+With missing low-order exponent bits set to zero, unsigned                       IEEE binary32.
+                                               es
+exponent e, fraction ϕ ∈ [0, 1), and useed = 22 ,                                   PERCIVAL integrates Posit32 and its 512-bit quire into the
+                                                                                 CVA6 RISC-V core through Xposit instructions and LLVM
+                       x = (−1)s useedk 2e (1 + ϕ).                        (2)   support [7]. Big-PERCIVAL extends the core and compiler
+                                                                                 to Posit64 and evaluates configurations with and without
+The all-zero word is zero; Posit32 not-a-real (NaR) is                           the corresponding 1,024-bit quire [8]. These systems execute
+0x80000000.                                                                      instructions over architectural register state and retain sepa-
+  For the Figure 3 example, five leading regime ones give                        rate IEEE floating-point arithmetic. Their quire updates defer
+k = 4, exponent 112 = 3, and ϕ = 106/128, hence                                  rounding until an explicit conversion to Posit. At DFPVU’s
+                                                                                 request boundary, each fused step rounds to Posit32 and the
+                    (︃         )︃
+                           106
+              164 23 1 +          = 958,464.          (3)                        caller supplies a previously returned Posit32 accumulator for
+                           128
+                                                                                 the next request.
+   The evaluated Posit32 configuration fixes N = 32, es = 2,                        Table I summarizes these choices. DFPVU combines estab-
+and useed = 16. The locally corrected SoftPosit implementa-                      lished flow-control and arithmetic techniques so a single re-
+tion [9] supplies raw-word references for the trace tests. Dot                   quest stream can interleave explicit conversion, partial groups,
+and MAC references follow lane order.                                            and dependent Posit32 reductions. The evaluation tests that
+                                                                                 contract by varying operand distributions, reduction length,
+B. RVV Architectural Grouping and Physical Lanes
+                                                                                 and output backpressure. Ara [11] illustrates the scope of a
+  RVV separates application vector length from datapath                          complete lane-based RVV system. DFPVU implements the
+width. Software advances with vl, while masks and tail                           arithmetic endpoint. The caller supplies vector groups, issues
+policy select updated elements. The vector register group                        dependent requests, and handles architectural register, mask,
+multiplier (LMUL) changes architectural register capacity [10],                  and memory state.
+independently of physical lane count (Figure 4).
+  At DFPVU’s RVV-facing boundary, elaboration fixes lane                                         IV. DFPVU A RCHITECTURE
+count L, and vector_size activates a low-lane prefix (zero                          DFPVU presents an arithmetic request boundary with an
+denotes all lanes). Inactive lanes do not enter reductions or                    elaboration-time lane count L. Its execution unit carries four
+useful-work counts. The evaluated instance has L = 4; vector                     coupled properties: transaction state, an active low-lane pre-
+registers, instruction decode, memory access, and a general                      fix for partial vectors, a lane-sized reduction with returned-
+mask port remain outside the boundary.                                           accumulator chaining, and elastic ready/valid flow control.
+                                                           TABLE I
+                    E XECUTION BOUNDARIES AND ACCUMULATION SEMANTICS OF DFPVU AND CLOSELY RELATED DESIGNS .
+
+Design                   Execution boundary                  Number formats                        Accumulation
+Crespo et al. [6]        Packed SIMD VMAC block              Native Posit and IEEE FP, with 8-     Scaled 128-bit quire, exact for stan-
+                                                             bit minifloat                         dard 8-bit Posit
+PERCIVAL [7]             CVA6 core and Xposit extensions     Native Posit32, separate IEEE unit    512-bit Posit32 quire, explicit final
+                                                                                                   rounding
+Big-PERCIVAL [8]         CVA6 core with extended Xposit      Posit32 and Posit64 configurations,   Optional quire, 1,024 bits for Posit64
+                                                             separate IEEE unit
+DFPVU                    Tagged arithmetic requests, four    Posit32 arithmetic, binary32 ex-      Fused step per active lane, rounded
+                         measured lanes                      change                                Posit32 returned to caller
+
+These properties allow a tail request or a stalled response to re-   B. Lane-Local Arithmetic and Conversion
+tain its own operands, format, and reduction state. Throughput          The array replicates this path L times; the evaluated instance
+and accuracy measurements use the four-lane register-transfer-       uses four lanes. Add/subtract compares scales, shifts the
+level (RTL) elaboration. Section VII reports lane-count checks.      smaller significand, folds discarded bits into sticky state, and
+   An in_valid–in_ready handshake captures two Posit                 performs signed-magnitude arithmetic. Generic multiplication
+vectors, two IEEE vectors, an optional Posit accumulator,            XORs signs, adds scales, and uses overlapping radix-4 Booth
+operation/format controls, Posit widths, the active-lane count,      groups selecting 0, ±A, or ±2A partial products, followed by
+and a 32-bit tag. These fields advance together in typed             compressor-tree reduction and carry propagation (Figure 6).
+registers without rereading live pins. The response pairs the           The raw Posit32 (P32) multiplication, addition, and sub-
+captured tag and opcode with vector Posit, vector IEEE, scalar       traction routes carry scale, extended magnitude, normalization,
+Dot/MAC, or integer fields, preserving request identity across       guard/sticky, and bypass/special-case state across registers to
+variable latency and stalls.                                         one round-to-nearest-even packing step. Dot and MAC use the
+   Figure 5(a) shows the four-lane arithmetic endpoint. Non-         ordered fused primitive below. The generic Booth and carry-
+division requests cross five registered stages before the re-        save subpath uses a different packer and rounding sequence.
+sponse slot. In the Posit32 Dot/MAC route, Core, Reduce,                Conversion follows decode–special-case–round–encode.
+Normalize, and Encode each perform one rounded FMA in                Opcode 7 maps FP32 NaN/infinity and Posit32 NaR to
+lane order. Division uses independent request, execution, and        destination semantics, constructs scale/fraction, and rounds to
+result registers before rejoining at the ordered arbiter.            nearest even; opcode 6 emits left-aligned Posit16 in a 32-bit
+   Opcodes 1–4 select lane-wise addition, subtraction, mul-          container; opcode 10 rounds/saturates P32 to signed Int32.
+tiplication, and division. Opcodes 5 and 11 select Dot and           Width and direction controls select these routes.
+MAC, respectively, and return a scalar. Opcode 11 seeds the
+accumulator with posit_i3. Opcodes 6, 7, and 10 select               C. Direct Division and Ordered Completion
+the width, format, and integer conversions described below.             Division computes the quotient and remainder in a shared
+Opcodes 8 and 9 select lane-wise maximum and minimum.                radix-4 recurrence. Each active lane XORs signs, subtracts
+Registered payloads carry the format and width until encoding.       scales, and shifts the numerator with scale compensation when
+                                                                     the dividend significand is smaller. The recurrence retains the
+A. Format-Neutral Decode and Active Lanes
+                                                                     fraction and guard bits used by both packing paths. A nonzero
+   Decode maps either format to a common intermediate repre-         remaining remainder supplies sticky. Raw P32 rounds once to
+sentation: a sign, signed base-2 scale, and unsigned significand     nearest even, saturates overflow and underflow to signed finite
+with an explicit hidden bit. For a finite nonzero Posit, sign        extrema, and maps division by zero or NaR to NaR. IEEE
+removal exposes the regime bit, and leading-run detection            packing retains zero, infinity, NaN, normal, and subnormal
+on it or its complement finds the terminator. A barrel shift         cases.
+positions regime k, exponent e, and fraction for extraction,            The divider holds a transaction through output consumption.
+yielding scale q = 2es k + e and significand 1.f ; zero and          Independent request/core/result registers let an idle divider
+NaR are separate. IEEE inputs share this arithmetic form while       capture work while fixed-lane backpressure freezes that lane,
+retaining zero, infinity, and not-a-number (NaN) cases.              without permitting reordering. A divide behind fixed work
+   Captured vector_size defines an active low-lane prefix:           waits and blocks newer fixed work at the barrier; an ear-
+values one through four select that many lanes in the evaluated      lier divide wins over later fixed work. Busy clears only on
+elaboration, and zero selects all four. Each request carries         the out_valid–out_ready handshake, protecting tag and
+this count through decode, arithmetic, and result selection.         payload.
+Inactive lanes have inert product/reduction state, cannot affect
+alignment or inject NaR into a scalar, and return deterministic-     D. Dot Product, Chained MAC, and GEMM
+zero vector outputs. Thus a partial request contributes only           Generic Dot aligns each active lane’s signed product to
+its valid terms to a reduction and to evaluation’s useful-work       the largest scale, represents negatives in widened two’s-
+count.                                                               complement form, and compressor-reduces before normaliza-
+    (a) DFPVU datapath                                                                           Data              Control / tag                   Register            Mux
+
+    Request                Decode                     Core                  Reduce               Normalize              Encode
+    Operands                                                                                                                                        In-order
+    and ain              Posit / IEEE               Lane ALU             Reduction                Normalize           Pack / select                   retire
+                           decode                    4 lanes              or bypass               or bypass            result fields                                 Result
+    Ready / valid                                     x0, y0                x1, y1                 x2, y2                x3, y3
+                                               0                                                                                                                   Tag · 32 b
+    Dot / MAC              Seed ain                    FMA                  FMA                    FMA                   FMA
+    32-bit state                                                                                                                                            Response ready
+    a0→a4
+                                              Op 5 / 11        m0                    m1                       m2                    m3
+                                                                                                                                         DIV                  Waits for older
+                                              Radix-4 quotient / remainder                                                                                     fixed results
+    DIV · op 4
+                                          Shared quotient, P32 or IEEE packing
+                         Req.                                                                     Core                     Result
+
+    (b) Shared-memory SoC                                   (c) GEMV engine microarchitecture
+
+          CVA6            RVV Ara · 4 lanes                      Tile FSM     Addr. / indices      Opcode / phase                  Busy · 8 rows
+           host               VLEN 4,096 b
+                                                                                                                    P32 write · 128 b
+                                                             Skid reg.
+                                                                                                                      x[g] · 128 b             Vector · 4 KiB
+                                                                                                                                               256 × 128 b
+          MMIO                          AXI                                                     PvuTop
+        cmd / status              to SRAM                                                                            A[r, g] · 128 b           Matrix tile · 32 KiB
+                                                               SRAM rdata                       4 lanes (a)
+                                                                                                                                               2,048 × 128 b
+                                                               4 FP32 · 128 b
+                                                                                           Op 7 · Exchange         MAC result · 32 b
+       GEMV engine                        AXI                                                                                              P32 accumulators
+                                                               SRAM wdata                                            Row tag [2:0]         8 × 32 b
+         detail in (c)                                                                          Op 11 · MAC
+                                         priority                                                                                                   4 5 6             7
+           Read data                                                                                                  Seed · 32 b              0    1   2     3
+                                                               4 FP32 · 128 b                                         Pack · 128 b
+                   Shared SRAM
+                 1 MiB · 128-bit port                          Issue rows 0–7 per group g · One in-flight MAC per row
+
+
+
+Fig. 5. DFPVU datapath and GEMV integration. (a) A Posit32 (P32) FMA rounds the accumulator after each active lane. The mask mj bypasses inactive
+lanes. Dot starts from zero and MAC uses the supplied seed. Fixed and divide paths retire in order. (b) CVA6/Ara AXI requests take priority at the shared
+SRAM port. The stacked blocks show four lanes. (c) One PvuTop serves conversion and MAC. The load phase selects the write buffer, while MAC reads
+separate vector and tile operands. The low three response tag bits select the accumulator row. Output conversion reads four rows per request.
+
+             Multiplier B                                  Multiplicand A                  P32 pipeline, lane 0 updates at the core boundary and active
+                                                                                           lanes 1, 2, and 3 update at reduction, normalization, and
+         Radix-4 recoding                           Aligned partial products               encode, respectively. For v active lanes,
+      Overlapping 3-bit groups                      0, ± A, ± 2A shifted by 2i                   aj+1 = MA(xj , yj , aj ),           0 ≤ j < v,
+                                                                                                                                                                                (4)
+                                                                                                   a0 = 0 (Dot),                     a0 = posit_i3 (MAC).
+                                                                                           Each MA retains aligned product/addition state until final
+        Carry propagation                                 Carry-save tree                  P32 rounding, then passes the encoded result as the next
+                  S+C                                     Sum S and carry C                accumulator. The 128-bit intermediate state in each fused step
+                                                                                           is temporary. The stored and returned accumulator is a rounded
+                                                                                           32-bit Posit word. This keeps each live chain’s external state
+           Product A × B                                                                   at one word. An exact quire would retain a wide accumulator
+                                                                                           across steps and round at the end. Active-operand or MAC-
+Fig. 6. Supported generic lane-local significand multiplication: radix-4 Booth             seed NaR propagates; inactive operands do not.
+recoding and carry-save reduction. Evaluated raw-Posit32 Multiply, Dot, and
+MAC use the distinct rounding paths described in the text.                                    Long inner products use dependent opcode-11 groups of
+                                                                                           at most L terms. The scheduler partitions the reduction di-
+tion and encoding. Inactive lanes and zero products have inert                             mension into ⌈K/L⌉ ordered requests per output element and
+magnitude/scale state. This parallel L-term reduction serves                               feeds each returned, tagged accumulator into the next request.
+non-raw-P32 configurations.                                                                It keeps one outstanding group per output element; interleaved
+   The lane-ordered Dot/MAC mapping is expressed as a                                      elements occupy the fixed lane while chains wait. A chain
+recurrence for an active prefix v ≤ L. Opcode 5 seeds zero;                                advances only on its matching response, so a stalled or partial
+opcode 11 seeds posit_i3. In the evaluated four-lane raw-                                  group cannot seed another element.
+  For C = AM ×K BK×N , this mapping issues                          A deterministic xorshift64* generator selects entries from 16
+                           ⌈︃ ⌉︃                                    raw Posit32 literals containing both signs. The synthetic corpus
+                             K
+                 R = MN          ,                                  isolates request packing and tails. The captured tensors exer-
+                             L
+                                                                    cise the wider range and significands of the traced workload.
+            WMAC = M N K,                                    (5)    A supplemental sweep crosses nine shapes with three seeds
+                      WMAC         K                                and two generated operand distributions. One uses signs and
+              Ulane =         =         .
+                       LR        L⌈K/L⌉                             random significands with magnitudes in [1, 2). The other uses
+When K mod L ̸= 0, the final request sets vector_size               raw pseudo-random words and inserts zero, NaR, minimum
+to the remainder and populates that low-lane prefix. Software       positive, and maximum positive encodings. A separate sweep
+zero-fills other positions; hardware excludes them from ac-         varies the number of in-flight output chains that the driver can
+cumulation and useful-work counts. These equations describe         schedule.
+request packing as L changes.                                          The correctness oracle follows the lane order and fused
+                                                                    rounding points of Eq. (4). The trace oracle uses a local
+E. Elastic Progression and Backpressure                             SoftPosit [9] correction independently checked against exact
+   The five fixed-lane valid bits and typed payload registers       integer products and the virtual 33-bit rounding threshold in
+share an enable. Without output stalls or a division barrier, the   the Posit standard [5]. We retain separately the historical
+lane accepts one non-division request per cycle despite five-       comparison against the unmodified library. In the trace and
+boundary latency. If encode cannot enter the response slot, the     protocol tests, an encoded mismatch fails the case.
+enable deasserts before overwrite; controls, active count, tag,     B. Local Numerical Error
+accumulator, and arithmetic state freeze together.
+                                                                      We sample 256 identical output coordinates in each of 18
+   The response register holds all result fields, tag, and opcode
+                                                                    bias-free linear projections from the explicit FP32 captures.
+stable while out_valid is high and out_ready is low.
+                                                                    An integer oracle computes each dot product exactly from
+After consumption, the arbiter admits an eligible divide or the
+                                                                    the captured input words. We compare ordered Posit32 and
+oldest fixed-lane result. Readiness reflects divider occupancy,
+                                                                    FP32 fused multiply–add (FMA), BF16 and FP16 inputs with
+pipeline capacity, and ordering barriers, preserving accep-
+                                                                    ordered FP32 FMA, 8-bit floating point with five exponent and
+tance order across arithmetic, conversion, Dot, and interleaved
+                                                                    two fraction bits (FP8 E5M2) inputs at scale one with FP32
+MAC traffic. Because payload and valid state freeze together,
+                                                                    FMA, and symmetric INT8 inputs with signed 32-bit integer
+backpressure cannot change the active prefix or partial sum
+                                                                    accumulation and dequantization. For INT8, weight scales are
+associated with a tag.
+                                                                    per output channel, and activation scales use the first 32 tokens.
+            V. E XPERIMENTAL M ETHODOLOGY                           All formats use coordinates sampled from the remaining 96
+   We measure the four-lane DFPVU using a C++ driver and            tokens.
+Verilator. The driver supplies operands directly and checks           For test outputs yi and exact references ti , normalized root-
+each retired result, tag, and output order. Each workload           mean-square error is
+records useful operations and elapsed cycles. Physical tools
+                                                                                                 √︄ ∑︁
+                                                                                                       i (y  − t )2
+independently measure the cost and timing of the same arith-                         NRMSE =             ∑︁i 2 i .                 (6)
+metic boundary.                                                                                             i ti
+
+                                                                    The sums pool all 4,608 outputs. A second Posit32 calculation
+A. Exactness and Workload Construction
+                                                                    accumulates exact products of the same encoded inputs and
+   The protocol suite checks results and handshake behavior,        rounds once at the end to estimate the effect of deferring
+including special values, rounding boundaries, partial groups,      rounding.
+and stalls. The supported operations use Posit arithmetic and
+explicit data exchange. We keep tests of the experimental           C. Direct Arithmetic Cycles
+native FP32 add/subtract path as separate diagnostics.                 The synthetic GEMM driver reports WMAC /C useful MAC
+   Trace tests replay layer-zero values from Qwen3-0.6B,            terms per cycle, with WMAC defined in Eq. (5) and C the
+Gemma 3 1B, and Phi-4-mini-instruct. Each model supplies            kernel-cycle count. For element-wise comparisons we use the
+seven direct-operation configurations and fifteen attention-        active-element count divided by the number of cycles from the
+projection tiles. We export two sets of tensors from 128-           first request acceptance to the last result acceptance, including
+token forward passes, one computed in bfloat16 (BF16) and           both endpoints. First-result latency counts the edges between
+one explicitly in FP32. Both are stored as binary32 words.          the first acceptance and its retirement.
+The long-chain tests also replay two attention lengths (K              The cross-format experiment directly drives DFPVU
+and K − 1) and the full input width of every captured linear        Posit32 and four independently instantiated FPnew [12] bi-
+projection on 4 × 4 output tiles.                                   nary32 add/multiply lanes. The FPnew adapter collects and
+   The fifteen synthetic GEMM shapes include 2 × 3 × K              retires the four results, preserving tags. Its buffering is included
+for K = 1–5, 32 × 32 × K for K = 63, 64, 65, both matrix–           in the cycle count. A shared source and sink schedule provides
+vector orientations, rectangular pairs, and cubes through 1283 .    the same opportunities for input and output handshakes. The
+                            TABLE II                                                           TABLE III
+   B IT- EXACT TRACE REPLAY AGAINST THE CORRECTED S OFT P OSIT          TAIL PACKING AND THROUGHPUT ON FOUR LANES . P EAK IS FOUR
+                           REFERENCE .                                                USEFUL MAC TERMS PER CYCLE .
+
+Workload                              BF16 capture   FP32 capture                 K Shape (M × N ) Ulane MAC/cycle Peak (%)
+Direct operations                           21/21          21/21                   1         2 × 3 0.250    0.500      12.5
+                                                                                   2         2 × 3 0.500    1.000      25.0
+Matrix tiles                                45/45          45/45                   3         2 × 3 0.750    1.500      37.5
+Full and one-short attention K                 6/6            6/6                  4         2 × 3 1.000    2.000      50.0
+Full-width linear projection suites            3/3            3/3                  5         2 × 3 0.625    1.579      39.5
+                                                                                  16       16 × 16 1.000    3.977     99.42
+                                                                                  63       32 × 32 0.984    3.936     98.40
+ports may stall at different times. We test continuous readiness,                 64       32 × 32 1.000    3.999     99.96
+                                                                                  65       32 × 32 0.956    3.822     95.56
+periodic gaps at the source, periodic stalls at the sink, and                    128     128 × 128 1.000    4.000    99.999
+a fixed-seed random schedule. Operands include both exact-                       256       1 × 128 1.000    3.997     99.93
+domain values (signed small integers whose sums and prod-
+ucts are representable in both formats) and trace snapshots.            Second, the unmodified SoftPosit FMA can compute a
+Independent oracles check each format.                               wrong sticky bit. For a traced intermediate case, the exact
+                                                                     value −197054075/236 rounds to f1104c61, whereas the
+D. Shared-Memory System Cycles                                       upstream library returns f1104c62. On re-exported traces,
+   Both kernels run on the same simulated CVA6 shell with            comparison against that library reproduces the historical count
+1 MiB of SRAM and a common clock (Fig. 5(b)). Ara uses               of 1,511/84,570 disagreements (1.79%). An independent inte-
+four lanes and VLEN 4096. The DFPVU engine receives an               ger oracle finds 1,898 errors in the original reference over
+MMIO descriptor and arbitrates for the same 128-bit SRAM             a 264,007-case seeded test. The corrected reference has zero
+port, with priority given to CPU and Ara traffic. Figure 5(c)        mismatches in that test and another 264,007-case test using a
+traces the streamed reads, both format exchanges, and the            different seed.
+eight interleaved output rows. Fenced cycle reads enclose the           With the corrected reference, the 45 matrix tiles agree in
+kernel, including submission, memory access, and completion          all 84,570 outputs per capture type. The long attention chains
+polling on the DFPVU path. Signed dyadic inputs and exact            reach K = 1024, 1152, 3072 for the three models. The full-
+output bits are common to both paths. The exact bounds permit        width linear suites include feed-forward projections up to K =
+FP32 reassociation in this experiment.                               8192. Each of these full-length tests uses a 4 × 4 output tile.
+E. Physical Implementation                                           B. Tail Occupancy and Throughput
+   We use the Nangate45 typical library and the full four-lane          Table III compares the packing ratio from Eq. (5) with actual
+PvuTop, including division and conversion. The 45 ns target          useful MAC terms per cycle. For K = 1–4, each six-output
+constrains the physical clock port, with input and output delays     test takes 12 cycles. The smallest case uses one quarter of the
+each set to 20% of the period. The flow maps cells, places           lanes and attains one eighth of peak throughput. For K = 5,
+them, builds the clock tree, and estimates parasitics after global   the extra request per output puts six of 24 additional slots to
+routing. From that checkpoint a separate signal-routing run          work. The fixed pipeline cost is a larger fraction of the short
+checks routing and antenna rules, extracts RC, and evaluates         runs.
+setup, hold and electrical limits.                                      Across the 32 × 32 cases, occupancy accounts for the
+                                                                     throughput drop from K = 64 to K = 65. At 1283 , the driver
+                        VI. E VALUATION
+                                                                     issues 524,288 full requests in 524,294 cycles, including six
+A. Exactness and Long Reductions                                     cycles to fill and drain the pipeline. Exchanging M and N
+   The frozen four-lane RTL used for the system study passes         preserves packing because lanes span the reduction dimension.
+2,296 supported-scope protocol checks, fifteen original syn-         Both tested matrix–vector orientations attain 3.997 MAC terms
+thetic GEMMs, and 74 supplemental runs. Table II summa-              per cycle.
+rizes its 150 trace-derived cases. After the wide-lane repair, all
+protocol checks, original GEMMs, and six full-width linear           C. Numerical Error at Matched Output Coordinates
+suites still pass on four lanes. IEEE exchange uses explicit            Figure 7 compares six software arithmetic schemes at
+conversion. The separate native FP32 add/subtract diagnostic         matched coordinates. Posit32 gives pooled NRMSE 4.71 ×
+reports two mismatches.                                              10−8 , compared with 6.29 × 10−7 for ordered FP32 FMA.
+   Two independent issues explain earlier failures. First, strong    Across all 18 sampled projections, the Posit32 calculation
+cancellation exposed low product bits discarded by the hard-         has lower NRMSE than the corresponding FP32 calculation.
+ware before widening into the fused accumulator. For inputs          Relative to the same reference, the ideal exact Posit-product
+49a13fd1, 4d7ab15b, and a7e323e1, the exact value                    accumulation with one final rounding reaches 2.68 × 10−9 , a
+is 733259/252 , which rounds to 003b304b; the previous               factor of 17.58 below the ordered Posit32 error. This software
+RTL returned 003b304a. Retaining the full product until it           reference estimates the cost of per-term rounding.
+enters the 128-bit intermediate state makes all ten directed            The result applies to the sampled inputs, scale choices,
+cancellation checks pass.                                            and ordered accumulations. Checkpoints originally stored in
+                                                                                                                                TABLE IV
+                                           Pooled       Model min–max                     Pooled
+                                                                                                        E LAPSED CYCLES FOR F IG . 8. E ACH COLUMN HAS A SIX - EDGE
+                                                                                                                       FIRST- RESPONSE LATENCY.
+                     Posit32                                                        4.71×10−8
+                             FP32                                                   6.29×10−7
+                                                                                                              Source/sink schedule           DFPVU       FPnew
+                                                                                                              Continuous                       1,030      1,030
+                             FP16                                                  1.48×10−4                  Source valid 3 of 4 cycles       1,371      1,371
+                             BF16                                                  1.14×10−3                  Sink ready 3 of 5 cycles         1,712      1,712
+                                                                                                              Seeded random                    1,576      1,437
+                                 INT8                                              4.62×10−2
+  FP8 E5M2                                                                         5.37×10−2
+                                                                                                                      Ara FP32      DFPVU Posit32
+                                    10−8         10−6           10−4     10−2                                                                                  Speedup
+                                           NRMSE (dimensionless, log scale)
+                                                                                                                                    4,669
+                                                                                                       32 × 128                                                 2.00×
+                                                                                                                          2,330
+Fig. 7. Projection NRMSE for six software arithmetic schemes on a
+logarithmic scale. Diamonds pool 4,608 matched outputs, and whiskers span                                                           29,299
+the three model-level values. BF16, FP16, and FP8 inputs use FP32 FMA.                                128 × 256                                                 1.72×
+                                                                                                                           17,051
+INT8 uses INT32 accumulation and dequantization.
+                                                                                                                                   95,347
+                                                                                                    128 × 1024                                                  1.44×
+                                                                                                                             66,401
+                                                    DFPVU Posit32          FPnew FP32
+
+                                        3.98                                                                      0       0.25       0.50     0.75      1.00
+   Active elements / cycle
+
+
+
+
+                             4
+                                                                                                                          Kernel cycles / Ara cycles
+                                                         2.99                             2.85
+                             3                                                     2.60
+                                                                        2.39
+                                                                                                   Fig. 9. Shared-memory GEMV at a common modeled clock. For each M ×K,
+                             2                                                                     bars divide the measured kernel cycles by Ara FP32 cycles at unordered VL
+                                                                                                   128. Bar labels give measured cycles, and the right column gives Ara-to-
+                             1                                                                     DFPVU cycle speedup. Both paths match the exact FP32 reference.
+
+                             0                                                                     and 128. Unordered VL 128 takes 29,299 cycles, the fastest of
+                                    Continuous        Source 3/4       Sink 3/5     Seeded
+                                                                                    random         the four validated Ara kernels. A serialized DFPVU SRAM
+                                                                                                   reader takes 33,557 cycles. Overlapping SRAM reads with
+                                                                                                   conversion reduces this to 17,051 cycles, including conversion
+Fig. 8. Active elements per cycle for Posit32 DFPVU and FP32 FPnew. Each
+stream has 4,096 active elements under identical external schedules. Source
+                                                                                                   and stores. Figure 9 uses unordered VL 128 across all sizes.
+and sink labels give the active fraction of cycles. The dashed line marks the                      All outputs match the same exact reference. The cycle ratios
+four-lane ceiling. Add and multiply give the same rates for these streams.                         apply to the modeled memory and the respective kernel
+                                                                                                   mappings.
+reduced precision supply the traced tensors. The computa-
+tion compares local outputs before exchange back to IEEE                                           F. Design Ablations
+binary32.
+                                                                                                      Figure 10(a) tests whether the driver can hide chain latency.
+D. Element-Wise Service Under Matched Supply                                                       At 16 × 16 × 64, one in-flight chain takes 28,672 cycles and
+   Across 60 data groups and 36,340 active elements, four                                          the default schedule takes 4,102. A single length-256 dot takes
+source/sink schedules and two implementations yield 480                                            448 cycles at every cap. In Fig. 10(b), the active prefix and
+runs with zero numerical or protocol mismatches. Figure 8                                          zero-padding both take 1,094 cycles for 8 × 8 × 65, with 4,160
+and Table IV show the 4,096-element exact-domain streams.                                          and 4,352 lane slots enabled, respectively. Filling inactive
+Addition and multiplication have identical observed counts for                                     operands with NaR preserves all 64 outputs with the prefix
+each schedule in these streams. Saturated supply reaches 3.977                                     and corrupts all 64 with the full selector. The accumulator
+elements per cycle on each boundary. Under the deterministic                                       mappings in Fig. 10(c) compare ordered Posit32 FMA with
+random schedule, the adapters admit different amounts of work                                      a 512-bit exact quire update. Cell-only longest data arrival
+while outputs stall. In-flight occupancy reaches six in DFPVU                                      is 18.15 and 23.20 ns, respectively. The quire area includes
+and eight in FPnew, which includes the respective adapters.                                        update and feedback storage. Final readout rounding is outside
+   These results measure the directly driven arithmetic end-                                       the measured boundary.
+points, with each format checked against its own oracle. The
+                                                                                                   G. Task Sensitivity
+experiment counts adapter cycles and covers different enabled
+operation sets.                                                                                       Figure 11 shows how five arithmetic schemes change
+                                                                                                   choices relative to ordered FP32. The Qwen3-0.6B interven-
+E. Shared-Memory GEMV                                                                              tion replaces the first decoder layer’s seven linear projections.
+  For 128 × 256, Ara takes 252,705 cycles along the output                                         The Gemma 3 1B-it intervention replaces its first-layer MLP
+axis, and 234,478 and 153,587 with ordered reduction at VL 4                                       down projection. Both retain the rest of the model and
+                               (a) Interleaved scheduling                              (b) Tail-slot activation                           (c) Accumulator hardware
+                                   16 × 16 × 64      1 × 1 × 256                           Active prefix        Zero padding              Area (103 μm2)
+                                                      6.99×
+                                                                                                                               P32 FMA                        15.94
+     Speedup over cap 1
+
+
+                          7×
+                                                                                             25
+                                                                           2×3×1                                               Quire512                             19.10
+                                                                                                                     100
+                          5×
+                                                                                                                                          0          10            20
+                                                                                                                                          Cell-only arrival (ns)
+                          3×                                                                                95.6
+                                                                          8 × 8 × 65                                           P32 FMA                             18.15
+                                                        1.00×                                                        100
+                          1×                                                                                                   Quire512                                    23.20
+
+                               1      2         4   6      Default                     0    25     50      75      100                    0          10            20
+                                   In-flight request cap                                   Enabled lane slots (%)
+
+
+Fig. 10. Scheduling, tail, and accumulation ablations. (a) Cycle speedup over a one-request cap for each shape. (b) Enabled slots as a percentage of four-lane
+request capacity, with zero padding as the full-width control. (c) Single-lane update and feedback storage in Nangate45, showing mapped area and longest
+data arrival without wire parasitics.
+
+ Choices changed vs. ordered FP32                                                                     For GPT-2, Posit16 has lower weight NRMSE than FP16
+                                      Qwen3                Gemma 3                                 (1.07×10−4 vs. 2.07×10−4 ) and fewer changes from the FP32
+                                     Next token            Next token        Gemma 3               predictions (Table V). BF16 has lower perplexity on these
+                                      (1,520)               (1,520)          MMLU (48)
+                                                                                                   targets and a larger divergence from the FP32 distribution.
+                 Posit32                   0%                   0%               0%                Qwen3-0.6B starts from a BF16 checkpoint. On 2,032 targets,
+                           BF16           0.13%             0.26%                0%                all three 16-bit arms preserve the FP32 top-1 choices and give
+                                                                                                   perplexity 42.2917 to four decimal places.
+                           FP16            0%                   0%               0%
+
+    FP8 E5M2                              6.45%             14.80%             18.75%              H. Physical Implementation
+                           INT8           6.97%             30.39%             25.00%                 The mapped full DFPVU contains 374,967 standard cells
+                                                                                                   with 0.429 mm2 of cell area. With the Nangate45 typical
+                                                                                                   library and a 45 ns target, the shared divider changes the worst
+Fig. 11. Percentage of top-1 choices changed relative to ordered FP32. The                         setup slack after global routing from −27.42 to +25.48 ns.
+denominators are 1,520 next-token labels for each model and 48 multiple-
+choice questions for Gemma. A change measures agreement with FP32                                  A separate electrical repair pass clears 54 capacitance viola-
+independently of task correctness.                                                                 tions in the global-route estimate, with +25.79 ns setup and
+                                                                                                   +0.076 ns hold slack. The isolated four-lane divider mapping
+                           TABLE V                                                                 puts the original and shared designs at 77.75 and 15.20 ns
+ GPT-2 WEIGHT- ONLY PRECISION ON 8,160 W IKI T EXT-2 TARGETS . KL
+   AND TOP -1 CHANGES ARE RELATIVE TO THE FP32 REFERENCE .                                         of cell delay with no wire parasitics. A differential regression
+                                                                                                   checks identical raw results and response timing across 18,432
+                     Weights         Perplexity        Mean KL          Top-1 changes              division requests.
+                     FP32             44.28360                0                     0
+                     Posit16          44.28335      4.45 × 10−6                    12
+                                                                                                      Under a common Add/Mul mapping recipe, the constrained
+                     FP16             44.29507      1.61 × 10−5                    26              DFPVU endpoint occupies 0.118 mm2 , and the FPnew end-
+                     BF16             44.13384      6.49 × 10−3                   465              point occupies 0.073 mm2 , including their respective flow-
+                                                                                                   control logic. At 45 ns both show positive setup and hold slack
+return binary32 at the projection boundary. On 1,520 next-                                         after global routing. The respective register-path minimum-
+token labels per model from sampled WikiText-2 and Tiny                                            period estimates are 7.83 and 3.67 ns.
+Shakespeare windows, Posit32 agrees with every FP32 choice.                                           With identical wrapper ports, enabling binary32 exchange
+The FP32 and Posit32 perplexities are 96.99479 and 96.99474                                        in a P32 Add/Mul endpoint increases mapped cell area from
+for Qwen3, and 280.83267 and 280.83165 for Gemma. Across                                           0.123 to 0.139 mm2 .
+48 fixed questions from four Massive Multitask Language                                               Figure 12 compares timing and routing milestones. Detailed
+Understanding (MMLU) subjects [13], Gemma’s Posit32 and                                            signal routing starts from the updated design’s global-route
+FP32 choices agree and both answer 12 correctly.                                                   checkpoint before electrical repair. It reduces violation markers
+     a) Weight-only Posit16.: We round the two-dimensional                                         from 82,262 after the first round to zero after checkpoint
+checkpoint tensors of GPT-2 and Qwen3-0.6B to Posit16                                              resumption. At 45 ns, extracted setup and hold slacks are
+(es = 2), FP16, or BF16. Every run decodes weights to                                              +24.82 and +0.072 ns. The same routes miss setup by
+FP32 and uses the same FP32 forward pass, with tied tensors                                        0.177 ns at 20 ns. Extracted checks identify 602 capacitance
+rounded once. We evaluate the four arms on the same disjoint                                       and four slew violations. Power delivery, signoff frequency,
+WikiText-2 test windows within each model.                                                         and workload power remain open.
+                         (a) Setup timing margins                                                                            (b) Detailed signal routing
+
+
+
+
+                                                                                      Violation markers (symlog)
+                                                                                                                             82,262
+ Original GRT · 45 ns    −27.42                                                                                    100,000                               Initial    Resumed
+
+
+Updated GRT · 45 ns                                                    +25.48                                        1,000                         378
+
+
+     Extracted · 45 ns                                                 +24.82                                          10
+
+     Extracted · 20 ns                       −0.18                                                                                                                       0
+                                                                                                                        0
+                             −30       −15           0       15         30                                                     1      2       3     4       5       6    7
+                                        Worst setup slack (ns)                                                                            Completed routing round
+
+
+Fig. 12. Four-lane physical implementation in Nangate45. (a) Worst setup slack after global routing (GRT) and after parasitic extraction, with negative slack
+shaded. (b) Detailed signal-routing markers by completed round on a symmetric logarithmic axis that includes zero. Shading marks the resumed run. Extracted
+electrical violations are measured separately.
+
+              VII. D ISCUSSION AND L IMITATIONS                                                                                       R EFERENCES
+     a) Rounded state across dependent requests.: The caller
+                                                                                 [1] P. Micikevicius, S. Narang, J. Alben, G. Diamos, E. Elsen,
+retains one Posit32 word for each in-flight reduction chain. A                       D. Garcia, B. Ginsburg, M. Houston, O. Kuchaiev, G. Venkatesh,
+quire maintains a wider state and defers rounding. On matched                        and H. Wu, “Mixed precision training,” in International Conference
+prefixes of the three traced MLP down projections, ordered                           on Learning Representations (ICLR), 2018. [Online]. Available:
+                                                                                     https://doi.org/10.48550/arXiv.1710.03740
+Posit32 has 2.58–4.59 times the NRMSE of the one-round                           [2] N. P. Jouppi, C. Young, N. Patil, D. Patterson, G. Agrawal,
+result at K = 16, increasing to 33.66–61.65 times at full                            R. Bajwa, S. Bates, S. Bhatia, N. Boden, A. Borchers, R. Boyle,
+K. The one-lane quire mapping complements PERCIVAL’s                                 P. luc Cantin, C. Chao, C. Clark, J. Coriell, M. Daley, M. Dau,
+                                                                                     J. Dean, B. Gelb, T. V. Ghaemmaghami, R. Gottipati, W. Gulland,
+processor-level measurements [7], [8]. Integrating quire state                       R. Hagmann, C. R. Ho, D. Hogberg, J. Hu, R. Hundt, D. Hurt,
+across multiple in-flight chains and measuring readout and                           J. Ibarz, A. Jaffey, A. Jaworski, A. Kaplan, H. Khaitan, D. Killebrew,
+energy remain open.                                                                  A. Koch, N. Kumar, S. Lacy, J. Laudon, J. Law, D. Le, C. Leary,
+                                                                                     Z. Liu, K. Lucke, A. Lundin, G. MacKean, A. Maggiore, M. Mahony,
+     b) Lane-count limits.: Consecutive slices feed the four                         K. Miller, R. Nagarajan, R. Narayanaswami, R. Ni, K. Nix, T. Norrie,
+pipeline stages in lane order. Eight and sixteen lanes each pass                     M. Omernick, N. Penukonda, A. Phelps, J. Ross, M. Ross, A. Salek,
+16 exact Dot/MAC probes and 2,048 differential cases with                            E. Samadiani, C. Severn, G. Sizikov, M. Snelham, J. Souter,
+                                                                                     D. Steinberg, A. Swing, M. Tan, G. Thorson, B. Tian, H. Toma,
+special values and stalls. The sixteen-lane run uses diagnostic                      E. Tuttle, V. Vasudevan, R. Walter, W. Wang, E. Wilcox, and D. H.
+RTL emission with optimization and module deduplication                              Yoon, “In-datacenter performance analysis of a tensor processing
+disabled. Its three-bit selector represents prefixes one through                     unit,” in Proceedings of the 44th Annual International Symposium on
+                                                                                     Computer Architecture (ISCA), 2017, pp. 1–12. [Online]. Available:
+seven and the full width. The reported throughput and physical                       https://doi.org/10.1145/3079856.3080246
+results use four lanes.                                                          [3] IEEE          Standard        for       Floating-Point        Arithmetic,
+     c) Execution and physical limits.: The system GEMV                              IEEE         Std.    754-2019,       2019.      [Online].      Available:
+reaches DFPVU through memory-mapped commands. Archi-                                 https://doi.org/10.1109/IEEESTD.2019.8766229
+                                                                                 [4] J. L. Gustafson and I. T. Yonemoto, “Beating floating point at
+tectural RVV masks, instruction issue, and retirement remain                         its own game: Posit arithmetic,” Supercomputing Frontiers and
+outside that adapter. The measured speedups depend on the                            Innovations, vol. 4, no. 2, pp. 71–86, 2017. [Online]. Available:
+common SRAM and clock model. Power delivery, electrical                              https://doi.org/10.14529/jsfi170206
+                                                                                 [5] Posit Working Group, Standard for Posit Arithmetic, Posit Hub, 2022.
+closure, and the operating frequency of the integrated sys-                          [Online]. Available: https://posithub.org/docs/posit standard-2.pdf
+tem remain open. Task results cover the sampled first-layer                      [6] L. Crespo, P. Tomás, N. Roma, and N. Neves, “Unified posit/IEEE-754
+replacements.                                                                        vector MAC unit for transprecision computing,” IEEE Transactions on
+                                                                                     Circuits and Systems II: Express Briefs, vol. 69, no. 5, pp. 2478–2482,
+                          VIII. C ONCLUSION                                          2022. [Online]. Available: https://doi.org/10.1109/TCSII.2022.3160191
+                                                                                 [7] D. Mallasén, R. Murillo, A. A. D. Barrio, G. Botella, L. Piñuel,
+   DFPVU provides explicit Posit32–binary32 interchange,                             and M. Prieto-Matias, “PERCIVAL: Open-source posit RISC-V core
+active-prefix vector work, and chained Posit32 multiplication                        with quire capability,” IEEE Transactions on Emerging Topics in
+                                                                                     Computing, vol. 10, no. 3, pp. 1241–1252, 2022. [Online]. Available:
+and accumulation at a tagged arithmetic boundary. The tested                         https://doi.org/10.1109/TETC.2022.3187199
+protocol, synthetic, and trace-derived cases match their ref-                    [8] D. Mallasén, A. A. D. Barrio, and M. Prieto-Matias, “Big-
+erences. Lane occupancy predicts the measured loss from                              PERCIVAL: Exploring the native use of 64-bit posit arithmetic
+                                                                                     in scientific computing,” IEEE Transactions on Computers,
+partial requests, and a fully occupied 1283 GEMM approaches                          vol. 73, no. 6, pp. 1472–1485, 2024. [Online]. Available:
+four useful MAC terms per cycle. Shared-memory GEMV                                  https://doi.org/10.1109/TC.2024.3377890
+measurements capture the benefit of overlapping operand reads                    [9] C. Leong, “SoftPosit,” Open-source software, 2018. [Online]. Available:
+and conversion, with cycle speedups of 1.44–2.00 over the                            https://gitlab.com/cerlane/SoftPosit
+                                                                                [10] The RISC-V Vector Extension, Version 1.0, RISC-V International,
+measured Ara kernel. Electrical closure and workload energy                          2021. [Online]. Available: https://github.com/riscvarchive/riscv-v-
+remain open.                                                                         spec/releases/tag/v1.0
+[11] M. Cavalcante, F. Schuiki, F. Zaruba, M. Schaffner, and L. Benini,
+     “Ara: A 1-GHz+ scalable and energy-efficient RISC-V vector
+     processor with multiprecision floating-point support in 22-nm FD-
+     SOI,” IEEE Transactions on Very Large Scale Integration (VLSI)
+     Systems, vol. 28, no. 2, pp. 530–543, 2020. [Online]. Available:
+     https://doi.org/10.1109/TVLSI.2019.2950087
+[12] S. Mach, F. Schuiki, F. Zaruba, and L. Benini, “FPnew: An
+     open-source multiformat floating-point unit architecture for energy-
+     proportional transprecision computing,” IEEE Transactions on Very
+     Large Scale Integration (VLSI) Systems, 2021. [Online]. Available:
+     https://doi.org/10.1109/TVLSI.2020.3044752
+[13] D. Hendrycks, C. Burns, S. Basart, A. Zou, M. Mazeika, D. Song, and
+     J. Steinhardt, “Measuring massive multitask language understanding,” in
+     International Conference on Learning Representations, 2021. [Online].
+     Available: https://arxiv.org/abs/2009.03300
+

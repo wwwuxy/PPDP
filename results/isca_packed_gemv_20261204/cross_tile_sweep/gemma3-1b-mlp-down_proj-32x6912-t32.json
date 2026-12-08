@@ -1,0 +1,122 @@
+{
+  "label": "gemma3-1b-mlp-down_proj-32x6912-t32",
+  "model": "gemma3-1b",
+  "projection": "mlp.down_proj",
+  "token": 32,
+  "m": 32,
+  "k": 6912,
+  "full_projection": false,
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/gemma3-1b/006_mlp_down_proj.input.f32": "841fccbddf2e8b84eadb66d50bf2d8c8e1a7b5a559c1d47624aeb7486feaec99",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/gemma3-1b/006_mlp_down_proj.weight.f32": "507ef3f7f8dfd6ce3b67febafe0441ad7fd4ca5dad3be1741efcf1adfd62acc4",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/gemma3-1b/metadata.json": "82c04f4271d7ee6ac88aef59bc8807f9769bfbd42704c4bded7ac1bc80e54e40"
+  },
+  "arms": [
+    {
+      "arm": "p16",
+      "format": 1,
+      "posit": true,
+      "weight_bytes": 442368,
+      "activation_bytes": 27648,
+      "output_bytes": 128,
+      "weight_nrmse": 1.3681492608227681e-09,
+      "nrmse": 1.0726093904449149e-07,
+      "nrmse_vs_ordered_ieee": 2.0094406934022567e-06,
+      "sha256": "1c00bf38014606095966d61cdb3171f56986fdeaa9609d532c246210ed12e12e",
+      "path": "local/fixtures/gemma3-1b-mlp-down_proj-32x6912-t32/p16.bin"
+    },
+    {
+      "arm": "p16-expanded",
+      "format": 0,
+      "posit": true,
+      "weight_bytes": 884736,
+      "activation_bytes": 27648,
+      "output_bytes": 128,
+      "weight_nrmse": 1.3681492608227681e-09,
+      "nrmse": 1.0726093904449149e-07,
+      "nrmse_vs_ordered_ieee": 2.0094406934022567e-06,
+      "sha256": "f94d724624ab967f08e6ab3a58d54a75dd11d57db11f82d3517f7892a0cff130",
+      "path": "local/fixtures/gemma3-1b-mlp-down_proj-32x6912-t32/p16-expanded.bin"
+    },
+    {
+      "arm": "fp16",
+      "format": 2,
+      "posit": false,
+      "weight_bytes": 442368,
+      "activation_bytes": 27648,
+      "output_bytes": 128,
+      "weight_nrmse": 3.3831763507014026e-08,
+      "nrmse": 2.0804839124654153e-06,
+      "nrmse_vs_ordered_ieee": 2.2794283233178836e-08,
+      "sha256": "e875217566635cf2ce2eefaef48cec5dfbe0aeb510473efc7ef0e383d4a4f5c0",
+      "path": "local/fixtures/gemma3-1b-mlp-down_proj-32x6912-t32/fp16.bin"
+    },
+    {
+      "arm": "fp16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 884736,
+      "activation_bytes": 27648,
+      "output_bytes": 128,
+      "weight_nrmse": 3.3831763507014026e-08,
+      "nrmse": 2.0804839124654153e-06,
+      "nrmse_vs_ordered_ieee": 2.2794283233178836e-08,
+      "sha256": "0e4db0ac9235278f52964f5d8862b065cb927e6fc123cd0677efb022a4adedc2",
+      "path": "local/fixtures/gemma3-1b-mlp-down_proj-32x6912-t32/fp16-expanded.bin"
+    },
+    {
+      "arm": "bf16",
+      "format": 3,
+      "posit": false,
+      "weight_bytes": 442368,
+      "activation_bytes": 27648,
+      "output_bytes": 128,
+      "weight_nrmse": 0.0,
+      "nrmse": 2.079399488693673e-06,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "6a079f4fb16259bf412c7c02a43ee233625fc53553f2b7775d8ab5eb79bf2a47",
+      "path": "local/fixtures/gemma3-1b-mlp-down_proj-32x6912-t32/bf16.bin"
+    },
+    {
+      "arm": "bf16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 884736,
+      "activation_bytes": 27648,
+      "output_bytes": 128,
+      "weight_nrmse": 0.0,
+      "nrmse": 2.079399488693673e-06,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "89c3366f374e9c3dca43f78f01ae47e158210f65c7248098f9e559c1ba2943da",
+      "path": "local/fixtures/gemma3-1b-mlp-down_proj-32x6912-t32/bf16-expanded.bin"
+    },
+    {
+      "arm": "fp32",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 884736,
+      "activation_bytes": 27648,
+      "output_bytes": 128,
+      "weight_nrmse": 0.0,
+      "nrmse": 2.079399488693673e-06,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "89c3366f374e9c3dca43f78f01ae47e158210f65c7248098f9e559c1ba2943da",
+      "path": "local/fixtures/gemma3-1b-mlp-down_proj-32x6912-t32/fp32.bin"
+    }
+  ],
+  "low_bit_software_controls": [
+    {
+      "arm": "int8-software",
+      "weight_nrmse": 0.010710950846756388,
+      "nrmse": 0.009706238712278801,
+      "weight_bytes_including_scales": 221312
+    },
+    {
+      "arm": "int4-software",
+      "weight_nrmse": 0.19437758028806873,
+      "nrmse": 0.30493215375446375,
+      "weight_bytes_including_scales": 110720
+    }
+  ]
+}

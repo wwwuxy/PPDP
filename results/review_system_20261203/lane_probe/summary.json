@@ -1,0 +1,111 @@
+[
+  {
+    "MAX_VECTOR_SIZE": 8,
+    "copy": "local/lanes-8/source",
+    "elaborate_scala_sha256": "774b89565927bde3dd32c2a73b8547caf8359ea76766e188ad493156c10ba43b",
+    "vector_size_encodable_prefixes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "vector_size_selector_to_prefix": {
+      "0": 8,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7
+    },
+    "intermediate_prefixes_not_encodable": [],
+    "elaboration_exit": 0,
+    "rtl_sha256": "67cfa39bd9d5e0b392ce549d694befb2ac759a6f6529a8210806ec9a695a2c2d",
+    "emitted_vector_size_range": "2:0",
+    "driver_sha256": "e6f88077323fe7ab65bab30a60048ce56f1958383b29069d26677d2915337512",
+    "build_exit": 0,
+    "executable_sha256": "ec271d73f8348148b4bcf93494188aefdd9996259aae682238a1f91cbb97ff9d",
+    "behavior_exit": 0,
+    "status": "PROBE_PASS",
+    "actual_csv_sha256": "dfb306c27ae34dd07d912fedc1e2ff1b018cf005c85413b51215044ce94ca1ce"
+  },
+  {
+    "MAX_VECTOR_SIZE": 1,
+    "copy": "local/lanes-1/source",
+    "elaborate_scala_sha256": "25a3ae5fa5eba11b1bb59ad6438a62f3e33a80e41d290335a3367c18cef12a03",
+    "vector_size_encodable_prefixes": [
+      1
+    ],
+    "vector_size_selector_to_prefix": {
+      "0": 1,
+      "1": 1
+    },
+    "intermediate_prefixes_not_encodable": [],
+    "elaboration_exit": 0,
+    "rtl_sha256": "9df6839117fa5a13cc11bf836c99c15bdb0ec3464d4c6e229984079a422bbf0c",
+    "emitted_vector_size_range": "2:0",
+    "driver_sha256": "45f65bb16e73bdd551d1afa6e5d78a195efaebf8a78921aeff174a068cd735bb",
+    "build_exit": 0,
+    "executable_sha256": "8a5666171d6f4fce98ecd23047084ad8a9ec7bdbde5a609aea63085518cd4697",
+    "behavior_exit": 0,
+    "status": "PROBE_PASS",
+    "actual_csv_sha256": "3e4ac36fc0950fa9ed396f7513fafbf02b167ef787ab19d4200cec79b077d140"
+  },
+  {
+    "MAX_VECTOR_SIZE": 2,
+    "copy": "local/lanes-2/source",
+    "elaborate_scala_sha256": "f969690600af6e9e79ae92e44f306a43683a9eb92954ee848c4488e3dede2786",
+    "vector_size_encodable_prefixes": [
+      1,
+      2
+    ],
+    "vector_size_selector_to_prefix": {
+      "0": 2,
+      "1": 1,
+      "2": 2
+    },
+    "intermediate_prefixes_not_encodable": [],
+    "elaboration_exit": 0,
+    "rtl_sha256": "354acd3506ad3b60a10f775569c665600fbfa3c60d379d3c1486fe8a4ef76bc0",
+    "emitted_vector_size_range": "2:0",
+    "driver_sha256": "75b3d8f25a0787e321af3ba7765c9156b78436b3c5c88ef0d047425146aa1c17",
+    "build_exit": 0,
+    "executable_sha256": "2d687d16d3ac5e790a221bd34e5d331c7b9b2ff15acbc5f97c012f175f0c5e36",
+    "behavior_exit": 0,
+    "status": "PROBE_PASS",
+    "actual_csv_sha256": "129f37a2103aebdcb5e3ad5662c9037cd3bc68213e44dbdf4ac24b0a387523b9"
+  },
+  {
+    "MAX_VECTOR_SIZE": 4,
+    "copy": "local/lanes-4/source",
+    "elaborate_scala_sha256": "e02df42e269e6358046ab888b5d2bba9a192c54085c5e434ea4154c4644056d9",
+    "vector_size_encodable_prefixes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "vector_size_selector_to_prefix": {
+      "0": 4,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4
+    },
+    "intermediate_prefixes_not_encodable": [],
+    "elaboration_exit": 0,
+    "rtl_sha256": "5b6d33a72e71914251a8567af27b8fd5b00c63267a15130057102ef986dd15e3",
+    "emitted_vector_size_range": "2:0",
+    "driver_sha256": "8f2fcda6b38f0ca9cc957776d3955f385f2c95ad03402553d1556c7a923e744e",
+    "build_exit": 0,
+    "executable_sha256": "6c70eb92d161b6eb2248580525a39572485b74a623a0c745e2ba87c2295074dc",
+    "behavior_exit": 0,
+    "status": "PROBE_PASS",
+    "actual_csv_sha256": "24fcb6dfc8c78f3bad0042dae30a066309ff6b15afecd65b481a6725833086fa"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "attention": "sdpa",
+  "batch_size": 2,
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-u",
+    "results/review_system_20261203/gemma_accuracy/run.py"
+  ],
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "module": "mlp.down_proj",
+  "platform": "Linux-6.17.0-1014-nvidia-aarch64-with-glibc2.39",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "repository": "google/gemma-3-1b-it",
+  "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "scope": "down_proj",
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/review_followup_20261203/task_accuracy/run_task_accuracy.py": "a2bf166275765fc5ab4dd0a0a2a1fc0e0c09087cab8bb2011c1b7e5e92c29ce3",
+    "DFPVU/results/review_followup_20261203/task_accuracy/task_kernel.cpp": "4e0fcdc7ba36c7b0dd11b8cba66e110f31be02a95ccf1b1700dbe1d146f2ce7f",
+    "DFPVU/results/review_supplement_20261202/accuracy/run_accuracy.py": "9cc80002aaf224f905dfa0357b523a43a800474b3978b4b628b7001a463bd79e",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/added_tokens.json": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/config.json": "19cb5d28c97778271ba2b3c3df47bf76bdd6706724777a2318b3522230afe91e",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/generation_config.json": "fd9324becc53c4be610db39e13a613006f09fd6ef71a95fb6320dc33157490a3",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/model.safetensors": "3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/special_tokens_map.json": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/tokenizer.json": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/tokenizer.model": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/tokenizer_config.json": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1",
+    "DFPVU/results/review_supplement_20261202/model-sources.json": "9d86522d639b764692a4b35a63efc7395eb058551ca17bcf35f79a57f44b7ae7",
+    "DFPVU/results/review_supplement_20261202/reference/reference-validation.json": "f82b9411838f63155b35598080292d0502b5bacd02f4d5bcf8bdb76cf97a6d7b",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/calibration.json": "1a3a0dd4694dc22ae068048ace1469fef232b2eec123b3deb8cfedd68f0d5194",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/protocol.md": "b5169fe2354f5de65e58d540ecc2443503847655847cadb3ad2a990ef192ddc5",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/run.py": "b325153af548c7f908eafaaa25f1639ff0d383402d7fbfd1f0ad982b82308159",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/windows.json": "130ae14c3ce0e06ac2b7a0bdc5bbdb3ce3eaae6479295ce49ee41c05f18df248"
+  },
+  "threads": 6,
+  "torch": "2.14.1+cu132",
+  "transformers": "5.24.1",
+  "vocab_size": 262144
+}

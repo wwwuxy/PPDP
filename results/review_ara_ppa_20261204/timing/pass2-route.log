@@ -1,0 +1,486 @@
+[INFO ORD-0030] Using 8 thread(s).
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       27
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   PvuTop
+Die area:                 ( 0 0 ) ( 2110470 2110470 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     383107
+Number of terminals:      1507
+Number of snets:          1
+Number of nets:           407033
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+  Complete 200000 instances.
+  Complete 300000 instances.
+[INFO DRT-0164] Number of unique instances = 101.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0018]   Complete 200000 insts.
+[INFO DRT-0018]   Complete 300000 insts.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 5478386.
+[INFO DRT-0033] via1 shape region query size = 0.
+[INFO DRT-0033] metal2 shape region query size = 928.
+[INFO DRT-0033] via2 shape region query size = 0.
+[INFO DRT-0033] metal3 shape region query size = 579.
+[INFO DRT-0033] via3 shape region query size = 0.
+[INFO DRT-0033] metal4 shape region query size = 0.
+[INFO DRT-0033] via4 shape region query size = 0.
+[INFO DRT-0033] metal5 shape region query size = 0.
+[INFO DRT-0033] via5 shape region query size = 0.
+[INFO DRT-0033] metal6 shape region query size = 0.
+[INFO DRT-0033] via6 shape region query size = 0.
+[INFO DRT-0033] metal7 shape region query size = 0.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 577 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0081]   Complete 101 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0082]   Complete 50000 groups.
+[INFO DRT-0082]   Complete 60000 groups.
+[INFO DRT-0082]   Complete 70000 groups.
+[INFO DRT-0082]   Complete 80000 groups.
+[INFO DRT-0082]   Complete 90000 groups.
+[INFO DRT-0082]   Complete 100000 groups.
+[INFO DRT-0082]   Complete 200000 groups.
+[INFO DRT-0084]   Complete 237189 groups.
+#scanned instances     = 383107
+#unique  instances     = 101
+#stdCellGenAp          = 3048
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 2196
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 1289931
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:06:22, elapsed time = 00:00:51, memory = 2301.85 (MB), peak = 2301.40 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+[INFO DRT-0156] guideIn read 400000 guides.
+[INFO DRT-0156] guideIn read 500000 guides.
+[INFO DRT-0156] guideIn read 600000 guides.
+[INFO DRT-0156] guideIn read 700000 guides.
+[INFO DRT-0156] guideIn read 800000 guides.
+[INFO DRT-0156] guideIn read 900000 guides.
+[INFO DRT-0156] guideIn read 1000000 guides.
+[INFO DRT-0156] guideIn read 2000000 guides.
+
+[INFO DRT-0157] Number of guides:     2793480
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 370 STEP 5700 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 370 STEP 5700 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0026]   Complete 400000 origin guides.
+[INFO DRT-0026]   Complete 500000 origin guides.
+[INFO DRT-0026]   Complete 600000 origin guides.
+[INFO DRT-0026]   Complete 700000 origin guides.
+[INFO DRT-0026]   Complete 800000 origin guides.
+[INFO DRT-0026]   Complete 900000 origin guides.
+[INFO DRT-0027]   Complete 1000000 origin guides.
+[INFO DRT-0027]   Complete 2000000 origin guides.
+[INFO DRT-0028]   Complete active.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete metal1.
+[INFO DRT-0028]   Complete via1.
+[INFO DRT-0028]   Complete metal2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete metal3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete metal4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete metal5.
+[INFO DRT-0028]   Complete via5.
+[INFO DRT-0028]   Complete metal6.
+[INFO DRT-0028]   Complete via6.
+[INFO DRT-0028]   Complete metal7.
+[INFO DRT-0028]   Complete via7.
+[INFO DRT-0028]   Complete metal8.
+[INFO DRT-0028]   Complete via8.
+[INFO DRT-0028]   Complete metal9.
+[INFO DRT-0028]   Complete via9.
+[INFO DRT-0028]   Complete metal10.
+[ERROR DRT-0218] Guide is not connected to design for net _145046_
+[ERROR DRT-0218] Guide is not connected to design for net _194103_
+[ERROR DRT-0218] Guide is not connected to design for net _146144_
+[ERROR DRT-0218] Guide is not connected to design for net _338692_
+[ERROR DRT-0218] Guide is not connected to design for net _098989_
+[ERROR DRT-0218] Guide is not connected to design for net _194971_
+[ERROR DRT-0218] Guide is not connected to design for net _099778_
+[ERROR DRT-0218] Guide is not connected to design for net _100019_
+[ERROR DRT-0218] Guide is not connected to design for net _100659_
+[ERROR DRT-0218] Guide is not connected to design for net _100692_
+[ERROR DRT-0218] Guide is not connected to design for net _009368_
+[ERROR DRT-0218] Guide is not connected to design for net _101219_
+[ERROR DRT-0218] Guide is not connected to design for net _101366_
+[ERROR DRT-0218] Guide is not connected to design for net _245258_
+[ERROR DRT-0218] Guide is not connected to design for net _009841_
+[ERROR DRT-0218] Guide is not connected to design for net _010008_
+[ERROR DRT-0218] Guide is not connected to design for net _101746_
+[ERROR DRT-0218] Guide is not connected to design for net _196194_
+[ERROR DRT-0218] Guide is not connected to design for net _101804_
+[ERROR DRT-0218] Guide is not connected to design for net _010366_
+[ERROR DRT-0218] Guide is not connected to design for net _102224_
+[ERROR DRT-0218] Guide is not connected to design for net _010477_
+[ERROR DRT-0218] Guide is not connected to design for net _010714_
+[ERROR DRT-0218] Guide is not connected to design for net _011077_
+[ERROR DRT-0218] Guide is not connected to design for net _149875_
+[ERROR DRT-0218] Guide is not connected to design for net _102930_
+[ERROR DRT-0218] Guide is not connected to design for net _103145_
+[ERROR DRT-0218] Guide is not connected to design for net _011837_
+[ERROR DRT-0218] Guide is not connected to design for net _012005_
+[ERROR DRT-0218] Guide is not connected to design for net _012015_
+[ERROR DRT-0218] Guide is not connected to design for net _150502_
+[ERROR DRT-0218] Guide is not connected to design for net _052539_
+[ERROR DRT-0218] Guide is not connected to design for net _103640_
+[ERROR DRT-0218] Guide is not connected to design for net _012367_
+[ERROR DRT-0218] Guide is not connected to design for net _012603_
+[ERROR DRT-0218] Guide is not connected to design for net _013007_
+[ERROR DRT-0218] Guide is not connected to design for net _013231_
+[ERROR DRT-0218] Guide is not connected to design for net _293660_
+[ERROR DRT-0218] Guide is not connected to design for net _053168_
+[ERROR DRT-0218] Guide is not connected to design for net _053414_
+[ERROR DRT-0218] Guide is not connected to design for net _053792_
+[ERROR DRT-0218] Guide is not connected to design for net _053917_
+[ERROR DRT-0218] Guide is not connected to design for net _013990_
+[ERROR DRT-0218] Guide is not connected to design for net _014215_
+[ERROR DRT-0218] Guide is not connected to design for net _054094_
+[ERROR DRT-0218] Guide is not connected to design for net _014233_
+[ERROR DRT-0218] Guide is not connected to design for net _247464_
+[ERROR DRT-0218] Guide is not connected to design for net _294222_
+[ERROR DRT-0218] Guide is not connected to design for net _054287_
+[ERROR DRT-0218] Guide is not connected to design for net _247623_
+[ERROR DRT-0218] Guide is not connected to design for net _248039_
+[ERROR DRT-0218] Guide is not connected to design for net _152573_
+[ERROR DRT-0218] Guide is not connected to design for net _055895_
+[ERROR DRT-0218] Guide is not connected to design for net _296165_
+[ERROR DRT-0218] Guide is not connected to design for net _055927_
+[ERROR DRT-0218] Guide is not connected to design for net _056121_
+[ERROR DRT-0218] Guide is not connected to design for net _250563_
+[ERROR DRT-0218] Guide is not connected to design for net _056319_
+[ERROR DRT-0218] Guide is not connected to design for net _056400_
+[ERROR DRT-0218] Guide is not connected to design for net _251032_
+[ERROR DRT-0218] Guide is not connected to design for net _017386_
+[ERROR DRT-0218] Guide is not connected to design for net _345252_
+[ERROR DRT-0218] Guide is not connected to design for net _057037_
+[ERROR DRT-0218] Guide is not connected to design for net _057367_
+[ERROR DRT-0218] Guide is not connected to design for net _202693_
+[ERROR DRT-0218] Guide is not connected to design for net _057541_
+[ERROR DRT-0218] Guide is not connected to design for net _058686_
+  complete 100000 nets.
+[ERROR DRT-0218] Guide is not connected to design for net _109045_
+[ERROR DRT-0218] Guide is not connected to design for net _204055_
+[ERROR DRT-0218] Guide is not connected to design for net _059126_
+[ERROR DRT-0218] Guide is not connected to design for net _018952_
+[ERROR DRT-0218] Guide is not connected to design for net _059188_
+[ERROR DRT-0218] Guide is not connected to design for net _019215_
+[ERROR DRT-0218] Guide is not connected to design for net _059528_
+[ERROR DRT-0218] Guide is not connected to design for net _254495_
+[ERROR DRT-0218] Guide is not connected to design for net _059974_
+[ERROR DRT-0218] Guide is not connected to design for net _254780_
+[ERROR DRT-0218] Guide is not connected to design for net _020171_
+[ERROR DRT-0218] Guide is not connected to design for net _255001_
+[ERROR DRT-0218] Guide is not connected to design for net _020270_
+[ERROR DRT-0218] Guide is not connected to design for net _020335_
+[ERROR DRT-0218] Guide is not connected to design for net _255090_
+[ERROR DRT-0218] Guide is not connected to design for net _060816_
+[ERROR DRT-0218] Guide is not connected to design for net _158677_
+[ERROR DRT-0218] Guide is not connected to design for net _021030_
+[ERROR DRT-0218] Guide is not connected to design for net _061090_
+[ERROR DRT-0218] Guide is not connected to design for net _021134_
+[ERROR DRT-0218] Guide is not connected to design for net _021181_
+[ERROR DRT-0218] Guide is not connected to design for net _306060_
+[ERROR DRT-0218] Guide is not connected to design for net _206263_
+[ERROR DRT-0218] Guide is not connected to design for net _021525_
+[ERROR DRT-0218] Guide is not connected to design for net _021630_
+[ERROR DRT-0218] Guide is not connected to design for net _021868_
+[ERROR DRT-0218] Guide is not connected to design for net _021924_
+[ERROR DRT-0218] Guide is not connected to design for net _022112_
+[ERROR DRT-0218] Guide is not connected to design for net _111545_
+[ERROR DRT-0218] Guide is not connected to design for net _111734_
+[ERROR DRT-0218] Guide is not connected to design for net _307098_
+[ERROR DRT-0218] Guide is not connected to design for net _112402_
+[ERROR DRT-0218] Guide is not connected to design for net _307425_
+[ERROR DRT-0218] Guide is not connected to design for net _351044_
+[ERROR DRT-0218] Guide is not connected to design for net _307832_
+[ERROR DRT-0218] Guide is not connected to design for net _024637_
+[ERROR DRT-0218] Guide is not connected to design for net _024695_
+[ERROR DRT-0218] Guide is not connected to design for net _025278_
+[ERROR DRT-0218] Guide is not connected to design for net _025393_
+[ERROR DRT-0218] Guide is not connected to design for net _025488_
+[ERROR DRT-0218] Guide is not connected to design for net _025996_
+[ERROR DRT-0218] Guide is not connected to design for net _026732_
+[ERROR DRT-0218] Guide is not connected to design for net _309633_
+[ERROR DRT-0218] Guide is not connected to design for net _063867_
+[ERROR DRT-0218] Guide is not connected to design for net _310329_
+[ERROR DRT-0218] Guide is not connected to design for net _028415_
+[ERROR DRT-0218] Guide is not connected to design for net _028517_
+[ERROR DRT-0218] Guide is not connected to design for net _064844_
+[ERROR DRT-0218] Guide is not connected to design for net _028883_
+[ERROR DRT-0218] Guide is not connected to design for net _260632_
+[ERROR DRT-0218] Guide is not connected to design for net _065756_
+[ERROR DRT-0218] Guide is not connected to design for net _029391_
+[ERROR DRT-0218] Guide is not connected to design for net _066679_
+[ERROR DRT-0218] Guide is not connected to design for net _029555_
+[ERROR DRT-0218] Guide is not connected to design for net _354840_
+[ERROR DRT-0218] Guide is not connected to design for net _311617_
+[ERROR DRT-0218] Guide is not connected to design for net _029758_
+[ERROR DRT-0218] Guide is not connected to design for net _067265_
+[ERROR DRT-0218] Guide is not connected to design for net _067681_
+[ERROR DRT-0218] Guide is not connected to design for net _211633_
+[ERROR DRT-0218] Guide is not connected to design for net _030146_
+[ERROR DRT-0218] Guide is not connected to design for net _030401_
+[ERROR DRT-0218] Guide is not connected to design for net _116692_
+[ERROR DRT-0218] Guide is not connected to design for net _030459_
+[ERROR DRT-0218] Guide is not connected to design for net _068571_
+[ERROR DRT-0218] Guide is not connected to design for net _212098_
+[ERROR DRT-0218] Guide is not connected to design for net _068995_
+[ERROR DRT-0218] Guide is not connected to design for net _164219_
+[ERROR DRT-0218] Guide is not connected to design for net _312568_
+[ERROR DRT-0218] Guide is not connected to design for net _069334_
+[ERROR DRT-0218] Guide is not connected to design for net _355873_
+[ERROR DRT-0218] Guide is not connected to design for net _212726_
+[ERROR DRT-0218] Guide is not connected to design for net _312987_
+[ERROR DRT-0218] Guide is not connected to design for net _164832_
+[ERROR DRT-0218] Guide is not connected to design for net _212952_
+[ERROR DRT-0218] Guide is not connected to design for net _212986_
+[ERROR DRT-0218] Guide is not connected to design for net _313105_
+[ERROR DRT-0218] Guide is not connected to design for net _164848_
+[ERROR DRT-0218] Guide is not connected to design for net _262046_
+[ERROR DRT-0218] Guide is not connected to design for net _070323_
+[ERROR DRT-0218] Guide is not connected to design for net _213612_
+[ERROR DRT-0218] Guide is not connected to design for net _313629_
+[ERROR DRT-0218] Guide is not connected to design for net _213735_
+[ERROR DRT-0218] Guide is not connected to design for net _071190_
+[ERROR DRT-0218] Guide is not connected to design for net _071268_
+[ERROR DRT-0218] Guide is not connected to design for net _071344_
+[ERROR DRT-0218] Guide is not connected to design for net _071617_
+[ERROR DRT-0218] Guide is not connected to design for net _357005_
+[ERROR DRT-0218] Guide is not connected to design for net _072414_
+[ERROR DRT-0218] Guide is not connected to design for net _032438_
+[ERROR DRT-0218] Guide is not connected to design for net _214497_
+[ERROR DRT-0218] Guide is not connected to design for net _072909_
+[ERROR DRT-0218] Guide is not connected to design for net _314390_
+[ERROR DRT-0218] Guide is not connected to design for net _073013_
+[ERROR DRT-0218] Guide is not connected to design for net _314460_
+[ERROR DRT-0218] Guide is not connected to design for net _314594_
+[ERROR DRT-0218] Guide is not connected to design for net _073633_
+[ERROR DRT-0218] Guide is not connected to design for net _033002_
+[ERROR DRT-0218] Guide is not connected to design for net _073822_
+[ERROR DRT-0218] Guide is not connected to design for net _073885_
+[ERROR DRT-0218] Guide is not connected to design for net _118693_
+[ERROR DRT-0218] Guide is not connected to design for net _074448_
+  complete 200000 nets.
+[ERROR DRT-0218] Guide is not connected to design for net _075143_
+[ERROR DRT-0218] Guide is not connected to design for net _075753_
+[ERROR DRT-0218] Guide is not connected to design for net _076340_
+[ERROR DRT-0218] Guide is not connected to design for net _076481_
+[ERROR DRT-0218] Guide is not connected to design for net _034821_
+[ERROR DRT-0218] Guide is not connected to design for net _120015_
+[ERROR DRT-0218] Guide is not connected to design for net _120185_
+[ERROR DRT-0218] Guide is not connected to design for net _120882_
+[ERROR DRT-0218] Guide is not connected to design for net _360591_
+[ERROR DRT-0218] Guide is not connected to design for net _217665_
+[ERROR DRT-0218] Guide is not connected to design for net _267036_
+[ERROR DRT-0218] Guide is not connected to design for net _318041_
+[ERROR DRT-0218] Guide is not connected to design for net _036468_
+[ERROR DRT-0218] Guide is not connected to design for net _318391_
+[ERROR DRT-0218] Guide is not connected to design for net _036793_
+[ERROR DRT-0218] Guide is not connected to design for net _318945_
+[ERROR DRT-0218] Guide is not connected to design for net _080841_
+[ERROR DRT-0218] Guide is not connected to design for net _081140_
+[ERROR DRT-0218] Guide is not connected to design for net _268033_
+[ERROR DRT-0218] Guide is not connected to design for net _081282_
+[ERROR DRT-0218] Guide is not connected to design for net _081432_
+[ERROR DRT-0218] Guide is not connected to design for net _219036_
+[ERROR DRT-0218] Guide is not connected to design for net _081974_
+[ERROR DRT-0218] Guide is not connected to design for net _082187_
+[ERROR DRT-0218] Guide is not connected to design for net _037493_
+[ERROR DRT-0218] Guide is not connected to design for net _219793_
+[ERROR DRT-0218] Guide is not connected to design for net _219948_
+[ERROR DRT-0218] Guide is not connected to design for net _123353_
+[ERROR DRT-0218] Guide is not connected to design for net _123494_
+[ERROR DRT-0218] Guide is not connected to design for net _083977_
+[ERROR DRT-0218] Guide is not connected to design for net _038597_
+[ERROR DRT-0218] Guide is not connected to design for net _174358_
+[ERROR DRT-0218] Guide is not connected to design for net _038848_
+[ERROR DRT-0218] Guide is not connected to design for net _039087_
+[ERROR DRT-0218] Guide is not connected to design for net _085108_
+[ERROR DRT-0218] Guide is not connected to design for net _362612_
+[ERROR DRT-0218] Guide is not connected to design for net _362814_
+[ERROR DRT-0218] Guide is not connected to design for net _362952_
+[ERROR DRT-0218] Guide is not connected to design for net _270630_
+[ERROR DRT-0218] Guide is not connected to design for net _040067_
+[ERROR DRT-0218] Guide is not connected to design for net _363554_
+[ERROR DRT-0218] Guide is not connected to design for net _363561_
+[ERROR DRT-0218] Guide is not connected to design for net _270871_
+[ERROR DRT-0218] Guide is not connected to design for net _086830_
+[ERROR DRT-0218] Guide is not connected to design for net _364070_
+[ERROR DRT-0218] Guide is not connected to design for net _271307_
+[ERROR DRT-0218] Guide is not connected to design for net _271338_
+[ERROR DRT-0218] Guide is not connected to design for net _175537_
+[ERROR DRT-0218] Guide is not connected to design for net _271407_
+[ERROR DRT-0218] Guide is not connected to design for net _364312_
+[ERROR DRT-0218] Guide is not connected to design for net _364431_
+[ERROR DRT-0218] Guide is not connected to design for net _364457_
+[ERROR DRT-0218] Guide is not connected to design for net _087406_
+[ERROR DRT-0218] Guide is not connected to design for net _365066_
+[ERROR DRT-0218] Guide is not connected to design for net _088008_
+[ERROR DRT-0218] Guide is not connected to design for net _224419_
+[ERROR DRT-0218] Guide is not connected to design for net _365146_
+[ERROR DRT-0218] Guide is not connected to design for net _365263_
+[ERROR DRT-0218] Guide is not connected to design for net _088556_
+[ERROR DRT-0218] Guide is not connected to design for net _365359_
+[ERROR DRT-0218] Guide is not connected to design for net _272439_
+[ERROR DRT-0218] Guide is not connected to design for net _272565_
+[ERROR DRT-0218] Guide is not connected to design for net _365473_
+[ERROR DRT-0218] Guide is not connected to design for net _365474_
+[ERROR DRT-0218] Guide is not connected to design for net _272748_
+[ERROR DRT-0218] Guide is not connected to design for net _273663_
+[ERROR DRT-0218] Guide is not connected to design for net _273827_
+[ERROR DRT-0218] Guide is not connected to design for net _322203_
+[ERROR DRT-0218] Guide is not connected to design for net _226009_
+[ERROR DRT-0218] Guide is not connected to design for net _322669_
+[ERROR DRT-0218] Guide is not connected to design for net _226091_
+[ERROR DRT-0218] Guide is not connected to design for net _177821_
+[ERROR DRT-0218] Guide is not connected to design for net _323422_
+[ERROR DRT-0218] Guide is not connected to design for net _276648_
+[ERROR DRT-0218] Guide is not connected to design for net _276888_
+[ERROR DRT-0218] Guide is not connected to design for net _044713_
+[ERROR DRT-0218] Guide is not connected to design for net _323894_
+[ERROR DRT-0218] Guide is not connected to design for net _277401_
+[ERROR DRT-0218] Guide is not connected to design for net _045228_
+[ERROR DRT-0218] Guide is not connected to design for net _277944_
+[ERROR DRT-0218] Guide is not connected to design for net _091072_
+[ERROR DRT-0218] Guide is not connected to design for net _091265_
+[ERROR DRT-0218] Guide is not connected to design for net _091333_
+[ERROR DRT-0218] Guide is not connected to design for net _091522_
+  complete 300000 nets.
+[ERROR DRT-0218] Guide is not connected to design for net _179869_
+[ERROR DRT-0218] Guide is not connected to design for net _092081_
+[ERROR DRT-0218] Guide is not connected to design for net _092315_
+[ERROR DRT-0218] Guide is not connected to design for net _092563_
+[ERROR DRT-0218] Guide is not connected to design for net _092906_
+[ERROR DRT-0218] Guide is not connected to design for net _093018_
+[ERROR DRT-0218] Guide is not connected to design for net _093696_
+[ERROR DRT-0218] Guide is not connected to design for net _093702_
+[ERROR DRT-0218] Guide is not connected to design for net _231002_
+[ERROR DRT-0218] Guide is not connected to design for net _133240_
+[ERROR DRT-0218] Guide is not connected to design for net _284410_
+[ERROR DRT-0218] Guide is not connected to design for net _284534_
+[ERROR DRT-0218] Guide is not connected to design for net _288121_
+[ERROR DRT-0218] Guide is not connected to design for net _186528_
+[ERROR DRT-0218] Guide is not connected to design for net _233091_
+[ERROR DRT-0218] Guide is not connected to design for net _328907_
+[ERROR DRT-0218] Guide is not connected to design for net _329137_
+[ERROR DRT-0218] Guide is not connected to design for net _233482_
+[ERROR DRT-0218] Guide is not connected to design for net _187922_
+[ERROR DRT-0218] Guide is not connected to design for net _332533_
+[ERROR DRT-0218] Guide is not connected to design for net _138831_
+[ERROR DRT-0218] Guide is not connected to design for net _139429_
+[ERROR DRT-0218] Guide is not connected to design for net _239758_
+[ERROR DRT-0218] Guide is not connected to design for net _240134_
+[ERROR DRT-0218] Guide is not connected to design for net _142928_
+DRT-0218
+    while executing
+"drt::detailed_route_cmd $output_maze $output_drc  $output_guide_coverage $db_process_node $enable_via_gen $droute_end_iter  $via_in_pin_bottom_layer $..."
+    (procedure "detailed_route" line 121)
+    invoked from within
+"detailed_route -droute_end_iter $::env(DFPVU_ROUTE_ITERS) -output_drc [file join $out "$tag-drc.rpt"]"
+    ("route" arm line 5)
+    invoked from within
+"switch -- $mode {
+    repair {
+        load_checkpoint $::env(DFPVU_TIMING_INPUT_DB) $platform
+        if {![design_is_routed]} {error "repair input c..."
+    (file "DFPVU/results/review_ara_ppa_20261204/timing/electrical-closure.tcl" line 52)
+Command exited with non-zero status 1
+	Command being timed: "timeout --kill-after=15s 600s software/bin/openroad -no_init -no_splash -exit DFPVU/results/review_ara_ppa_20261204/timing/electrical-closure.tcl"
+	User time (seconds): 393.11
+	System time (seconds): 2.08
+	Percent of CPU this job got: 653%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3258772
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 893207
+	Voluntary context switches: 226
+	Involuntary context switches: 140130
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

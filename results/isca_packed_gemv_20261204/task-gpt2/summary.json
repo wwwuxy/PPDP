@@ -1,0 +1,100 @@
+[
+  {
+    "variant": "framework",
+    "labels": 248,
+    "mean_nll": 4.690318200541608,
+    "ppl": 108.88782245954945,
+    "correct": 58,
+    "top1_changes_vs_ordered_fp32": null,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 0,
+      "mlp.c_proj": 0,
+      "attn.c_attn": 0,
+      "attn.c_proj": 0
+    }
+  },
+  {
+    "variant": "fp32",
+    "labels": 248,
+    "mean_nll": 4.690318116076659,
+    "ppl": 108.8878132623455,
+    "correct": 58,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 256,
+      "mlp.c_proj": 256,
+      "attn.c_attn": 256,
+      "attn.c_proj": 256
+    }
+  },
+  {
+    "variant": "p16",
+    "labels": 248,
+    "mean_nll": 4.690322113531075,
+    "ppl": 108.8882485372855,
+    "correct": 58,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 256,
+      "mlp.c_proj": 256,
+      "attn.c_attn": 256,
+      "attn.c_proj": 256
+    }
+  },
+  {
+    "variant": "fp16",
+    "labels": 248,
+    "mean_nll": 4.6903415297629465,
+    "ppl": 108.89036275729218,
+    "correct": 58,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 256,
+      "mlp.c_proj": 256,
+      "attn.c_attn": 256,
+      "attn.c_proj": 256
+    }
+  },
+  {
+    "variant": "bf16",
+    "labels": 248,
+    "mean_nll": 4.690422103289223,
+    "ppl": 108.89913679126977,
+    "correct": 57,
+    "top1_changes_vs_ordered_fp32": 1,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 256,
+      "mlp.c_proj": 256,
+      "attn.c_attn": 256,
+      "attn.c_proj": 256
+    }
+  },
+  {
+    "variant": "int8",
+    "labels": 248,
+    "mean_nll": 4.690868385226958,
+    "ppl": 108.94774735525615,
+    "correct": 57,
+    "top1_changes_vs_ordered_fp32": 2,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 256,
+      "mlp.c_proj": 256,
+      "attn.c_attn": 256,
+      "attn.c_proj": 256
+    }
+  },
+  {
+    "variant": "int4",
+    "labels": 248,
+    "mean_nll": 4.712551539132278,
+    "ppl": 111.33587563939695,
+    "correct": 56,
+    "top1_changes_vs_ordered_fp32": 19,
+    "linear_calls_tokens": {
+      "mlp.c_fc": 256,
+      "mlp.c_proj": 256,
+      "attn.c_attn": 256,
+      "attn.c_proj": 256
+    }
+  }
+]

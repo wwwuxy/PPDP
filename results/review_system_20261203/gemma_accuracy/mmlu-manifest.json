@@ -1,0 +1,37 @@
+{
+  "batch_size": 2,
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-u",
+    "results/review_system_20261203/gemma_accuracy/run_mmlu.py"
+  ],
+  "options": [
+    " A",
+    " B",
+    " C",
+    " D"
+  ],
+  "repository": "google/gemma-3-1b-it",
+  "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "scope": "down_proj",
+  "selection_per_subject": 12,
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/model.safetensors": "3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6",
+    "DFPVU/results/review_supplement_20261202/local/models/gemma-3-1b-it/tokenizer.json": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/calibration.json": "1a3a0dd4694dc22ae068048ace1469fef232b2eec123b3deb8cfedd68f0d5194",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/mmlu-inputs.json": "b8409c387d223352eb8c81256be8a7168c3fd6d4a7c8e420fed7e38031eb12a1",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/mmlu-protocol.md": "ab6f84d97dc4cbc4311d6689389c01bb787cb61cc5e2e0ebd7ab6b25cc0b7461",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/run-manifest.json": "c535f9200617e326cbb837c205e19fe5b6af39cfe3838ad732e652ee1059d626",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/run_mmlu.py": "eb664fbd494f10ebba9461b7e4f5a5e3bb9fc225579fb4d82462a6fbecf08ad8",
+    "data/mmlu/mmlu_16subj.json": "30edbfce4ddf1c09ef2edf662142eac6450abc64f8d0ca5108b1474135dc4d00"
+  },
+  "subjects": [
+    "astronomy",
+    "conceptual_physics",
+    "formal_logic",
+    "high_school_geography"
+  ],
+  "threads": 6
+}

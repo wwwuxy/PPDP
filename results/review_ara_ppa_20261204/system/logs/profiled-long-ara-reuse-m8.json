@@ -1,0 +1,13 @@
+{
+  "cohort": "long",
+  "name": "ara-reuse-m8",
+  "exit_code": 2,
+  "log": "logs/profiled-long-ara-reuse-m8.txt",
+  "elf_sha256": "aaa8ca6b779118b7f5c6d92202261d0893331c34aaf81aa39bd74cce9ec4966a",
+  "log_sha256": "e034b4ea971b06973d5c0ecd53da27124d23f38fff2175ac043d0b243d1d5a3e",
+  "verified": false,
+  "failure": "No arithmetic result",
+  "tohost": [
+    "2"
+  ]
+}

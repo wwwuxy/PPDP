@@ -1,0 +1,87 @@
+[
+  {
+    "variant": "fp32",
+    "labels": 1016,
+    "mean_nll": 3.5091662915488926,
+    "ppl": 33.420393301628835,
+    "correct": 380,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "mlp.down_proj": 1024,
+      "self_attn.q_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.v_proj": 1024,
+      "self_attn.o_proj": 1024
+    }
+  },
+  {
+    "variant": "p16",
+    "labels": 1016,
+    "mean_nll": 3.5091666361707867,
+    "ppl": 33.42040481903006,
+    "correct": 380,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "mlp.down_proj": 1024,
+      "self_attn.q_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.v_proj": 1024,
+      "self_attn.o_proj": 1024
+    }
+  },
+  {
+    "variant": "fp16",
+    "labels": 1016,
+    "mean_nll": 3.5091663670553506,
+    "ppl": 33.42039582508445,
+    "correct": 380,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "mlp.down_proj": 1024,
+      "self_attn.q_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.v_proj": 1024,
+      "self_attn.o_proj": 1024
+    }
+  },
+  {
+    "variant": "bf16",
+    "labels": 1016,
+    "mean_nll": 3.5091662915488926,
+    "ppl": 33.420393301628835,
+    "correct": 380,
+    "top1_changes_vs_ordered_fp32": 0,
+    "linear_calls_tokens": {
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "mlp.down_proj": 1024,
+      "self_attn.q_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.v_proj": 1024,
+      "self_attn.o_proj": 1024
+    }
+  },
+  {
+    "variant": "int8pow2",
+    "labels": 1016,
+    "mean_nll": 3.5101774693068606,
+    "ppl": 33.454204351607906,
+    "correct": 383,
+    "top1_changes_vs_ordered_fp32": 11,
+    "linear_calls_tokens": {
+      "mlp.gate_proj": 1024,
+      "mlp.up_proj": 1024,
+      "mlp.down_proj": 1024,
+      "self_attn.q_proj": 1024,
+      "self_attn.k_proj": 1024,
+      "self_attn.v_proj": 1024,
+      "self_attn.o_proj": 1024
+    }
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "dfpvu",
+    "verified": true,
+    "values": {
+      "cycles": 33557,
+      "vl": 4,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "exit_code": 0,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/obj/Vara_tb_verilator",
+      "-c",
+      "1000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/dfpvu.elf,elf"
+    ],
+    "log": "logs/integrated-dfpvu.txt",
+    "log_sha256": "12f84f420390535c76fab606db607d249527a86c6fbbbfe58140217749e6c65d",
+    "elf_sha256": "11365375a1b605039eb72f6f461eb3926b9f1229e423d6a85a4ea0d80d863f28",
+    "executable_sha256": "86da5714b64e9e71ec8e0291f66381cf57bf818c8e214eaceb45c61e25c9d845"
+  }
+]

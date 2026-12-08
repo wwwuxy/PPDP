@@ -1,0 +1,121 @@
+{
+  "variant": "ieee",
+  "stage": "grt",
+  "workload": "qwen-bf16-mac",
+  "initialization": "zero",
+  "simulation": {
+    "cycles": 4457,
+    "input_cycles": 4457,
+    "groups": 2048,
+    "word_results_checked": 2048,
+    "fused_steps": 8192,
+    "to_posit_groups": 0,
+    "to_ieee_groups": 0,
+    "min_latency_edges": 4,
+    "max_latency_edges": 4,
+    "mismatches": 0,
+    "duration_ps": 89140000
+  },
+  "simulator_annotation": {
+    "connected_pins": 93822,
+    "known_pins_emitted": 93822,
+    "unknown_pins_omitted": 0,
+    "duration_ps": 89140000
+  },
+  "sta_annotation": {
+    "pins_annotated": 93822,
+    "pins_unannotated": 35,
+    "unconnected_cts_dummy_outputs": [
+      "clkload0/ZN",
+      "clkload1/ZN",
+      "clkload10/ZN",
+      "clkload11/ZN",
+      "clkload12/ZN",
+      "clkload13/Z",
+      "clkload14/ZN",
+      "clkload15/ZN",
+      "clkload16/ZN",
+      "clkload17/Z",
+      "clkload18/Z",
+      "clkload19/ZN",
+      "clkload2/ZN",
+      "clkload20/ZN",
+      "clkload21/Z",
+      "clkload22/ZN",
+      "clkload23/ZN",
+      "clkload24/Z",
+      "clkload25/Z",
+      "clkload26/ZN",
+      "clkload27/ZN",
+      "clkload28/ZN",
+      "clkload29/ZN",
+      "clkload3/ZN",
+      "clkload30/ZN",
+      "clkload31/ZN",
+      "clkload32/ZN",
+      "clkload33/ZN",
+      "clkload34/ZN",
+      "clkload4/ZN",
+      "clkload5/ZN",
+      "clkload6/ZN",
+      "clkload7/ZN",
+      "clkload8/ZN",
+      "clkload9/ZN"
+    ]
+  },
+  "power_w": {
+    "Sequential": {
+      "internal": 0.0001470200805,
+      "switching": 1.606941441e-05,
+      "leakage": 4.276356049e-05,
+      "total": 0.0002058530517
+    },
+    "Combinational": {
+      "internal": 0.0003007150954,
+      "switching": 0.0004087268317,
+      "leakage": 0.0007420267211,
+      "total": 0.001451468677
+    },
+    "Clock": {
+      "internal": 5.767763651e-05,
+      "switching": 7.590225141e-05,
+      "leakage": 6.200718417e-06,
+      "total": 0.0001397806045
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 0.0005054118228,
+      "switching": 0.0005006983993,
+      "leakage": 0.0007909937995,
+      "total": 0.001797104022
+    }
+  },
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/ieee/grt.json": "7b7cf38d2411eb6f1eaa6fb28300f76ec4060ecf27c8ee3a284dc832e16c5e8b",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/activity.py": "7a91f054cc927cb75b1e209793c36beb96b57513c8419979c44174bd31d97445",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/gate.cpp": "f57f8ee66ffcb4a546b393b39b81674e86c23a2d303ada70058c93d0a8cafb60",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/gate": "d5ef88def7ca5896d334691e81dfb37db2af98b3739c40aca557487a94e31ca7",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/stimulus.py": "a874854e497440f86782232b0f6b2d38efe4307f9cc2394cdff9a29e7355938d",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/activity.py": "47ecf53e31ff82fbaf5e5b1e0256548747a22ae00008ded4e609b2ffbfd0e48e",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/simulate.cpp": "845687fe226cb1985076abe159b14b3b4710199f6fd7175c1208193013574704",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/timing.tcl": "5024c0af2ad99d1e0f2525d7855e25efb5ad6271f01d1ea21989d77476cca191",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/ieee/grt-qwen-bf16-mac-zero/stimulus.txt": "6f4d2c95b44bf1a913e5a13d55e854a392e6fe0851135fc8892211f0c7459efa",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/ieee/grt-qwen-bf16-mac-zero/activity.saif.gz": "3202780aa394a6b65150243669010ef58d57143c68d535ec84c4e20da8403d30",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/ieee/grt.odb": "99cd1b8a4a7fabf581c810d23b75a51bcc6341b84e84c2f4f4b70984d761cc58",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/ieee/route.guide": "877f00820117c70b632707e8b6c4f98d8532db390de7eab171699eb2ae9bcc0f",
+    "DFPVU/results/isca_packed_gemv_20261204/local/activity/bf16-mac.txt": "78f9fa5832833c855f4e557cb6a5769e9a20dcb2afaa3ab486c159e501efee81"
+  }
+}

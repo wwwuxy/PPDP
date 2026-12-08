@@ -1,0 +1,56 @@
+{
+  "lane_count": 16,
+  "firtool_options": [
+    "--disable-opt",
+    "--no-dedup",
+    "--verbose-pass-executions"
+  ],
+  "steps": [
+    {
+      "stage": "elaborate",
+      "command": [
+        "make",
+        "verilog"
+      ],
+      "exit_code": 0,
+      "log": "logs/lanes-16-no-dedup-elaborate.txt",
+      "log_sha256": "634c5e81157194f1556b0dec2dadcb4bd6510727734795c48603f6eff80c4fc3"
+    },
+    {
+      "stage": "build",
+      "command": [
+        "/home/wuxinyu/research/software/verilator_src/bin/verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "--top-module",
+        "PvuTop",
+        "--Mdir",
+        "/home/wuxinyu/research/DFPVU/results/review_system_20261203/lane_probe/local/lanes-16-no-dedup/obj",
+        "-j",
+        "8",
+        "-Wno-fatal",
+        "-Wno-DECLFILENAME",
+        "-CFLAGS",
+        "-std=c++17 -O1",
+        "/home/wuxinyu/research/DFPVU/results/review_system_20261203/lane_probe/local/lanes-16-no-dedup/source/vsrc/PvuTop.sv",
+        "/home/wuxinyu/research/DFPVU/results/review_system_20261203/lane_probe/local/lanes-16-no-dedup/probe.cpp"
+      ],
+      "exit_code": 0,
+      "log": "logs/lanes-16-no-dedup-build.txt",
+      "log_sha256": "df8d87f1a67afbadd73e473e1a67a4d67a3822a64aa216744e8e547c2b76f14e"
+    },
+    {
+      "stage": "run",
+      "command": [
+        "/home/wuxinyu/research/DFPVU/results/review_system_20261203/lane_probe/local/lanes-16-no-dedup/obj/VPvuTop",
+        "/home/wuxinyu/research/DFPVU/results/review_system_20261203/lane_probe/local/lanes-16-no-dedup/actual.csv"
+      ],
+      "exit_code": 0,
+      "log": "logs/lanes-16-no-dedup-run.txt",
+      "log_sha256": "06efc39abea09975b9782709e5b0035bd7a64afecf0e3e2aad4d32e8df04a999"
+    }
+  ],
+  "rtl_sha256": "518cc2d41c508cf51f2e2792b3209e9421d61288dfb2a5e61ecf18edb7523b26"
+}

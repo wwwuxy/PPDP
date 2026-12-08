@@ -1,0 +1,33 @@
+{
+  "cwd": "/home/wuxinyu/research",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "timeout",
+    "--kill-after=15s",
+    "480s",
+    "software/bin/openroad",
+    "-no_init",
+    "-no_splash",
+    "-exit",
+    "DFPVU/results/review_ara_ppa_20261204/timing/targeted-repair.tcl"
+  ],
+  "exit_code": 0,
+  "stage_completion_marker": "DFPVU_TARGET_COMPLETE",
+  "inputs_sha256": {
+    "software/bin/openroad": "fe449a83974727597a3e937e83baa63988db19ac753cb9f71f0b3b94533f00da",
+    "software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+    "DFPVU/openroad/nangate45/constraint.sdc": "c5021c122ff5a28f51640f38e2d5b2bf4d0e8debcdec802d4807d6a785b30f2a",
+    "DFPVU/results/review_followup_20261203/local/physical/route-resume.odb": "c49862828b18fcd6a612b0c84c292643b39c3b887a4eb613789bc99882856b3e",
+    "DFPVU/results/review_ara_ppa_20261204/timing/targeted-repair.py": "f7b9e2604db6fd3d755eac38d5b264425221a7f2757d3d21a23e2e3b434fec16",
+    "DFPVU/results/review_ara_ppa_20261204/timing/targeted-driver-pins.txt": "2a54683495a300c562d142f1bbeb66c5fb41bdc39411515c827b58e39bcbd02e",
+    "DFPVU/results/review_ara_ppa_20261204/timing/pass1-repair.log": "fa0682571c33844a95fb3b7a15022c36e73e2811243c5ada8488449858f39a17",
+    "DFPVU/results/review_ara_ppa_20261204/timing/targeted-repair.tcl": "7b63256c499005a00368bdba4b5235555c5aa086392fe90ed358b8326e71c1fc"
+  },
+  "outputs_sha256": {
+    "DFPVU/results/review_ara_ppa_20261204/timing/targeted-repair.log": "e40305e277ec814096fc4411139b29ceff47546169eea181886e9e4f11f7b847",
+    "DFPVU/results/review_ara_ppa_20261204/timing/targeted-repair.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "DFPVU/results/review_ara_ppa_20261204/timing/local/targeted-grt.odb": "15dda988509425a1145d2844349f00eb1475457c82c1391f8cb96be604c0cfad",
+    "DFPVU/results/review_ara_ppa_20261204/timing/local/targeted.guide": "6af36b3e379b1d0409359279688774b4bc3313b72c40b8372d4b8d4f970d2a1e"
+  }
+}

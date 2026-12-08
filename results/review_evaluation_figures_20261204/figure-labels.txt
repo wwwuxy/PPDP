@@ -1,0 +1,12 @@
+\newlabel{fig:ieee-layouts}{{1}{1}{}{figure.1}{}}
+\newlabel{fig:posit-layout}{{2}{1}{}{figure.2}{}}
+\newlabel{fig:posit16-example}{{3}{2}{}{figure.3}{}}
+\newlabel{fig:rvv-lmul}{{4}{2}{}{figure.4}{}}
+\newlabel{fig:dfpvu-current-architecture}{{5}{4}{}{figure.5}{}}
+\newlabel{fig:generic-booth-csa}{{6}{4}{}{figure.6}{}}
+\newlabel{fig:projection-nrmse}{{7}{7}{}{figure.7}{}}
+\newlabel{fig:cross-format-throughput}{{8}{7}{}{figure.8}{}}
+\newlabel{fig:shared-gemv}{{9}{7}{}{figure.9}{}}
+\newlabel{fig:design-ablations}{{10}{8}{}{figure.10}{}}
+\newlabel{fig:task-sensitivity}{{11}{8}{}{figure.11}{}}
+\newlabel{fig:physical-progress}{{12}{9}{}{figure.12}{}}

@@ -1,0 +1,17 @@
+/home/wuxinyu/research/DFPVU/results/review_system_20261203/prefix_ablation/local/obj/VPvuTop --distribution near-unit --seed 1 --shape 8 8 1025 --tail prefix-nar
+enabled_lanes=65600 actual_nar=0 expected_nar=0
+Matrix GEMM P32 benchmark
+  M: 8
+  N: 8
+  K: 1025
+  seed: 1
+  requests: 16448
+  valid_mac_terms: 65600
+  cycles: 16454
+  request_per_cycle: 0.999635
+  mac_per_cycle: 3.986872
+  lane_utilization: 0.997082
+  max_chain_latency: 6
+  exact_mismatches: 0
+M,N,K,seed,requests,valid_mac_terms,cycles,request_per_cycle,mac_per_cycle,lane_utilization,max_chain_latency,exact_mismatches
+8,8,1025,1,16448,65600,16454,0.999635,3.986872,0.997082,6,0

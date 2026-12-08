@@ -1,0 +1,122 @@
+{
+  "label": "qwen3-0.6b-self_attn-k_proj-1024x1024-t32",
+  "model": "qwen3-0.6b",
+  "projection": "self_attn.k_proj",
+  "token": 32,
+  "m": 1024,
+  "k": 1024,
+  "full_projection": true,
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/001_self_attn_k_proj.input.f32": "335943ba04752999572842b9b6b9314ddd0c8035b434261ef82907f3f428dddf",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/001_self_attn_k_proj.weight.f32": "473db9562aa93d4e43997f5be390840bed4bdb482b6b077e79a8b91c7a8b95cc",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/qwen3-0.6b/metadata.json": "f72d6d03a083b20521496754f7dca8319e94e194ccf766254ac9f9c460bc0f6f"
+  },
+  "arms": [
+    {
+      "arm": "p16",
+      "format": 1,
+      "posit": true,
+      "weight_bytes": 2097152,
+      "activation_bytes": 4096,
+      "output_bytes": 4096,
+      "weight_nrmse": 3.954927110347102e-10,
+      "nrmse": 5.7791715067728514e-08,
+      "nrmse_vs_ordered_ieee": 7.560900951826934e-07,
+      "sha256": "9af8c509cf9805a05170598b1df9177a72289808d6c80ed29da28c1603887cb9",
+      "path": "local/fixtures/qwen3-0.6b-self_attn-k_proj-1024x1024-t32/p16.bin"
+    },
+    {
+      "arm": "p16-expanded",
+      "format": 0,
+      "posit": true,
+      "weight_bytes": 4194304,
+      "activation_bytes": 4096,
+      "output_bytes": 4096,
+      "weight_nrmse": 3.954927110347102e-10,
+      "nrmse": 5.7791715067728514e-08,
+      "nrmse_vs_ordered_ieee": 7.560900951826934e-07,
+      "sha256": "ee8e31b5a0aaf0d5beefc2cd23045d2469022a0605844f8cc4179d4e6fbf7a31",
+      "path": "local/fixtures/qwen3-0.6b-self_attn-k_proj-1024x1024-t32/p16-expanded.bin"
+    },
+    {
+      "arm": "fp16",
+      "format": 2,
+      "posit": false,
+      "weight_bytes": 2097152,
+      "activation_bytes": 4096,
+      "output_bytes": 4096,
+      "weight_nrmse": 1.0280321299737964e-08,
+      "nrmse": 7.438639950107135e-07,
+      "nrmse_vs_ordered_ieee": 1.1440098651015395e-08,
+      "sha256": "557cea115d36c0fb8c42e246ccd5265f8d972512f3bb7287ef3c21e2ca75ce8c",
+      "path": "local/fixtures/qwen3-0.6b-self_attn-k_proj-1024x1024-t32/fp16.bin"
+    },
+    {
+      "arm": "fp16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 4194304,
+      "activation_bytes": 4096,
+      "output_bytes": 4096,
+      "weight_nrmse": 1.0280321299737964e-08,
+      "nrmse": 7.438639950107135e-07,
+      "nrmse_vs_ordered_ieee": 1.1440098651015395e-08,
+      "sha256": "c3c12e87fe22fe0397ef35420c0cef3ca6f6ce26890f7622a6cd856f8743f16d",
+      "path": "local/fixtures/qwen3-0.6b-self_attn-k_proj-1024x1024-t32/fp16-expanded.bin"
+    },
+    {
+      "arm": "bf16",
+      "format": 3,
+      "posit": false,
+      "weight_bytes": 2097152,
+      "activation_bytes": 4096,
+      "output_bytes": 4096,
+      "weight_nrmse": 0.0,
+      "nrmse": 7.436248133433488e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "8a75a7cd4392d91d6b253660c7795a8d553bb3385ade291698c37dd43d95bc89",
+      "path": "local/fixtures/qwen3-0.6b-self_attn-k_proj-1024x1024-t32/bf16.bin"
+    },
+    {
+      "arm": "bf16-expanded",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 4194304,
+      "activation_bytes": 4096,
+      "output_bytes": 4096,
+      "weight_nrmse": 0.0,
+      "nrmse": 7.436248133433488e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "4c691954c5ad378431e8430f29468993973f5c921b06cac8157da580e4b62091",
+      "path": "local/fixtures/qwen3-0.6b-self_attn-k_proj-1024x1024-t32/bf16-expanded.bin"
+    },
+    {
+      "arm": "fp32",
+      "format": 0,
+      "posit": false,
+      "weight_bytes": 4194304,
+      "activation_bytes": 4096,
+      "output_bytes": 4096,
+      "weight_nrmse": 0.0,
+      "nrmse": 7.436248133433488e-07,
+      "nrmse_vs_ordered_ieee": 0.0,
+      "sha256": "4c691954c5ad378431e8430f29468993973f5c921b06cac8157da580e4b62091",
+      "path": "local/fixtures/qwen3-0.6b-self_attn-k_proj-1024x1024-t32/fp32.bin"
+    }
+  ],
+  "low_bit_software_controls": [
+    {
+      "arm": "int8-software",
+      "weight_nrmse": 0.008324470603203384,
+      "nrmse": 0.004960849692439664,
+      "weight_bytes_including_scales": 1052672
+    },
+    {
+      "arm": "int4-software",
+      "weight_nrmse": 0.15082625328436908,
+      "nrmse": 0.08619471205181473,
+      "weight_bytes_including_scales": 528384
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{'status': 'pass', 'input_hashes_verified': 20, 'distinct_scored_labels': 1520, 'format_result_rows': 9120, 'framework_control_rows': 1520, 'aggregation_rows': 115, 'sampled_logits_audited': 14, 'sampled_projection_dots': 54, 'exact_posit_dots': 3, 'exact_posit_encodings': 62}

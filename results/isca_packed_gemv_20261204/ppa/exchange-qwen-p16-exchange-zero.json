@@ -1,0 +1,82 @@
+{
+  "variant": "exchange",
+  "stage": "mapped",
+  "workload": "qwen-p16-exchange",
+  "initialization": "zero",
+  "simulation": {
+    "cycles": 4509,
+    "input_cycles": 4509,
+    "groups": 72,
+    "word_results_checked": 288,
+    "fused_steps": 0,
+    "to_posit_groups": 64,
+    "to_ieee_groups": 8,
+    "min_latency_edges": 6,
+    "max_latency_edges": 6,
+    "mismatches": 0,
+    "duration_ps": 90180000
+  },
+  "simulator_annotation": {
+    "connected_pins": 56908,
+    "known_pins_emitted": 56908,
+    "unknown_pins_omitted": 0,
+    "duration_ps": 90180000
+  },
+  "sta_annotation": {
+    "pins_annotated": 56908,
+    "pins_unannotated": 0,
+    "unconnected_cts_dummy_outputs": []
+  },
+  "power_w": {
+    "Sequential": {
+      "internal": 0.0003625957179,
+      "switching": 7.723060094e-07,
+      "leakage": 0.000110719222,
+      "total": 0.0004740872537
+    },
+    "Combinational": {
+      "internal": 8.829289982e-06,
+      "switching": 8.526170859e-06,
+      "leakage": 0.0003629951098,
+      "total": 0.0003803505679
+    },
+    "Clock": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 0.0003714250342,
+      "switching": 9.298509212e-06,
+      "leakage": 0.0004737199342,
+      "total": 0.0008544434677
+    }
+  },
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/exchange/netlist.json": "2d089b8fceb3d35f4e7c16ea5c51894aafa77657dde626955371cd369359ae3d",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/activity.py": "7a91f054cc927cb75b1e209793c36beb96b57513c8419979c44174bd31d97445",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/gate.cpp": "f57f8ee66ffcb4a546b393b39b81674e86c23a2d303ada70058c93d0a8cafb60",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/gate": "d5ef88def7ca5896d334691e81dfb37db2af98b3739c40aca557487a94e31ca7",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/stimulus.py": "a874854e497440f86782232b0f6b2d38efe4307f9cc2394cdff9a29e7355938d",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/activity.py": "47ecf53e31ff82fbaf5e5b1e0256548747a22ae00008ded4e609b2ffbfd0e48e",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/simulate.cpp": "845687fe226cb1985076abe159b14b3b4710199f6fd7175c1208193013574704",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/timing.tcl": "5024c0af2ad99d1e0f2525d7855e25efb5ad6271f01d1ea21989d77476cca191",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/exchange/qwen-p16-exchange-zero/stimulus.txt": "667eb54f6a26e8027f99e7da9c0685d196bfda9e1a02026e432b3b3c2faff141",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/exchange/qwen-p16-exchange-zero/activity.saif.gz": "d45a961f25fce0ac896c7b4f425a00c47b14c38913889282f62e697344cc5e8b",
+    "DFPVU/results/isca_packed_gemv_20261204/local/activity/p16-exchange.txt": "c3073cf0d32184cce578195cd67198ec0224c80d2f1de67c316c947e84d916ad"
+  }
+}

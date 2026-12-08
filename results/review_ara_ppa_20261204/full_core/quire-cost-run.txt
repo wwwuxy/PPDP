@@ -1,0 +1,46 @@
+[
+  {
+    "top": "Ordered32Accumulator",
+    "cells": 14816,
+    "cell_area_um2": 16100.714,
+    "dff_cells": 32,
+    "longest_path_arrival_ns": 18.741138,
+    "feedback_arrival_ns": 16.965702,
+    "source_sha256": {
+      "results/review_supplement_20261202/local/followup-final-gemm/vsrc/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+      "results/review_system_20261203/quire_cost/update.sv": "b172a83c791c952d787a430408094eaf4fb1e9984e4c9834d1d633d32163eb0c",
+      "results/review_supplement_20261202/local/yosys-plugin-enabled/yosys": "3dffdab16c30a6a99e2c5d69f03dd9c42e8a5c7466a6f64f4b0389b2eb28ccab",
+      "results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so": "1dfba742bffc121d2b6853182641c06b20d013ab8c5e5e67cc0bfc4915c7845f",
+      "../software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+      "../software/bin/openroad": "fe449a83974727597a3e937e83baa63988db19ac753cb9f71f0b3b94533f00da",
+      "results/review_ara_ppa_20261204/full_core/local/quire/Ordered32Accumulator/synth.ys": "519acccfac90d3a5558aae2c03da8a5aaa36ec600a946b9b8ce68d7a7e346f89",
+      "results/review_ara_ppa_20261204/full_core/local/quire/Ordered32Accumulator/timing.tcl": "1f45b7922629b2d558cbe223201934b3debba387bec2c828a5392168f60ed4c5",
+      "results/review_ara_ppa_20261204/full_core/local/quire/Ordered32Accumulator/mapped.v": "47c0906043b129cb8cdf874eb6c40ff46f41fe0ae5265d376e8bdab37ef85f56"
+    },
+    "mapped_stat_sha256": "fc258152a9ccb14f855b8dec6a6b0f9f82cb4fe0222724620b4d5909d15e9336",
+    "synthesis_log_sha256": "a0961c640823eccd2e8d213afaa6a3125e6bdb2cd8f60f5c843dc63e9f500b35",
+    "timing_log_sha256": "707a21d31c33e55bb82247d1ce4c9e0c226622d707ce4557b0b8b2fbd54501e6"
+  },
+  {
+    "top": "Quire512Accumulator",
+    "cells": 16595,
+    "cell_area_um2": 19065.816,
+    "dff_cells": 512,
+    "longest_path_arrival_ns": 24.200327,
+    "feedback_arrival_ns": 3.54759,
+    "source_sha256": {
+      "results/review_supplement_20261202/local/followup-final-gemm/vsrc/PvuTop.sv": "c755cedbf8187bf7a65b064b3723283c014540c88dd9caca553501a0e3d483d6",
+      "results/review_system_20261203/quire_cost/update.sv": "b172a83c791c952d787a430408094eaf4fb1e9984e4c9834d1d633d32163eb0c",
+      "results/review_supplement_20261202/local/yosys-plugin-enabled/yosys": "3dffdab16c30a6a99e2c5d69f03dd9c42e8a5c7466a6f64f4b0389b2eb28ccab",
+      "results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so": "1dfba742bffc121d2b6853182641c06b20d013ab8c5e5e67cc0bfc4915c7845f",
+      "../software/openroad_src/test/Nangate45/Nangate45_typ.lib": "2efd0b32eb580e4e60e72fc0575bb3bc69aac907c91d908442e4ae6d7fe55895",
+      "../software/bin/openroad": "fe449a83974727597a3e937e83baa63988db19ac753cb9f71f0b3b94533f00da",
+      "results/review_ara_ppa_20261204/full_core/local/quire/Quire512Accumulator/synth.ys": "fc361a8b21505b75808481827503a6d8cffaea12fd96b973b8485ad533cf854d",
+      "results/review_ara_ppa_20261204/full_core/local/quire/Quire512Accumulator/timing.tcl": "b220b550b017f53395c5aa2a174dfa2899ac3e8ab3d332e3d8821945ee498f4d",
+      "results/review_ara_ppa_20261204/full_core/local/quire/Quire512Accumulator/mapped.v": "68bc07e86d13008169f032c969ad8322a66831e9cac4f1e966e2c60bc5db5526"
+    },
+    "mapped_stat_sha256": "32fddd1d43027b26b50192133e417571fe651950a1d716d81ea89f5c95f434dd",
+    "synthesis_log_sha256": "0333ece102abfd9e7fdc9c84795e8d18b0ca97cd728f3a9904f3a81f54cb3fc2",
+    "timing_log_sha256": "ce59d127925809984cb814c6404cff09c0705a7b6103767e3760078dd8a8cb9b"
+  }
+]

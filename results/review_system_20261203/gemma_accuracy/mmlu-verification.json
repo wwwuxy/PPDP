@@ -1,0 +1,20 @@
+{
+  "aggregate_rows": 35,
+  "framework_rows": 48,
+  "questions": 48,
+  "sampled_option_logprobs_verified": 56,
+  "sha256": {
+    "local/mmlu/logits-bf16.npy": "749fbe403f91ead40ae0b13078af4e35bb6097f70dc0577558590ecec7fa1dc0",
+    "local/mmlu/logits-e5m2.npy": "526e2739ab535da4283ae4d550c0a3708921c13dc76d35a272e530010036a5c9",
+    "local/mmlu/logits-fp16.npy": "961a81c657d5839dabcf2b42935249854894c5bdb35a03c694ea3572f639a135",
+    "local/mmlu/logits-fp32.npy": "f6ca9c0a12a2cd78f54cd5055ddf10ffac98e4f14bd78813972cadff0f06cc19",
+    "local/mmlu/logits-framework.npy": "f6ca9c0a12a2cd78f54cd5055ddf10ffac98e4f14bd78813972cadff0f06cc19",
+    "local/mmlu/logits-int8.npy": "e0f217d7dc50e9f7e241ad8d1090670eb4b0d829b27aed3ab05129679a96f082",
+    "local/mmlu/logits-p32_es2.npy": "788131abba3fdb1c6d812d0a3c7be2cfcf585fe2af7e8b0c8381085ea36bde14",
+    "mmlu-results.csv": "1a9b029bcd8c9d1577a537dc4a5813ddd555b067a3d6edc70af88cfa86786df6",
+    "mmlu-summary.csv": "f88954c55d96c0827aa160a7b1a0e3cfb5b74bc91403667373d5ece50c5084ad",
+    "verify_mmlu.py": "c156dfc1427feb6fa7af2851cbb3ed96fa4d4e756b0e3e7e607a021d5c40a9de"
+  },
+  "status": "pass",
+  "variant_rows": 288
+}

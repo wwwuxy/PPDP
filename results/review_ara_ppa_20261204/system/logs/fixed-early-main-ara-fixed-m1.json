@@ -1,0 +1,31 @@
+{
+  "cohort": "main",
+  "name": "ara-fixed-m1",
+  "exit_code": 0,
+  "log": "logs/fixed-early-main-ara-fixed-m1.txt",
+  "elf_sha256": "0abbdc29ee755125715026ba302a20d55a7d591af4839a4a3fc4ab48368a6bb9",
+  "log_sha256": "d5dfb0894af67abc935af0b9d31fc40a1315fcf7e4e4c9a83a7e625292f9accd",
+  "verified": true,
+  "cycles": 22835,
+  "vl": 128,
+  "VLEN_bits": 4096,
+  "mismatches": 0,
+  "checksum": 3866214341,
+  "csr_commit_window": [
+    441,
+    23276
+  ],
+  "csr_pcs": [
+    "0x800001ae",
+    "0x800001ce"
+  ],
+  "retired_instructions": {
+    "scalar": 659,
+    "rvv_config": 1,
+    "rvv_other_arithmetic_or_move": 257,
+    "rvv_vle32": 258,
+    "rvv_vfmacc_vv": 128,
+    "rvv_unordered_sum": 128
+  },
+  "trace_sha256": "b87d0df32e5d66329386cf61c87f121a155cf11ac0ced043f6c3c4c58b9924ed"
+}

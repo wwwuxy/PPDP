@@ -1,0 +1,123 @@
+--- dfpvu_gemv_engine.sv
++++ dfpvu_gemv_engine.sv
+@@ -22,12 +22,13 @@
+   logic [63:0] vector_base_q, tile_base_q, output_base_q;
+   logic [10:0] rows_q, row_q;
+   logic [8:0] groups_q;
+-  logic [11:0] issued_q, retired_q;
++  logic [11:0] read_requested_q, issued_q, retired_q;
+   logic [10:0] mac_index_q;
+   logic [7:0] mac_k_q;
+   logic [2:0] mac_row_q;
+-  logic output_half_q, read_pending_q, input_full_q;
++  logic output_half_q, input_full_q;
+   logic [127:0] input_q, output_q;
++  logic [127:0] float_input;
+   logic [127:0] vector_posit [MaxGroups];
+   logic [127:0] tile_posit [TileRows * MaxGroups];
+   logic [31:0] accumulators [TileRows];
+@@ -51,6 +52,11 @@
+   assign load_beats = phase_q == LoadVector ? {3'b0, groups_q} : tile_beats;
+   assign loading = phase_q == LoadVector || phase_q == LoadTile;
+   assign input_fire = pvu_ready && pvu_valid;
++  // The SRAM response arrives in one cycle. Reserve the skid slot if
++  // conversion stalls, otherwise read the next beat during acceptance.
++  assign mem_req_o = (loading && read_requested_q < load_beats && (!pvu_valid || pvu_ready))
++                     || phase_q == StoreResult;
++  assign float_input = input_full_q ? input_q : mem_rdata_i;
+ 
+   always_comb begin
+     case (phase_q)
+@@ -59,13 +65,11 @@
+       Fault: status_o = Signature + 64'd3;
+       default: status_o = Signature + 64'd1;
+     endcase
+-    mem_req_o = (loading && !read_pending_q && !input_full_q && issued_q < load_beats)
+-                || phase_q == StoreResult;
+     mem_we_o = phase_q == StoreResult;
+     mem_wdata_o = output_q;
+     case (phase_q)
+-      LoadVector: mem_addr_o = vector_base_q + {48'b0, issued_q, 4'b0};
+-      LoadTile: mem_addr_o = tile_base_q + {48'b0, issued_q, 4'b0};
++      LoadVector: mem_addr_o = vector_base_q + {48'b0, read_requested_q, 4'b0};
++      LoadTile: mem_addr_o = tile_base_q + {48'b0, read_requested_q, 4'b0};
+       default: mem_addr_o = output_base_q + {51'b0, row_q, 2'b0} + (output_half_q ? 64'd16 : 64'd0);
+     endcase
+ 
+@@ -75,7 +79,7 @@
+     posit_a = '0;
+     posit_b = '0;
+     if (loading) begin
+-      pvu_valid = input_full_q;
++      pvu_valid = input_full_q || mem_valid_i;
+     end else if (phase_q == MacTile) begin
+       pvu_valid = issued_q < tile_beats && !dot_busy_q[mac_row_q];
+       request_op = Mac;
+@@ -103,8 +107,8 @@
+       .io_posit_i2_0(posit_b[31:0]), .io_posit_i2_1(posit_b[63:32]),
+       .io_posit_i2_2(posit_b[95:64]), .io_posit_i2_3(posit_b[127:96]),
+       .io_posit_i3(accumulators[mac_row_q]),
+-      .io_float_i_0({32'b0, input_q[31:0]}), .io_float_i_1({32'b0, input_q[63:32]}),
+-      .io_float_i_2({32'b0, input_q[95:64]}), .io_float_i_3({32'b0, input_q[127:96]}),
++      .io_float_i_0({32'b0, float_input[31:0]}), .io_float_i_1({32'b0, float_input[63:32]}),
++      .io_float_i_2({32'b0, float_input[95:64]}), .io_float_i_3({32'b0, float_input[127:96]}),
+       .io_float_i2_0('0), .io_float_i2_1('0), .io_float_i2_2('0), .io_float_i2_3('0),
+       .io_posit_o_0(posit_response[31:0]), .io_posit_o_1(posit_response[63:32]),
+       .io_posit_o_2(posit_response[95:64]), .io_posit_o_3(posit_response[127:96]),
+@@ -127,13 +131,13 @@
+       rows_q <= '0;
+       row_q <= '0;
+       groups_q <= '0;
++      read_requested_q <= '0;
+       issued_q <= '0;
+       retired_q <= '0;
+       mac_index_q <= '0;
+       mac_k_q <= '0;
+       mac_row_q <= '0;
+       output_half_q <= '0;
+-      read_pending_q <= '0;
+       input_full_q <= '0;
+       input_q <= '0;
+       output_q <= '0;
+@@ -157,27 +161,23 @@
+               rows_q <= rows[10:0];
+               row_q <= '0;
+               groups_q <= reduction[10:2];
++              read_requested_q <= '0;
+               issued_q <= '0;
+               retired_q <= '0;
+             end
+           end
+         end
+         LoadVector, LoadTile: begin
+-          if (mem_gnt_i) read_pending_q <= 1'b1;
+-          if (mem_valid_i) begin
+-            input_q <= mem_rdata_i;
+-            input_full_q <= 1'b1;
+-            read_pending_q <= 1'b0;
+-          end
+-          if (input_fire) begin
+-            issued_q <= issued_q + 12'd1;
+-            input_full_q <= 1'b0;
+-          end
++          if (mem_gnt_i) read_requested_q <= read_requested_q + 12'd1;
++          input_full_q <= pvu_valid && !pvu_ready;
++          if (mem_valid_i && !pvu_ready) input_q <= mem_rdata_i;
++          if (input_fire) issued_q <= issued_q + 12'd1;
+           if (response_valid) begin
+             if (phase_q == LoadVector) vector_posit[retired_q[7:0]] <= posit_response;
+             else tile_posit[retired_q[10:0]] <= posit_response;
+             retired_q <= retired_q + 12'd1;
+             if (retired_q == load_beats - 12'd1) begin
++              read_requested_q <= '0;
+               issued_q <= '0;
+               retired_q <= '0;
+               if (phase_q == LoadVector) begin
+@@ -241,6 +241,7 @@
+         end
+         default: phase_q <= Fault;
+       endcase
++      if (loading && input_full_q && mem_valid_i) phase_q <= Fault;
+       if (response_valid && response_op != (phase_q == MacTile ? Mac : Exchange)) phase_q <= Fault;
+     end
+   end

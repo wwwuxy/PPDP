@@ -1,0 +1,22 @@
+{
+  "encoder": {
+    "oracle": "SoftPosit p32_to_pX2 with width 16 and es=2",
+    "cases": 196596,
+    "archive_sha256": "ceec1fb1917dcb88daf5b2e2bfc8fdbdd9d1b7e95ff3f2cd7b3003ceff6e7393"
+  },
+  "checkpoints": {
+    "gpt2": {
+      "formats": 4,
+      "windows": 32,
+      "tokens_per_format": 8160
+    },
+    "qwen3": {
+      "formats": 4,
+      "windows": 16,
+      "tokens_per_format": 2032
+    }
+  },
+  "byte_identical_replay_files": 8,
+  "manuscript_table_ppl_checked": true,
+  "manuscript_sha256": "295cb86f18e56f198a004e08cdd7d599ed9773ce8a1b6a2b681ebac9b157719f"
+}

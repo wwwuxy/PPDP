@@ -1,0 +1,4 @@
+OP 1 words=20 mismatches=0
+OP 3 words=20 mismatches=0
+OP 5 words=8 mismatches=0
+OP 11 words=8 mismatches=0

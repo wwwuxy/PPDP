@@ -1,0 +1,67 @@
+module ExchangeCost(
+  input clock, reset, valid, ready_out,
+  input [31:0] tag,
+  input [2:0] lanes,
+  input [1:0] mode,
+  output ready_in, valid_out,
+  output [31:0] tag_out,
+  output [3:0] op_out,
+  input [31:0] a0, b0,
+  output [31:0] p0, f0,
+  input [31:0] a1, b1,
+  output [31:0] p1, f1,
+  input [31:0] a2, b2,
+  output [31:0] p2, f2,
+  input [31:0] a3, b3,
+  output [31:0] p3, f3
+);
+  wire exchange = 1'b0;
+  wire f2p = exchange && !mode[0];
+  wire p2f = exchange && mode[0];
+  wire [63:0] floats [4];
+  assign {f3, f2, f1, f0} = {floats[3][31:0], floats[2][31:0], floats[1][31:0], floats[0][31:0]};
+  PvuTop endpoint (
+    .clock(clock),
+    .reset(reset),
+    .io_in_valid(valid),
+    .io_out_ready(ready_out),
+    .io_in_ready(ready_in),
+    .io_out_valid(valid_out),
+    .io_in_tag(tag),
+    .io_out_tag(tag_out),
+    .io_out_op(op_out),
+    .io_vector_size(lanes),
+    .io_Isposit(!f2p),
+    .io_Outposit(!p2f),
+    .io_op(exchange ? 4'd7 : (mode[0] ? 4'd3 : 4'd1)),
+    .io_float_posit(f2p),
+    .io_float_mode(3'd3),
+    .io_src_posit_width(6'd32),
+    .io_dst_posit_width(6'd32),
+    .io_posit_i3(32'b0),
+    .io_posit_i1_0(a0),
+    .io_posit_i2_0(b0),
+    .io_float_i_0({32'b0, a0}),
+    .io_float_i2_0(64'b0),
+    .io_posit_o_0(p0),
+    .io_float_o_0(floats[0]),
+    .io_posit_i1_1(a1),
+    .io_posit_i2_1(b1),
+    .io_float_i_1({32'b0, a1}),
+    .io_float_i2_1(64'b0),
+    .io_posit_o_1(p1),
+    .io_float_o_1(floats[1]),
+    .io_posit_i1_2(a2),
+    .io_posit_i2_2(b2),
+    .io_float_i_2({32'b0, a2}),
+    .io_float_i2_2(64'b0),
+    .io_posit_o_2(p2),
+    .io_float_o_2(floats[2]),
+    .io_posit_i1_3(a3),
+    .io_posit_i2_3(b3),
+    .io_float_i_3({32'b0, a3}),
+    .io_float_i2_3(64'b0),
+    .io_posit_o_3(p3),
+    .io_float_o_3(floats[3])
+  );
+endmodule

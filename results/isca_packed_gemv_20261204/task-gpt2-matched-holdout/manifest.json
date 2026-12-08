@@ -1,0 +1,46 @@
+{
+  "model": "gpt2",
+  "checkpoint": "/home/wuxinyu/.cache/huggingface/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "checkpoint_sha256": {
+    "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+  },
+  "reference_library_sha256": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+  "window_manifest_sha256": "50b6d6e1c6b0d092714db9784c3866667c9a438b88df09fa0f054d2e2bbcf9be",
+  "indices": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    21,
+    24,
+    25,
+    28,
+    30
+  ],
+  "excluded_indices": [
+    0,
+    4,
+    8,
+    13,
+    17,
+    22,
+    26,
+    31
+  ],
+  "length": 64,
+  "modules": [
+    "mlp.c_fc",
+    "mlp.c_proj",
+    "attn.c_attn",
+    "attn.c_proj"
+  ],
+  "scope": "First decoder layer projection replacements in a complete forward pass",
+  "summary_sha256": "04de2865e72f4812345959383be7fcfbe83b2d364044fdae8f1044cecef7d9c8"
+}

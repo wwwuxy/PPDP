@@ -1,0 +1,13 @@
+{
+  "cohort": "long",
+  "name": "ara-fixed-m8",
+  "exit_code": 2,
+  "log": "logs/fixed-early-long-ara-fixed-m8.txt",
+  "elf_sha256": "56a190a5478f16ced9645d8ed58876840a1cd20316c3752ca26e16fcf84839cc",
+  "log_sha256": "d24761f643d3e792f4542edeff1dd0bed77437c1e222710d8f84607d20fbd53e",
+  "verified": false,
+  "failure": "No arithmetic result",
+  "tohost": [
+    "2"
+  ]
+}

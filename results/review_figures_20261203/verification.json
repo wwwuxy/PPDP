@@ -1,0 +1,199 @@
+{
+  "status": "pass",
+  "main_figure_count": 12,
+  "supplementary_figure_count": 1,
+  "manuscript_pages": 9,
+  "manuscript_sha256": "183e38324a22e026cabf7ed4752eae4138668fbe0cf04882514affcfb81029be",
+  "figure_bundle_sha256": "d7c792919d5b417d103f4e728ea5bedd2bace377347d672d5a75d09779d30cfd",
+  "matplotlib": "3.6.3",
+  "roundtrip_byte_identical_exports": 39,
+  "figures": {
+    "fig01_ieee_layouts": {
+      "size_pt": [
+        252.0,
+        92.88
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "e75eaf612f833d2bc53feee70425dcee54045a0a4ca5edf2eca46b9fff175db3",
+        "svg": "e647d1503f40531e79e09c72d87028de7bb339bc0ce89453a48ab6cafbc0fa24",
+        "png": "556187c8d44c7c45b3e4350784dc222faef00d6bce7183f6ad66de24ead6b0e3"
+      }
+    },
+    "fig02_posit_layout": {
+      "size_pt": [
+        252.0,
+        92.16
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "d2e9494b56442f064c5b71057b83682a42445d141686e1b3b3a67b85cf10680c",
+        "svg": "aefdd6232eb7850aec57e086431e091b23aced26ee542125739d1a4a5f97a6f9",
+        "png": "b155786a9ff52c03637e99a2f1be23b68f7d37c5a4bcf63624e5601f74e1faa9"
+      }
+    },
+    "fig03_posit16_decode": {
+      "size_pt": [
+        252.0,
+        83.52
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "2f313c93db43886e821e751e4cd34623cf61fb82c2b2fbd581b22e54303d51d7",
+        "svg": "c99f1fcd0f5e84d3e35528b783a01280b821d5c4196c5e9ff7077430286163e8",
+        "png": "c4b1b418329f3b1d0c7f81b1baf1e4a340abe0341c67bba86e86e42e6f3516e0"
+      }
+    },
+    "fig04_rvv_lmul": {
+      "size_pt": [
+        252.0,
+        120.24
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "4d3b7a594b275df05f9d21a7a8001d2ab1b8b8196402c7559fe531197f3e6c37",
+        "svg": "ed59d7aef0681154bbc64959bc0d506eba045ed58a82119791a21ad30452fad3",
+        "png": "349809677235b534389bb17cb0987d7108ae8357d3663f23ab055ca3db793438"
+      }
+    },
+    "fig05_architecture": {
+      "size_pt": [
+        514.8,
+        260.64
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "7b0a6b1e0ae7084deeb8eec98c241bd196f383fe0084272f77ab30764a4a8785",
+        "svg": "06ae582bbbcc2ef8da3aa776b30a6662155a09a873ad5a57a5e96816a2dfbd11",
+        "png": "04ecaf14ef240ef40f6aec5036f3b88b4cdaf9773848ecc3fa8cd7626d050996"
+      }
+    },
+    "fig06_generic_booth": {
+      "size_pt": [
+        252.0,
+        146.16
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "f5d61a06074276be0b4ccb501507144b96b33fac9a08ed5c7c17d277957c0f2c",
+        "svg": "0aa5066c9a65c3786e51719e8ddb0c49c2370ac6a7c28c1783260d8bc4078978",
+        "png": "7f4a55c792b3f46df66d5a457c52f42123bf52672b593fc58ace3df7cd0823e8"
+      }
+    },
+    "fig07_projection_nrmse": {
+      "size_pt": [
+        252.0,
+        132.48
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "5595a4185bc1797058dd3ee7ced231b207c2488f76b78cd58dff9d38ca454743",
+        "svg": "92b036c426f2080f8960ced6b871ff5e70b53ebf2659e985d93f3748e42f38f6",
+        "png": "9c4a0c6a54c65de792c44980a8cf45004faed0580c85c501aff1ad2bbf985016"
+      }
+    },
+    "fig08_endpoint_throughput": {
+      "size_pt": [
+        252.0,
+        146.16
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "6dfe997e5e05a435b55813155d215cf5eec4593d2894ad523fd35678a20bfc3d",
+        "svg": "421b8202e39605b0860e03f6f711fbc753e785bd71ad68e7938c5c8d455de44f",
+        "png": "6f3451fbe95f1ae4c88ad8182f88dda53cd124a220f8361525a91cf6c969204b"
+      }
+    },
+    "fig09_system_gemv": {
+      "size_pt": [
+        252.0,
+        151.2
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "f8f289f11c83f4b0f882ba92d15a2d8f93f915011ce6f8d0ceaed1566d0cb2cd",
+        "svg": "5b6054fb4914d62f7c9cee2dcecbf206adb0f1b8368c03f3d183af88477b7dc6",
+        "png": "efab6ee4211c1adf66f9db912170ed8d6c3b55aa8c4e605c7e2c1b7ec55f6e62"
+      }
+    },
+    "fig10_design_ablations": {
+      "size_pt": [
+        514.8,
+        135.36
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "b77b17c8aaaca85d3b82416bcdd0bd4232f24e222427302d0e764bd687e509cd",
+        "svg": "e90fa9178f1cca1666f2c2e0e0c5222a9ca8ba8ffd3982f757e61f8a9e53e1ab",
+        "png": "0a9719be194bfa0c27400b4ba89a9359215003c7506902d7bc829d8427d5f975"
+      }
+    },
+    "fig11_task_sensitivity": {
+      "size_pt": [
+        252.0,
+        153.36
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "b286c99ee3b8747e3d18f593c198b1d2d4d7997cfa9584c0307ad22a1d54710a",
+        "svg": "6aaa2fc691b580e849d317f06630b0f53c075903736cee64fdea5b3df540d9ff",
+        "png": "925f51d6ee6652494038e7902723fb5b3804508961fa5b08ec8387154e56ec6f"
+      }
+    },
+    "fig12_physical": {
+      "size_pt": [
+        514.8,
+        137.52
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "31362063e2bceeff0d1499b8ff5bfe2bc6ce798b284fafb9390b00d23bd25431",
+        "svg": "b807e9310e4c567c561d0f23b98a1c6aecf57955bf075170b44bbc5320ccb162",
+        "png": "b60d59ba6fe5bfa0a616e9e9e42f1009234786ec9e3d8954d2a2b55d4788ac83"
+      }
+    },
+    "fig_s1_quire_depth": {
+      "size_pt": [
+        252.0,
+        148.32
+      ],
+      "dpi": 450,
+      "embedded_fonts": true,
+      "sha256": {
+        "pdf": "caa29e4ae7eb40ae46d634f825fa9e2b84e56caf1bff7e374858fcc6fee25ab3",
+        "svg": "b053596cc2eb365e84c4b24cf012bb239caebf68496861354406b22c2aa8445e",
+        "png": "57d9bbb435778ed8eb1c068732bcfcead82d12d46d512f5fe9ade5b3f40f3a90"
+      }
+    }
+  },
+  "input_sha256": {
+    "DFPVU/results/review_supplement_20261202/accuracy/pooled.csv": "312b01d267463875f8d96237b926efc9b54930aeea09ce826c7c12d94a8b0a61",
+    "DFPVU/results/review_supplement_20261202/cross_format_unit/summary.csv": "4a5cc0c0916823f9e08886574c8e8ebd240fcacbbe771374598288929527b9ac",
+    "DFPVU/results/review_system_20261203/system-cycles.csv": "7345d9a8820f253d86a0511df1b82269ef0443541c7969e2fbea5f871ec4ee4d",
+    "DFPVU/results/review_system_20261203/system-verification.json": "0ef68cdca714c4f2d0e5fa24d01537618f4c045728c198ebd8284c6eaf274e4c",
+    "DFPVU/results/review_followup_20261203/production_gemm/gemm-results.csv": "fd0d4900bfa7e1f25f3f2791c3e762d3a7422dabdf89e1380be9531cfbdff3ed",
+    "DFPVU/results/review_system_20261203/prefix_ablation/results.csv": "a4663f48a87bae95de4c7243e8c2e2b422b2dae8de517c2f85292c71227e2744",
+    "DFPVU/results/review_system_20261203/quire_cost/verification.json": "e5c25bc05be638b07090a1406bf59bcbd949a247ff1acf35c9efd9e57a04f412",
+    "DFPVU/results/review_followup_20261203/task_accuracy/layer0_linear-summary.csv": "e1f0510bdb191a35dcb04e9cfca7afde470841c2f13d8fbc73b823c539ab768d",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/down_proj-summary.csv": "fbeaab32d5dce6067c538164063f8c8b6448bfe9aae5d64787e34b471297f726",
+    "DFPVU/results/review_system_20261203/gemma_accuracy/mmlu-summary.csv": "f88954c55d96c0827aa160a7b1a0e3cfb5b74bc91403667373d5ece50c5084ad",
+    "DFPVU/results/review_supplement_20261203_tied_ppa/logs/physical-grt.txt": "fd5d3ebf79aa5b764d63aba5721e17972bd0d29db1ba262347b4da7b4bb990d6",
+    "DFPVU/results/review_followup_20261203/logs/physical-grt.txt": "233ceef4d3373a6d75647a5be752447f41d36e0757aeed7cb50e7526a5b44c9b",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-extracted.txt": "c79e260adf5c90909bf3913bd2b711e012b6a2ef84ffb4cb0f4b7cbbdcc4098b",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-repair.txt": "06a12dcb96b49ec3df2321230cae830e7d587ff65c5df6f38125f959d051ec0a",
+    "DFPVU/results/review_followup_20261203/logs/physical-route-resume.txt": "c118c382101f8ed5b6c40a65362aca467bb399a947de8b79a4b8e6bbec194d6c",
+    "DFPVU/results/review_system_20261203/prefix_ablation/quire-prefix-summary.csv": "8028b72659ef518fbb9009f648b1740b484bf96672847174bd039441112f9a66"
+  }
+}

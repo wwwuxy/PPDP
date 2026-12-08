@@ -1,0 +1,2065 @@
+/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/yosys -m /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/area_power/local/slang-corrected/slang.so -Q -T -s /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/full_core/local/quire/Ordered32Accumulator/synth.ys
+
+-- Executing script file `/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/full_core/local/quire/Ordered32Accumulator/synth.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    Ordered32Accumulator
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing UNDRIVEN pass. (resolve undriven signals)
+
+1.2. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\Ordered32Accumulator.$998'.
+Removing empty process `Ordered32Accumulator.$867'.
+Removing empty process `Ordered32Accumulator.$752'.
+Removing empty process `Ordered32Accumulator.$637'.
+Cleaned up 1 empty switch.
+
+1.3. Executing TRIBUF pass.
+
+1.4. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $998 in module Ordered32Accumulator.
+Removed a total of 0 dead cases.
+
+1.5. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+1.6. Executing PROC_INIT pass (extract init attributes).
+
+1.7. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+1.8. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\Ordered32Accumulator.$998'.
+     1/2: $state_o$999
+     2/2: $state_o$1000
+
+1.9. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\Ordered32Accumulator.$998'.
+Removing empty process `Ordered32Accumulator.$998'.
+Cleaned up 3 empty switches.
+
+1.10. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+<suppressed ~137 debug messages>
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \Ordered32Accumulator
+
+2.2. Analyzing design hierarchy..
+Top module:  \Ordered32Accumulator
+Removed 0 unused modules.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \Ordered32Accumulator
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \Ordered32Accumulator
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.3. Executing FLATTEN pass (flatten design).
+
+3.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 9 unused cells and 405 unused wires.
+<suppressed ~10 debug messages>
+
+3.6. Executing CHECK pass (checking for obvious problems).
+Checking module Ordered32Accumulator...
+Found and reported 0 problems.
+
+3.7. Executing OPT pass (performing simple optimizations).
+
+3.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $12: \state_o -> { 1'0 \state_o [30:0] }
+      Replacing known input bits on port A of cell $2: \a_i -> { 1'0 \a_i [30:0] }
+      Replacing known input bits on port A of cell $21: { \update.rawProduct 72'000000000000000000000000000000000000000000000000000000000000000000000000 } -> { 1'0 \update.rawProduct [54:0] 72'000000000000000000000000000000000000000000000000000000000000000000000000 }
+      Replacing known input bits on port B of cell $21: { 1'0 \update.rawProduct 71'00000000000000000000000000000000000000000000000000000000000000000000000 } -> { 2'01 \update.rawProduct [54:0] 71'00000000000000000000000000000000000000000000000000000000000000000000000 }
+      Replacing known input bits on port A of cell $7: \b_i -> { 1'0 \b_i [30:0] }
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$4.
+Removed 1 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 0 changes.
+
+3.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~7 debug messages>
+
+3.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 0 changes.
+
+3.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+
+3.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.7.16. Finished OPT passes. (There is nothing left to do.)
+
+3.8. Executing FSM pass (extract and optimize FSM).
+
+3.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+
+3.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 0 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$state_o ($dff) from module Ordered32Accumulator (D = $procmux$1_Y, Q = \state_o, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$10 ($sdff) from module Ordered32Accumulator (D = \next_state, Q = \state_o).
+
+3.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+3.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 0 changes.
+
+3.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+
+3.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.9.16. Finished OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell Ordered32Accumulator.$auto$opt_dff.cc:195:make_patterns_logic$13 ($ne).
+Removed top 31 bits (of 32) from port B of cell Ordered32Accumulator.$1 ($add).
+Removed top 1 bits (of 32) from port B of cell Ordered32Accumulator.$3 ($eq).
+Removed top 31 bits (of 32) from port B of cell Ordered32Accumulator.$6 ($add).
+Removed top 1 bits (of 32) from port B of cell Ordered32Accumulator.$8 ($eq).
+Removed top 31 bits (of 32) from port B of cell Ordered32Accumulator.$11 ($add).
+Removed top 1 bits (of 32) from port B of cell Ordered32Accumulator.$13 ($eq).
+Removed top 28 bits (of 56) from port A of cell Ordered32Accumulator.$17 ($mul).
+Removed top 28 bits (of 56) from port B of cell Ordered32Accumulator.$17 ($mul).
+Removed top 10 bits (of 11) from port B of cell Ordered32Accumulator.$19 ($add).
+Removed top 1 bits (of 128) from mux cell Ordered32Accumulator.$21 ($mux).
+Removed top 1 bits (of 11) from port B of cell Ordered32Accumulator.$24 ($gt).
+Removed top 1 bits (of 128) from port A of cell Ordered32Accumulator.$27 ($ge).
+Removed top 1 bits (of 128) from port B of cell Ordered32Accumulator.$27 ($ge).
+Removed top 1 bits (of 128) from mux cell Ordered32Accumulator.$30 ($mux).
+Removed top 1 bits (of 128) from mux cell Ordered32Accumulator.$31 ($mux).
+Removed top 1 bits (of 128) from port A of cell Ordered32Accumulator.$38 ($shr).
+Removed top 9 bits (of 11) from port B of cell Ordered32Accumulator.$45 ($gt).
+Removed top 8 bits (of 11) from port B of cell Ordered32Accumulator.$51 ($gt).
+Removed top 8 bits (of 11) from port B of cell Ordered32Accumulator.$54 ($gt).
+Removed top 8 bits (of 11) from port B of cell Ordered32Accumulator.$57 ($gt).
+Removed top 7 bits (of 11) from port B of cell Ordered32Accumulator.$63 ($gt).
+Removed top 7 bits (of 11) from port B of cell Ordered32Accumulator.$66 ($gt).
+Removed top 7 bits (of 11) from port B of cell Ordered32Accumulator.$69 ($gt).
+Removed top 7 bits (of 11) from port B of cell Ordered32Accumulator.$72 ($gt).
+Removed top 7 bits (of 11) from port B of cell Ordered32Accumulator.$75 ($gt).
+Removed top 7 bits (of 11) from port B of cell Ordered32Accumulator.$78 ($gt).
+Removed top 7 bits (of 11) from port B of cell Ordered32Accumulator.$81 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$87 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$90 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$93 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$96 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$99 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$102 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$105 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$108 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$111 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$114 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$117 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$120 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$123 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$126 ($gt).
+Removed top 6 bits (of 11) from port B of cell Ordered32Accumulator.$129 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$135 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$138 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$141 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$144 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$147 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$150 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$153 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$156 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$159 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$162 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$165 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$168 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$171 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$174 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$177 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$180 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$183 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$186 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$189 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$192 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$195 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$198 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$201 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$204 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$207 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$210 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$213 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$216 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$219 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$222 ($gt).
+Removed top 5 bits (of 11) from port B of cell Ordered32Accumulator.$225 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$231 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$234 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$237 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$240 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$243 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$246 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$249 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$252 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$255 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$258 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$261 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$264 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$267 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$270 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$273 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$276 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$279 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$282 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$285 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$288 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$291 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$294 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$297 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$300 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$303 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$306 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$309 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$312 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$315 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$318 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$321 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$324 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$327 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$330 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$333 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$336 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$339 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$342 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$345 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$348 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$351 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$354 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$357 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$360 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$363 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$366 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$369 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$372 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$375 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$378 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$381 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$384 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$387 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$390 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$393 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$396 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$399 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$402 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$405 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$408 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$411 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$414 ($gt).
+Removed top 4 bits (of 11) from port B of cell Ordered32Accumulator.$417 ($gt).
+Removed top 1 bits (of 128) from port A of cell Ordered32Accumulator.$423 ($sub).
+Removed top 1 bits (of 128) from port A of cell Ordered32Accumulator.$424 ($add).
+Removed top 4 bits (of 16) from port B of cell Ordered32Accumulator.$430 ($or).
+Removed top 2 bits (of 8) from port B of cell Ordered32Accumulator.$433 ($or).
+Removed top 2 bits (of 16) from port B of cell Ordered32Accumulator.$435 ($or).
+Removed top 2 bits (of 8) from port B of cell Ordered32Accumulator.$438 ($or).
+Removed top 1 bits (of 4) from port B of cell Ordered32Accumulator.$441 ($or).
+Removed top 1 bits (of 8) from port B of cell Ordered32Accumulator.$443 ($or).
+Removed top 1 bits (of 16) from port B of cell Ordered32Accumulator.$445 ($or).
+Removed top 1 bits (of 2) from port B of cell Ordered32Accumulator.$447 ($or).
+Removed top 1 bits (of 4) from port B of cell Ordered32Accumulator.$449 ($or).
+Removed top 1 bits (of 8) from port B of cell Ordered32Accumulator.$451 ($or).
+Removed top 1 bits (of 4) from port B of cell Ordered32Accumulator.$453 ($or).
+Removed top 4 bits (of 16) from port B of cell Ordered32Accumulator.$456 ($or).
+Removed top 2 bits (of 8) from port B of cell Ordered32Accumulator.$459 ($or).
+Removed top 2 bits (of 16) from port B of cell Ordered32Accumulator.$461 ($or).
+Removed top 2 bits (of 8) from port B of cell Ordered32Accumulator.$464 ($or).
+Removed top 1 bits (of 4) from port B of cell Ordered32Accumulator.$467 ($or).
+Removed top 1 bits (of 8) from port B of cell Ordered32Accumulator.$469 ($or).
+Removed top 1 bits (of 16) from port B of cell Ordered32Accumulator.$471 ($or).
+Removed top 1 bits (of 2) from port B of cell Ordered32Accumulator.$473 ($or).
+Removed top 1 bits (of 4) from port B of cell Ordered32Accumulator.$475 ($or).
+Removed top 1 bits (of 8) from port B of cell Ordered32Accumulator.$477 ($or).
+Removed top 1 bits (of 4) from port B of cell Ordered32Accumulator.$479 ($or).
+Removed top 5 bits (of 7) from mux cell Ordered32Accumulator.$481 ($mux).
+Removed top 5 bits (of 7) from mux cell Ordered32Accumulator.$482 ($mux).
+Removed top 4 bits (of 7) from mux cell Ordered32Accumulator.$483 ($mux).
+Removed top 4 bits (of 7) from mux cell Ordered32Accumulator.$484 ($mux).
+Removed top 4 bits (of 7) from mux cell Ordered32Accumulator.$485 ($mux).
+Removed top 4 bits (of 7) from mux cell Ordered32Accumulator.$486 ($mux).
+Removed top 3 bits (of 7) from mux cell Ordered32Accumulator.$487 ($mux).
+Removed top 3 bits (of 7) from mux cell Ordered32Accumulator.$488 ($mux).
+Removed top 3 bits (of 7) from mux cell Ordered32Accumulator.$489 ($mux).
+Removed top 3 bits (of 7) from mux cell Ordered32Accumulator.$490 ($mux).
+Removed top 3 bits (of 7) from mux cell Ordered32Accumulator.$491 ($mux).
+Removed top 3 bits (of 7) from mux cell Ordered32Accumulator.$492 ($mux).
+Removed top 3 bits (of 7) from mux cell Ordered32Accumulator.$493 ($mux).
+Removed top 3 bits (of 7) from mux cell Ordered32Accumulator.$494 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$495 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$496 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$497 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$498 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$499 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$500 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$501 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$502 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$503 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$504 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$505 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$506 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$507 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$508 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$509 ($mux).
+Removed top 2 bits (of 7) from mux cell Ordered32Accumulator.$510 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$511 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$512 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$514 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$515 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$516 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$517 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$518 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$519 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$520 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$521 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$522 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$523 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$524 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$525 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$526 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$527 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$528 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$529 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$531 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$532 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$533 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$534 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$535 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$536 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$537 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$538 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$539 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$540 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$541 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$542 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$543 ($mux).
+Removed top 1 bits (of 7) from mux cell Ordered32Accumulator.$544 ($mux).
+Removed top 127 bits (of 255) from port A of cell Ordered32Accumulator.$611 ($shl).
+Removed top 128 bits (of 255) from port Y of cell Ordered32Accumulator.$611 ($shl).
+Removed top 9 bits (of 10) from port B of cell Ordered32Accumulator.$612 ($add).
+Removed top 3 bits (of 10) from port B of cell Ordered32Accumulator.$613 ($sub).
+Removed top 7 bits (of 8) from port B of cell Ordered32Accumulator.$614 ($gt).
+Removed top 7 bits (of 8) from port A of cell Ordered32Accumulator.$615 ($sub).
+Removed top 446 bits (of 447) from port A of cell Ordered32Accumulator.$617 ($shl).
+Removed top 255 bits (of 447) from port Y of cell Ordered32Accumulator.$617 ($shl).
+Removed top 7 bits (of 8) from port B of cell Ordered32Accumulator.$618 ($add).
+Removed top 6 bits (of 8) from port B of cell Ordered32Accumulator.$619 ($add).
+Removed top 7 bits (of 8) from port B of cell Ordered32Accumulator.$622 ($add).
+Removed top 1 bits (of 32) from port A of cell Ordered32Accumulator.$630 ($add).
+Removed top 31 bits (of 32) from port B of cell Ordered32Accumulator.$630 ($add).
+Removed top 30 bits (of 31) from port B of cell Ordered32Accumulator.$635 ($add).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$685 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$688 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$691 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$694 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$697 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$700 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$703 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$706 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$709 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$712 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$715 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$718 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$721 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$724 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$727 ($mux).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$737 ($add).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$739 ($add).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$740 ($sub).
+Removed top 30 bits (of 31) from port B of cell Ordered32Accumulator.$750 ($add).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$800 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$803 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$806 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$809 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$812 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$815 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$818 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$821 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$824 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$827 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$830 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$833 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$836 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$839 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$842 ($mux).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$852 ($add).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$854 ($add).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$855 ($sub).
+Removed top 30 bits (of 31) from port B of cell Ordered32Accumulator.$865 ($add).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$915 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$918 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$921 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$924 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$927 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$930 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$933 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$936 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$939 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$942 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$945 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$948 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$951 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$954 ($mux).
+Removed top 4 bits (of 5) from mux cell Ordered32Accumulator.$957 ($mux).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$967 ($add).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$969 ($add).
+Removed top 4 bits (of 5) from port B of cell Ordered32Accumulator.$970 ($sub).
+Removed top 31 bits (of 32) from port B of cell Ordered32Accumulator.$978 ($add).
+Removed top 2 bits (of 10) from port B of cell Ordered32Accumulator.$981 ($lt).
+Removed top 2 bits (of 10) from port B of cell Ordered32Accumulator.$984 ($gt).
+Removed top 5 bits (of 7) from wire Ordered32Accumulator.$481y.
+Removed top 5 bits (of 7) from wire Ordered32Accumulator.$482y.
+Removed top 3 bits (of 7) from wire Ordered32Accumulator.$487y.
+Removed top 3 bits (of 7) from wire Ordered32Accumulator.$488y.
+Removed top 3 bits (of 7) from wire Ordered32Accumulator.$489y.
+Removed top 3 bits (of 7) from wire Ordered32Accumulator.$490y.
+Removed top 3 bits (of 7) from wire Ordered32Accumulator.$491y.
+Removed top 3 bits (of 7) from wire Ordered32Accumulator.$492y.
+Removed top 3 bits (of 7) from wire Ordered32Accumulator.$493y.
+Removed top 3 bits (of 7) from wire Ordered32Accumulator.$494y.
+Removed top 2 bits (of 7) from wire Ordered32Accumulator.$495y.
+Removed top 2 bits (of 7) from wire Ordered32Accumulator.$496y.
+Removed top 2 bits (of 7) from wire Ordered32Accumulator.$505y.
+Removed top 2 bits (of 7) from wire Ordered32Accumulator.$506y.
+Removed top 2 bits (of 7) from wire Ordered32Accumulator.$507y.
+Removed top 2 bits (of 7) from wire Ordered32Accumulator.$509y.
+Removed top 1 bits (of 7) from wire Ordered32Accumulator.$515y.
+Removed top 1 bits (of 7) from wire Ordered32Accumulator.$516y.
+Removed top 1 bits (of 7) from wire Ordered32Accumulator.$517y.
+Removed top 1 bits (of 7) from wire Ordered32Accumulator.$519y.
+Removed top 1 bits (of 7) from wire Ordered32Accumulator.$524y.
+Removed top 1 bits (of 128) from wire Ordered32Accumulator.update.accumulatorFixed.
+Removed top 14 bits (of 160) from wire Ordered32Accumulator.update.decodeA.lzcModule.gen_lzc.index_nodes.
+Removed top 1 bits (of 32) from wire Ordered32Accumulator.update.decodeA.lzcModule.gen_lzc.sel_nodes.
+Removed top 14 bits (of 160) from wire Ordered32Accumulator.update.decodeB.lzcModule.gen_lzc.index_nodes.
+Removed top 1 bits (of 32) from wire Ordered32Accumulator.update.decodeB.lzcModule.gen_lzc.sel_nodes.
+Removed top 14 bits (of 160) from wire Ordered32Accumulator.update.decodeC.lzcModule.gen_lzc.index_nodes.
+Removed top 1 bits (of 32) from wire Ordered32Accumulator.update.decodeC.lzcModule.gen_lzc.sel_nodes.
+Removed top 1 bits (of 128) from wire Ordered32Accumulator.update.largerFixed.
+Removed top 255 bits (of 447) from wire Ordered32Accumulator.update.negativeRegimeWide.
+Removed top 128 bits (of 255) from wire Ordered32Accumulator.update.normalizedWide.
+Removed top 1 bits (of 128) from wire Ordered32Accumulator.update.productFixed.
+
+3.11. Executing PEEPOPT pass (run peephole optimizers).
+
+3.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~1 debug messages>
+
+3.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module Ordered32Accumulator:
+  creating $macc model for $1 ($add).
+  creating $macc model for $11 ($add).
+  creating $macc model for $17 ($mul).
+  creating $macc model for $18 ($add).
+  creating $macc model for $19 ($add).
+  creating $macc model for $35 ($sub).
+  creating $macc model for $423 ($sub).
+  creating $macc model for $424 ($add).
+  creating $macc model for $6 ($add).
+  creating $macc model for $612 ($add).
+  creating $macc model for $613 ($sub).
+  creating $macc model for $615 ($sub).
+  creating $macc model for $616 ($sub).
+  creating $macc model for $618 ($add).
+  creating $macc model for $619 ($add).
+  creating $macc model for $622 ($add).
+  creating $macc model for $630 ($add).
+  creating $macc model for $635 ($add).
+  creating $macc model for $737 ($add).
+  creating $macc model for $739 ($add).
+  creating $macc model for $740 ($sub).
+  creating $macc model for $750 ($add).
+  creating $macc model for $852 ($add).
+  creating $macc model for $854 ($add).
+  creating $macc model for $855 ($sub).
+  creating $macc model for $865 ($add).
+  creating $macc model for $967 ($add).
+  creating $macc model for $969 ($add).
+  creating $macc model for $970 ($sub).
+  creating $macc model for $978 ($add).
+  merging $macc model for $612 into $613.
+  merging $macc model for $18 into $19.
+  creating $alu model for $macc $969.
+  creating $alu model for $macc $967.
+  creating $alu model for $macc $865.
+  creating $alu model for $macc $855.
+  creating $alu model for $macc $854.
+  creating $alu model for $macc $852.
+  creating $alu model for $macc $750.
+  creating $alu model for $macc $740.
+  creating $alu model for $macc $739.
+  creating $alu model for $macc $737.
+  creating $alu model for $macc $635.
+  creating $alu model for $macc $630.
+  creating $alu model for $macc $622.
+  creating $alu model for $macc $619.
+  creating $alu model for $macc $618.
+  creating $alu model for $macc $616.
+  creating $alu model for $macc $615.
+  creating $alu model for $macc $970.
+  creating $alu model for $macc $6.
+  creating $alu model for $macc $424.
+  creating $alu model for $macc $423.
+  creating $alu model for $macc $35.
+  creating $alu model for $macc $19.
+  creating $alu model for $macc $978.
+  creating $alu model for $macc $11.
+  creating $alu model for $macc $1.
+  creating $macc cell for $613: $auto$alumacc.cc:365:replace_macc$48
+  creating $macc cell for $17: $auto$alumacc.cc:365:replace_macc$49
+  creating $alu model for $102 ($gt): new $alu
+  creating $alu model for $105 ($gt): new $alu
+  creating $alu model for $108 ($gt): new $alu
+  creating $alu model for $111 ($gt): new $alu
+  creating $alu model for $114 ($gt): new $alu
+  creating $alu model for $117 ($gt): new $alu
+  creating $alu model for $120 ($gt): new $alu
+  creating $alu model for $123 ($gt): new $alu
+  creating $alu model for $126 ($gt): new $alu
+  creating $alu model for $129 ($gt): new $alu
+  creating $alu model for $135 ($gt): new $alu
+  creating $alu model for $138 ($gt): new $alu
+  creating $alu model for $141 ($gt): new $alu
+  creating $alu model for $144 ($gt): new $alu
+  creating $alu model for $147 ($gt): new $alu
+  creating $alu model for $150 ($gt): new $alu
+  creating $alu model for $153 ($gt): new $alu
+  creating $alu model for $156 ($gt): new $alu
+  creating $alu model for $159 ($gt): new $alu
+  creating $alu model for $162 ($gt): new $alu
+  creating $alu model for $165 ($gt): new $alu
+  creating $alu model for $168 ($gt): new $alu
+  creating $alu model for $171 ($gt): new $alu
+  creating $alu model for $174 ($gt): new $alu
+  creating $alu model for $177 ($gt): new $alu
+  creating $alu model for $180 ($gt): new $alu
+  creating $alu model for $183 ($gt): new $alu
+  creating $alu model for $186 ($gt): new $alu
+  creating $alu model for $189 ($gt): new $alu
+  creating $alu model for $192 ($gt): new $alu
+  creating $alu model for $195 ($gt): new $alu
+  creating $alu model for $198 ($gt): new $alu
+  creating $alu model for $201 ($gt): new $alu
+  creating $alu model for $204 ($gt): new $alu
+  creating $alu model for $207 ($gt): new $alu
+  creating $alu model for $210 ($gt): new $alu
+  creating $alu model for $213 ($gt): new $alu
+  creating $alu model for $216 ($gt): new $alu
+  creating $alu model for $219 ($gt): new $alu
+  creating $alu model for $222 ($gt): new $alu
+  creating $alu model for $225 ($gt): new $alu
+  creating $alu model for $231 ($gt): new $alu
+  creating $alu model for $234 ($gt): new $alu
+  creating $alu model for $237 ($gt): new $alu
+  creating $alu model for $24 ($gt): new $alu
+  creating $alu model for $240 ($gt): new $alu
+  creating $alu model for $243 ($gt): new $alu
+  creating $alu model for $246 ($gt): new $alu
+  creating $alu model for $249 ($gt): new $alu
+  creating $alu model for $252 ($gt): new $alu
+  creating $alu model for $255 ($gt): new $alu
+  creating $alu model for $258 ($gt): new $alu
+  creating $alu model for $261 ($gt): new $alu
+  creating $alu model for $264 ($gt): new $alu
+  creating $alu model for $267 ($gt): new $alu
+  creating $alu model for $27 ($ge): new $alu
+  creating $alu model for $270 ($gt): new $alu
+  creating $alu model for $273 ($gt): new $alu
+  creating $alu model for $276 ($gt): new $alu
+  creating $alu model for $279 ($gt): new $alu
+  creating $alu model for $282 ($gt): new $alu
+  creating $alu model for $285 ($gt): new $alu
+  creating $alu model for $288 ($gt): new $alu
+  creating $alu model for $291 ($gt): new $alu
+  creating $alu model for $294 ($gt): new $alu
+  creating $alu model for $297 ($gt): new $alu
+  creating $alu model for $300 ($gt): new $alu
+  creating $alu model for $303 ($gt): new $alu
+  creating $alu model for $306 ($gt): new $alu
+  creating $alu model for $309 ($gt): new $alu
+  creating $alu model for $312 ($gt): new $alu
+  creating $alu model for $315 ($gt): new $alu
+  creating $alu model for $318 ($gt): new $alu
+  creating $alu model for $321 ($gt): new $alu
+  creating $alu model for $324 ($gt): new $alu
+  creating $alu model for $327 ($gt): new $alu
+  creating $alu model for $330 ($gt): new $alu
+  creating $alu model for $333 ($gt): new $alu
+  creating $alu model for $336 ($gt): new $alu
+  creating $alu model for $339 ($gt): new $alu
+  creating $alu model for $342 ($gt): new $alu
+  creating $alu model for $345 ($gt): new $alu
+  creating $alu model for $348 ($gt): new $alu
+  creating $alu model for $351 ($gt): new $alu
+  creating $alu model for $354 ($gt): new $alu
+  creating $alu model for $357 ($gt): new $alu
+  creating $alu model for $360 ($gt): new $alu
+  creating $alu model for $363 ($gt): new $alu
+  creating $alu model for $366 ($gt): new $alu
+  creating $alu model for $369 ($gt): new $alu
+  creating $alu model for $372 ($gt): new $alu
+  creating $alu model for $375 ($gt): new $alu
+  creating $alu model for $378 ($gt): new $alu
+  creating $alu model for $381 ($gt): new $alu
+  creating $alu model for $384 ($gt): new $alu
+  creating $alu model for $387 ($gt): new $alu
+  creating $alu model for $390 ($gt): new $alu
+  creating $alu model for $393 ($gt): new $alu
+  creating $alu model for $396 ($gt): new $alu
+  creating $alu model for $399 ($gt): new $alu
+  creating $alu model for $402 ($gt): new $alu
+  creating $alu model for $405 ($gt): new $alu
+  creating $alu model for $408 ($gt): new $alu
+  creating $alu model for $411 ($gt): new $alu
+  creating $alu model for $414 ($gt): new $alu
+  creating $alu model for $417 ($gt): new $alu
+  creating $alu model for $45 ($gt): new $alu
+  creating $alu model for $51 ($gt): new $alu
+  creating $alu model for $54 ($gt): new $alu
+  creating $alu model for $57 ($gt): new $alu
+  creating $alu model for $614 ($gt): new $alu
+  creating $alu model for $63 ($gt): new $alu
+  creating $alu model for $66 ($gt): new $alu
+  creating $alu model for $69 ($gt): new $alu
+  creating $alu model for $72 ($gt): new $alu
+  creating $alu model for $75 ($gt): new $alu
+  creating $alu model for $78 ($gt): new $alu
+  creating $alu model for $81 ($gt): new $alu
+  creating $alu model for $87 ($gt): new $alu
+  creating $alu model for $90 ($gt): new $alu
+  creating $alu model for $93 ($gt): new $alu
+  creating $alu model for $96 ($gt): new $alu
+  creating $alu model for $981 ($lt): new $alu
+  creating $alu model for $984 ($gt): new $alu
+  creating $alu model for $99 ($gt): new $alu
+  creating $alu cell for $99: $auto$alumacc.cc:485:replace_alu$175
+  creating $alu cell for $984: $auto$alumacc.cc:485:replace_alu$180
+  creating $alu cell for $981: $auto$alumacc.cc:485:replace_alu$187
+  creating $alu cell for $96: $auto$alumacc.cc:485:replace_alu$200
+  creating $alu cell for $93: $auto$alumacc.cc:485:replace_alu$205
+  creating $alu cell for $90: $auto$alumacc.cc:485:replace_alu$210
+  creating $alu cell for $87: $auto$alumacc.cc:485:replace_alu$215
+  creating $alu cell for $81: $auto$alumacc.cc:485:replace_alu$220
+  creating $alu cell for $78: $auto$alumacc.cc:485:replace_alu$225
+  creating $alu cell for $75: $auto$alumacc.cc:485:replace_alu$230
+  creating $alu cell for $72: $auto$alumacc.cc:485:replace_alu$235
+  creating $alu cell for $69: $auto$alumacc.cc:485:replace_alu$240
+  creating $alu cell for $66: $auto$alumacc.cc:485:replace_alu$245
+  creating $alu cell for $63: $auto$alumacc.cc:485:replace_alu$250
+  creating $alu cell for $57: $auto$alumacc.cc:485:replace_alu$255
+  creating $alu cell for $54: $auto$alumacc.cc:485:replace_alu$260
+  creating $alu cell for $51: $auto$alumacc.cc:485:replace_alu$265
+  creating $alu cell for $45: $auto$alumacc.cc:485:replace_alu$270
+  creating $alu cell for $417: $auto$alumacc.cc:485:replace_alu$275
+  creating $alu cell for $414: $auto$alumacc.cc:485:replace_alu$280
+  creating $alu cell for $411: $auto$alumacc.cc:485:replace_alu$285
+  creating $alu cell for $408: $auto$alumacc.cc:485:replace_alu$290
+  creating $alu cell for $405: $auto$alumacc.cc:485:replace_alu$295
+  creating $alu cell for $402: $auto$alumacc.cc:485:replace_alu$300
+  creating $alu cell for $399: $auto$alumacc.cc:485:replace_alu$305
+  creating $alu cell for $396: $auto$alumacc.cc:485:replace_alu$310
+  creating $alu cell for $393: $auto$alumacc.cc:485:replace_alu$315
+  creating $alu cell for $390: $auto$alumacc.cc:485:replace_alu$320
+  creating $alu cell for $387: $auto$alumacc.cc:485:replace_alu$325
+  creating $alu cell for $384: $auto$alumacc.cc:485:replace_alu$330
+  creating $alu cell for $381: $auto$alumacc.cc:485:replace_alu$335
+  creating $alu cell for $378: $auto$alumacc.cc:485:replace_alu$340
+  creating $alu cell for $375: $auto$alumacc.cc:485:replace_alu$345
+  creating $alu cell for $372: $auto$alumacc.cc:485:replace_alu$350
+  creating $alu cell for $369: $auto$alumacc.cc:485:replace_alu$355
+  creating $alu cell for $366: $auto$alumacc.cc:485:replace_alu$360
+  creating $alu cell for $363: $auto$alumacc.cc:485:replace_alu$365
+  creating $alu cell for $360: $auto$alumacc.cc:485:replace_alu$370
+  creating $alu cell for $357: $auto$alumacc.cc:485:replace_alu$375
+  creating $alu cell for $354: $auto$alumacc.cc:485:replace_alu$380
+  creating $alu cell for $351: $auto$alumacc.cc:485:replace_alu$385
+  creating $alu cell for $348: $auto$alumacc.cc:485:replace_alu$390
+  creating $alu cell for $345: $auto$alumacc.cc:485:replace_alu$395
+  creating $alu cell for $342: $auto$alumacc.cc:485:replace_alu$400
+  creating $alu cell for $339: $auto$alumacc.cc:485:replace_alu$405
+  creating $alu cell for $336: $auto$alumacc.cc:485:replace_alu$410
+  creating $alu cell for $333: $auto$alumacc.cc:485:replace_alu$415
+  creating $alu cell for $330: $auto$alumacc.cc:485:replace_alu$420
+  creating $alu cell for $327: $auto$alumacc.cc:485:replace_alu$425
+  creating $alu cell for $324: $auto$alumacc.cc:485:replace_alu$430
+  creating $alu cell for $321: $auto$alumacc.cc:485:replace_alu$435
+  creating $alu cell for $318: $auto$alumacc.cc:485:replace_alu$440
+  creating $alu cell for $315: $auto$alumacc.cc:485:replace_alu$445
+  creating $alu cell for $312: $auto$alumacc.cc:485:replace_alu$450
+  creating $alu cell for $309: $auto$alumacc.cc:485:replace_alu$455
+  creating $alu cell for $306: $auto$alumacc.cc:485:replace_alu$460
+  creating $alu cell for $303: $auto$alumacc.cc:485:replace_alu$465
+  creating $alu cell for $300: $auto$alumacc.cc:485:replace_alu$470
+  creating $alu cell for $297: $auto$alumacc.cc:485:replace_alu$475
+  creating $alu cell for $294: $auto$alumacc.cc:485:replace_alu$480
+  creating $alu cell for $291: $auto$alumacc.cc:485:replace_alu$485
+  creating $alu cell for $288: $auto$alumacc.cc:485:replace_alu$490
+  creating $alu cell for $285: $auto$alumacc.cc:485:replace_alu$495
+  creating $alu cell for $282: $auto$alumacc.cc:485:replace_alu$500
+  creating $alu cell for $279: $auto$alumacc.cc:485:replace_alu$505
+  creating $alu cell for $276: $auto$alumacc.cc:485:replace_alu$510
+  creating $alu cell for $273: $auto$alumacc.cc:485:replace_alu$515
+  creating $alu cell for $270: $auto$alumacc.cc:485:replace_alu$520
+  creating $alu cell for $27: $auto$alumacc.cc:485:replace_alu$525
+  creating $alu cell for $267: $auto$alumacc.cc:485:replace_alu$538
+  creating $alu cell for $264: $auto$alumacc.cc:485:replace_alu$543
+  creating $alu cell for $261: $auto$alumacc.cc:485:replace_alu$548
+  creating $alu cell for $258: $auto$alumacc.cc:485:replace_alu$553
+  creating $alu cell for $255: $auto$alumacc.cc:485:replace_alu$558
+  creating $alu cell for $252: $auto$alumacc.cc:485:replace_alu$563
+  creating $alu cell for $249: $auto$alumacc.cc:485:replace_alu$568
+  creating $alu cell for $246: $auto$alumacc.cc:485:replace_alu$573
+  creating $alu cell for $243: $auto$alumacc.cc:485:replace_alu$578
+  creating $alu cell for $240: $auto$alumacc.cc:485:replace_alu$583
+  creating $alu cell for $24: $auto$alumacc.cc:485:replace_alu$588
+  creating $alu cell for $237: $auto$alumacc.cc:485:replace_alu$595
+  creating $alu cell for $234: $auto$alumacc.cc:485:replace_alu$600
+  creating $alu cell for $231: $auto$alumacc.cc:485:replace_alu$605
+  creating $alu cell for $225: $auto$alumacc.cc:485:replace_alu$610
+  creating $alu cell for $222: $auto$alumacc.cc:485:replace_alu$615
+  creating $alu cell for $219: $auto$alumacc.cc:485:replace_alu$620
+  creating $alu cell for $216: $auto$alumacc.cc:485:replace_alu$625
+  creating $alu cell for $213: $auto$alumacc.cc:485:replace_alu$630
+  creating $alu cell for $210: $auto$alumacc.cc:485:replace_alu$635
+  creating $alu cell for $207: $auto$alumacc.cc:485:replace_alu$640
+  creating $alu cell for $204: $auto$alumacc.cc:485:replace_alu$645
+  creating $alu cell for $201: $auto$alumacc.cc:485:replace_alu$650
+  creating $alu cell for $198: $auto$alumacc.cc:485:replace_alu$655
+  creating $alu cell for $195: $auto$alumacc.cc:485:replace_alu$660
+  creating $alu cell for $192: $auto$alumacc.cc:485:replace_alu$665
+  creating $alu cell for $189: $auto$alumacc.cc:485:replace_alu$670
+  creating $alu cell for $186: $auto$alumacc.cc:485:replace_alu$675
+  creating $alu cell for $183: $auto$alumacc.cc:485:replace_alu$680
+  creating $alu cell for $180: $auto$alumacc.cc:485:replace_alu$685
+  creating $alu cell for $177: $auto$alumacc.cc:485:replace_alu$690
+  creating $alu cell for $174: $auto$alumacc.cc:485:replace_alu$695
+  creating $alu cell for $171: $auto$alumacc.cc:485:replace_alu$700
+  creating $alu cell for $168: $auto$alumacc.cc:485:replace_alu$705
+  creating $alu cell for $165: $auto$alumacc.cc:485:replace_alu$710
+  creating $alu cell for $162: $auto$alumacc.cc:485:replace_alu$715
+  creating $alu cell for $159: $auto$alumacc.cc:485:replace_alu$720
+  creating $alu cell for $156: $auto$alumacc.cc:485:replace_alu$725
+  creating $alu cell for $153: $auto$alumacc.cc:485:replace_alu$730
+  creating $alu cell for $150: $auto$alumacc.cc:485:replace_alu$735
+  creating $alu cell for $147: $auto$alumacc.cc:485:replace_alu$740
+  creating $alu cell for $144: $auto$alumacc.cc:485:replace_alu$745
+  creating $alu cell for $141: $auto$alumacc.cc:485:replace_alu$750
+  creating $alu cell for $138: $auto$alumacc.cc:485:replace_alu$755
+  creating $alu cell for $135: $auto$alumacc.cc:485:replace_alu$760
+  creating $alu cell for $129: $auto$alumacc.cc:485:replace_alu$765
+  creating $alu cell for $126: $auto$alumacc.cc:485:replace_alu$770
+  creating $alu cell for $123: $auto$alumacc.cc:485:replace_alu$775
+  creating $alu cell for $120: $auto$alumacc.cc:485:replace_alu$780
+  creating $alu cell for $117: $auto$alumacc.cc:485:replace_alu$785
+  creating $alu cell for $114: $auto$alumacc.cc:485:replace_alu$790
+  creating $alu cell for $111: $auto$alumacc.cc:485:replace_alu$795
+  creating $alu cell for $108: $auto$alumacc.cc:485:replace_alu$800
+  creating $alu cell for $105: $auto$alumacc.cc:485:replace_alu$805
+  creating $alu cell for $102: $auto$alumacc.cc:485:replace_alu$810
+  creating $alu cell for $1: $auto$alumacc.cc:485:replace_alu$815
+  creating $alu cell for $11: $auto$alumacc.cc:485:replace_alu$818
+  creating $alu cell for $978: $auto$alumacc.cc:485:replace_alu$821
+  creating $alu cell for $19: $auto$alumacc.cc:485:replace_alu$824
+  creating $alu cell for $35: $auto$alumacc.cc:485:replace_alu$827
+  creating $alu cell for $423: $auto$alumacc.cc:485:replace_alu$830
+  creating $alu cell for $424: $auto$alumacc.cc:485:replace_alu$833
+  creating $alu cell for $6: $auto$alumacc.cc:485:replace_alu$836
+  creating $alu cell for $970: $auto$alumacc.cc:485:replace_alu$839
+  creating $alu cell for $615: $auto$alumacc.cc:485:replace_alu$842
+  creating $alu cell for $616: $auto$alumacc.cc:485:replace_alu$845
+  creating $alu cell for $618: $auto$alumacc.cc:485:replace_alu$848
+  creating $alu cell for $619: $auto$alumacc.cc:485:replace_alu$851
+  creating $alu cell for $614: $auto$alumacc.cc:485:replace_alu$854
+  creating $alu cell for $622: $auto$alumacc.cc:485:replace_alu$861
+  creating $alu cell for $630: $auto$alumacc.cc:485:replace_alu$864
+  creating $alu cell for $635: $auto$alumacc.cc:485:replace_alu$867
+  creating $alu cell for $737: $auto$alumacc.cc:485:replace_alu$870
+  creating $alu cell for $739: $auto$alumacc.cc:485:replace_alu$873
+  creating $alu cell for $740: $auto$alumacc.cc:485:replace_alu$876
+  creating $alu cell for $750: $auto$alumacc.cc:485:replace_alu$879
+  creating $alu cell for $852: $auto$alumacc.cc:485:replace_alu$882
+  creating $alu cell for $854: $auto$alumacc.cc:485:replace_alu$885
+  creating $alu cell for $855: $auto$alumacc.cc:485:replace_alu$888
+  creating $alu cell for $865: $auto$alumacc.cc:485:replace_alu$891
+  creating $alu cell for $967: $auto$alumacc.cc:485:replace_alu$894
+  creating $alu cell for $969: $auto$alumacc.cc:485:replace_alu$897
+  created 151 $alu and 2 $macc cells.
+
+3.14. Executing SHARE pass (SAT-based resource sharing).
+Found 5 cells in module Ordered32Accumulator that may be considered for resource sharing.
+  Analyzing resource sharing options for $623 ($shr):
+    Found 2 activation_patterns using ctrl signal { $auto$rtlil.cc:2517:Xor$860 $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 \update._rounded_T_1 [31] }.
+    Found 2 candidates: $621 $38
+    Analyzing resource sharing with $621 ($shr):
+      Found 2 activation_patterns using ctrl signal { $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 \update._rounded_T_1 [31] }.
+      Forbidden control signals for this pair of cells: \update._rounded_T_1 [31]
+      Activation pattern for cell $623: { $auto$rtlil.cc:2517:Xor$860 $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 6'100000
+      Activation pattern for cell $621: { $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 5'00000
+      Size of SAT problem: 0 cells, 50977 variables, 137795 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $auto$rtlil.cc:2517:Xor$860 $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 6'100000
+    Analyzing resource sharing with $38 ($shr):
+      Found 509 activation_patterns using ctrl signal { $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 \update._rounded_T_1 [31] \update._GEN_28 \update._GEN_27 \update._GEN_26 \update._GEN_25 \update._GEN_24 \update._GEN_23 \update._GEN_22 \update._GEN_20 [1] \update._GEN_18 [1] \update._GEN_15 [2] \update._GEN_14 \update._GEN_13 \update._GEN_12 \update._GEN_11 \update._GEN_10 \update._GEN_9 \update._GEN_8 \update._GEN_6 [1] \update._GEN_4 [1] \update._GEN_1 [2] \update.fixedMagnitude [127:121] \update.fixedMagnitude [116:114] \update.fixedMagnitude [68:57] \update.fixedMagnitude [52:50] \update.fixedMagnitude [4:2] }.
+      Forbidden control signals for this pair of cells: { $986y $984y $981y \update._rounded_T_1 [31] \update.positiveRegime \update._GEN_28 \update._GEN_27 \update._GEN_26 \update._GEN_25 \update._GEN_24 \update._GEN_23 \update._GEN_22 \update._GEN_20 [1] \update._GEN_18 [1] \update._GEN_15 [2] \update._GEN_14 \update._GEN_13 \update._GEN_12 \update._GEN_11 \update._GEN_10 \update._GEN_9 \update._GEN_8 \update._GEN_6 [1] \update._GEN_4 [1] \update._GEN_1 [2] \update.fixedMagnitude [127:121] \update.fixedMagnitude [116:114] \update.fixedMagnitude [68:57] \update.fixedMagnitude [52:50] \update.fixedMagnitude [4:2] }
+      Activation pattern for cell $623: { $auto$rtlil.cc:2517:Xor$860 $996y $990y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 5'10000
+      Activation pattern for cell $38: { $996y $990y $auto$rtlil.cc:2517:Xor$186 } = 3'000
+      Activation pattern for cell $38: { $996y $990y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 4'0000
+      Activation pattern for cell $38: { $996y $990y } = 2'00
+      Size of SAT problem: 0 cells, 902 variables, 2377 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $auto$rtlil.cc:2517:Xor$860 $996y $990y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 5'10000
+  Analyzing resource sharing options for $621 ($shr):
+    Found 2 activation_patterns using ctrl signal { $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 \update._rounded_T_1 [31] }.
+    Found 1 candidates: $38
+    Analyzing resource sharing with $38 ($shr):
+      Found 509 activation_patterns using ctrl signal { $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 \update._rounded_T_1 [31] \update._GEN_28 \update._GEN_27 \update._GEN_26 \update._GEN_25 \update._GEN_24 \update._GEN_23 \update._GEN_22 \update._GEN_20 [1] \update._GEN_18 [1] \update._GEN_15 [2] \update._GEN_14 \update._GEN_13 \update._GEN_12 \update._GEN_11 \update._GEN_10 \update._GEN_9 \update._GEN_8 \update._GEN_6 [1] \update._GEN_4 [1] \update._GEN_1 [2] \update.fixedMagnitude [127:121] \update.fixedMagnitude [116:114] \update.fixedMagnitude [68:57] \update.fixedMagnitude [52:50] \update.fixedMagnitude [4:2] }.
+      Forbidden control signals for this pair of cells: { $986y $984y $981y \update._rounded_T_1 [31] \update.positiveRegime \update._GEN_28 \update._GEN_27 \update._GEN_26 \update._GEN_25 \update._GEN_24 \update._GEN_23 \update._GEN_22 \update._GEN_20 [1] \update._GEN_18 [1] \update._GEN_15 [2] \update._GEN_14 \update._GEN_13 \update._GEN_12 \update._GEN_11 \update._GEN_10 \update._GEN_9 \update._GEN_8 \update._GEN_6 [1] \update._GEN_4 [1] \update._GEN_1 [2] \update.fixedMagnitude [127:121] \update.fixedMagnitude [116:114] \update.fixedMagnitude [68:57] \update.fixedMagnitude [52:50] \update.fixedMagnitude [4:2] }
+      Activation pattern for cell $621: { $996y $990y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 4'0000
+      Activation pattern for cell $38: { $996y $990y $auto$rtlil.cc:2517:Xor$186 } = 3'000
+      Activation pattern for cell $38: { $996y $990y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 4'0000
+      Activation pattern for cell $38: { $996y $990y } = 2'00
+      Size of SAT problem: 0 cells, 751 variables, 1965 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $996y $990y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 } = 4'0000
+  Analyzing resource sharing options for $617 ($shl):
+    Found 2 activation_patterns using ctrl signal { $auto$rtlil.cc:2517:Xor$860 $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 \update._rounded_T_1 [31] }.
+    No candidates found.
+  Analyzing resource sharing options for $611 ($shl):
+    Found 2 activation_patterns using ctrl signal { $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 \update._rounded_T_1 [31] }.
+    No candidates found.
+  Analyzing resource sharing options for $38 ($shr):
+    Found 509 activation_patterns using ctrl signal { $996y $990y $986y $auto$rtlil.cc:2517:Xor$186 $auto$rtlil.cc:2485:Not$199 \update._rounded_T_1 [31] \update._GEN_28 \update._GEN_27 \update._GEN_26 \update._GEN_25 \update._GEN_24 \update._GEN_23 \update._GEN_22 \update._GEN_20 [1] \update._GEN_18 [1] \update._GEN_15 [2] \update._GEN_14 \update._GEN_13 \update._GEN_12 \update._GEN_11 \update._GEN_10 \update._GEN_9 \update._GEN_8 \update._GEN_6 [1] \update._GEN_4 [1] \update._GEN_1 [2] \update.fixedMagnitude [127:121] \update.fixedMagnitude [116:114] \update.fixedMagnitude [68:57] \update.fixedMagnitude [52:50] \update.fixedMagnitude [4:2] }.
+    No candidates found.
+
+3.15. Executing OPT pass (performing simple optimizations).
+
+3.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+<suppressed ~3 debug messages>
+
+3.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 0 changes.
+
+3.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 3 unused cells and 130 unused wires.
+<suppressed ~4 debug messages>
+
+3.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 0 changes.
+
+3.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+
+3.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.15.16. Finished OPT passes. (There is nothing left to do.)
+
+3.16. Executing MEMORY pass.
+
+3.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+
+3.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+
+3.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+
+3.18. Executing OPT pass (performing simple optimizations).
+
+3.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+<suppressed ~151 debug messages>
+
+3.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+<suppressed ~288 debug messages>
+Removed a total of 96 cells.
+
+3.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 16 unused cells and 229 unused wires.
+<suppressed ~18 debug messages>
+
+3.18.5. Finished fast OPT passes.
+
+3.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.20. Executing OPT pass (performing simple optimizations).
+
+3.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+    Consolidated identical input bits for $mux cell $14:
+      Old ports: A={ \update._decodeC_io_Exp_0 [7] \update._decodeC_io_Exp_0 [7] \update._decodeC_io_Exp_0 }, B=10'0001111000, Y=\update.scaleC
+      New ports: A=\update._decodeC_io_Exp_0, B=8'01111000, Y=\update.scaleC [7:0]
+      New connections: \update.scaleC [9:8] = { \update.scaleC [7] \update.scaleC [7] }
+    Consolidated identical input bits for $mux cell $21:
+      Old ports: A={ \update.rawProduct [54:0] 72'000000000000000000000000000000000000000000000000000000000000000000000000 }, B={ 1'1 \update.rawProduct [54:0] 71'00000000000000000000000000000000000000000000000000000000000000000000000 }, Y=\update.productFixed
+      New ports: A={ \update.rawProduct [54:0] 1'0 }, B={ 1'1 \update.rawProduct [54:0] }, Y=\update.productFixed [126:71]
+      New connections: \update.productFixed [70:0] = 71'00000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $4:
+      Old ports: A={ \update._decodeA_io_Exp_0 [7] \update._decodeA_io_Exp_0 [7] \update._decodeA_io_Exp_0 }, B=10'0001111000, Y=\update.scaleA
+      New ports: A=\update._decodeA_io_Exp_0, B=8'01111000, Y=\update.scaleA [7:0]
+      New connections: \update.scaleA [9:8] = { \update.scaleA [7] \update.scaleA [7] }
+    Consolidated identical input bits for $mux cell $661:
+      Old ports: A={ 4'0001 \update.decodeA.lzcModule.gen_lzc.index_nodes [80] }, B=5'00001, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [39:35]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [80] }, B=2'01, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [36:35]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [39:37] = 3'000
+    Consolidated identical input bits for $mux cell $664:
+      Old ports: A={ 4'0011 \update.decodeA.lzcModule.gen_lzc.index_nodes [90] }, B={ 4'0010 \update.decodeA.lzcModule.gen_lzc.index_nodes [85] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [44:40]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [90] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [85] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [41:40]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [44:42] = 3'001
+    Consolidated identical input bits for $mux cell $667:
+      Old ports: A={ 4'0101 \update.decodeA.lzcModule.gen_lzc.index_nodes [100] }, B={ 4'0100 \update.decodeA.lzcModule.gen_lzc.index_nodes [95] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [49:45]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [100] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [95] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [46:45]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [49:47] = 3'010
+    Consolidated identical input bits for $mux cell $670:
+      Old ports: A={ 4'0111 \update.decodeA.lzcModule.gen_lzc.index_nodes [110] }, B={ 4'0110 \update.decodeA.lzcModule.gen_lzc.index_nodes [105] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [54:50]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [110] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [105] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [51:50]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [54:52] = 3'011
+    Consolidated identical input bits for $mux cell $673:
+      Old ports: A={ 4'1001 \update.decodeA.lzcModule.gen_lzc.index_nodes [120] }, B={ 4'1000 \update.decodeA.lzcModule.gen_lzc.index_nodes [115] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [59:55]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [120] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [115] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [56:55]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [59:57] = 3'100
+    Consolidated identical input bits for $mux cell $676:
+      Old ports: A={ 4'1011 \update.decodeA.lzcModule.gen_lzc.index_nodes [130] }, B={ 4'1010 \update.decodeA.lzcModule.gen_lzc.index_nodes [125] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [64:60]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [130] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [125] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [61:60]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [64:62] = 3'101
+    Consolidated identical input bits for $mux cell $679:
+      Old ports: A={ 4'1101 \update.decodeA.lzcModule.gen_lzc.index_nodes [140] }, B={ 4'1100 \update.decodeA.lzcModule.gen_lzc.index_nodes [135] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [69:65]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [140] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [135] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [66:65]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [69:67] = 3'110
+    Consolidated identical input bits for $mux cell $682:
+      Old ports: A=5'11110, B={ 4'1110 \update.decodeA.lzcModule.gen_lzc.index_nodes [145] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [74:70]
+      New ports: A=2'10, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [145] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [71:70]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [74:72] = 3'111
+    Consolidated identical input bits for $mux cell $776:
+      Old ports: A={ 4'0001 \update.decodeB.lzcModule.gen_lzc.index_nodes [80] }, B=5'00001, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [39:35]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [80] }, B=2'01, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [36:35]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [39:37] = 3'000
+    Consolidated identical input bits for $mux cell $779:
+      Old ports: A={ 4'0011 \update.decodeB.lzcModule.gen_lzc.index_nodes [90] }, B={ 4'0010 \update.decodeB.lzcModule.gen_lzc.index_nodes [85] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [44:40]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [90] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [85] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [41:40]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [44:42] = 3'001
+    Consolidated identical input bits for $mux cell $782:
+      Old ports: A={ 4'0101 \update.decodeB.lzcModule.gen_lzc.index_nodes [100] }, B={ 4'0100 \update.decodeB.lzcModule.gen_lzc.index_nodes [95] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [49:45]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [100] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [95] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [46:45]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [49:47] = 3'010
+    Consolidated identical input bits for $mux cell $785:
+      Old ports: A={ 4'0111 \update.decodeB.lzcModule.gen_lzc.index_nodes [110] }, B={ 4'0110 \update.decodeB.lzcModule.gen_lzc.index_nodes [105] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [54:50]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [110] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [105] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [51:50]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [54:52] = 3'011
+    Consolidated identical input bits for $mux cell $788:
+      Old ports: A={ 4'1001 \update.decodeB.lzcModule.gen_lzc.index_nodes [120] }, B={ 4'1000 \update.decodeB.lzcModule.gen_lzc.index_nodes [115] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [59:55]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [120] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [115] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [56:55]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [59:57] = 3'100
+    Consolidated identical input bits for $mux cell $791:
+      Old ports: A={ 4'1011 \update.decodeB.lzcModule.gen_lzc.index_nodes [130] }, B={ 4'1010 \update.decodeB.lzcModule.gen_lzc.index_nodes [125] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [64:60]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [130] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [125] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [61:60]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [64:62] = 3'101
+    Consolidated identical input bits for $mux cell $794:
+      Old ports: A={ 4'1101 \update.decodeB.lzcModule.gen_lzc.index_nodes [140] }, B={ 4'1100 \update.decodeB.lzcModule.gen_lzc.index_nodes [135] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [69:65]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [140] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [135] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [66:65]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [69:67] = 3'110
+    Consolidated identical input bits for $mux cell $797:
+      Old ports: A=5'11110, B={ 4'1110 \update.decodeB.lzcModule.gen_lzc.index_nodes [145] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [74:70]
+      New ports: A=2'10, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [145] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [71:70]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [74:72] = 3'111
+    Consolidated identical input bits for $mux cell $891:
+      Old ports: A={ 4'0001 \update.decodeC.lzcModule.gen_lzc.index_nodes [80] }, B=5'00001, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [39:35]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [80] }, B=2'01, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [36:35]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [39:37] = 3'000
+    Consolidated identical input bits for $mux cell $894:
+      Old ports: A={ 4'0011 \update.decodeC.lzcModule.gen_lzc.index_nodes [90] }, B={ 4'0010 \update.decodeC.lzcModule.gen_lzc.index_nodes [85] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [44:40]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [90] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [85] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [41:40]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [44:42] = 3'001
+    Consolidated identical input bits for $mux cell $897:
+      Old ports: A={ 4'0101 \update.decodeC.lzcModule.gen_lzc.index_nodes [100] }, B={ 4'0100 \update.decodeC.lzcModule.gen_lzc.index_nodes [95] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [49:45]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [100] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [95] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [46:45]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [49:47] = 3'010
+    Consolidated identical input bits for $mux cell $9:
+      Old ports: A={ \update._decodeB_io_Exp_0 [7] \update._decodeB_io_Exp_0 [7] \update._decodeB_io_Exp_0 }, B=10'0001111000, Y=\update.scaleB
+      New ports: A=\update._decodeB_io_Exp_0, B=8'01111000, Y=\update.scaleB [7:0]
+      New connections: \update.scaleB [9:8] = { \update.scaleB [7] \update.scaleB [7] }
+    Consolidated identical input bits for $mux cell $900:
+      Old ports: A={ 4'0111 \update.decodeC.lzcModule.gen_lzc.index_nodes [110] }, B={ 4'0110 \update.decodeC.lzcModule.gen_lzc.index_nodes [105] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [54:50]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [110] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [105] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [51:50]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [54:52] = 3'011
+    Consolidated identical input bits for $mux cell $903:
+      Old ports: A={ 4'1001 \update.decodeC.lzcModule.gen_lzc.index_nodes [120] }, B={ 4'1000 \update.decodeC.lzcModule.gen_lzc.index_nodes [115] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [59:55]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [120] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [115] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [56:55]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [59:57] = 3'100
+    Consolidated identical input bits for $mux cell $906:
+      Old ports: A={ 4'1011 \update.decodeC.lzcModule.gen_lzc.index_nodes [130] }, B={ 4'1010 \update.decodeC.lzcModule.gen_lzc.index_nodes [125] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [64:60]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [130] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [125] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [61:60]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [64:62] = 3'101
+    Consolidated identical input bits for $mux cell $909:
+      Old ports: A={ 4'1101 \update.decodeC.lzcModule.gen_lzc.index_nodes [140] }, B={ 4'1100 \update.decodeC.lzcModule.gen_lzc.index_nodes [135] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [69:65]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [140] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [135] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [66:65]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [69:67] = 3'110
+    Consolidated identical input bits for $mux cell $912:
+      Old ports: A=5'11110, B={ 4'1110 \update.decodeC.lzcModule.gen_lzc.index_nodes [145] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [74:70]
+      New ports: A=2'10, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [145] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [71:70]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [74:72] = 3'111
+    Consolidated identical input bits for $mux cell $980:
+      Old ports: A=1, B=32'11111111111111111111111111111111, Y=$980y
+      New ports: A=1'0, B=1'1, Y=$980y [1]
+      New connections: { $980y [31:2] $980y [0] } = { $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] $980y [1] 1'1 }
+    Consolidated identical input bits for $mux cell $983:
+      Old ports: A=2147483647, B=32'10000000000000000000000000000001, Y=$983y
+      New ports: A=2'01, B=2'10, Y={ $983y [31] $983y [1] }
+      New connections: { $983y [30:2] $983y [0] } = { $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] $983y [1] 1'1 }
+  Optimizing cells in module \Ordered32Accumulator.
+    Consolidated identical input bits for $mux cell $30:
+      Old ports: A={ \update.accumulatorFixed [126:99] 99'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 }, B=\update.productFixed, Y=\update.largerFixed
+      New ports: A={ \update.accumulatorFixed [126:99] 28'0000000000000000000000000000 }, B=\update.productFixed [126:71], Y=\update.largerFixed [126:71]
+      New connections: \update.largerFixed [70:0] = 71'00000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $31:
+      Old ports: A=\update.productFixed, B={ \update.accumulatorFixed [126:99] 99'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 }, Y=\update.smallerFixed [126:0]
+      New ports: A=\update.productFixed [126:71], B={ \update.accumulatorFixed [126:99] 28'0000000000000000000000000000 }, Y=\update.smallerFixed [126:71]
+      New connections: \update.smallerFixed [70:0] = 71'00000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $649:
+      Old ports: A=\update.decodeA.lzcModule.gen_lzc.index_nodes [44:40], B=\update.decodeA.lzcModule.gen_lzc.index_nodes [39:35], Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [19:15]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [41:40] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [36:35] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [17:15]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [19:18] = 2'00
+    Consolidated identical input bits for $mux cell $652:
+      Old ports: A=\update.decodeA.lzcModule.gen_lzc.index_nodes [54:50], B=\update.decodeA.lzcModule.gen_lzc.index_nodes [49:45], Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [24:20]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [51:50] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [46:45] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [22:20]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [24:23] = 2'01
+    Consolidated identical input bits for $mux cell $655:
+      Old ports: A=\update.decodeA.lzcModule.gen_lzc.index_nodes [64:60], B=\update.decodeA.lzcModule.gen_lzc.index_nodes [59:55], Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [29:25]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [61:60] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [56:55] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [27:25]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [29:28] = 2'10
+    Consolidated identical input bits for $mux cell $658:
+      Old ports: A=\update.decodeA.lzcModule.gen_lzc.index_nodes [74:70], B=\update.decodeA.lzcModule.gen_lzc.index_nodes [69:65], Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [34:30]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [71:70] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [66:65] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [32:30]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [34:33] = 2'11
+    Consolidated identical input bits for $mux cell $764:
+      Old ports: A=\update.decodeB.lzcModule.gen_lzc.index_nodes [44:40], B=\update.decodeB.lzcModule.gen_lzc.index_nodes [39:35], Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [19:15]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [41:40] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [36:35] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [17:15]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [19:18] = 2'00
+    Consolidated identical input bits for $mux cell $767:
+      Old ports: A=\update.decodeB.lzcModule.gen_lzc.index_nodes [54:50], B=\update.decodeB.lzcModule.gen_lzc.index_nodes [49:45], Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [24:20]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [51:50] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [46:45] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [22:20]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [24:23] = 2'01
+    Consolidated identical input bits for $mux cell $770:
+      Old ports: A=\update.decodeB.lzcModule.gen_lzc.index_nodes [64:60], B=\update.decodeB.lzcModule.gen_lzc.index_nodes [59:55], Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [29:25]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [61:60] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [56:55] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [27:25]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [29:28] = 2'10
+    Consolidated identical input bits for $mux cell $773:
+      Old ports: A=\update.decodeB.lzcModule.gen_lzc.index_nodes [74:70], B=\update.decodeB.lzcModule.gen_lzc.index_nodes [69:65], Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [34:30]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [71:70] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [66:65] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [32:30]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [34:33] = 2'11
+    Consolidated identical input bits for $mux cell $879:
+      Old ports: A=\update.decodeC.lzcModule.gen_lzc.index_nodes [44:40], B=\update.decodeC.lzcModule.gen_lzc.index_nodes [39:35], Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [19:15]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [41:40] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [36:35] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [17:15]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [19:18] = 2'00
+    Consolidated identical input bits for $mux cell $882:
+      Old ports: A=\update.decodeC.lzcModule.gen_lzc.index_nodes [54:50], B=\update.decodeC.lzcModule.gen_lzc.index_nodes [49:45], Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [24:20]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [51:50] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [46:45] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [22:20]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [24:23] = 2'01
+    Consolidated identical input bits for $mux cell $885:
+      Old ports: A=\update.decodeC.lzcModule.gen_lzc.index_nodes [64:60], B=\update.decodeC.lzcModule.gen_lzc.index_nodes [59:55], Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [29:25]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [61:60] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [56:55] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [27:25]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [29:28] = 2'10
+    Consolidated identical input bits for $mux cell $888:
+      Old ports: A=\update.decodeC.lzcModule.gen_lzc.index_nodes [74:70], B=\update.decodeC.lzcModule.gen_lzc.index_nodes [69:65], Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [34:30]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [71:70] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [66:65] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [32:30]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [34:33] = 2'11
+  Optimizing cells in module \Ordered32Accumulator.
+    Consolidated identical input bits for $mux cell $643:
+      Old ports: A=\update.decodeA.lzcModule.gen_lzc.index_nodes [24:20], B=\update.decodeA.lzcModule.gen_lzc.index_nodes [19:15], Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [9:5]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [22:20] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [17:15] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [8:5]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [9] = 1'0
+    Consolidated identical input bits for $mux cell $646:
+      Old ports: A=\update.decodeA.lzcModule.gen_lzc.index_nodes [34:30], B=\update.decodeA.lzcModule.gen_lzc.index_nodes [29:25], Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [14:10]
+      New ports: A={ 1'1 \update.decodeA.lzcModule.gen_lzc.index_nodes [32:30] }, B={ 1'0 \update.decodeA.lzcModule.gen_lzc.index_nodes [27:25] }, Y=\update.decodeA.lzcModule.gen_lzc.index_nodes [13:10]
+      New connections: \update.decodeA.lzcModule.gen_lzc.index_nodes [14] = 1'1
+    Consolidated identical input bits for $mux cell $758:
+      Old ports: A=\update.decodeB.lzcModule.gen_lzc.index_nodes [24:20], B=\update.decodeB.lzcModule.gen_lzc.index_nodes [19:15], Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [9:5]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [22:20] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [17:15] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [8:5]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [9] = 1'0
+    Consolidated identical input bits for $mux cell $761:
+      Old ports: A=\update.decodeB.lzcModule.gen_lzc.index_nodes [34:30], B=\update.decodeB.lzcModule.gen_lzc.index_nodes [29:25], Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [14:10]
+      New ports: A={ 1'1 \update.decodeB.lzcModule.gen_lzc.index_nodes [32:30] }, B={ 1'0 \update.decodeB.lzcModule.gen_lzc.index_nodes [27:25] }, Y=\update.decodeB.lzcModule.gen_lzc.index_nodes [13:10]
+      New connections: \update.decodeB.lzcModule.gen_lzc.index_nodes [14] = 1'1
+    Consolidated identical input bits for $mux cell $873:
+      Old ports: A=\update.decodeC.lzcModule.gen_lzc.index_nodes [24:20], B=\update.decodeC.lzcModule.gen_lzc.index_nodes [19:15], Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [9:5]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [22:20] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [17:15] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [8:5]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [9] = 1'0
+    Consolidated identical input bits for $mux cell $876:
+      Old ports: A=\update.decodeC.lzcModule.gen_lzc.index_nodes [34:30], B=\update.decodeC.lzcModule.gen_lzc.index_nodes [29:25], Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [14:10]
+      New ports: A={ 1'1 \update.decodeC.lzcModule.gen_lzc.index_nodes [32:30] }, B={ 1'0 \update.decodeC.lzcModule.gen_lzc.index_nodes [27:25] }, Y=\update.decodeC.lzcModule.gen_lzc.index_nodes [13:10]
+      New connections: \update.decodeC.lzcModule.gen_lzc.index_nodes [14] = 1'1
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 50 changes.
+
+3.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+<suppressed ~210 debug messages>
+Removed a total of 70 cells.
+
+3.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $427 in front of them:
+        $auto$alumacc.cc:485:replace_alu$833
+        $auto$alumacc.cc:485:replace_alu$830
+
+3.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+3.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+<suppressed ~147 debug messages>
+
+3.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 0 changes.
+
+3.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.20.14. Executing OPT_SHARE pass.
+
+3.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 135 unused cells and 407 unused wires.
+<suppressed ~136 debug messages>
+
+3.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Ordered32Accumulator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+3.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Ordered32Accumulator.
+Performed a total of 0 changes.
+
+3.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+Removed a total of 0 cells.
+
+3.20.22. Executing OPT_SHARE pass.
+
+3.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+
+3.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+
+3.20.26. Finished OPT passes. (There is nothing left to do.)
+
+3.21. Executing TECHMAP pass (map to technology primitives).
+
+3.21.1. Executing Verilog-2005 frontend: /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/share/techmap.v
+Parsing Verilog input from `/home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/yosys-plugin-enabled/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+3.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$a7c9751983153561a93ce14686d50c76f61be0fb\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$constmap:c48911ab8c8229e852e125c8d71a7c438af8c92f$paramod$734de0ba8fa34ab54e1273b8f0b47474c2e023c1\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$9bf0edfc65034fcd510b6b44a83422f721856c6d\_90_alu for cells of type $alu.
+Using template $paramod$9f2137626437ed7a23a791b5e8c89be75399c89a\_90_alu for cells of type $alu.
+Using template $paramod$b9513f2555ba02118b069422fea717af39120cf7\_90_alu for cells of type $alu.
+Using template $paramod$9c32b45917accb56be6667e7eba7742d064d7fbb\_90_alu for cells of type $alu.
+Using template $paramod$04f121e3c8858ac36578330193fd248b9a31e99c\_90_alu for cells of type $alu.
+Using template $paramod$d7c91f8d4ce389beb1bd34b271e05fae2549a2a8\_90_alu for cells of type $alu.
+Using template $paramod$08b2a3505d8f2cd2b03f068ccaf5ce95d4eb0556\_90_alu for cells of type $alu.
+Using template $paramod$9970e6a829a899c1fae39c88305c3c80d98a6bfd\_90_alu for cells of type $alu.
+Using template $paramod$42012094cb3072d0c364ad41e9ef21c044662c5f\_90_alu for cells of type $alu.
+Using template $paramod$constmap:cec533f448c83b83a29d2afa28efd0fa67aed9df$paramod$8aa2696f1cd6cb5ed2a788272fc8a2c474a54a8c\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper maccmap for cells of type $macc.
+  add $15y * $16y (28x28 bits, unsigned)
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using template $paramod$constmap:e89dacc535a1c1672392beab6609ee292e90588d$paramod$f14cbc19c80c0ce1443c3e260f0c0de3fbf3b387\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using template $paramod$constmap:c5df61b8e5d156e18f09b3b0ed89a063ed5e5e9c$paramod$645405b2a16e6ba0bafe71b2764fcf8c7e96631c\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$da7d5bd1a7d8df4ef4b24f377f61b6105d5e8c0d\_90_alu for cells of type $alu.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+  Constant input on bit 9 of port A: 1'1
+  Constant input on bit 10 of port A: 1'1
+  Constant input on bit 11 of port A: 1'1
+  Constant input on bit 12 of port A: 1'1
+  Constant input on bit 13 of port A: 1'1
+  Constant input on bit 14 of port A: 1'1
+  Constant input on bit 15 of port A: 1'1
+  Constant input on bit 16 of port A: 1'1
+  Constant input on bit 17 of port A: 1'1
+  Constant input on bit 18 of port A: 1'1
+  Constant input on bit 19 of port A: 1'1
+  Constant input on bit 20 of port A: 1'1
+  Constant input on bit 21 of port A: 1'1
+  Constant input on bit 22 of port A: 1'1
+  Constant input on bit 23 of port A: 1'1
+  Constant input on bit 24 of port A: 1'1
+  Constant input on bit 25 of port A: 1'1
+  Constant input on bit 26 of port A: 1'1
+  Constant input on bit 27 of port A: 1'1
+  Constant input on bit 28 of port A: 1'1
+  Constant input on bit 29 of port A: 1'1
+  Constant input on bit 30 of port A: 1'1
+  Constant input on bit 31 of port A: 1'1
+  Constant input on bit 32 of port A: 1'1
+  Constant input on bit 33 of port A: 1'1
+  Constant input on bit 34 of port A: 1'1
+  Constant input on bit 35 of port A: 1'1
+  Constant input on bit 36 of port A: 1'1
+  Constant input on bit 37 of port A: 1'1
+  Constant input on bit 38 of port A: 1'1
+  Constant input on bit 39 of port A: 1'1
+  Constant input on bit 40 of port A: 1'1
+  Constant input on bit 41 of port A: 1'1
+  Constant input on bit 42 of port A: 1'1
+  Constant input on bit 43 of port A: 1'1
+  Constant input on bit 44 of port A: 1'1
+  Constant input on bit 45 of port A: 1'1
+  Constant input on bit 46 of port A: 1'1
+  Constant input on bit 47 of port A: 1'1
+  Constant input on bit 48 of port A: 1'1
+  Constant input on bit 49 of port A: 1'1
+  Constant input on bit 50 of port A: 1'1
+  Constant input on bit 51 of port A: 1'1
+  Constant input on bit 52 of port A: 1'1
+  Constant input on bit 53 of port A: 1'1
+  Constant input on bit 54 of port A: 1'1
+  Constant input on bit 55 of port A: 1'1
+  Constant input on bit 56 of port A: 1'1
+  Constant input on bit 57 of port A: 1'1
+  Constant input on bit 58 of port A: 1'1
+  Constant input on bit 59 of port A: 1'1
+  Constant input on bit 60 of port A: 1'1
+  Constant input on bit 61 of port A: 1'1
+  Constant input on bit 62 of port A: 1'1
+  Constant input on bit 63 of port A: 1'1
+  Constant input on bit 64 of port A: 1'1
+  Constant input on bit 65 of port A: 1'1
+  Constant input on bit 66 of port A: 1'1
+  Constant input on bit 67 of port A: 1'1
+  Constant input on bit 68 of port A: 1'1
+  Constant input on bit 69 of port A: 1'1
+  Constant input on bit 70 of port A: 1'1
+  Constant input on bit 71 of port A: 1'1
+  Constant input on bit 72 of port A: 1'1
+  Constant input on bit 73 of port A: 1'1
+  Constant input on bit 74 of port A: 1'1
+  Constant input on bit 75 of port A: 1'1
+  Constant input on bit 76 of port A: 1'1
+  Constant input on bit 77 of port A: 1'1
+  Constant input on bit 78 of port A: 1'1
+  Constant input on bit 79 of port A: 1'1
+  Constant input on bit 80 of port A: 1'1
+  Constant input on bit 81 of port A: 1'1
+  Constant input on bit 82 of port A: 1'1
+  Constant input on bit 83 of port A: 1'1
+  Constant input on bit 84 of port A: 1'1
+  Constant input on bit 85 of port A: 1'1
+  Constant input on bit 86 of port A: 1'1
+  Constant input on bit 87 of port A: 1'1
+  Constant input on bit 88 of port A: 1'1
+  Constant input on bit 89 of port A: 1'1
+  Constant input on bit 90 of port A: 1'1
+  Constant input on bit 91 of port A: 1'1
+  Constant input on bit 92 of port A: 1'1
+  Constant input on bit 93 of port A: 1'1
+  Constant input on bit 94 of port A: 1'1
+  Constant input on bit 95 of port A: 1'1
+  Constant input on bit 96 of port A: 1'1
+  Constant input on bit 97 of port A: 1'1
+  Constant input on bit 98 of port A: 1'1
+  Constant input on bit 99 of port A: 1'1
+  Constant input on bit 100 of port A: 1'1
+  Constant input on bit 101 of port A: 1'1
+  Constant input on bit 102 of port A: 1'1
+  Constant input on bit 103 of port A: 1'1
+  Constant input on bit 104 of port A: 1'1
+  Constant input on bit 105 of port A: 1'1
+  Constant input on bit 106 of port A: 1'1
+  Constant input on bit 107 of port A: 1'1
+  Constant input on bit 108 of port A: 1'1
+  Constant input on bit 109 of port A: 1'1
+  Constant input on bit 110 of port A: 1'1
+  Constant input on bit 111 of port A: 1'1
+  Constant input on bit 112 of port A: 1'1
+  Constant input on bit 113 of port A: 1'1
+  Constant input on bit 114 of port A: 1'1
+  Constant input on bit 115 of port A: 1'1
+  Constant input on bit 116 of port A: 1'1
+  Constant input on bit 117 of port A: 1'1
+  Constant input on bit 118 of port A: 1'1
+  Constant input on bit 119 of port A: 1'1
+  Constant input on bit 120 of port A: 1'1
+  Constant input on bit 121 of port A: 1'1
+  Constant input on bit 122 of port A: 1'1
+  Constant input on bit 123 of port A: 1'1
+  Constant input on bit 124 of port A: 1'1
+  Constant input on bit 125 of port A: 1'1
+  Constant input on bit 126 of port A: 1'1
+  Constant input on bit 127 of port A: 1'1
+  Constant input on bit 128 of port A: 1'1
+  Constant input on bit 129 of port A: 1'1
+  Constant input on bit 130 of port A: 1'1
+  Constant input on bit 131 of port A: 1'1
+  Constant input on bit 132 of port A: 1'1
+  Constant input on bit 133 of port A: 1'1
+  Constant input on bit 134 of port A: 1'1
+  Constant input on bit 135 of port A: 1'1
+  Constant input on bit 136 of port A: 1'1
+  Constant input on bit 137 of port A: 1'1
+  Constant input on bit 138 of port A: 1'1
+  Constant input on bit 139 of port A: 1'1
+  Constant input on bit 140 of port A: 1'1
+  Constant input on bit 141 of port A: 1'1
+  Constant input on bit 142 of port A: 1'1
+  Constant input on bit 143 of port A: 1'1
+  Constant input on bit 144 of port A: 1'1
+  Constant input on bit 145 of port A: 1'1
+  Constant input on bit 146 of port A: 1'1
+  Constant input on bit 147 of port A: 1'1
+  Constant input on bit 148 of port A: 1'1
+  Constant input on bit 149 of port A: 1'1
+  Constant input on bit 150 of port A: 1'1
+  Constant input on bit 151 of port A: 1'1
+  Constant input on bit 152 of port A: 1'1
+  Constant input on bit 153 of port A: 1'1
+  Constant input on bit 154 of port A: 1'1
+  Constant input on bit 155 of port A: 1'1
+  Constant input on bit 156 of port A: 1'1
+  Constant input on bit 157 of port A: 1'1
+  Constant input on bit 158 of port A: 1'1
+  Constant input on bit 159 of port A: 1'1
+  Constant input on bit 160 of port A: 1'1
+  Constant input on bit 161 of port A: 1'1
+  Constant input on bit 162 of port A: 1'1
+  Constant input on bit 163 of port A: 1'1
+  Constant input on bit 164 of port A: 1'1
+  Constant input on bit 165 of port A: 1'1
+  Constant input on bit 166 of port A: 1'1
+  Constant input on bit 167 of port A: 1'1
+  Constant input on bit 168 of port A: 1'1
+  Constant input on bit 169 of port A: 1'1
+  Constant input on bit 170 of port A: 1'1
+  Constant input on bit 171 of port A: 1'1
+  Constant input on bit 172 of port A: 1'1
+  Constant input on bit 173 of port A: 1'1
+  Constant input on bit 174 of port A: 1'1
+  Constant input on bit 175 of port A: 1'1
+  Constant input on bit 176 of port A: 1'1
+  Constant input on bit 177 of port A: 1'1
+  Constant input on bit 178 of port A: 1'1
+  Constant input on bit 179 of port A: 1'1
+  Constant input on bit 180 of port A: 1'1
+  Constant input on bit 181 of port A: 1'1
+  Constant input on bit 182 of port A: 1'1
+  Constant input on bit 183 of port A: 1'1
+  Constant input on bit 184 of port A: 1'1
+  Constant input on bit 185 of port A: 1'1
+  Constant input on bit 186 of port A: 1'1
+  Constant input on bit 187 of port A: 1'1
+  Constant input on bit 188 of port A: 1'1
+  Constant input on bit 189 of port A: 1'1
+  Constant input on bit 190 of port A: 1'1
+  Constant input on bit 191 of port A: 1'1
+Creating constmapped module `$paramod$constmap:ac6832622689dc6768508607c847aa1fc227111e$paramod$645405b2a16e6ba0bafe71b2764fcf8c7e96631c\_90_shift_ops_shr_shl_sshl_sshr'.
+
+3.21.57. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:ac6832622689dc6768508607c847aa1fc227111e$paramod$645405b2a16e6ba0bafe71b2764fcf8c7e96631c\_90_shift_ops_shr_shl_sshl_sshr..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~10827 debug messages>
+
+3.21.58. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:ac6832622689dc6768508607c847aa1fc227111e$paramod$645405b2a16e6ba0bafe71b2764fcf8c7e96631c\_90_shift_ops_shr_shl_sshl_sshr.
+<suppressed ~4169 debug messages>
+Removed 0 unused cells and 21 unused wires.
+Using template $paramod$constmap:ac6832622689dc6768508607c847aa1fc227111e$paramod$645405b2a16e6ba0bafe71b2764fcf8c7e96631c\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$788c3d57e5abb3a3f89aea6d4acd665be37f4e9b\_90_alu for cells of type $alu.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=128:Y_WIDTH=128:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=128:Y_WIDTH=128:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=128:Y_WIDTH=128:394426c56d1a028ba8fdd5469b163e04011def47.
+  add \update.largerScale [9:0] (10 bits, unsigned)
+  sub \update.leadingZeros (7 bits, unsigned)
+  add 10'0000000001 (10 bits, unsigned)
+Using template $paramod$27059fe7c7204c4ae16c60bdf9e25f6ae41632c4\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000111000 for cells of type $fa.
+Using template $paramod$7bd4281b5f3a80256512f7bfc730d1882f38423f\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000111001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using template $paramod$26551fbe39a9a28c9fbb2e181e6055c5905d98c2\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000111000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000010000000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~7920 debug messages>
+
+3.22. Executing OPT pass (performing simple optimizations).
+
+3.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Ordered32Accumulator.
+<suppressed ~11254 debug messages>
+
+3.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Ordered32Accumulator'.
+<suppressed ~5988 debug messages>
+Removed a total of 1996 cells.
+
+3.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Ordered32Accumulator..
+Removed 1067 unused cells and 5547 unused wires.
+<suppressed ~1071 debug messages>
+
+3.22.5. Finished fast OPT passes.
+
+3.23. Executing HIERARCHY pass (managing design hierarchy).
+
+3.23.1. Analyzing design hierarchy..
+Top module:  \Ordered32Accumulator
+
+3.23.2. Analyzing design hierarchy..
+Top module:  \Ordered32Accumulator
+Removed 0 unused modules.
+
+3.24. Printing statistics.
+
+=== Ordered32Accumulator ===
+
+   Number of wires:               1880
+   Number of wire bits:          25443
+   Number of public wires:         139
+   Number of public wire bits:    4554
+   Number of ports:                  6
+   Number of port bits:             99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              15005
+     $_AND_                       3723
+     $_MUX_                       6172
+     $_NOT_                        829
+     $_OR_                        1995
+     $_SDFFE_PP0P_                  32
+     $_XOR_                       2254
+
+3.25. Executing CHECK pass (checking for obvious problems).
+Checking module Ordered32Accumulator...
+Found and reported 0 problems.
+
+4. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFF_X1 (noninv, pins=4, area=4.52) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFR_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFS_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFRS_X1 (noninv, pins=6, area=6.38) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFF_X1 _DFF_P_ (.CK( C), .D( D), .Q( Q), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFR_X1 _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    \DFFS_X1 _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFRS_X1 _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+4.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\Ordered32Accumulator':
+  mapped 32 $_DFF_P_ cells to \DFF_X1 cells.
+
+5. Executing Liberty frontend: /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+Imported 134 cell types from liberty file.
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Extracting gate netlist of module `\Ordered32Accumulator' to `<abc-temp-dir>/input.blif'..
+Extracted 15037 gates and 15169 wires to a netlist network with 130 inputs and 32 outputs.
+
+6.1.1. Executing ABC.
+Running ABC command: "/home/wuxinyu/research/DFPVU/../software/yosys_install/bin/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.04 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "ANTENNA_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X2".
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X32" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC0_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC1_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X16".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "TLAT_X1".
+ABC: Library "NangateOpenCellLibrary" from "/home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib" has 90 cells (44 skipped: 21 seq; 6 tri-state; 8 no func; 9 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.08 sec
+ABC: Memory =   11.38 MB. Time =     0.08 sec
+ABC: Warning: Detected 2 multi-output cells (for example, "FA_X1").
+ABC: + strash 
+ABC: + dretime 
+ABC: + retime -o -D 45000 
+ABC: + map -D 45000 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.1.2. Re-integrating ABC results.
+ABC RESULTS:         OAI221_X1 cells:       19
+ABC RESULTS:           MUX2_X1 cells:     1091
+ABC RESULTS:         AOI211_X1 cells:       74
+ABC RESULTS:            OR3_X1 cells:        8
+ABC RESULTS:          AOI22_X1 cells:        2
+ABC RESULTS:            OR4_X1 cells:       13
+ABC RESULTS:           NOR4_X1 cells:      186
+ABC RESULTS:           AND3_X1 cells:       66
+ABC RESULTS:           AND4_X1 cells:       59
+ABC RESULTS:           AND2_X1 cells:      380
+ABC RESULTS:            OR2_X1 cells:      119
+ABC RESULTS:          NAND3_X1 cells:      580
+ABC RESULTS:           NOR2_X1 cells:     2103
+ABC RESULTS:           XOR2_X1 cells:      703
+ABC RESULTS:           NOR3_X1 cells:      224
+ABC RESULTS:          XNOR2_X1 cells:     1489
+ABC RESULTS:          NAND4_X1 cells:      380
+ABC RESULTS:            INV_X1 cells:     1331
+ABC RESULTS:         OAI211_X1 cells:      104
+ABC RESULTS:          NAND2_X1 cells:     3045
+ABC RESULTS:          OAI21_X1 cells:     1461
+ABC RESULTS:          AOI21_X1 cells:     1347
+ABC RESULTS:        internal signals:    15007
+ABC RESULTS:           input signals:      130
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+Removed 0 unused cells and 2070 unused wires.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \Ordered32Accumulator
+
+7.2. Analyzing design hierarchy..
+Top module:  \Ordered32Accumulator
+Removed 0 unused modules.
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module Ordered32Accumulator...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.44 (git sha1 80ba43d26, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)",
+   "invocation": "stat -json -liberty /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib ",
+   "modules": {
+      "\\Ordered32Accumulator": {
+         "num_wires":         14852,
+         "num_wire_bits":     17690,
+         "num_pub_wires":     67,
+         "num_pub_wire_bits": 2874,
+         "num_ports":         6,
+         "num_port_bits":     99,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         14816,
+         "area":              16100.714000,
+         "num_cells_by_type": {
+            "AND2_X1": 380,
+            "AND3_X1": 66,
+            "AND4_X1": 59,
+            "AOI211_X1": 74,
+            "AOI21_X1": 1347,
+            "AOI22_X1": 2,
+            "DFF_X1": 32,
+            "INV_X1": 1331,
+            "MUX2_X1": 1091,
+            "NAND2_X1": 3045,
+            "NAND3_X1": 580,
+            "NAND4_X1": 380,
+            "NOR2_X1": 2103,
+            "NOR3_X1": 224,
+            "NOR4_X1": 186,
+            "OAI211_X1": 104,
+            "OAI21_X1": 1461,
+            "OAI221_X1": 19,
+            "OR2_X1": 119,
+            "OR3_X1": 8,
+            "OR4_X1": 13,
+            "XNOR2_X1": 1489,
+            "XOR2_X1": 703
+         }
+      }
+   },
+      "design": {
+         "num_wires":         14852,
+         "num_wire_bits":     17690,
+         "num_pub_wires":     67,
+         "num_pub_wire_bits": 2874,
+         "num_ports":         6,
+         "num_port_bits":     99,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         14816,
+         "area":              16100.714000,
+         "num_cells_by_type": {
+            "AND2_X1": 380,
+            "AND3_X1": 66,
+            "AND4_X1": 59,
+            "AOI211_X1": 74,
+            "AOI21_X1": 1347,
+            "AOI22_X1": 2,
+            "DFF_X1": 32,
+            "INV_X1": 1331,
+            "MUX2_X1": 1091,
+            "NAND2_X1": 3045,
+            "NAND3_X1": 580,
+            "NAND4_X1": 380,
+            "NOR2_X1": 2103,
+            "NOR3_X1": 224,
+            "NOR4_X1": 186,
+            "OAI211_X1": 104,
+            "OAI21_X1": 1461,
+            "OAI221_X1": 19,
+            "OR2_X1": 119,
+            "OR3_X1": 8,
+            "OR4_X1": 13,
+            "XNOR2_X1": 1489,
+            "XOR2_X1": 703
+         }
+      }
+}
+
+9. Executing Verilog backend.
+Dumping module `\Ordered32Accumulator'.

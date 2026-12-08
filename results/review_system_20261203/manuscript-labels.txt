@@ -1,0 +1,5 @@
+\newlabel{fig:dfpvu-current-architecture}{{5}{4}{}{figure.5}{}}
+\newlabel{fig:projection-nrmse}{{7}{6}{}{figure.7}{}}
+\newlabel{fig:cross-format-throughput}{{8}{7}{}{figure.8}{}}
+\newlabel{tab:cross-format-cycles}{{IV}{7}{}{table.4}{}}
+\newlabel{tab:shared-gemv}{{V}{7}{}{table.5}{}}

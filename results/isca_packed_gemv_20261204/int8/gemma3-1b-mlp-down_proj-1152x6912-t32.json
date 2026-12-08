@@ -1,0 +1,44 @@
+{
+  "label": "gemma3-1b-mlp-down_proj-1152x6912-t32",
+  "model": "gemma3-1b",
+  "m": 1152,
+  "k": 6912,
+  "full_projection": true,
+  "projection": "mlp.down_proj",
+  "token": 32,
+  "scale_exponent_range": [
+    -11,
+    -8
+  ],
+  "weight_nrmse": 0.014660970405564794,
+  "nrmse": 0.013365112830837852,
+  "nrmse_vs_ordered_ieee": 0.013365075629688777,
+  "arms": [
+    {
+      "arm": "int8-pow2",
+      "format": 3,
+      "file": "local/fixtures/gemma3-1b-mlp-down_proj-1152x6912-t32/int8-pow2.bin",
+      "sha256": "636740418ffc4f4e9160bdaef7d9c6d632dda171471e25787f7cd0ae99ec03d9",
+      "weight_bytes": 7964928,
+      "scale_bytes": 2304,
+      "activation_bytes": 27648,
+      "output_bytes": 4608
+    },
+    {
+      "arm": "int8-pow2-expanded",
+      "format": 0,
+      "file": "local/fixtures/gemma3-1b-mlp-down_proj-1152x6912-t32/int8-pow2-expanded.bin",
+      "sha256": "178032414d683d2a06c55a41521860019ff9767460820580ce093ec39b93720f",
+      "weight_bytes": 31850496,
+      "scale_bytes": 0,
+      "activation_bytes": 27648,
+      "output_bytes": 4608
+    }
+  ],
+  "inputs": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/gemma3-1b/006_mlp_down_proj.input.f32": "841fccbddf2e8b84eadb66d50bf2d8c8e1a7b5a559c1d47624aeb7486feaec99",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/gemma3-1b/006_mlp_down_proj.weight.f32": "507ef3f7f8dfd6ce3b67febafe0441ad7fd4ca5dad3be1741efcf1adfd62acc4",
+    "DFPVU/results/review_supplement_20261202/accuracy/local/trace-float32/gemma3-1b/metadata.json": "82c04f4271d7ee6ac88aef59bc8807f9769bfbd42704c4bded7ac1bc80e54e40"
+  }
+}

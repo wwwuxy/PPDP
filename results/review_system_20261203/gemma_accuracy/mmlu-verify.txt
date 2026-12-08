@@ -1,0 +1,1 @@
+{'status': 'pass', 'questions': 48, 'variant_rows': 288, 'framework_rows': 48, 'aggregate_rows': 35, 'sampled_option_logprobs_verified': 56}

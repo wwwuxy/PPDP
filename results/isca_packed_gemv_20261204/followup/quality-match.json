@@ -1,0 +1,24 @@
+[
+  {
+    "model": "qwen3",
+    "windows": 8,
+    "positions": 504,
+    "delta_ppl_percent": 0.04949702692842327,
+    "delta_accuracy_pp": 0.1984126984126984,
+    "top1_changes": 4,
+    "upper_ppl_percent": 0.43500893190174666,
+    "lower_accuracy_pp": 0.0,
+    "passed": true
+  },
+  {
+    "model": "gpt2",
+    "windows": 16,
+    "positions": 1008,
+    "delta_ppl_percent": 0.12340073228828373,
+    "delta_accuracy_pp": 0.0992063492063492,
+    "top1_changes": 10,
+    "upper_ppl_percent": 0.36152731924050624,
+    "lower_accuracy_pp": 0.0,
+    "passed": true
+  }
+]

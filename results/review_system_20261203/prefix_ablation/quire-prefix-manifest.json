@@ -1,0 +1,24 @@
+{
+  "input_sha256": {
+    "results/review_supplement_20261202/quire_reference/manifest.json": "94f91973449c276ff234627161e4b2411b335d6a71a8ece890054cffbc81d03d",
+    "results/review_supplement_20261202/quire_reference/dots.csv": "3e000fe093cf3393b4451c4db5fad80b3cae2a3b82fd335d1fb7eff1560461a8",
+    "results/review_supplement_20261202/quire_reference/local/integer-helper.so": "f3e13cf9cbd1f852b430fb72f6c54d51420ffc2e19a100e0fa9b14267a9c0c23",
+    "results/review_supplement_20261202/accuracy/local/build/libaccuracy.so": "b69a85d79592fadf8a622cf7d21e33a53c18609844327a8fad63803617e8b7ed",
+    "results/review_supplement_20261202/quire_reference/run_reference.py": "41230001dda7b64bf49c33a5bafe40598d0992b6df68d82e71592643eac49678",
+    "results/review_system_20261203/prefix_ablation/run_quire_prefixes.py": "57c61e7ef606c68f53fb2308e74ece7862dea6dc1a509223700755668923b6a9",
+    "results/review_supplement_20261202/quire_reference/local/gemma3-1b_mlp_down_proj.npz": "90bb6c45f8b111b17f9ad2d5eea2efdafb07c7b4d3464d2e5aadb324db437eca",
+    "results/review_supplement_20261202/quire_reference/local/phi4-mini_mlp_down_proj.npz": "ff0620b1488bfe0ce3befb4d0bdb8a0b7708e085b8f717551c2ee0bcaa60b67e",
+    "results/review_supplement_20261202/quire_reference/local/qwen3-0.6b_mlp_down_proj.npz": "142aeaa6a7144141ca8eded2d97f8cce90e181250044e7b87d251f85236d5549"
+  },
+  "summary_sha256": "8028b72659ef518fbb9009f648b1740b484bf96672847174bd039441112f9a66",
+  "dots_sha256": "0fcb64f26dbe832ca1a803ea40c8ce6933f7f6f9863bd6e4ff5a1ec3e96f227d",
+  "model_count": 3,
+  "projection_per_model": "mlp.down_proj",
+  "selected_coordinate_step": 4,
+  "lengths_per_model": 5,
+  "independent_round_checks": 960,
+  "full_prior_checks": 192,
+  "numpy": "1.26.4",
+  "python": "3.12.3",
+  "scope": "software exact product accumulation, error relative to exact same-P32-input dot"
+}

@@ -1,0 +1,13 @@
+{
+  "cohort": "main",
+  "name": "ara-fixed-m2",
+  "exit_code": 2,
+  "log": "logs/profiled-main-ara-fixed-m2.txt",
+  "elf_sha256": "1b7e2cafcfe9cadc301dbe56e859b4170627f5cf697b9432524eb9ef3e8e6718",
+  "log_sha256": "9ad29f1262802e7bc1f0032a39fcda31bdd22879d0fae03408bb3ab267f76f1b",
+  "verified": false,
+  "failure": "No arithmetic result",
+  "tohost": [
+    "2"
+  ]
+}

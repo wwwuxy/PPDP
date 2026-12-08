@@ -1,0 +1,18 @@
+/home/wuxinyu/research/DFPVU/results/review_system_20261203/prefix_ablation/local/obj/VPvuTop --distribution near-unit --seed 1 --shape 8 8 65 --tail padded-nar
+enabled_lanes=4352 actual_nar=64 expected_nar=0
+Matrix GEMM P32 benchmark
+  M: 8
+  N: 8
+  K: 65
+  seed: 1
+  requests: 1088
+  valid_mac_terms: 4160
+  cycles: 1094
+  request_per_cycle: 0.994516
+  mac_per_cycle: 3.802559
+  lane_utilization: 0.955882
+  max_chain_latency: 6
+  exact_mismatches: 64
+M,N,K,seed,requests,valid_mac_terms,cycles,request_per_cycle,mac_per_cycle,lane_utilization,max_chain_latency,exact_mismatches
+8,8,65,1,1088,4160,1094,0.994516,3.802559,0.955882,6,64
+Matrix GEMM P32 benchmark error: GEMM mismatch at C[0,0]: expected=0x62d75279 actual=0x80000000

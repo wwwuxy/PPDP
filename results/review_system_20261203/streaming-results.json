@@ -1,0 +1,48 @@
+[
+  {
+    "name": "dfpvu",
+    "verified": true,
+    "values": {
+      "cycles": 17051,
+      "vl": 4,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "exit_code": 0,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/stream/Vara_tb_verilator",
+      "-c",
+      "1000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/dfpvu.elf,elf"
+    ],
+    "log": "logs/streaming-dfpvu.txt",
+    "log_sha256": "31511a55f423268b8e2865bede7881fbf8bd41c4ebe6e319db7576480efe621f",
+    "elf_sha256": "11365375a1b605039eb72f6f461eb3926b9f1229e423d6a85a4ea0d80d863f28",
+    "executable_sha256": "de40696be22bfef423eb6e6d6a021f246b1594e0d8080b05326e5de51b603368"
+  },
+  {
+    "name": "ara-vl128-unordered",
+    "verified": true,
+    "values": {
+      "cycles": 29299,
+      "vl": 128,
+      "vlen_bytes": 512,
+      "mismatches": 0,
+      "checksum": 3866214341
+    },
+    "exit_code": 0,
+    "command": [
+      "/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/stream/Vara_tb_verilator",
+      "-c",
+      "1000000",
+      "-l",
+      "ram,/home/wuxinyu/research/DFPVU/results/review_system_20261203/local/ara-vl128-unordered.elf,elf"
+    ],
+    "log": "logs/streaming-ara-vl128-unordered.txt",
+    "log_sha256": "1e5bae173db9ec99368c981750c2ed1d2b8fc7c2d3d88ffb08805d7ed7444da8",
+    "elf_sha256": "04173d52765f46f5d549d574940cde4568b5de0062d2062c607ed585be6c4a96",
+    "executable_sha256": "de40696be22bfef423eb6e6d6a021f246b1594e0d8080b05326e5de51b603368"
+  }
+]

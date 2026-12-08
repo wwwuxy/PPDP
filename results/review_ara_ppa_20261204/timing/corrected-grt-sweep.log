@@ -1,0 +1,274 @@
+[INFO ORD-0030] Using 8 thread(s).
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=45
+worst slack min 0.094141
+worst slack max 25.362244
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=25
+worst slack min 0.094141
+worst slack max 5.362239
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=22.5
+worst slack min 0.094141
+worst slack max 2.862240
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=21
+worst slack min 0.094141
+worst slack max 1.362240
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=20.5
+worst slack min 0.094141
+worst slack max 0.862240
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=20.25
+worst slack min 0.094141
+worst slack max 0.612239
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=20.2
+worst slack min 0.094141
+worst slack max 0.562240
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=20.18
+worst slack min 0.094141
+worst slack max 0.542240
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=20
+worst slack min 0.094141
+worst slack max 0.362240
+tns min 0.000000
+tns max 0.000000
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_TIMING_BOUNDARY real_clock=1 sinks=8857 reg_paths=1
+DFPVU_GRT_TIMING period_ns=7.5
+worst slack min 0.094141
+worst slack max -12.137760
+tns min 0.000000
+tns max -3859.831543
+dfpvu_vclk period_min = 19.64 fmax = 50.92
+DFPVU_ELECTRICAL_BEGIN stage=grt-estimated
+max capacitance
+
+Pin                                        Limit         Cap       Slack
+------------------------------------------------------------------------
+_626551_/ZN                            59.356701   77.181946  -17.825247 (VIOLATED)
+
+_626593_/ZN                            53.405800   70.483688  -17.077885 (VIOLATED)
+
+_713201_/ZN                            59.356701   74.992485  -15.635781 (VIOLATED)
+
+_627090_/ZN                            59.356701   73.093536  -13.736835 (VIOLATED)
+
+_627157_/ZN                            59.356701   72.377747  -13.021045 (VIOLATED)
+
+_627455_/ZN                            59.356701   72.321251  -12.964551 (VIOLATED)
+
+_628114_/ZN                            59.356701   70.322884  -10.966183 (VIOLATED)
+
+_626761_/ZN                            59.356701   70.115578  -10.758877 (VIOLATED)
+
+_626921_/ZN                            59.356701   69.020355   -9.663656 (VIOLATED)
+
+fanout6107/Z                          121.154999  130.250015   -9.095019 (VIOLATED)
+
+_635432_/ZN                            60.730000   68.902794   -8.172797 (VIOLATED)
+
+_627664_/ZN                            59.356701   67.527298   -8.170595 (VIOLATED)
+
+_626498_/ZN                            59.356701   67.194252   -7.837548 (VIOLATED)
+
+_627882_/ZN                            59.356701   67.191116   -7.834418 (VIOLATED)
+
+_626844_/ZN                            59.356701   67.174477   -7.817775 (VIOLATED)
+
+_414530_/ZN                            25.558500   33.255680   -7.697178 (VIOLATED)
+
+_627778_/ZN                            59.356701   66.978706   -7.622002 (VIOLATED)
+
+fanout4305/Z                          121.154999  128.245102   -7.090099 (VIOLATED)
+
+_633649_/ZN                            60.730000   67.793747   -7.063746 (VIOLATED)
+
+_414962_/ZN                            25.558500   32.460011   -6.901509 (VIOLATED)
+
+_627563_/ZN                            59.356701   65.901688   -6.544983 (VIOLATED)
+
+_683411_/ZN                            26.702900   32.942692   -6.239790 (VIOLATED)
+
+_620636_/ZN                            26.054399   31.795547   -5.741147 (VIOLATED)
+
+_626675_/ZN                            59.356701   65.093994   -5.737293 (VIOLATED)
+
+_635454_/ZN                            60.730000   66.014465   -5.284469 (VIOLATED)
+
+_377652_/ZN                            26.016199   31.132059   -5.115860 (VIOLATED)
+
+_729843_/ZN                            26.054399   31.112804   -5.058404 (VIOLATED)
+
+_729880_/ZN                            26.054399   30.975592   -4.921192 (VIOLATED)
+
+_738027_/ZN                            26.054399   30.695139   -4.640739 (VIOLATED)
+
+_620786_/ZN                            25.329599   29.943293   -4.613694 (VIOLATED)
+
+_541218_/ZN                            25.329599   29.884621   -4.555021 (VIOLATED)
+
+_377660_/Z                             25.329599   29.807844   -4.478246 (VIOLATED)
+
+_633638_/ZN                            60.730000   64.847717   -4.117719 (VIOLATED)
+
+_377644_/Z                             25.329599   29.361435   -4.031836 (VIOLATED)
+
+_633689_/ZN                            25.558500   29.550699   -3.992198 (VIOLATED)
+
+_738047_/ZN                            26.054399   29.906710   -3.852311 (VIOLATED)
+
+_731565_/ZN                            26.016199   29.762966   -3.746767 (VIOLATED)
+
+_539798_/ZN                            25.329599   28.831213   -3.501614 (VIOLATED)
+
+_649160_/ZN                            26.702900   29.891365   -3.188466 (VIOLATED)
+
+_627231_/ZN                            59.356701   62.543407   -3.186707 (VIOLATED)
+
+_649051_/ZN                            26.702900   29.850122   -3.147222 (VIOLATED)
+
+_624087_/Z                             25.329599   28.389196   -3.059598 (VIOLATED)
+
+_731655_/ZN                            26.016199   29.009001   -2.992803 (VIOLATED)
+
+_628250_/ZN                            59.356701   62.281487   -2.924784 (VIOLATED)
+
+_731460_/ZN                            26.016199   28.702515   -2.686316 (VIOLATED)
+
+_631411_/ZN                            26.016199   28.687687   -2.671489 (VIOLATED)
+
+_395251_/Z                             25.329599   27.996002   -2.666404 (VIOLATED)
+
+_418757_/ZN                            25.329599   27.969938   -2.640341 (VIOLATED)
+
+_653180_/ZN                            26.054399   28.692984   -2.638584 (VIOLATED)
+
+_731694_/Z                             25.329599   27.908733   -2.579136 (VIOLATED)
+
+_620659_/ZN                            25.329599   27.810698   -2.481098 (VIOLATED)
+
+_524538_/ZN                            25.329599   27.746632   -2.417032 (VIOLATED)
+
+_730486_/ZN                            26.054399   28.357290   -2.302891 (VIOLATED)
+
+_431939_/ZN                            26.054399   28.324760   -2.270362 (VIOLATED)
+
+_648932_/ZN                            26.702900   28.951694   -2.248795 (VIOLATED)
+
+_631248_/ZN                            26.016199   28.213808   -2.197610 (VIOLATED)
+
+_540784_/ZN                            50.659199   52.848145   -2.188946 (VIOLATED)
+
+_634031_/ZN                            50.659199   52.756897   -2.097701 (VIOLATED)
+
+_415134_/ZN                            25.558500   27.577654   -2.019154 (VIOLATED)
+
+_628370_/ZN                            59.356701   61.337688   -1.980986 (VIOLATED)
+
+_540774_/ZN                            50.659199   52.581196   -1.921999 (VIOLATED)
+
+_415305_/ZN                            25.558500   27.407841   -1.849341 (VIOLATED)
+
+_539117_/ZN                            25.329599   27.165897   -1.836300 (VIOLATED)
+
+_636561_/Z                             25.329599   27.154127   -1.824529 (VIOLATED)
+
+_620702_/ZN                            25.329599   27.134520   -1.804920 (VIOLATED)
+
+_459221_/ZN                            25.329599   27.121880   -1.792281 (VIOLATED)
+
+_377720_/Z                             25.329599   27.112169   -1.782571 (VIOLATED)
+
+_414277_/ZN                            25.558500   27.277552   -1.719050 (VIOLATED)
+
+_620614_/ZN                            26.054399   27.673719   -1.619320 (VIOLATED)
+
+_737755_/ZN                            53.405800   55.019749   -1.613950 (VIOLATED)
+
+_613758_/ZN                            25.329599   26.934137   -1.604538 (VIOLATED)
+
+_682478_/ZN                            26.054399   27.572739   -1.518339 (VIOLATED)
+
+_713206_/ZN                            59.356701   60.841373   -1.484673 (VIOLATED)
+
+_628473_/ZN                            59.356701   60.825871   -1.469168 (VIOLATED)
+
+_648780_/ZN                            26.702900   28.138210   -1.435311 (VIOLATED)
+
+_482529_/ZN                            10.471300   11.827991   -1.356690 (VIOLATED)
+
+_613681_/ZN                            26.702900   28.036600   -1.333701 (VIOLATED)
+
+_648626_/ZN                            26.702900   27.990887   -1.287986 (VIOLATED)
+
+_613682_/ZN                            25.329599   26.598286   -1.268688 (VIOLATED)
+
+_529691_/ZN                            25.329599   26.592764   -1.263165 (VIOLATED)
+
+_415477_/ZN                            25.558500   26.750204   -1.191704 (VIOLATED)
+
+_650883_/Z                             60.501095   61.657032   -1.155936 (VIOLATED)
+
+_395183_/ZN                            26.016199   27.149775   -1.133576 (VIOLATED)
+
+_627976_/ZN                            59.356701   60.473835   -1.117135 (VIOLATED)
+
+_381084_/ZN                            55.999802   57.101288   -1.101488 (VIOLATED)
+
+_678896_/ZN                            59.356701   60.411068   -1.054366 (VIOLATED)
+
+DFPVU_ELECTRICAL_END stage=grt-estimated
+Design area 443533 um^2 41% utilization.
+DFPVU_STAGE_COMPLETE mode=grt-sweep tag=corrected
+	Command being timed: "timeout --kill-after=15s 360s software/bin/openroad -no_init -no_splash -exit DFPVU/results/review_ara_ppa_20261204/timing/corrected-grt-sweep.tcl"
+	User time (seconds): 216.23
+	System time (seconds): 1.91
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:38.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2526504
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1027528
+	Voluntary context switches: 317
+	Involuntary context switches: 2563
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

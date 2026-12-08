@@ -1,0 +1,2 @@
+scope,variant,corpus,labels,nll,ppl,top1_correct,top1_accuracy,delta_nll_vs_fp32,delta_top1_pp_vs_fp32,top1_flips_vs_fp32
+down_proj,framework_fp32,pooled,1520,5.63775901763818,280.8326717131822,322,0.2118421052631579,0.0,0.0,0

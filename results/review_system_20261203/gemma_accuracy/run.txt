@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<00:55,  6.15it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 1441.53it/s]
+framework fp32 wikitext2_test: 760 labels
+framework fp32 tinyshakespeare: 760 labels
+down_proj fp32 wikitext2_test: 760 labels
+down_proj fp32 tinyshakespeare: 760 labels
+down_proj bf16 wikitext2_test: 760 labels
+down_proj bf16 tinyshakespeare: 760 labels
+down_proj fp16 wikitext2_test: 760 labels
+down_proj fp16 tinyshakespeare: 760 labels
+down_proj e5m2 wikitext2_test: 760 labels
+down_proj e5m2 tinyshakespeare: 760 labels
+down_proj int8 wikitext2_test: 760 labels
+down_proj int8 tinyshakespeare: 760 labels
+down_proj p32_es2 wikitext2_test: 760 labels
+down_proj p32_es2 tinyshakespeare: 760 labels
+down_proj complete with 9120 token-format rows

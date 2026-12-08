@@ -1,0 +1,5 @@
+scope,workload,dfpvu_cycles,ara_cycles,dfpvu_us_if_45ns,ara_us_if_45ns,dfpvu_over_ara_clock_mhz_break_even
+isolated RTL ready/valid,GEMM 8x8x65,1094,,49.23,,
+historical CVA6 simulation system with non-hoisted Ara kernel,GEMV 32x128,2330,4669,104.85,210.105,0.49903619618762046
+historical CVA6 simulation system with non-hoisted Ara kernel,GEMV 128x256,17051,29299,767.295,1318.455,0.5819652547868528
+historical CVA6 simulation system with non-hoisted Ara kernel,GEMV 128x1024,66401,95347,2988.045,4290.615,0.6964141504189959

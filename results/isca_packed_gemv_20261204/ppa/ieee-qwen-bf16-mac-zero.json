@@ -1,0 +1,82 @@
+{
+  "variant": "ieee",
+  "stage": "mapped",
+  "workload": "qwen-bf16-mac",
+  "initialization": "zero",
+  "simulation": {
+    "cycles": 4457,
+    "input_cycles": 4457,
+    "groups": 2048,
+    "word_results_checked": 2048,
+    "fused_steps": 8192,
+    "to_posit_groups": 0,
+    "to_ieee_groups": 0,
+    "min_latency_edges": 4,
+    "max_latency_edges": 4,
+    "mismatches": 0,
+    "duration_ps": 89140000
+  },
+  "simulator_annotation": {
+    "connected_pins": 93145,
+    "known_pins_emitted": 93145,
+    "unknown_pins_omitted": 0,
+    "duration_ps": 89140000
+  },
+  "sta_annotation": {
+    "pins_annotated": 93145,
+    "pins_unannotated": 0,
+    "unconnected_cts_dummy_outputs": []
+  },
+  "power_w": {
+    "Sequential": {
+      "internal": 0.0001482115476,
+      "switching": 2.236380351e-05,
+      "leakage": 4.276356049e-05,
+      "total": 0.0002133389062
+    },
+    "Combinational": {
+      "internal": 0.0003405257303,
+      "switching": 0.0003049969964,
+      "leakage": 0.0007238524267,
+      "total": 0.001369375153
+    },
+    "Clock": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Macro": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Pad": {
+      "internal": 0.0,
+      "switching": 0.0,
+      "leakage": 0.0,
+      "total": 0.0
+    },
+    "Total": {
+      "internal": 0.0004887377727,
+      "switching": 0.0003273607581,
+      "leakage": 0.0007666174788,
+      "total": 0.00158271601
+    }
+  },
+  "sha256": {
+    "DFPVU/results/review_followup_20261203/task_accuracy/local/libtask_accuracy.so": "c65f1c65b52b27e0c06b6940daecdb0f8319e99afb37f2e032225eae7c9c8631",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/ieee/netlist.json": "41d2f9a599f0d849d7429a8d1264d826862d372e4e30372c09d5012d151a7e00",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/activity.py": "7a91f054cc927cb75b1e209793c36beb96b57513c8419979c44174bd31d97445",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/gate.cpp": "f57f8ee66ffcb4a546b393b39b81674e86c23a2d303ada70058c93d0a8cafb60",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/gate": "d5ef88def7ca5896d334691e81dfb37db2af98b3739c40aca557487a94e31ca7",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/stimulus.py": "a874854e497440f86782232b0f6b2d38efe4307f9cc2394cdff9a29e7355938d",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/activity.py": "47ecf53e31ff82fbaf5e5b1e0256548747a22ae00008ded4e609b2ffbfd0e48e",
+    "DFPVU/results/review_ara_ppa_20261204/area_power/simulate.cpp": "845687fe226cb1985076abe159b14b3b4710199f6fd7175c1208193013574704",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/timing.tcl": "5024c0af2ad99d1e0f2525d7855e25efb5ad6271f01d1ea21989d77476cca191",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/ieee/qwen-bf16-mac-zero/stimulus.txt": "6f4d2c95b44bf1a913e5a13d55e854a392e6fe0851135fc8892211f0c7459efa",
+    "DFPVU/results/isca_packed_gemv_20261204/ppa/local/ieee/qwen-bf16-mac-zero/activity.saif.gz": "64a72fc0bba554ad6247ca1af1e680ccc00cb82c800ecf88ca32424a70f6571d",
+    "DFPVU/results/isca_packed_gemv_20261204/local/activity/bf16-mac.txt": "78f9fa5832833c855f4e557cb6a5769e9a20dcb2afaa3ab486c159e501efee81"
+  }
+}

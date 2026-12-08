@@ -1,0 +1,307 @@
+{
+  "clock_ns": 20,
+  "read_latency": 12,
+  "stage": "grt-hold",
+  "base_summary_sha256": "3f72fa0a6e48de5d414f88f79128cf77bc4235eb93b3b22019862d84ac50c2fe",
+  "results": [
+    {
+      "arm": "p16",
+      "interval": 1,
+      "cycles": 2263,
+      "weight_read_beats": 1024,
+      "blocks": {
+        "mac": {
+          "total_pj": 177013.95603586,
+          "dynamic_pj": 98207.10237206,
+          "report": "ppa/posit-grt-hold-bandwidth-p16-1-mac-zero.json",
+          "report_sha256": "05f310c43d84e1ccea720ea72ed75baaf2891fff14b149f8555fe74c359cb437"
+        },
+        "exchange": {
+          "total_pj": 55101.77713331999,
+          "dynamic_pj": 30844.11015151,
+          "report": "ppa/exchange-grt-hold-bandwidth-p16-1-exchange-zero.json",
+          "report_sha256": "75cfda1dc3207d7de0889ebb2f7407894a1865612563f97210efbf454637a9a3"
+        }
+      },
+      "total_pj": 232115.73316918,
+      "dynamic_pj": 129051.21252357001
+    },
+    {
+      "arm": "fp16",
+      "interval": 1,
+      "cycles": 2201,
+      "weight_read_beats": 1024,
+      "blocks": {
+        "mac": {
+          "total_pj": 106752.70531864,
+          "dynamic_pj": 69835.12295952,
+          "report": "ppa/ieee-grt-hold-bandwidth-fp16-1-mac-zero.json",
+          "report_sha256": "bef329e9eaf6dc544c71dfc0d40424b7d20d51266a271e6615374ad28665d22f"
+        }
+      },
+      "total_pj": 106752.70531864,
+      "dynamic_pj": 69835.12295952
+    },
+    {
+      "arm": "fp32",
+      "interval": 1,
+      "cycles": 2201,
+      "weight_read_beats": 2048,
+      "blocks": {
+        "mac": {
+          "total_pj": 106936.852776,
+          "dynamic_pj": 70023.39572916999,
+          "report": "ppa/ieee-grt-hold-bandwidth-fp32-1-mac-zero.json",
+          "report_sha256": "be3d4b6ad04d6da495a95ba9f7d2fb6d3ff627f39a8ebbe59b37b46f5291ea0d"
+        }
+      },
+      "total_pj": 106936.852776,
+      "dynamic_pj": 70023.39572916999
+    },
+    {
+      "arm": "p16",
+      "interval": 2,
+      "cycles": 2329,
+      "weight_read_beats": 1024,
+      "blocks": {
+        "mac": {
+          "total_pj": 180403.01321528,
+          "dynamic_pj": 99330.773522226,
+          "report": "ppa/posit-grt-hold-bandwidth-p16-2-mac-zero.json",
+          "report_sha256": "cc41add9a37521a534e723dceddb7c7e98207466c667a985e387cb2f3330ea39"
+        },
+        "exchange": {
+          "total_pj": 57051.537076399996,
+          "dynamic_pj": 32074.774020796,
+          "report": "ppa/exchange-grt-hold-bandwidth-p16-2-exchange-zero.json",
+          "report_sha256": "4f739e9865de1b61382303d6df8ca6422a4305e510ce9c4d18649496369c268f"
+        }
+      },
+      "total_pj": 237454.55029167997,
+      "dynamic_pj": 131405.547543022
+    },
+    {
+      "arm": "fp16",
+      "interval": 2,
+      "cycles": 2275,
+      "weight_read_beats": 1024,
+      "blocks": {
+        "mac": {
+          "total_pj": 108871.5022395,
+          "dynamic_pj": 70710.92046655,
+          "report": "ppa/ieee-grt-hold-bandwidth-fp16-2-mac-zero.json",
+          "report_sha256": "51a423b74238ba60a976fe3e812f862000bcd15be054673d03921cbcad659902"
+        }
+      },
+      "total_pj": 108871.5022395,
+      "dynamic_pj": 70710.92046655
+    },
+    {
+      "arm": "fp32",
+      "interval": 2,
+      "cycles": 4315,
+      "weight_read_beats": 2048,
+      "blocks": {
+        "mac": {
+          "total_pj": 175121.07240700003,
+          "dynamic_pj": 102897.69509445,
+          "report": "ppa/ieee-grt-hold-bandwidth-fp32-2-mac-zero.json",
+          "report_sha256": "9ba74535f68c59332c081c233ba3968a2d3fdafd26c6fafdc33e2ed79a621cc7"
+        }
+      },
+      "total_pj": 175121.07240700003,
+      "dynamic_pj": 102897.69509445
+    },
+    {
+      "arm": "p16",
+      "interval": 8,
+      "cycles": 8873,
+      "weight_read_beats": 1024,
+      "blocks": {
+        "mac": {
+          "total_pj": 451344.41680108005,
+          "dynamic_pj": 143008.83615600402,
+          "report": "ppa/posit-grt-hold-bandwidth-p16-8-mac-zero.json",
+          "report_sha256": "36f6ec47d6474fe2fb407a2ca0954481a8ab5bd1985817c4534b4b70d07af6f1"
+        },
+        "exchange": {
+          "total_pj": 209995.30575497999,
+          "dynamic_pj": 114845.66807247998,
+          "report": "ppa/exchange-grt-hold-bandwidth-p16-8-exchange-zero.json",
+          "report_sha256": "e4389f3fda15696f568a76cb7af7767d39a24e9b006ed4c1dc07c69cb9626519"
+        }
+      },
+      "total_pj": 661339.7225560601,
+      "dynamic_pj": 257854.504228484
+    },
+    {
+      "arm": "fp16",
+      "interval": 8,
+      "cycles": 8833,
+      "weight_read_beats": 1024,
+      "blocks": {
+        "mac": {
+          "total_pj": 262685.38408992003,
+          "dynamic_pj": 114973.373159084,
+          "report": "ppa/ieee-grt-hold-bandwidth-fp16-8-mac-zero.json",
+          "report_sha256": "0dd0dcdbef1b0f9e7fc5517da4f9e09f03a15c6590b6bab3d4e31e670d1c00be"
+        }
+      },
+      "total_pj": 262685.38408992003,
+      "dynamic_pj": 114973.373159084
+    },
+    {
+      "arm": "fp32",
+      "interval": 8,
+      "cycles": 17025,
+      "weight_read_beats": 2048,
+      "blocks": {
+        "mac": {
+          "total_pj": 452548.87537350005,
+          "dynamic_pj": 168116.64440925003,
+          "report": "ppa/ieee-grt-hold-bandwidth-fp32-8-mac-zero.json",
+          "report_sha256": "2a18404f9994607fc469d03b48c2f71d8a7dce69b23cb39002ac32a13da43513"
+        }
+      },
+      "total_pj": 452548.87537350005,
+      "dynamic_pj": 168116.64440925003
+    },
+    {
+      "weight_read_beats": 1024,
+      "activation_read_beats": 64,
+      "output_write_beats": 8,
+      "cycles": 4509,
+      "blocks": {
+        "mac": {
+          "cycles": 4509,
+          "groups_checked": 2048,
+          "words_checked": 2048,
+          "fused_steps": 8192,
+          "output_latency_edges": 4,
+          "pins_annotated": 210501,
+          "unused_dummy_outputs": 31,
+          "internal_pj": 58030.67872305,
+          "switching_pj": 63553.804847891995,
+          "dynamic_pj": 121584.483570942,
+          "leakage_pj": 156786.6720492,
+          "total_pj": 278371.15039872,
+          "report": "posit-grt-hold-qwen-p16-mac-zero.json",
+          "report_sha256": "2909e5cb9ad2cfcc978609af22d18f3c905a4b640013bd4f5221d72932508618"
+        },
+        "exchange": {
+          "cycles": 4509,
+          "groups_checked": 72,
+          "words_checked": 288,
+          "fused_steps": 0,
+          "output_latency_edges": 6,
+          "pins_annotated": 60554,
+          "unused_dummy_outputs": 78,
+          "internal_pj": 43670.189117142,
+          "switching_pj": 15979.781462382,
+          "dynamic_pj": 59649.97057952399,
+          "leakage_pj": 48353.209706628,
+          "total_pj": 108003.18295547999,
+          "report": "exchange-grt-hold-qwen-p16-exchange-zero.json",
+          "report_sha256": "f95ceb9e4bd2ec92f21717e20cc13501bd0acd6bf82d03998a4c0a47f50368d7"
+        }
+      },
+      "internal_pj": 101700.86784019199,
+      "switching_pj": 79533.586310274,
+      "dynamic_pj": 181234.454150466,
+      "leakage_pj": 205139.88175582798,
+      "total_pj": 386374.3333542,
+      "total_pj_per_mac_over_trace": 47.16483561452637,
+      "dynamic_pj_per_mac_over_trace": 22.123346453914305,
+      "arm": "p16",
+      "interval": 4
+    },
+    {
+      "weight_read_beats": 1024,
+      "activation_read_beats": 64,
+      "output_write_beats": 8,
+      "cycles": 4457,
+      "blocks": {
+        "mac": {
+          "cycles": 4457,
+          "groups_checked": 2048,
+          "words_checked": 2048,
+          "fused_steps": 8192,
+          "output_latency_edges": 4,
+          "pins_annotated": 98062,
+          "unused_dummy_outputs": 35,
+          "internal_pj": 46909.332673614,
+          "switching_pj": 45611.837691496,
+          "dynamic_pj": 92521.17036511,
+          "leakage_pj": 74619.06030508,
+          "total_pj": 167140.23588488,
+          "report": "ieee-grt-hold-qwen-fp16-mac-zero.json",
+          "report_sha256": "6e41795fc384ea5d185355f73308db2475c1b3924782d0746559c73bbe777acf"
+        }
+      },
+      "internal_pj": 46909.332673614,
+      "switching_pj": 45611.837691496,
+      "dynamic_pj": 92521.17036511,
+      "leakage_pj": 74619.06030508,
+      "total_pj": 167140.23588488,
+      "total_pj_per_mac_over_trace": 20.402860825791016,
+      "dynamic_pj_per_mac_over_trace": 11.294088179334716,
+      "arm": "fp16",
+      "interval": 4
+    },
+    {
+      "weight_read_beats": 2048,
+      "activation_read_beats": 64,
+      "output_write_beats": 8,
+      "cycles": 8553,
+      "blocks": {
+        "mac": {
+          "cycles": 8553,
+          "groups_checked": 2048,
+          "words_checked": 2048,
+          "fused_steps": 8192,
+          "output_latency_edges": 4,
+          "pins_annotated": 98062,
+          "unused_dummy_outputs": 35,
+          "internal_pj": 65965.76370999,
+          "switching_pj": 58676.336785854,
+          "dynamic_pj": 124642.100495844,
+          "leakage_pj": 142987.095944604,
+          "total_pj": 267629.19151391997,
+          "report": "ieee-grt-hold-qwen-fp32-mac-zero.json",
+          "report_sha256": "528e617fa059c63cbc33bc6441bc72d43768520a0e7f8bf5539d4bf685f1c1a2"
+        }
+      },
+      "internal_pj": 65965.76370999,
+      "switching_pj": 58676.336785854,
+      "dynamic_pj": 124642.100495844,
+      "leakage_pj": 142987.095944604,
+      "total_pj": 267629.19151391997,
+      "total_pj_per_mac_over_trace": 32.66957904222656,
+      "dynamic_pj_per_mac_over_trace": 15.215100158184082,
+      "arm": "fp32",
+      "interval": 4
+    }
+  ],
+  "crossover": [
+    {
+      "interval": 1,
+      "p16_minus_fp16_pj": 125363.02785053999,
+      "p16_vs_fp32_pj_per_avoided_read": 122.24500038396484
+    },
+    {
+      "interval": 2,
+      "p16_minus_fp16_pj": 128583.04805217998,
+      "p16_vs_fp32_pj_per_avoided_read": 60.87253699675776
+    },
+    {
+      "interval": 4,
+      "p16_minus_fp16_pj": 219234.09746932,
+      "p16_vs_fp32_pj_per_avoided_read": 115.96205257839847
+    },
+    {
+      "interval": 8,
+      "p16_minus_fp16_pj": 398654.33846614003,
+      "p16_vs_fp32_pj_per_avoided_read": 203.89731170171876
+    }
+  ]
+}

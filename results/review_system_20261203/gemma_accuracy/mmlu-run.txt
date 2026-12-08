@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 251/340 [00:00<00:00, 2508.00it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 2597.16it/s]
+framework 48 matched multiple-choice items
+fp32 48 matched multiple-choice items
+bf16 48 matched multiple-choice items
+fp16 48 matched multiple-choice items
+e5m2 48 matched multiple-choice items
+int8 48 matched multiple-choice items
+p32_es2 48 matched multiple-choice items

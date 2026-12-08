@@ -1,0 +1,7 @@
+# Gemma 3 multiple-choice sensitivity
+
+Use the local `data/mmlu/mmlu_16subj.json` extract. Select 12 items per subject from astronomy, conceptual physics, formal logic and high-school geography. Sample without replacement using NumPy PCG64 seeded with `0x20261203 + subject_index` and evaluate sorted source indices. Freeze the 48 examples and generated tokens before model inference. Cite the local extract's SHA-256 with the results.
+
+Use a fixed zero-shot prompt consisting of `Question: <question>`, four labeled option lines, and a final `Answer:` line. Score each next-token continuation ` A` through ` D` under the same causal prompt. Check that appending each continuation preserves the original prompt IDs and adds exactly one token. Keep all 48 items in every run. Within each item, compute the binary64 continuation log-probabilities and choose the letter with the highest score. Negative log likelihood normalized across the four candidate letters and paired choice agreement describe the same sample.
+
+Reuse the Gemma checkpoint, first-layer down projection, six format semantics and frozen text calibration scales from the next-token run. The calibration inputs come from the two text corpora. Each full forward uses FP32 outside the selected projection. The framework control retains the original unmodified projection. Report per-subject and pooled counts with the fixed sample size. The results describe this 48-item sensitivity test.

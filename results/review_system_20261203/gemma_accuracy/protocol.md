@@ -1,0 +1,7 @@
+# Gemma 3 1B next-token comparison
+
+Compare the same six arithmetic variants as the Qwen3 task experiment using the local `google/gemma-3-1b-it` checkpoint and tokenizer at revision `dcc83ea841ab6100d6b47a070329e1ba4cf78752`. Load in FP32, run in evaluation mode with SDPA on CPU and disable the KV cache. Use the same WikiText-2 and Tiny Shakespeare source files and window selection rule as Qwen3. Tokenize with Gemma's tokenizer. Cross-model aggregate metrics therefore use different token labels.
+
+Reserve the first 10% of each token stream for four calibration windows and sample eight evaluation windows from the remainder. Each window contains 96 tokens and supplies 95 next-token labels. Use 1,520 identical labels for all formats within Gemma, and calculate perplexity, prediction accuracy, and prediction changes relative to ordered FP32. Use a complete unmodified FP32 forward as a framework control.
+
+Replace the full first-layer MLP down projection in the complete model forward pass. The projection has 1,152 outputs and reduction length 6,912. Reuse the prior format conversions, ordered accumulation and binary32 outputs back to the model. The non-intervened layers and operations use the shared FP32 framework. Match the prior per-tensor activation calibration and per-channel weight calibration for INT8. The experiment measures local intervention sensitivity on sampled text. Compare task-scope metrics within each model.

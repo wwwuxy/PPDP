@@ -1,0 +1,1 @@
+lanes=16 cases=2048 mismatches=0

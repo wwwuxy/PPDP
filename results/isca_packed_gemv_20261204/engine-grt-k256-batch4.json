@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "posit",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "parasitics": "global route estimated",
+    "clock_period_ns": 20,
+    "area_um2": 437696,
+    "setup_wns_ns": 5.948462,
+    "hold_wns_ns": 0.087328,
+    "electrical_violations": 31,
+    "sha256": {
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-batch4/netlist.v": "7c16b2c47fc811c17fd912da455b15907b4fb42f027e5d4e4cf4cfb4d901fbb8",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-batch4/grt.v": "2a0d4eda10cf625db6fd01df80582a9e748bcf6fbf678bd6711c50b9fd114551",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-batch4/grt.odb": "4cb0c10c3fe9f6533a159a270bb7b684873a4bb462e8e334b0e2293678db51f7",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-posit-k256-batch4-grt.log": "b67a2ed06caad5b73adf004c1726d36a496a4073a3ed8f236d348637c92e84c5",
+      "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd"
+    }
+  },
+  {
+    "variant": "ieee",
+    "max_k": 256,
+    "fifo_depth": 32,
+    "parasitics": "global route estimated",
+    "clock_period_ns": 20,
+    "area_um2": 378579,
+    "setup_wns_ns": 11.727795,
+    "hold_wns_ns": 0.091001,
+    "electrical_violations": 36,
+    "sha256": {
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-batch4/netlist.v": "3141f26060b8b5835db9596fce812dee39d97d73722c08d31b7282b4b7d1da6b",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-batch4/grt.v": "8dbc39cede355986d1207ba05f61cae84d05088d784d79842d829785739635c0",
+      "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-batch4/grt.odb": "46d2476b36580355e2737cf26ee8891045b0c5fb790ab0bb1d560d11b80b69d9",
+      "DFPVU/results/isca_packed_gemv_20261204/engine-ieee-k256-batch4-grt.log": "06aaa9dd825b9b285bac74ea171ed1c80e5f93b34d0b707dcd433721a6898d16",
+      "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd"
+    }
+  }
+]

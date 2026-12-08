@@ -1,0 +1,4 @@
+cohort,M,K,selected_baseline,ara_vl,fp32_bits_checked_per_kernel,ara_old_cycles,ara_cycles,dfpvu_cycles,cycle_speedup,required_f_dfpvu_over_f_ara_for_equal_time,ara_us_at_assumed_45ns,dfpvu_us_at_assumed_45ns
+small,32,128,ara-fixed-m1,128,32,4669,4103,2330,1.7609442060085836,0.5678771630514258,184.635,104.85
+main,128,256,ara-reuse-m1-u4,128,128,29299,18585,17051,1.0899653979238755,0.9174603174603174,836.325,767.295
+long,128,1024,ara-reuse-m1-u4,128,128,95347,53484,66401,0.8054697971416093,1.2415114800688056,2406.78,2988.045

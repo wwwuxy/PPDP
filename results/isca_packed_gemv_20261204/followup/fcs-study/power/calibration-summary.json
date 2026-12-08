@@ -1,0 +1,491 @@
+{
+  "scope": "First 32 rows and 256 reduction terms of each archived token-32 MLP down projection.",
+  "batch": 1,
+  "clock_ns": 20,
+  "grant_interval_cycles": 4,
+  "return_latency_cycles": 12,
+  "engine_stage": "Zero-delay gate activity on placed, clock-tree-inserted standard-cell designs using placement-estimated RC.",
+  "engine_excludes": [
+    "external memory",
+    "host",
+    "glitch activity",
+    "extracted interconnect RC"
+  ],
+  "scheduler": {
+    "p16/fp16/bf16/fp32": "cross-tile prefetch",
+    "int8pow2": "tile-local streaming"
+  },
+  "sram_scope": "Clock-internal estimate for a 128-bit word on each accepted read or write, including INT8 metadata. Address/data switching, leakage, interconnect, and peripheral overhead excluded.",
+  "sram_calibration": {
+    "DFPVU/results/isca_packed_gemv_20261204/followup/sram-power.json": "f5ac7b34b6910f7bd1776b74a276be6b49ec73f4fe03b988c9a0b67c1e14686d"
+  },
+  "sram_pj_per_128_bit_access": 48.45144228,
+  "placement": [
+    {
+      "variant": "posit",
+      "max_k": 256,
+      "fifo_depth": 32,
+      "parasitics": "global route estimated",
+      "clock_period_ns": 20,
+      "area_um2": 212409,
+      "setup_wns_ns": 6.291443,
+      "hold_wns_ns": 0.090002,
+      "electrical_violations": 11,
+      "sha256": {
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-cross-tile/netlist.v": "8b4cf33531a632d10542c8c348d55d561e25bcf891401cd985a7700f17858fa5",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-cross-tile/grt.v": "69b24181bbccd9df35afda2f79e94c1b5c19972480ebbbf7458b43cad4511333",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/posit-k256-cross-tile/grt.odb": "d31b1c2d6f1bfd2946004c1f610f0ce5a33063d1ccdf217fcb6852ab038ed2b7",
+        "DFPVU/results/isca_packed_gemv_20261204/engine-posit-k256-cross-tile-grt.log": "d7bf290e490a2692c2927317fcaaa88fa54b2db69890f8679d25a189291a396b",
+        "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd"
+      }
+    },
+    {
+      "variant": "ieee",
+      "max_k": 256,
+      "fifo_depth": 32,
+      "parasitics": "global route estimated",
+      "clock_period_ns": 20,
+      "area_um2": 153475,
+      "setup_wns_ns": 11.574475,
+      "hold_wns_ns": 0.088329,
+      "electrical_violations": 4,
+      "sha256": {
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-cross-tile/netlist.v": "aa2e18d0f1d959d07b3b4df937b7181dfc1047201477e4cebadf677f99b37101",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-cross-tile/grt.v": "c410088351c7641a677c3d7fdaab8aebcf289e403421b29f60a39713764d7541",
+        "DFPVU/results/isca_packed_gemv_20261204/local/engine-map/ieee-k256-cross-tile/grt.odb": "ba4aec41e25e7f0c091288d0eb5323b6ddc08cf68f54ea5c837306db279c57d3",
+        "DFPVU/results/isca_packed_gemv_20261204/engine-ieee-k256-cross-tile-grt.log": "f531ed38f9515d180fc1deeb4d3bc45aefeced2cc907f801882f05ff54993206",
+        "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd"
+      }
+    },
+    {
+      "variant": "int8",
+      "max_k": 256,
+      "fifo_depth": 32,
+      "batch": 1,
+      "prefetch_tiles": false,
+      "interleave_chains": true,
+      "clock_period_ns": 20,
+      "slang_compatibility": "--allow-use-before-declare",
+      "mapped_area_um2": 143981.81,
+      "mapped_cells": 90294,
+      "area_um2": 153230,
+      "setup_wns_ns": 11.473923,
+      "hold_wns_ns": 0.089072,
+      "electrical_violations": 3,
+      "parasitics": "global route estimated",
+      "sha256": {
+        "DFPVU/results/isca_packed_gemv_20261204/int8/local/followup-source/packed_gemv.sv": "3a73feedaa4a61800c73fcb9ecef99df5124978bcd1310156b5621f96a499532",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-int8-place.log": "1dd71d6e802c05fbe4c4ab1337645ced8d58bbe7751352b3f748e521967289c3",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-int8-map.log": "b382c871e23a9e74720d2ca24d084ffdba5e30510cf6ffadd18345ad091f6fca",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/engine-int8-map-compat.log": "26a607d2f4fca5f903557d3c29a3820d1c8e1c98d889e01f42b4f8df0ae6ea0e",
+        "DFPVU/results/isca_packed_gemv_20261204/ppa/place.tcl": "7bc9031b8f0b40cfaa37620a74a45a7df7b142e7b185d482f1d53e1973d45edd",
+        "DFPVU/results/isca_packed_gemv_20261204/int8/build-followup.json": "dcb716ada441d550c58b7757d3c557cca79fe61d732b6d59bb5fe0194b186c1a",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/map.ys": "2e9fdf62dc339b19fcac425cbc47a6c2dfa5a14feafcac0584d0f1a987cf4030",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/map-compat.ys": "35970757d21f98b5133b079cb9ec2902b9b5160ce7dace999d50a545e71ab166",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/packed_gemv.sv": "3a73feedaa4a61800c73fcb9ecef99df5124978bcd1310156b5621f96a499532",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/netlist.v": "5d3756a80916d40952826ec74c5ca432a37276309f8bc6b1f4f42a95dc41de92",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/stat.json": "576659a95a70dd820fd010a271af9d5ed0ceb9830c114c4e5d3c22f4466e741f",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/grt.v": "79064bca892f103cd1f3896feee29ee0a5a4656ca9e30ebe6e9f268451a799c0",
+        "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/local/int8/grt.odb": "9972cdbb11800112f8518cdd756fbc6aa5bfd5ec0dfa2547799592bc4db992b7"
+      }
+    }
+  ],
+  "short_block": {
+    "gpt2": {
+      "p16": {
+        "arm": "p16",
+        "endpoint": "posit",
+        "counters": {
+          "cycles": 4425,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 1024,
+          "vector_reads": 64,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 72,
+          "overlap_cycles": 9,
+          "next_tile_reads": 21,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 272,
+          "weight_cycles": 4081,
+          "write_cycles": 72,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.006198743824,
+          "switching": 0.002746409504,
+          "leakage": 0.00480813859,
+          "total": 0.01375329122
+        },
+        "engine_pj": 1217166.27297,
+        "pin_coverage": 0.9983408630627824,
+        "sram_clock_internal": {
+          "reads": 1088,
+          "writes": 8,
+          "accepted_accesses": 1096,
+          "model_pj": 53102.78073888
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/gpt2-standard-calibration.json": "a3e1e0204321e0c81200de16b229df0eac463b6f0b86820d9b3ab018ac519dad"
+        }
+      },
+      "fp16": {
+        "arm": "fp16",
+        "endpoint": "ieee",
+        "counters": {
+          "cycles": 4409,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 1024,
+          "vector_reads": 64,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 0,
+          "overlap_cycles": 6,
+          "next_tile_reads": 12,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 266,
+          "weight_cycles": 4119,
+          "write_cycles": 24,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.005576322321,
+          "switching": 0.00241213874,
+          "leakage": 0.003297530347,
+          "total": 0.01128599141
+        },
+        "engine_pj": 995198.7225337999,
+        "pin_coverage": 0.9975074555196118,
+        "sram_clock_internal": {
+          "reads": 1088,
+          "writes": 8,
+          "accepted_accesses": 1096,
+          "model_pj": 53102.78073888
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/gpt2-standard-calibration.json": "a3e1e0204321e0c81200de16b229df0eac463b6f0b86820d9b3ab018ac519dad"
+        }
+      },
+      "bf16": {
+        "arm": "bf16",
+        "endpoint": "ieee",
+        "counters": {
+          "cycles": 4409,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 1024,
+          "vector_reads": 64,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 0,
+          "overlap_cycles": 6,
+          "next_tile_reads": 12,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 266,
+          "weight_cycles": 4119,
+          "write_cycles": 24,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.005639822222,
+          "switching": 0.002337263431,
+          "leakage": 0.003306009807,
+          "total": 0.01128309499
+        },
+        "engine_pj": 994943.3162182,
+        "pin_coverage": 0.9975074555196118,
+        "sram_clock_internal": {
+          "reads": 1088,
+          "writes": 8,
+          "accepted_accesses": 1096,
+          "model_pj": 53102.78073888
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/gpt2-standard-calibration.json": "a3e1e0204321e0c81200de16b229df0eac463b6f0b86820d9b3ab018ac519dad"
+        }
+      },
+      "int8pow2": {
+        "arm": "int8pow2",
+        "endpoint": "int8",
+        "counters": {
+          "cycles": 2441,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 516,
+          "vector_reads": 64,
+          "scale_reads": 4,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 0,
+          "overlap_cycles": 496,
+          "next_tile_reads": 0,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 266,
+          "weight_cycles": 2143,
+          "write_cycles": 32,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.005584056955,
+          "switching": 0.002537585795,
+          "leakage": 0.00335979159,
+          "total": 0.01148143504
+        },
+        "engine_pj": 560523.6586528,
+        "pin_coverage": 0.9975863354963825,
+        "sram_clock_internal": {
+          "reads": 580,
+          "writes": 8,
+          "accepted_accesses": 588,
+          "model_pj": 28489.448060640003
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/int8-calibration.json": "67ac6ce718669b5f0c0d8cc46af2b3a35c6c275e14346aaf4606fb46e38e3220"
+        }
+      },
+      "fp32": {
+        "arm": "fp32",
+        "endpoint": "ieee",
+        "counters": {
+          "cycles": 8505,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 2048,
+          "vector_reads": 64,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 0,
+          "overlap_cycles": 0,
+          "next_tile_reads": 12,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 266,
+          "weight_cycles": 8211,
+          "write_cycles": 28,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.005526441149,
+          "switching": 0.002260892885,
+          "leakage": 0.003305310383,
+          "total": 0.01109264418
+        },
+        "engine_pj": 1886858.775018,
+        "pin_coverage": 0.9975074555196118,
+        "sram_clock_internal": {
+          "reads": 2112,
+          "writes": 8,
+          "accepted_accesses": 2120,
+          "model_pj": 102717.05763360001
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/gpt2-standard-calibration.json": "a3e1e0204321e0c81200de16b229df0eac463b6f0b86820d9b3ab018ac519dad"
+        }
+      }
+    },
+    "qwen3": {
+      "p16": {
+        "arm": "p16",
+        "endpoint": "posit",
+        "counters": {
+          "cycles": 4425,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 1024,
+          "vector_reads": 64,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 72,
+          "overlap_cycles": 9,
+          "next_tile_reads": 21,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 272,
+          "weight_cycles": 4081,
+          "write_cycles": 72,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.006210176274,
+          "switching": 0.002625594381,
+          "leakage": 0.004796663299,
+          "total": 0.01363243349
+        },
+        "engine_pj": 1206470.363865,
+        "pin_coverage": 0.9983408630627824,
+        "sram_clock_internal": {
+          "reads": 1088,
+          "writes": 8,
+          "accepted_accesses": 1096,
+          "model_pj": 53102.78073888
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/power-cross-tile-placement-rc/engine-power-k256.json": "29d9bb7fca2b2cd36ba025f1dbc1c0a37940ef59622a55baac4faa50a5333a1b"
+        }
+      },
+      "fp16": {
+        "arm": "fp16",
+        "endpoint": "ieee",
+        "counters": {
+          "cycles": 4409,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 1024,
+          "vector_reads": 64,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 0,
+          "overlap_cycles": 6,
+          "next_tile_reads": 12,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 266,
+          "weight_cycles": 4119,
+          "write_cycles": 24,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.005586515646,
+          "switching": 0.002319647698,
+          "leakage": 0.003276855452,
+          "total": 0.0111830188
+        },
+        "engine_pj": 986118.597784,
+        "pin_coverage": 0.9975074555196118,
+        "sram_clock_internal": {
+          "reads": 1088,
+          "writes": 8,
+          "accepted_accesses": 1096,
+          "model_pj": 53102.78073888
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/power-cross-tile-placement-rc/engine-power-k256.json": "29d9bb7fca2b2cd36ba025f1dbc1c0a37940ef59622a55baac4faa50a5333a1b"
+        }
+      },
+      "bf16": {
+        "arm": "bf16",
+        "endpoint": "ieee",
+        "counters": {
+          "cycles": 4409,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 1024,
+          "vector_reads": 64,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 0,
+          "overlap_cycles": 6,
+          "next_tile_reads": 12,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 266,
+          "weight_cycles": 4119,
+          "write_cycles": 24,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.005616228562,
+          "switching": 0.002337111859,
+          "leakage": 0.003299053526,
+          "total": 0.01125239395
+        },
+        "engine_pj": 992236.098511,
+        "pin_coverage": 0.9975074555196118,
+        "sram_clock_internal": {
+          "reads": 1088,
+          "writes": 8,
+          "accepted_accesses": 1096,
+          "model_pj": 53102.78073888
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/bf16-calibration.json": "fc9a30cf0b648546b41906582672241a3acab4f7247e247115b3b99073b57f5b"
+        }
+      },
+      "int8pow2": {
+        "arm": "int8pow2",
+        "endpoint": "int8",
+        "counters": {
+          "cycles": 2441,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 516,
+          "vector_reads": 64,
+          "scale_reads": 4,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 0,
+          "overlap_cycles": 496,
+          "next_tile_reads": 0,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 266,
+          "weight_cycles": 2143,
+          "write_cycles": 32,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.005581245292,
+          "switching": 0.00251966482,
+          "leakage": 0.003357028821,
+          "total": 0.0114579387
+        },
+        "engine_pj": 559376.567334,
+        "pin_coverage": 0.9975863354963825,
+        "sram_clock_internal": {
+          "reads": 580,
+          "writes": 8,
+          "accepted_accesses": 588,
+          "model_pj": 28489.448060640003
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/fcs-study/power/int8-calibration.json": "67ac6ce718669b5f0c0d8cc46af2b3a35c6c275e14346aaf4606fb46e38e3220"
+        }
+      },
+      "fp32": {
+        "arm": "fp32",
+        "endpoint": "ieee",
+        "counters": {
+          "cycles": 8505,
+          "interval": 4,
+          "memory_latency": 12,
+          "streaming": 1,
+          "weight_reads": 2048,
+          "vector_reads": 64,
+          "writes": 8,
+          "mac_groups": 2048,
+          "exchange_groups": 0,
+          "overlap_cycles": 0,
+          "next_tile_reads": 12,
+          "next_tile_reads_with_mac": 0,
+          "vector_cycles": 266,
+          "weight_cycles": 8211,
+          "write_cycles": 28,
+          "mismatches": 0
+        },
+        "power_w": {
+          "internal": 0.005630714819,
+          "switching": 0.0020107897,
+          "leakage": 0.00326023344,
+          "total": 0.01090173796
+        },
+        "engine_pj": 1854385.6269959998,
+        "pin_coverage": 0.9975074555196118,
+        "sram_clock_internal": {
+          "reads": 2112,
+          "writes": 8,
+          "accepted_accesses": 2120,
+          "model_pj": 102717.05763360001
+        },
+        "calibration": {
+          "DFPVU/results/isca_packed_gemv_20261204/followup/power-cross-tile-placement-rc/engine-power-k256.json": "29d9bb7fca2b2cd36ba025f1dbc1c0a37940ef59622a55baac4faa50a5333a1b"
+        }
+      }
+    }
+  }
+}

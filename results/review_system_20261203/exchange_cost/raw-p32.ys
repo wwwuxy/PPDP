@@ -1,0 +1,15 @@
+read_slang --ignore-assertions --top ExchangeCost /home/wuxinyu/research/DFPVU/results/review_supplement_20261202/local/followup-division-production/vsrc/PvuTop.sv /home/wuxinyu/research/DFPVU/results/review_system_20261203/exchange_cost/raw-p32.sv
+hierarchy -check -top ExchangeCost
+synth -top ExchangeCost -flatten -noabc -noshare -run begin:coarse
+opt -fast -full
+memory_map
+opt -full
+techmap
+opt_expr
+opt_clean
+dfflibmap -liberty /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+read_liberty -lib /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+abc -fast -liberty /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib -D 45000
+clean
+check -mapped -assert
+tee -o /home/wuxinyu/research/DFPVU/results/review_system_20261203/exchange_cost/raw-p32-stat.json stat -json -liberty /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib

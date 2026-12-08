@@ -1,0 +1,12 @@
+MISMATCH op=10 tag=17 port=io_posit_dot_o expected=0x59000000 actual=0x0
+MISMATCH op=10 tag=18 port=io_posit_dot_o expected=0x79f80800 actual=0x0
+MISMATCH op=10 tag=19 port=io_posit_dot_o expected=0x86084000 actual=0x0
+MISMATCH op=10 tag=20 port=io_posit_dot_o expected=0x79f81800 actual=0x0
+MISMATCH op=10 tag=21 port=io_posit_dot_o expected=0x85e59c00 actual=0x0
+MISMATCH op=10 tag=22 port=io_posit_dot_o expected=0x7a2c4800 actual=0x0
+MISMATCH op=10 tag=23 port=io_posit_dot_o expected=0x85e92000 actual=0x0
+MISMATCH op=10 tag=24 port=io_posit_dot_o expected=0x7c248980 actual=0x0
+OP 1 words=20 mismatches=0
+OP 3 words=20 mismatches=0
+OP 10 words=8 mismatches=8
+OP 11 words=8 mismatches=0

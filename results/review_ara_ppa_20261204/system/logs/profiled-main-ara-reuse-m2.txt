@@ -1,0 +1,21 @@
+/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/system/local/profile-csv/Vara_tb_verilator -c 1000000 -l ram,/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/system/local/main/ara-reuse-m2.elf,elf
+Program header number 0 in `/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/system/local/main/ara-reuse-m2.elf' low is 80000000
+Program header number 0 in `/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/system/local/main/ara-reuse-m2.elf' high is 800005b9
+Program header number 1 in `/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/system/local/main/ara-reuse-m2.elf' high is 80020f87
+Program header number 2 in `/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/system/local/main/ara-reuse-m2.elf' is not of type PT_LOAD; ignoring.
+Program header number 3 in `/home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/system/local/main/ara-reuse-m2.elf' is not of type PT_LOAD; ignoring.
+Set `ram TOP.ara_tb_verilator.dut.i_ara_soc.i_dram 10 0x80000000 0x100000 write with offset: 0x0 write with size: 0x20f88
+Simulation of Ara
+=================
+
+
+Simulation running, end by pressing CTRL-c.
+[1404] %Warning: ara_tb_verilator.sv:47: TOP.ara_tb_verilator: Core Test *** FAILED *** (tohost = 2)
+- /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/system/local/profile-csv/ara_tb_verilator.sv:54: Verilog $finish
+Received $finish() from Verilog, shutting down simulation.
+
+Simulation statistics
+=====================
+Executed cycles:  2be
+Wallclock time:   0.321 s
+Simulation speed: 2186.92 cycles/s (2.18692 kHz)

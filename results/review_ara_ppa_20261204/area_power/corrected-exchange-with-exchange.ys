@@ -1,0 +1,12 @@
+read_slang --top ExchangeCost /home/wuxinyu/research/DFPVU/results/review_followup_20261203/local/division-sticky/vsrc/PvuTop.sv /home/wuxinyu/research/DFPVU/results/review_system_20261203/exchange_cost/with-exchange.sv
+hierarchy -check -top ExchangeCost
+synth -top ExchangeCost -flatten -noabc -noshare
+dfflibmap -liberty /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+read_liberty -lib /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+abc -fast -liberty /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib -D 45000
+clean
+check -mapped -assert
+tee -o /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/area_power/corrected-exchange-with-exchange.stat.json stat -json -liberty /home/wuxinyu/research/software/openroad_src/test/Nangate45/Nangate45_typ.lib
+hilomap -singleton -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z
+check -mapped -assert
+write_json /home/wuxinyu/research/DFPVU/results/review_ara_ppa_20261204/area_power/local/corrected/exchange/with-exchange/netlist.json
