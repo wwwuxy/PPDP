@@ -1,4 +1,4 @@
-# Pipelined and Functionally Verified DFPVU Design
+# Pipelined and Functionally Verified PPDP Design
 
 ## Objective
 

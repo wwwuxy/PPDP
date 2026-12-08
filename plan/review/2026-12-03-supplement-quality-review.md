@@ -1,7 +1,7 @@
 # 审稿补实验独立质量复核
 
 日期：2026-12-03。审查者为独立代理，代码和结果只读；主执行者将
-`/tmp/dfpvu-independent-review-20261203/` 中证据复制至
+`/tmp/ppdp-independent-review-20261203/` 中证据复制至
 `results/review_supplement_20261202/independent-review/`，并记录哈希。
 
 ## 正确性及参考

@@ -1,9 +1,9 @@
-# DFPVU Nangate45 OpenROAD PPA Experiment Design
+# PPDP Nangate45 OpenROAD PPA Experiment Design
 
 ## Purpose
 
 Create a reproducible OpenROAD-flow-scripts (ORFS) experiment for the
-generated default DFPVU RTL and collect post-route PPA data using the bundled
+generated default PPDP RTL and collect post-route PPA data using the bundled
 Nangate45 technology platform.
 
 ## Scope and fixed inputs
@@ -30,7 +30,7 @@ so period sweeps can be run without changing RTL.
 
 ## Flow structure
 
-Add a self-contained ORFS design directory for `nangate45/dfpvu` containing:
+Add a self-contained ORFS design directory for `nangate45/ppdp` containing:
 
 - `config.mk`: the design name, RTL list, SDC, utilization and deterministic
   synthesis settings.
@@ -54,7 +54,7 @@ Each run records:
 | Performance | target period, worst slack (WNS), total negative slack (TNS), worst input-to-output delay, inferred maximum frequency where meaningful |
 | Power | ORFS/OpenSTA liberty-based total, internal, switching and leakage power, with the activity assumption and units recorded |
 | Quality checks | design-rule errors, antenna violations, routing overflow, timing-violation count, flow status |
-| Reproducibility | DFPVU and OpenROAD revisions, platform, command, timestamp and report locations |
+| Reproducibility | PPDP and OpenROAD revisions, platform, command, timestamp and report locations |
 
 ## Power interpretation
 
@@ -67,7 +67,7 @@ alongside the result.
 
 ## Validation and failure handling
 
-- Before physical implementation, run the existing DFPVU Verilator regression
+- Before physical implementation, run the existing PPDP Verilator regression
   selected by the repository configuration to establish the RTL baseline.
 - Fail a PPA run if RTL elaboration/synthesis fails, final reports are missing,
   placement/routing has overflow, or report extraction cannot identify units.

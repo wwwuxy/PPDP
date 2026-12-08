@@ -1,4 +1,10 @@
-# Experiment Protocol: DFPVU versus Ara
+# Experiment Protocol: PPDP versus Ara
+
+## Shared-system follow-up
+
+Use the same CVA6, 1 MiB SRAM model, clock, and bare-metal cycle counter. Ara runs a native RVV GEMV kernel. PPDP uses an MMIO descriptor and a DMA engine sharing the original SRAM port, with priority retained for AXI traffic. The measured PPDP region includes register submission, SRAM traffic, format exchange, reduction, stores, and completion polling. Compare bit-exact FP32 outputs from the same inputs. Use the fastest verified Ara candidate for the main workload, then keep that kernel fixed across additional size points. Record the timed boundaries and data in `results/review_system_20261203`.
+
+Measure workload cycles independently from the clock period analysis. Validate 1/2/4/8 lane arithmetic under the existing three-bit prefix interpretation. The 16-lane experiment explicitly records its compiler mode and all encodable prefixes. Measure format-exchange and quire state update under the same mapped library constraints within each ablation.
 
 ## Follow-up experiments
 
@@ -19,7 +25,7 @@ Pooled perplexity comes from the mean token NLL. Use the per-window and per-corp
 tables to interpret variation within the sample.
 
 The constrained Add/Mul mapping uses the same four-element external ports and
-cell library for Posit32 DFPVU and FP32 FPnew. Each uses its existing adapter.
+cell library for Posit32 PPDP and FP32 FPnew. Each uses its existing adapter.
 The larger Ara system experiment reports the scalar issuer, vector unit and
 memory boundary with its own kernel cycle count.
 
@@ -60,7 +66,7 @@ replayable and excluded cases/counts are printed by the final supported-scope su
 
 ## Systems
 
-- DFPVU: four-lane Posit/IEEE vector processing unit, evaluated with Verilator RTL simulation.
+- PPDP: four-lane Posit/IEEE vector processing unit, evaluated with Verilator RTL simulation.
 - Ara: `NR_LANES=4`, `VLEN=4096`, evaluated with the repository Verilator RTL testbench.
 
 ## Workloads
@@ -71,21 +77,21 @@ replayable and excluded cases/counts are printed by the final supported-scope su
 ## Metrics and Aggregation
 
 - Kernel cycles and useful operations per cycle are taken from one RTL run per case.
-- Speedup is `DFPVU useful-work/cycle / Ara useful-work/cycle`, equivalently `Ara cycles / DFPVU cycles` where useful work is identical.
+- Speedup is `PPDP useful-work/cycle / Ara useful-work/cycle`, equivalently `Ara cycles / PPDP cycles` where useful work is identical.
 - Results are descriptive. No mean, standard deviation, confidence interval, or significance test is reported because repeated independent runs are unavailable.
 
 ## Fairness Boundary
 
 - Both historical configurations are named four-lane, but arithmetic slot counts
   and request boundaries differ; the historical tables do not establish matching.
-- DFPVU executes Posit32 workloads; Ara executes IEEE FP32 or explicitly labeled IEEE conversion proxies. Ratios characterize implementation throughput under corresponding arithmetic semantics, not bit-identical operation latency.
-- Matrix comparison uses identical MNK shapes and useful MAC counts. DFPVU correctness is checked against SoftPosit; Ara correctness is checked against the FP32 analytical result.
+- PPDP executes Posit32 workloads; Ara executes IEEE FP32 or explicitly labeled IEEE conversion proxies. Ratios characterize implementation throughput under corresponding arithmetic semantics, not bit-identical operation latency.
+- Matrix comparison uses identical MNK shapes and useful MAC counts. PPDP correctness is checked against SoftPosit; Ara correctness is checked against the FP32 analytical result.
 - No normalized area, frequency, power, energy, TOPS, or token/s claim is permitted before operation-level matching and end-to-end evaluation; raw mapped-cost observations must retain their scope and stage labels.
 
 ## Clock-Bound OpenROAD PPA Protocol
 
-- The reported DFPVU PPA baseline uses the OpenROAD-flow-scripts `nangate45` platform, `PvuTop` top module, and a 45.0 ns target period. A real-clock 7.5 ns diagnostic run was infeasible and is not reported as an implementation-cost point.
-- The SDC must bind `dfpvu_vclk` to the real top-level `clock` port. A virtual clock, a CTS run with zero clock nets, or a report with no launch/capture paths is rejected.
+- The reported PPDP PPA baseline uses the OpenROAD-flow-scripts `nangate45` platform, `PvuTop` top module, and a 45.0 ns target period. A real-clock 7.5 ns diagnostic run was infeasible and is not reported as an implementation-cost point.
+- The SDC must bind `ppdp_vclk` to the real top-level `clock` port. A virtual clock, a CTS run with zero clock nets, or a report with no launch/capture paths is rejected.
 - The reported implementation cost includes mapped standard-cell area and count, core/die area, placement utilization, clock-tree statistics, global-routing wire/via metrics, detailed-routing DRC status, and vectorless power only when its activity assumptions are stated.
-- Ara VMFPU4 may be placed beside the DFPVU mapped result because it uses synthesizable RTL, the same `nangate45` library, 45.0 ns constraint, and 55% floorplan policy. Its values are raw arithmetic-boundary observations, not normalized PPA results, because operation/format coverage remains different.
+- Ara VMFPU4 may be placed beside the PPDP mapped result because it uses synthesizable RTL, the same `nangate45` library, 45.0 ns constraint, and 55% floorplan policy. Its values are raw arithmetic-boundary observations, not normalized PPA results, because operation/format coverage remains different.
 - Ara VMFPU4 screening CTS disables timing/routability-driven placement, CTS repair, and DPO. Its remaining hold/capacitance violations and lack of route evidence prohibit frequency, closure, power, energy, or physical-stage ratios.

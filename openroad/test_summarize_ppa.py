@@ -52,7 +52,7 @@ class SummarizePpaTest(unittest.TestCase):
                 "--routing-log", str(routing_log),
                 "--output-json", str(output_json),
                 "--output-md", str(output_md),
-                "--dfpvu-revision", "deadbeef",
+                "--ppdp-revision", "deadbeef",
                 "--openroad-revision", "feedface",
                 "--orfs-revision", "cafebabe",
                 "--target-period-ns", "10.0",
@@ -98,7 +98,7 @@ class SummarizePpaTest(unittest.TestCase):
                 "--routing-log", str(routing_log),
                 "--output-json", str(output_json),
                 "--output-md", str(output_md),
-                "--dfpvu-revision", "deadbeef",
+                "--ppdp-revision", "deadbeef",
                 "--openroad-revision", "feedface",
                 "--orfs-revision", "cafebabe",
                 "--target-period-ns", "10.0",
@@ -110,7 +110,7 @@ class SummarizePpaTest(unittest.TestCase):
             summary = json.loads(output_json.read_text(encoding="utf-8"))
             self.assertEqual(summary["status"], "complete")
             self.assertEqual(summary["run"]["platform"], "nangate45")
-            self.assertEqual(summary["run"]["dfpvu_revision"], "deadbeef")
+            self.assertEqual(summary["run"]["ppdp_revision"], "deadbeef")
             self.assertEqual(summary["run"]["openroad_revision"], "feedface")
             self.assertEqual(summary["run"]["orfs_revision"], "cafebabe")
             self.assertEqual(summary["run"]["target_period_ns"], 10.0)
@@ -148,7 +148,7 @@ class SummarizePpaTest(unittest.TestCase):
                 "--routing-log", str(routing_log),
                 "--output-json", str(output_json),
                 "--output-md", str(output_md),
-                "--dfpvu-revision", "deadbeef",
+                "--ppdp-revision", "deadbeef",
                 "--openroad-revision", "feedface",
                 "--orfs-revision", "cafebabe",
                 "--target-period-ns", "10.0",
@@ -193,7 +193,7 @@ class SummarizePpaTest(unittest.TestCase):
                         "--routing-log", str(routing_log),
                         "--output-json", str(output_json),
                         "--output-md", str(output_md),
-                        "--dfpvu-revision", "deadbeef",
+                        "--ppdp-revision", "deadbeef",
                         "--openroad-revision", "feedface",
                         "--orfs-revision", "cafebabe",
                         "--target-period-ns", "10.0",

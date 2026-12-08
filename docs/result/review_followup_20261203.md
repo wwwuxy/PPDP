@@ -1,11 +1,11 @@
-# DFPVU 审稿问题修复与追加实验
+# PPDP 审稿问题修复与追加实验
 
 本轮采用共享商余数的除法实现。整机在 45 ns 真实时钟约束下的全局布线 setup 裕量由 −27.42 ns 提高到 +25.48 ns。详细信号布线经检查点续跑达到零 DRV，提取后 45 ns 的 setup 和 hold 裕量均为正。另完成 Ara 整机 GEMV、同库 Add/Mul 面积和时序比较、调度消融及六种格式的模型任务实验。[前轮补实验报告](review_supplement_20261202.md)
 
 | 优先级 | 原审稿缺口 | 新证据与当前状态 |
 |---|---|---|
 | P0 | 算术正确性 | 前轮定位 FMA 丢失低位和上游 SoftPosit 的独立舍入问题。最终 RTL 上，三模型两种捕获精度的 150 项、2,296 项协议、MAC/Dot 夹具及 18,432 项新旧除法对照均通过。历史 trace 原文件仍缺失。 |
-| P0 | Ara 性能比较边界 | 保留同外部供数日历的 480 次 Posit32/FPnew32×4 实验。新 128×256 GEMV 在 Ara 整机上跑通六个内核，在 DFPVU 算术接口重放相同的 FP32 输入。两种计数各有独立边界。 |
+| P0 | Ara 性能比较边界 | 保留同外部供数日历的 480 次 Posit32/FPnew32×4 实验。新 128×256 GEMV 在 Ara 整机上跑通六个内核，在 PPDP 算术接口重放相同的 FP32 输入。两种计数各有独立边界。 |
 | P0 | 实际时间 | 详细信号布线和天线检查均报告零违例，45 ns 提取后 setup 与 hold 裕量分别为 +24.82 ns 和 +0.0724 ns。提取后电气超限、完整供电网络与双方同边界的实际时间仍待闭合。 |
 | P1 | Posit 在共同任务上的收益 | 同一 Qwen3 checkpoint 和 1,520 个标签验证六种格式。替换七个首层 Linear 后，Posit32 与有序 FP32 的 PPL 相差约 0.00005，top-1 预测全部一致。精确累加的局部误差参考保留。Add/Mul 端点同库映射补足面积参照。 |
 | P1 | 创新与消融 | 论文逐项对照 Crespo、PERCIVAL 和 Big-PERCIVAL。增加同输入的在飞请求上限消融，并比较三种除法实现的面积和延迟。 |
@@ -41,20 +41,20 @@
 
 在三模型、18 个投影、最高 K=8192 的 4,608 个相同坐标上，逐项 Posit32 FMA 的合并 NRMSE 为 4.71×10⁻⁸，先精确累加相同 Posit32 乘积、最后舍入一次的 NRMSE 为 2.68×10⁻⁹。17.58 倍的差距量化本样本的逐项舍入代价。精确累加用软件执行，硬件 quire 的面积、时序和能耗仍无对应实验。[精确累加对照](../../results/review_supplement_20261202/quire_reference/results.md)
 
-同一库和 Add/Mul 映射流程中，四路 DFPVU 端点为 100,150 cells、117,915.938 µm²，四路 FPnew 端点为 55,372 cells、72,604.168 µm²。输入操作限制为 Add/Mul，沿用两侧各自的握手和缓冲。面积包含这些逻辑，可结合 4,096 元素饱和流都需要 1,030 cycles 的观察阅读。任务级其他格式尚缺同口径硬件实现成本。[DFPVU 映射](../../results/review_followup_20261203/addmul/dfpvu-stat.json) · [FPnew 映射](../../results/review_followup_20261203/addmul/fpnew-retry-stat.json)
+同一库和 Add/Mul 映射流程中，四路 PPDP 端点为 100,150 cells、117,915.938 µm²，四路 FPnew 端点为 55,372 cells、72,604.168 µm²。输入操作限制为 Add/Mul，沿用两侧各自的握手和缓冲。面积包含这些逻辑，可结合 4,096 元素饱和流都需要 1,030 cycles 的观察阅读。任务级其他格式尚缺同口径硬件实现成本。[PPDP 映射](../../results/review_followup_20261203/addmul/dfpvu-stat.json) · [FPnew 映射](../../results/review_followup_20261203/addmul/fpnew-retry-stat.json)
 
-两侧使用同一约束、布局策略和 Nangate45 库完成 45 ns GRT。下表的最小周期估计只针对寄存器路径，实际可用周期仍需详细布线和提取后验证。当前数据支持相同 45 ns 目标上的等周期观察，FPnew 的寄存器路径估计更短。[DFPVU GRT](../../results/review_followup_20261203/addmul/dfpvu-physical-design.txt) · [FPnew GRT](../../results/review_followup_20261203/addmul/fpnew-retry-physical-design.txt)
+两侧使用同一约束、布局策略和 Nangate45 库完成 45 ns GRT。下表的最小周期估计只针对寄存器路径，实际可用周期仍需详细布线和提取后验证。当前数据支持相同 45 ns 目标上的等周期观察，FPnew 的寄存器路径估计更短。[PPDP GRT](../../results/review_followup_20261203/addmul/dfpvu-physical-design.txt) · [FPnew GRT](../../results/review_followup_20261203/addmul/fpnew-retry-physical-design.txt)
 
 | 四路 Add/Mul 端点 | GRT setup 裕量（ns） | GRT hold 裕量（ns） | 寄存器路径最小周期估计（ns） | 电容超限 |
 |---|---:|---:|---:|---:|
-| DFPVU Posit32 | +26.804081 | +0.100038 | 7.83 | 0 |
+| PPDP Posit32 | +26.804081 | +0.100038 | 7.83 | 0 |
 | FPnew FP32 | +26.707026 | +0.097974 | 3.67 | 1 |
 
 同一 16×16×64 GEMM 将在飞请求上限依次设为 1、2、4、6 和默认容量，实测周期为 28,672、14,337、7,171、4,784、4,102。1×1×256 仅有一条依赖链，五种设置均为 448 周期。交错调度的收益取决于可重叠输出链数量。扩大分布和调度消融在本轮最终 RTL 重放 74 项，全部零失配，调度周期与基线一致。默认 Kconfig 运行保留原语料及 CSV 列，新条件通过命令行选择。[最终 RTL 实验明细](../../results/review_followup_20261203/production_gemm/gemm-results.csv)
 
 ## 同输入的 GEMV 与 Ara 系统对照
 
-构造非全 1 的有符号二进分数 GEMV。矩阵为 128×256，向量长度 256，精确整数参考确认每个中间和落在 FP32 可精确表示的范围内。将相同的 FP32 输入和参考输出按现有 trace 格式送入 DFPVU，128 个结果与精确参考及有序 FP32 比较均为零失配。直接供数测得 8,198 周期和 32,768 个有效 MAC。[DFPVU 重放](../../results/review_followup_20261203/ara_kernel/dfpvu-dyadic-run.json)
+构造非全 1 的有符号二进分数 GEMV。矩阵为 128×256，向量长度 256，精确整数参考确认每个中间和落在 FP32 可精确表示的范围内。将相同的 FP32 输入和参考输出按现有 trace 格式送入 PPDP，128 个结果与精确参考及有序 FP32 比较均为零失配。直接供数测得 8,198 周期和 32,768 个有效 MAC。[PPDP 重放](../../results/review_followup_20261203/ara_kernel/dfpvu-dyadic-run.json)
 
 Ara 在四 lane、VLEN=4096 的整机 RTL 上执行六个 bare-metal 程序。以下周期从内核前后的 fenced `cycle` CSR 获得，包含标量发射、RVV 指令、寄存器和访存。每个程序的 128 项均通过精确比较，`vlenb` 均为 512，实测 VL 与请求一致。INT32 使用同一输入的整数分子。[逐内核运行记录](../../results/review_followup_20261203/ara_kernel/small-memory-sram-rtl-results.json) · [构建与复现](../../results/review_followup_20261203/ara_kernel/reproduction.md)
 
@@ -64,7 +64,7 @@ Ara 在四 lane、VLEN=4096 的整机 RTL 上执行六个 bare-metal 程序。�
 | RVV 沿 K 归约 | 4 | 234,477 | 215,788 |
 | RVV 沿 K 归约 | 128 | 153,579 | 25,454 |
 
-在这组输入与 Ara 系统上，FP32 沿 K 的 VL=128 比 VL=4 少 34.5% 周期。DFPVU 的 8,198 周期只计算直接供数窗口。端点服务率仍以 480 次同日历实验为准。同系统的加速比和实时时间比较需要可执行 DFPVU 内核的完整系统和双方物理时序。
+在这组输入与 Ara 系统上，FP32 沿 K 的 VL=128 比 VL=4 少 34.5% 周期。PPDP 的 8,198 周期只计算直接供数窗口。端点服务率仍以 480 次同日历实验为准。同系统的加速比和实时时间比较需要可执行 PPDP 内核的完整系统和双方物理时序。
 
 ## 论文与文献
 

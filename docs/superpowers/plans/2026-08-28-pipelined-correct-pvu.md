@@ -1,4 +1,4 @@
-# Pipelined Correct DFPVU Implementation Plan
+# Pipelined Correct PPDP Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans. Steps use checkbox syntax.
 

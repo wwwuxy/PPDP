@@ -2,8 +2,8 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
-ara_root=/root/ara
-app_name=dfpvu_workload_compare
+ara_root=${ARA_ROOT:-/root/ara}
+app_name=ppdp_workload_compare
 app_dir="$ara_root/apps/$app_name"
 output=$(mktemp)
 trap 'rm -f "$output"' EXIT

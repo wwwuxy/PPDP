@@ -86,7 +86,7 @@ import json
 import sys
 
 summary = json.load(open(sys.argv[1], encoding="utf-8"))
-assert summary["run"]["dfpvu_revision"] == "deadbeef"
+assert summary["run"]["ppdp_revision"] == "deadbeef"
 assert summary["run"]["openroad_revision"] == "feedface"
 assert summary["run"]["orfs_revision"] == "cafebabe"
 assert summary["run"]["target_period_ns"] == 7.5

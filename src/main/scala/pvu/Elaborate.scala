@@ -10,9 +10,9 @@ import chisel3.util._
 object Elaborate extends App{
     var filltlflag = Array[String]()
     var firtoolOpts = Array[String]()
-    val preserveAggregate = sys.env.getOrElse("DFPVU_PRESERVE_AGGREGATE", "all")
+    val preserveAggregate = sys.env.getOrElse("PPDP_PRESERVE_AGGREGATE", "all")
     require(Set("all", "none").contains(preserveAggregate),
-        "DFPVU_PRESERVE_AGGREGATE must be all or none")
+        "PPDP_PRESERVE_AGGREGATE must be all or none")
 
     filltlflag = filltlflag ++ Array(
         "--target-dir", "vsrc",

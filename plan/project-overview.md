@@ -1,18 +1,18 @@
-# Project Overview
+# PPDP project overview
 
 ## Basic Information
 
-- Paper type: IEEE IPDPS conference paper
+- Paper type: FCS Research Article, with separate ISCA and IPDPS drafts
 - Field: computer architecture and vector arithmetic accelerators
-- Working title: DFPVU: A Dual-Format Floating-Point Vector Processing Unit with RISC-V Vector Extension for Posit and IEEE 754 Floating-Point Arithmetic
+- Working title: PPDP: Packed Posit Decoder Projections with Quality-Matched Format Comparisons
 - Output language: English primary version and Chinese companion version
-- Output format: Markdown; no LaTeX template is present in the repository
-- Current stage: S3/S4, experimental-results analysis and section drafting
+- Output format: LaTeX and PDF in the companion paper repository
+- Current stage: bilingual FCS manuscript revision
 
 ## Research Objective
 
-The paper argues that DFPVU extends the RISC-V vector programming model with high-throughput Posit and IEEE 754 arithmetic while maintaining low control overhead. The current comparison is limited to four-lane RTL cycle measurements; PPA evaluation will be added later.
+PPDP streams packed weights for decoder projections through a bounded queue and reuses them across input vectors. The Posit path widens weights to Posit32 for ordered accumulation and exchanges activations and results in IEEE binary32. In the shared-memory prototype, the host submits projections through memory-mapped commands. Ara runs the programmable RVV baseline.
 
 ## Current Deliverable
 
-Produce an evidence-based comparison with four-lane Ara that emphasizes DFPVU's measured throughput, shape robustness, and dual-format functionality without claiming unsupported frequency, area, power, energy-efficiency, end-to-end LLM, or statistical-significance advantages.
+The manuscript uses matched IEEE engines to distinguish the effects of packing, scheduling, and arithmetic format. It reports same-clock RTL cycles, first-layer task quality, and placement-based energy estimates with their respective measurement boundaries.

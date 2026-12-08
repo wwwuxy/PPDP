@@ -2,17 +2,17 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a reproducible Qwen3-0.6B layer-0 `Posit<32,2>` MAC trace exporter and DFPVU `op=11` replay workload with exact and numerical-loss reports.
+**Goal:** Build a reproducible Qwen3-0.6B layer-0 `Posit<32,2>` MAC trace exporter and PPDP `op=11` replay workload with exact and numerical-loss reports.
 
 **Architecture:** A Python exporter uses pre-hooks on Qwen layer-0 linear modules and writes a versioned, little-endian FP32 trace. A standalone guarded C++ Verilator main validates that trace, converts values to raw P32 with SoftPosit, serially maps each output to four-lane `op=11` requests, and reports exact hardware agreement plus FP32 loss and cycle metrics. No RTL changes are necessary.
 
-**Tech Stack:** Python 3.12, PyTorch 2.14, Transformers 5.16, JSON, C++17, SoftPosit, Verilator, existing DFPVU Kconfig/makefile flow.
+**Tech Stack:** Python 3.12, PyTorch 2.14, Transformers 5.16, JSON, C++17, SoftPosit, Verilator, existing PPDP Kconfig/makefile flow.
 
 **Spec:** `docs/superpowers/specs/2026-09-07-qwen3-p32-mac-workload-design.md`
 
 ## Global Constraints
 
-- DFPVU operands sent by this workload are raw `Posit<32,2>` only.
+- PPDP operands sent by this workload are raw `Posit<32,2>` only.
 - Keep the scope to Qwen3-0.6B layer 0 and its six linear projections.
 - Default trace is a deterministic 16-token Prefill and default replay is token 0, rows `[0, 4)`.
 - Reuse `op=11`; do not modify `src/main/scala/pvu/PvuTop.scala`.

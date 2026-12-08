@@ -1673,10 +1673,23 @@ class PvuDivisionCore(
   val decodedRawP32Dot = decodedRequest.Isposit && decodedRequest.Outposit &&
     (decodedRequest.op === 5.U || decodedRequest.op === 11.U) &&
       decodedSrcWidth === 32.U && decodedDstWidth === 32.U
-  val rawDotFmaCore = Module(new Posit32MulAdd(SRC_EXP_WIDTH_MAX))
-  rawDotFmaCore.io.multiplicand_i := decodedRequest.posit_i1(0)
-  rawDotFmaCore.io.multiplier_i := decodedRequest.posit_i2(0)
-  rawDotFmaCore.io.accumulator_i := Mux(decodedRequest.op === 11.U, decodedRequest.posit_i3, 0.U)
+  private val rawDotLanesPerStage = (MAX_VECTOR_SIZE + 3) / 4
+
+  // Consecutive slices keep the same fused-rounding order across pipeline stages.
+  private def rawDotStage(stage: Int, request: PvuRequest, enabled: Bool, initial: UInt): UInt = {
+    val start = stage * rawDotLanesPerStage
+    val end = math.min(start + rawDotLanesPerStage, MAX_VECTOR_SIZE)
+    (start until end).foldLeft(initial) { (accumulator, lane) =>
+      val fma = Module(new Posit32MulAdd(SRC_EXP_WIDTH_MAX))
+      fma.io.multiplicand_i := request.posit_i1(lane)
+      fma.io.multiplier_i := request.posit_i2(lane)
+      fma.io.accumulator_i := accumulator
+      val active = request.vector_size === 0.U || lane.U < request.vector_size
+      Mux(enabled && active, fma.io.posit_o, accumulator)
+    }
+  }
+  val rawDotStart = Mux(decodedRequest.op === 11.U, decodedRequest.posit_i3, 0.U)
+  val rawDotAfterCore = rawDotStage(0, decodedRequest, decodedRawP32Dot, rawDotStart)
 
   val coreNext = Wire(new PvuCorePayload(MAX_POSIT_WIDTH, MAX_VECTOR_SIZE,
     FLOAT_WIDTH, INT_WIDTH, SRC_EXP_WIDTH_MAX, PIPE_CORE_FRAC_WIDTH, PIPE_PRODUCT_WIDTH))
@@ -1684,7 +1697,7 @@ class PvuDivisionCore(
   coreNext.request := decodedRequest
   coreNext.corePosit := combinationalCoreResult.posit_o
   coreNext.corePositDot := combinationalCoreResult.posit_dot_o
-  coreNext.rawDotAccumulator := Mux(decodedRawP32Dot, rawDotFmaCore.io.posit_o, 0.U)
+  coreNext.rawDotAccumulator := Mux(decodedRawP32Dot, rawDotAfterCore, 0.U)
   coreNext.coreFloat := combinationalCoreResult.float_o
   coreNext.coreFloatDot := combinationalCoreResult.float_dot_o
   coreNext.coreInt := combinationalCoreResult.int_o
@@ -1822,17 +1835,7 @@ class PvuDivisionCore(
     coreSrcWidth === 32.U && coreDstWidth === 32.U
   val coreVectorSize = Mux(corePayload.request.vector_size === 0.U,
     MAX_VECTOR_SIZE.U, corePayload.request.vector_size)
-  val rawDotAfterReduce = Wire(UInt(MAX_POSIT_WIDTH.W))
-  rawDotAfterReduce := corePayload.rawDotAccumulator
-  if (MAX_VECTOR_SIZE > 1) {
-    val rawDotFmaReduce = Module(new Posit32MulAdd(SRC_EXP_WIDTH_MAX))
-    rawDotFmaReduce.io.multiplicand_i := corePayload.request.posit_i1(1)
-    rawDotFmaReduce.io.multiplier_i := corePayload.request.posit_i2(1)
-    rawDotFmaReduce.io.accumulator_i := corePayload.rawDotAccumulator
-    val laneOneActive = corePayload.request.vector_size === 0.U || corePayload.request.vector_size > 1.U
-    rawDotAfterReduce := Mux(coreRawP32Dot && laneOneActive,
-      rawDotFmaReduce.io.posit_o, corePayload.rawDotAccumulator)
-  }
+  val rawDotAfterReduce = rawDotStage(1, corePayload.request, coreRawP32Dot, corePayload.rawDotAccumulator)
   val reducedNext = Wire(new PvuReducedPayload(MAX_POSIT_WIDTH, MAX_VECTOR_SIZE,
     FLOAT_WIDTH, INT_WIDTH, SRC_EXP_WIDTH_MAX, PIPE_CORE_FRAC_WIDTH, PIPE_DOT_WIDTH))
   reducedNext := 0.U.asTypeOf(reducedNext)
@@ -1913,17 +1916,8 @@ class PvuDivisionCore(
     reducedSrcWidth === 32.U && reducedDstWidth === 32.U
   val reducedVectorSize = Mux(reducedPayload.request.vector_size === 0.U,
     MAX_VECTOR_SIZE.U, reducedPayload.request.vector_size)
-  val rawDotAfterNormalize = Wire(UInt(MAX_POSIT_WIDTH.W))
-  rawDotAfterNormalize := reducedPayload.rawDotAccumulator
-  if (MAX_VECTOR_SIZE > 2) {
-    val rawDotFmaNormalize = Module(new Posit32MulAdd(SRC_EXP_WIDTH_MAX))
-    rawDotFmaNormalize.io.multiplicand_i := reducedPayload.request.posit_i1(2)
-    rawDotFmaNormalize.io.multiplier_i := reducedPayload.request.posit_i2(2)
-    rawDotFmaNormalize.io.accumulator_i := reducedPayload.rawDotAccumulator
-    val laneTwoActive = reducedPayload.request.vector_size === 0.U || reducedPayload.request.vector_size > 2.U
-    rawDotAfterNormalize := Mux(reducedRawP32Dot && laneTwoActive,
-      rawDotFmaNormalize.io.posit_o, reducedPayload.rawDotAccumulator)
-  }
+  val rawDotAfterNormalize = rawDotStage(2, reducedPayload.request, reducedRawP32Dot,
+    reducedPayload.rawDotAccumulator)
   normalizeDot.io.pir_frac_i := reducedPayload.dotFrac
   val normalizedNext = Wire(new PvuNormalizedPayload(MAX_POSIT_WIDTH, MAX_VECTOR_SIZE,
     FLOAT_WIDTH, INT_WIDTH, SRC_EXP_WIDTH_MAX, PIPE_FRAC_WIDTH))
@@ -2097,18 +2091,8 @@ class PvuDivisionCore(
   when(genericDot && normalizedPayload.request.Outposit) {
     encodedNext.posit_dot_o := pipelineDotEncoder.io.posit
   }
-  val rawDotAfterEncode = Wire(UInt(MAX_POSIT_WIDTH.W))
-  rawDotAfterEncode := normalizedPayload.rawDotAccumulator
-  if (MAX_VECTOR_SIZE > 3) {
-    val rawDotFmaEncode = Module(new Posit32MulAdd(SRC_EXP_WIDTH_MAX))
-    rawDotFmaEncode.io.multiplicand_i := normalizedPayload.request.posit_i1(3)
-    rawDotFmaEncode.io.multiplier_i := normalizedPayload.request.posit_i2(3)
-    rawDotFmaEncode.io.accumulator_i := normalizedPayload.rawDotAccumulator
-    val laneThreeActive = normalizedPayload.request.vector_size === 0.U ||
-      normalizedPayload.request.vector_size > 3.U
-    rawDotAfterEncode := Mux(rawP32Dot && laneThreeActive,
-      rawDotFmaEncode.io.posit_o, normalizedPayload.rawDotAccumulator)
-  }
+  val rawDotAfterEncode = rawDotStage(3, normalizedPayload.request, rawP32Dot,
+    normalizedPayload.rawDotAccumulator)
   val encodeRawPositNaR = (BigInt(1) << (MAX_POSIT_WIDTH - 1)).U(MAX_POSIT_WIDTH.W)
   val rawDotHasNaR = (0 until MAX_VECTOR_SIZE).map { lane =>
     (lane.U < normalizedVectorSize) &&

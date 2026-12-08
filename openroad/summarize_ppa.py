@@ -67,7 +67,7 @@ Status: {status}
 - Target period (ns): {period}
 - OpenROAD revision: {openroad_revision}
 - ORFS revision: {orfs_revision}
-- DFPVU revision: {revision}
+- PPDP revision: {revision}
 - Power activity: {activity}
 
 ## Area
@@ -95,7 +95,7 @@ Power is estimated using ORFS/OpenSTA default activity; it is not workload-deriv
         period=summary["run"]["target_period_ns"],
         openroad_revision=summary["run"]["openroad_revision"],
         orfs_revision=summary["run"]["orfs_revision"],
-        revision=summary["run"]["dfpvu_revision"],
+        revision=summary["run"]["ppdp_revision"],
         activity=summary["run"]["power_activity"], area=summary["area"]["instance_area_um2"],
         count=summary["area"]["stdcell_count"], wns=summary["timing"]["setup_wns_ns"],
         tns=summary["timing"]["setup_tns_ns"], total=summary["power"]["total"],
@@ -111,7 +111,7 @@ def main(argv=None):
     parser.add_argument("--routing-log", required=True)
     parser.add_argument("--output-json", required=True)
     parser.add_argument("--output-md", required=True)
-    parser.add_argument("--dfpvu-revision", required=True)
+    parser.add_argument("--ppdp-revision", required=True)
     parser.add_argument("--orfs-revision", required=True)
     parser.add_argument("--openroad-revision", required=True)
     parser.add_argument("--target-period-ns", required=True, type=float)
@@ -143,7 +143,7 @@ def main(argv=None):
               file=sys.stderr)
         return 2
     revisions = {
-        "DFPVU": args.dfpvu_revision,
+        "PPDP": args.ppdp_revision,
         "ORFS": args.orfs_revision,
         "OpenROAD": args.openroad_revision,
     }
@@ -161,7 +161,7 @@ def main(argv=None):
                 "target_period_ns": args.target_period_ns,
                 "openroad_revision": args.openroad_revision,
                 "orfs_revision": args.orfs_revision,
-                "dfpvu_revision": args.dfpvu_revision,
+                "ppdp_revision": args.ppdp_revision,
                 "power_activity": "ORFS/OpenSTA default activity; not workload-derived"},
         "area": {"instance_area_um2": values["final area"],
                  "stdcell_count": values["standard-cell count"]},

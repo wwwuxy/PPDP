@@ -101,7 +101,7 @@ NRMSE 为 `sqrt(Σ误差²/Σ精确参考值²)`，按能量汇总，不是各 p
 
 冻结的 P32 Add/Mul 与 `FPnew32x4` 分别按自身格式和独立 oracle 检查。共同精确域为非零有符号小整数，输入及数学结果在两格式均精确可表示；另有三模型的真实 FP32 快照。共 60 组数据、36,340 个有效元素，在四种外部 source/sink 日历、两个 DUT 上完成 480 次运行，数值及协议错误均为零。这里的共同日历指外部供数机会及 sink-ready 规则相同，实际接受时刻仍可因 DUT 反压不同。
 
-4096 个精确 ADD 元素，饱和供数下两边均为 1030 cycles、3.976699 elements/cycle，首响应均为 6 edges。source 3/4 与 sink 3/5 日历下也分别同为 1371、1712 cycles。随机日历为 DFPVU 1576、FPnew 1437 cycles；观察到的在飞容量分别为 6、8，包含 adapter 缓冲差异，不能归因为算术核心加速。
+4096 个精确 ADD 元素，饱和供数下两边均为 1030 cycles、3.976699 elements/cycle，首响应均为 6 edges。source 3/4 与 sink 3/5 日历下也分别同为 1371、1712 cycles。随机日历为 PPDP 1576、FPnew 1437 cycles；观察到的在飞容量分别为 6、8，包含 adapter 缓冲差异，不能归因为算术核心加速。
 
 独立复核检查 107,198 个外部 edge、145,360 个 FPnew lane 事务及 72,680 行精确误差分解，通过且未发现重复接受/退休。完整 tuple、输入编码误差、算术舍入误差、总误差及版本边界见[实验结果](../../results/review_supplement_20261202/cross_format_unit/results.md)。这补充了算术边界上的观察，不代表完整 Ara、等资源、一般数值等价或频率/能效优势，也没有改变旧 native-FP32 G0 失败。
 

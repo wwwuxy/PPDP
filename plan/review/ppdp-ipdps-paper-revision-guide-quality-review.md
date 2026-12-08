@@ -1,4 +1,4 @@
-# Quality Review: DFPVU IPDPS Paper Revision Guide
+# Quality Review: PPDP IPDPS Paper Revision Guide
 
 ## Evidence consistency
 
@@ -9,9 +9,9 @@ The following values were checked against the maintained result pages:
 - Synthetic GEMM: 15/15 exact-reference passes and 3.999954 MAC/cycle for `CUBE_128`.
 - Trace-derived GEMM: 19 PASS and 26 FAIL across 45 tiles.
 - Matrix comparison: 1.66×–88.42× and a 6.87× descriptive geometric mean.
-- DFPVU mapped result: 468,466 cells and 0.541908 mm².
+- PPDP mapped result: 468,466 cells and 0.541908 mm².
 - Ara VMFPU4 mapped result: 637,539 cells and 0.748853 mm².
-- Physical limitations: 43,770 DFPVU DRC violations; 11,975 Ara hold and 1,401 capacitance violations.
+- Physical limitations: 43,770 PPDP DRC violations; 11,975 Ara hold and 1,401 capacitance violations.
 
 All checked values match their named sources.
 

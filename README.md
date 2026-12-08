@@ -1,10 +1,31 @@
-# DFPVU
+# PPDP
 
-DFPVU（Dynamic Floating-point / Posit Vector Processing Unit）是一个用
-[Chisel](https://www.chisel-lang.org/) 编写的可参数化向量处理单元。它以
-Posit 为主要内部数值表示，同时支持 IEEE-754 浮点输入、输出及与 Posit
-之间的转换。默认配置生成一个 `Posit<32,2>`、4 元素向量的 `PvuTop`，适合
-用于探索混合精度计算、神经网络推理和科学计算中的数值运算单元。
+PPDP（Packed Posit Decoder Projections）面向小批量语言模型解码。
+投影引擎从共享 SRAM 直接读取打包 Posit16 权重，以 Posit32 有序累加，
+通过一个队列支持跨分块预取，并在批内复用权重。
+
+仓库也包含用 [Chisel](https://www.chisel-lang.org/) 编写的可参数化算术
+单元，支持 Posit 和 IEEE 754 格式交换。默认配置生成 `Posit<32,2>`、
+4 元素向量的 `PvuTop`。投影引擎 RTL 和格式比较的复现说明见
+[打包 GEMV 实验](results/isca_packed_gemv_20261204/followup/results.md)和
+[同任务质量对照](results/isca_packed_gemv_20261204/followup/fcs-study/results.md)。
+
+## 关键结果
+
+以下数据来自 FCS 投稿
+*PPDP: Packed Posit Decoder Projections with Quality-Matched Format
+Comparisons*，仓库内 `results/` 目录保存对应的复现证据。
+
+- 打包 Posit16 使完整参数文件体积几乎减半：Qwen3-0.6B 从 2,273.78 MiB
+  降至 1,136.91 MiB，GPT-2 从 474.71 MiB 降至 237.36 MiB。
+- 同时钟 CVA6/SRAM 仿真（Qwen3 投影切片，每 4 周期一次访存机会）下，
+  PPDP 相对匹配的 FP32 引擎取得 1.94× 周期加速，相对优化过的 Ara FP32
+  内核取得 2.15× 加速。
+- 相同队列深度下，开启跨分块预取使 12 项归约的周期数减少 23.3%。
+- 加载打包文件并把参数展开为 FP32 后，软件推理在 10,192 组配对预测上
+  满足预设的困惑度与 next-token 准确率界限。
+- 在 GPT-2 权重矩阵编码测试中，Posit16 相对同等位宽 FP16 将输出分布的
+  平均 KL 散度（相对 FP32）降低 72.3%。
 
 ## 功能
 
@@ -70,7 +91,7 @@ RTL 即可得到其他静态配置。
 - GNU Make、C++ 编译器和 Verilator。
 - 可选：`menuconfig`（选择 C++ 仿真用例）和 GTKWave（查看 VCD 波形）。
 - C++ 回归测试包含 `../SoftPosit/source/include/softposit.h`；请将 SoftPosit
-  放在 DFPVU 仓库的同级目录，或按你的目录布局修改 `csrc/` 中的 include 路径。
+  放在 PPDP 仓库的同级目录，或按你的目录布局修改 `csrc/` 中的 include 路径。
 
 从仓库根目录生成 RTL：
 

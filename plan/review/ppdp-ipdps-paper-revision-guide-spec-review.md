@@ -1,4 +1,4 @@
-# Spec Review: DFPVU IPDPS Paper Revision Guide
+# Spec Review: PPDP IPDPS Paper Revision Guide
 
 ## Scope check
 
@@ -26,7 +26,7 @@ The deliverable is a revision guide, not a rewritten manuscript or a request for
 - Trace-derived cases are labeled arithmetic workloads or microbenchmarks rather than end-to-end inference.
 - The three trace MAC failures and the Gemma Dot failure remain visible.
 - The guide prohibits normalized area, power, energy, and frequency ratios.
-- DFPVU and Ara physical checkpoints are both described as non-signoff evidence.
+- PPDP and Ara physical checkpoints are both described as non-signoff evidence.
 
 ## Outcome
 

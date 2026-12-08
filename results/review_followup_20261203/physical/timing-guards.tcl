@@ -1,12 +1,12 @@
 proc assert_timing_boundary {} {
     set ports [get_ports -quiet clock]
     if {[llength $ports] != 1} {error "expected one real top clock port"}
-    set clocks [get_clocks -quiet dfpvu_vclk]
-    if {[llength $clocks] != 1} {error "missing dfpvu_vclk"}
+    set clocks [get_clocks -quiet ppdp_vclk]
+    if {[llength $clocks] != 1} {error "missing the PPDP design clock"}
     set sources [[lindex $clocks 0] sources]
     if {[llength $sources] != 1 ||
         [get_full_name [lindex $sources 0]] ne [get_full_name [lindex $ports 0]]} {
-        error "dfpvu_vclk must bind to the real clock port"
+        error "the PPDP design clock must bind to the real clock port"
     }
     set registers [all_registers -clock_pins]
     if {[llength $registers] == 0} {error "no sequential clock sinks"}

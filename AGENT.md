@@ -1,8 +1,8 @@
-# DFPVU Coding Principles
+# PPDP Coding Principles
 
-DFPVU is a parameterizable vector processing unit written in Chisel. It uses
-Posit as its primary internal numeric representation and supports multiple
-floating-point input, output, and conversion formats.
+PPDP (Packed Posit Decoder Projections) streams packed weights for decoder
+linear projections. The repository also includes parameterizable Chisel vector
+arithmetic with Posit computation and conversions to IEEE floating-point formats.
 
 ## Repository Layout
 

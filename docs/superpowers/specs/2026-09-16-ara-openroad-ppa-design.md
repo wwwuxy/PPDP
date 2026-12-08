@@ -3,7 +3,7 @@
 ## Goal
 
 Produce a reproducible OpenROAD implementation-cost dataset for the local Ara
-four-lane configuration and present it beside the existing DFPVU PPA table
+four-lane configuration and present it beside the existing PPDP PPA table
 without claiming a scope-normalized PPA advantage.
 
 ## Chosen boundary
@@ -15,25 +15,25 @@ without claiming a scope-normalized PPA advantage.
   constraints.
 - Platform and physical policy: OpenROAD-flow-scripts `nangate45`, 45.00 ns
   target period, 55% core-utilization target, four OpenROAD threads, and the
-  same stages reported for DFPVU (synthesis through global route plus a
+  same stages reported for PPDP (synthesis through global route plus a
   detailed route limited with `DETAILED_ROUTE_END_ITERATION=1`).
 
 `ara` is intentionally not replaced by an arithmetic-only wrapper: it exposes
 the actual local four-lane RVV coprocessor boundary, including its vector
 register file, memory interface, dispatch, and control logic. It will therefore
 be reported as a system-scope Ara baseline rather than a functionally identical
-DFPVU counterpart.
+PPDP counterpart.
 
 ## Components
 
-1. An Ara-specific OpenROAD config in the DFPVU workspace references the
+1. An Ara-specific OpenROAD config in the PPDP workspace references the
    Bender-generated ordered file list and selects `ara` as design top.
 2. A dedicated SDC declares `[get_ports clk_i]` as the clock and applies the
-   same 20% IO delay convention as DFPVU, excluding clock and reset.
+   same 20% IO delay convention as PPDP, excluding clock and reset.
 3. A small regression verifies that the SDC binds a physical `clk_i` port and
    that the config retains the expected 45 ns/core-utilization defaults.
 4. The run outputs remain under `openroad/ara_4lane_45ns/`, separate from all
-   DFPVU evidence.
+   PPDP evidence.
 5. The result table reports scope, mapped area/count, floorplan dimensions,
    CTS, timing, routing, DRC, and the vectorless-power caveat. It adds an Ara
    row to the comparison boundary, but never computes an unqualified area,
@@ -61,4 +61,4 @@ DFPVU counterpart.
 - Every reported numeric value has a raw log/report path under the Ara output
   directory.
 - The paper-facing result includes the exact implementation boundary and the
-  DFPVU/Ara comparability warning.
+  PPDP/Ara comparability warning.

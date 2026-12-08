@@ -5,7 +5,7 @@
 Store both Verilator waveform files on the filesystem mounted from `/dev/sda1`
 instead of the project filesystem backed by NVMe. In this environment,
 `/dev/sda1` is exposed at `/home`, so the default waveform directory is
-`/home/DFPVU-waveforms`.
+`/home/PPDP-waveforms`.
 
 ## Scope
 
@@ -19,7 +19,7 @@ No Chisel, generated RTL, C++ test behavior, or test-selection schema changes.
 
 ## Makefile Design
 
-Define `VCD_DIR ?= /home/DFPVU-waveforms` so callers can override the location.
+Define `VCD_DIR ?= /home/PPDP-waveforms` so callers can override the location.
 A phony preparation target runs before `run` and performs the following steps:
 
 1. Create `$(VCD_DIR)` if it does not exist.

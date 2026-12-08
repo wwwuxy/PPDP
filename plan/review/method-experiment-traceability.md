@@ -2,10 +2,10 @@
 
 | Contribution | Method element | Evidence | Allowed claim | Status |
 |---|---|---|---|---|
-| High-throughput vector arithmetic | Four-lane DFPVU request interface and pipelined datapath | Direct and matrix RTL cycle tables | Measured DFPVU useful work/cycle within the direct-unit boundary; historical Ara ratios do not establish matched compute/numerical boundaries | DFPVU observation supported; matched speedup deferred |
-| Low scheduling overhead | Near-one accepted request per cycle and six-cycle fixed matrix overhead | DFPVU matrix preset results | DFPVU approaches four useful MACs/cycle for large, fully utilized shapes | Supported |
+| High-throughput vector arithmetic | Four-lane PPDP request interface and pipelined datapath | Direct and matrix RTL cycle tables | Measured PPDP useful work/cycle within the direct-unit boundary; historical Ara ratios do not establish matched compute/numerical boundaries | PPDP observation supported; matched speedup deferred |
+| Low scheduling overhead | Near-one accepted request per cycle and six-cycle fixed matrix overhead | PPDP matrix preset results | PPDP approaches four useful MACs/cycle for large, fully utilized shapes | Supported |
 | Posit/IEEE dual-format support | Native conversion and Posit arithmetic at the unit interface | Final supported-scope protocol and conversion workloads | Posit arithmetic and tested IEEE exchange at this unit interface; no native FP32 arithmetic or completed RVV integration claim | Supported within tested scope |
-| Implementation compactness and energy boundary | Clock-bound OpenROAD PPA baseline and four-`vmfpu` Ara cost boundary | DFPVU and Ara VMFPU4 Nangate45 synthesis/floorplan/screening-CTS records | Report raw mapped cells and area under the matched library/clock/utilization policy; do not report normalized area, power, energy, or frequency superiority | Raw hardware-cost evidence available; normalized claim deferred |
+| Implementation compactness and energy boundary | Clock-bound OpenROAD PPA baseline and four-`vmfpu` Ara cost boundary | PPDP and Ara VMFPU4 Nangate45 synthesis/floorplan/screening-CTS records | Report raw mapped cells and area under the matched library/clock/utilization policy; do not report normalized area, power, energy, or frequency superiority | Raw hardware-cost evidence available; normalized claim deferred |
 | End-to-end LLM benefit | Full-model inference evaluation | Not yet available | No token/s or model-accuracy claim | Deferred |
 
 ## Review supplement evidence

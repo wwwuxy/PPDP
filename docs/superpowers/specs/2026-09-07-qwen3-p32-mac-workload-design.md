@@ -2,7 +2,7 @@
 
 ## Goal
 
-Exercise the existing DFPVU four-lane `op=11` MAC on real Qwen3-0.6B
+Exercise the existing PPDP four-lane `op=11` MAC on real Qwen3-0.6B
 Prefill tensors, while preserving an exact SoftPosit hardware oracle and
 reporting numerical loss relative to floating-point references.
 
@@ -16,7 +16,7 @@ reporting numerical loss relative to floating-point references.
 - Default replay sample: token index 0 and output rows `[0, 4)` for every
   listed projection.  The runner must support a positive token count and
   output-row count so a user may enlarge the sample without changing source.
-- DFPVU operands: every activation, weight and recurrence value sent to the
+- PPDP operands: every activation, weight and recurrence value sent to the
   DUT is a raw `Posit<32,2>` bit pattern.  Model BF16 is used only to obtain
   numerical values at export time; host-side SoftPosit converts those values
   to raw P32 before the first DUT request.
@@ -38,7 +38,7 @@ Qwen3 16-token Prefill
   -> trace directory: metadata + f32 activation/weight/reference-output files
   -> C++ runner: f32 values -> SoftPosit P32 raw words
   -> per output: op11(c=0, four K terms), then op11(c=previous result, ...)
-  -> DFPVU/Verilator response stream
+  -> PPDP/Verilator response stream
   -> exact SoftPosit comparison + FP32 numerical-loss report + cycle report
 ```
 
@@ -82,7 +82,7 @@ serial in this first correctness-oriented implementation.
 
 For each output element the runner computes, in the same group and lane order:
 
-1. SoftPosit `p32_mulAdd` recurrence.  The DFPVU response must match this raw
+1. SoftPosit `p32_mulAdd` recurrence.  The PPDP response must match this raw
    P32 word exactly; any mismatch is a test failure.
 2. A host FP32 recurrence using the exported numeric activation and weight
    values.  This isolates Posit quantization and per-group recurrence effects.
@@ -121,7 +121,7 @@ runner reads `QWEN3_TRACE_DIR` when set and otherwise uses
 2. The C++ runner refuses invalid trace metadata and truncated binary files.
 3. A small checked-in fixture trace lets the workload configuration compile
    and execute without model files.
-4. On an exported real trace, every DFPVU result is bit-exact to the SoftPosit
+4. On an exported real trace, every PPDP result is bit-exact to the SoftPosit
    recurrence; the runner exits nonzero on any mismatch.
 5. The report contains both requested ULP distribution and maximum/mean
    relative-error metrics, plus request/cycle/lane metrics and clear labels

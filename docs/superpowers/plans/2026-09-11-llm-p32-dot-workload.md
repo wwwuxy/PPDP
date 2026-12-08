@@ -176,6 +176,6 @@ Expected: both reports state `conformance: PASS` and `exact_mismatches: 0`.
 
 - [x] **Step 3: Restore the user configuration**
 
-Run: `cmp .config /tmp/dfpvu-config-before-llm-dot`
+Run: `cmp .config /tmp/ppdp-config-before-llm-dot`
 
 Expected: no output and exit zero.

@@ -287,24 +287,24 @@ class ReferenceIdentityTests(unittest.TestCase):
 
     def test_reference_manifest_captures_source_headers_platform_and_marker(self):
         marker = {"status": "locally corrected; not pristine"}
-        (self.reference / "dfpvu-reference.json").write_text(json.dumps(marker))
+        (self.reference / "ppdp-reference.json").write_text(json.dumps(marker))
         path, digest = self.manifest()
         data = json.loads(path.read_text())
         self.assertEqual(data["softposit_root"], str(self.reference.resolve()))
         self.assertIsNone(data["git_revision"])
         self.assertEqual(data["marker"], marker)
         self.assertEqual(set(data["files"]), {"source/p32_add.c", "source/nested/softposit.h",
-                         "build/Linux-x86_64-GCC/platform.h", "dfpvu-reference.json"})
+                         "build/Linux-x86_64-GCC/platform.h", "ppdp-reference.json"})
         before = path.stat().st_mtime_ns
         self.assertEqual(self.manifest(), (path, digest))
         self.assertEqual(path.stat().st_mtime_ns, before)
 
     def test_reference_change_is_rejected_without_rewriting_manifest(self):
         for name in ("source/p32_add.c", "source/nested/softposit.h",
-                     "build/Linux-x86_64-GCC/platform.h", "dfpvu-reference.json"):
+                     "build/Linux-x86_64-GCC/platform.h", "ppdp-reference.json"):
             with self.subTest(name=name):
                 self.output = self.root / name.replace("/", "-")
-                marker = self.reference / "dfpvu-reference.json"
+                marker = self.reference / "ppdp-reference.json"
                 marker.write_text('{}')
                 path, _ = self.manifest()
                 preserved = path.read_bytes()

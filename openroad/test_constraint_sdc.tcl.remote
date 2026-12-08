@@ -21,7 +21,7 @@ if {$data_inputs ne {data_a data_b}} {
 if {$::input_delay != 1.5} {
   error "expected 1.5 ns input delay, got $::input_delay"
 }
-if {$::input_delay_args ne {-clock dfpvu_vclk {data_a data_b}}} {
+if {$::input_delay_args ne {-clock ppdp_vclk {data_a data_b}}} {
   error "unexpected input delay arguments: $::input_delay_args"
 }
 if {$::false_path_args ne {-from {clock reset}}} {

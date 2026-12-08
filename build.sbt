@@ -7,7 +7,7 @@ val chiselVersion = "6.2.0"
 
 lazy val root = (project in file("."))
   .settings(
-    name := "PVU",
+    name := "PPDP",
     libraryDependencies ++= Seq(
       "org.chipsalliance" %% "chisel" % chiselVersion,
     ),

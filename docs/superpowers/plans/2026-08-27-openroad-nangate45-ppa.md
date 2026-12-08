@@ -1,10 +1,10 @@
-# DFPVU Nangate45 OpenROAD PPA Implementation Plan
+# PPDP Nangate45 OpenROAD PPA Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Create and run a reproducible Nangate45 ORFS physical-design flow for the default DFPVU `PvuTop` RTL, then publish post-route PPA data with clear power assumptions.
+**Goal:** Create and run a reproducible Nangate45 ORFS physical-design flow for the default PPDP `PvuTop` RTL, then publish post-route PPA data with clear power assumptions.
 
-**Architecture:** Keep all DFPVU-owned inputs, wrappers and outputs under `DFPVU/openroad/`; invoke the external ORFS checkout through its stable Make interface using an absolute `DESIGN_CONFIG`.  ORFS produces its native logs, reports and artifacts, then a small DFPVU Python utility validates and reduces ORFS `genMetrics.py` JSON into a human-readable Markdown and machine-readable JSON summary.
+**Architecture:** Keep all PPDP-owned inputs, wrappers and outputs under `PPDP/openroad/`; invoke the external ORFS checkout through its stable Make interface using an absolute `DESIGN_CONFIG`.  ORFS produces its native logs, reports and artifacts, then a small PPDP Python utility validates and reduces ORFS `genMetrics.py` JSON into a human-readable Markdown and machine-readable JSON summary.
 
 **Tech Stack:** SystemVerilog; Tcl SDC; GNU Make; OpenROAD-flow-scripts; OpenROAD/Yosys; Python 3 standard library; Nangate Open Cell Library.
 
@@ -28,7 +28,7 @@
 | --- | --- |
 | `openroad/nangate45/config.mk` | External ORFS design declaration, RTL list, technology selection and repeatable physical-design defaults. |
 | `openroad/nangate45/constraint.sdc` | Virtual-clock input/output timing constraints for the combinational top. |
-| `openroad/run_nangate45_ppa.sh` | Validates tool paths, runs ORFS, invokes ORFS metrics collection and records DFPVU revision. |
+| `openroad/run_nangate45_ppa.sh` | Validates tool paths, runs ORFS, invokes ORFS metrics collection and records PPDP revision. |
 | `openroad/summarize_ppa.py` | Validates the final ORFS metrics and emits portable `ppa-summary.json` and `ppa-summary.md`. |
 | `openroad/test_summarize_ppa.py` | Standard-library unit tests for success and incomplete-flow rejection. |
 | `openroad/results/` | Ignored run outputs: ORFS work tree, raw `metrics.json`, final summaries and logs. |
@@ -42,8 +42,8 @@
 
 **Interfaces:**
 
-- Consumes: `OPENROAD_FLOW_HOME` (external ORFS checkout), `DFPVU_ROOT` inferred from the config directory, `PPA_CLOCK_PERIOD_NS` supplied by the runner.
-- Produces: a config accepted by `make -C "$OPENROAD_FLOW_HOME/flow" DESIGN_CONFIG=<absolute-config> all` and a constrained virtual clock named `dfpvu_vclk`.
+- Consumes: `OPENROAD_FLOW_HOME` (external ORFS checkout), `PPDP_ROOT` inferred from the config directory, `PPA_CLOCK_PERIOD_NS` supplied by the runner.
+- Produces: a config accepted by `make -C "$OPENROAD_FLOW_HOME/flow" DESIGN_CONFIG=<absolute-config> all` and a constrained virtual clock named `ppdp_vclk`.
 
 - [ ] **Step 1: Write the config and constraints**
 
@@ -51,13 +51,13 @@
 
   ```make
   export DESIGN_NAME = PvuTop
-  export DESIGN_NICKNAME = dfpvu
+  export DESIGN_NICKNAME = ppdp
   export PLATFORM = nangate45
 
-  DFPVU_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../..)
-  export VERILOG_FILES = $(DFPVU_ROOT)/vsrc/PvuTop.sv \
-                         $(DFPVU_ROOT)/src/main/resources/pvu/lzc.sv
-  export SDC_FILE = $(DFPVU_ROOT)/openroad/nangate45/constraint.sdc
+  PPDP_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../..)
+  export VERILOG_FILES = $(PPDP_ROOT)/vsrc/PvuTop.sv \
+                         $(PPDP_ROOT)/src/main/resources/pvu/lzc.sv
+  export SDC_FILE = $(PPDP_ROOT)/openroad/nangate45/constraint.sdc
 
   export CORE_UTILIZATION ?= 55
   export PLACE_DENSITY_LB_ADDON = 0.20
@@ -78,10 +78,10 @@
   set clk_period $::env(PPA_CLOCK_PERIOD_NS)
   set io_delay [expr {$clk_period * 0.20}]
 
-  create_clock -name dfpvu_vclk -period $clk_period
+  create_clock -name ppdp_vclk -period $clk_period
   set data_inputs [remove_from_collection [all_inputs] [get_ports {clock reset}]]
-  set_input_delay $io_delay -clock dfpvu_vclk $data_inputs
-  set_output_delay $io_delay -clock dfpvu_vclk [all_outputs]
+  set_input_delay $io_delay -clock ppdp_vclk $data_inputs
+  set_output_delay $io_delay -clock ppdp_vclk [all_outputs]
   set_false_path -from [get_ports {clock reset}]
   ```
 
@@ -93,7 +93,7 @@
   rg -n '^module PvuTop' vsrc/PvuTop.sv
   rg -n '^module LZC|^package cf_math_pkg' src/main/resources/pvu/lzc.sv
   rg -n 'PvuTop\.sv|lzc\.sv|PLATFORM = nangate45' openroad/nangate45/config.mk
-  rg -n 'create_clock -name dfpvu_vclk|remove_from_collection.*clock reset' openroad/nangate45/constraint.sdc
+  rg -n 'create_clock -name ppdp_vclk|remove_from_collection.*clock reset' openroad/nangate45/constraint.sdc
   ```
 
 - [ ] **Step 3: Dry-run the ORFS flow invocation**
@@ -102,8 +102,8 @@
 
   ```bash
   make -C /root/openroad/flow -n \
-    DESIGN_CONFIG=/root/DFPVU/openroad/nangate45/config.mk \
-    WORK_HOME=/root/DFPVU/openroad/results/work \
+    DESIGN_CONFIG=/root/PPDP/openroad/nangate45/config.mk \
+    WORK_HOME=/root/PPDP/openroad/results/work \
     PPA_CLOCK_PERIOD_NS=10.0 all
   ```
 
@@ -125,7 +125,7 @@
 
 **Interfaces:**
 
-- Consumes: `--metrics <ORFS genMetrics JSON>`, `--output-json <path>`, `--output-md <path>`, `--dfpvu-revision <SHA>`.
+- Consumes: `--metrics <ORFS genMetrics JSON>`, `--output-json <path>`, `--output-md <path>`, `--ppdp-revision <SHA>`.
 - Produces: JSON fields `status`, `run`, `area`, `timing`, `power`, `quality`, and Markdown containing the same values and the default-activity power caveat.
 
 - [ ] **Step 1: Write a failing unit test for successful extraction**
@@ -171,7 +171,7 @@
       "run": {
           "platform": metrics["run__flow__platform"],
           "openroad_commit": metrics.get("run__flow__openroad_commit", "unknown"),
-          "dfpvu_revision": args.dfpvu_revision,
+          "ppdp_revision": args.ppdp_revision,
           "power_activity": "ORFS/OpenSTA default activity; not workload-derived",
       },
       "area": {"instance_area_um2": metrics["finish__design__instance__area"],
@@ -232,7 +232,7 @@
 
   ```bash
   make -C "$flow_home/flow" \
-    DESIGN_CONFIG="$dfpvu_root/openroad/nangate45/config.mk" \
+    DESIGN_CONFIG="$ppdp_root/openroad/nangate45/config.mk" \
     WORK_HOME="$result_root/work" \
     PPA_CLOCK_PERIOD_NS="$period" \
     NUM_CORES="$cores" all
@@ -240,17 +240,17 @@
   OPENROAD_EXE="$flow_home/tools/install/OpenROAD/bin/openroad" \
   PLATFORM_DIR="$flow_home/flow/platforms/nangate45" \
   python3 "$flow_home/flow/util/genMetrics.py" -x \
-    --platform nangate45 --design dfpvu --flowVariant base \
-    --logs "$result_root/work/logs/nangate45/dfpvu/base" \
-    --reports "$result_root/work/reports/nangate45/dfpvu/base" \
-    --results "$result_root/work/results/nangate45/dfpvu/base" \
+    --platform nangate45 --design ppdp --flowVariant base \
+    --logs "$result_root/work/logs/nangate45/ppdp/base" \
+    --reports "$result_root/work/reports/nangate45/ppdp/base" \
+    --results "$result_root/work/results/nangate45/ppdp/base" \
     --output "$result_root/metrics.json"
 
-  python3 "$dfpvu_root/openroad/summarize_ppa.py" \
+  python3 "$ppdp_root/openroad/summarize_ppa.py" \
     --metrics "$result_root/metrics.json" \
     --output-json "$result_root/ppa-summary.json" \
     --output-md "$result_root/ppa-summary.md" \
-    --dfpvu-revision "$(git -C "$dfpvu_root" rev-parse HEAD)"
+    --ppdp-revision "$(git -C "$ppdp_root" rev-parse HEAD)"
   ```
 
   Add `openroad/results/` to `.gitignore` so physical-design artifacts are never staged.
@@ -284,7 +284,7 @@
 
 **Interfaces:**
 
-- Consumes: Tasks 1–3, the DFPVU RTL and a successfully built ORFS OpenROAD/Yosys installation.
+- Consumes: Tasks 1–3, the PPDP RTL and a successfully built ORFS OpenROAD/Yosys installation.
 - Produces: a complete, inspectable Nangate45 post-route PPA result or a failed-stage report with preserved logs.
 
 - [ ] **Step 1: Establish the functional RTL baseline**
@@ -330,7 +330,7 @@
   ```bash
   python3 -m json.tool openroad/results/ppa-summary.json >/dev/null
   sed -n '1,220p' openroad/results/ppa-summary.md
-  test -f openroad/results/work/reports/nangate45/dfpvu/base/6_finish.rpt
+  test -f openroad/results/work/reports/nangate45/ppdp/base/6_finish.rpt
   ```
 
   Expected: valid JSON, a complete Markdown summary, and the final ORFS timing/power report.  Confirm that DRC and antenna counts are zero before calling the result a successful physical implementation.
@@ -343,4 +343,4 @@
 
 - **Spec coverage:** Task 1 implements the Nangate45 source set and virtual I/O timing; Task 2 implements reproducible metric reduction and invalid-run rejection; Task 3 preserves a portable runner and output isolation; Task 4 establishes functional validity, builds the tools, runs physical implementation and validates the requested PPA/quality data.
 - **Placeholder scan:** No `TBD`, `TODO`, deferred implementation, undefined interface or generic test instruction remains.  Every new executable interface and command is specified above.
-- **Consistency:** `PPA_CLOCK_PERIOD_NS`, `OPENROAD_FLOW_HOME`, `openroad/results/`, the `dfpvu` design nickname and `base` variant are used consistently in every task and command.
+- **Consistency:** `PPA_CLOCK_PERIOD_NS`, `OPENROAD_FLOW_HOME`, `openroad/results/`, the `ppdp` design nickname and `base` variant are used consistently in every task and command.

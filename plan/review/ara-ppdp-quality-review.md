@@ -2,7 +2,7 @@
 
 ## Evidence and Logic
 
-The primary performance claim relies on the fifteen common matrix shapes, where both implementations pass their respective correctness checks. Direct-workload ratios are retained as supporting evidence, with failed DFPVU exact-conformance cases clearly labeled. The architectural interpretation distinguishes observed facts from inferred causes and notes that Ara's evaluated kernel vectorizes along N.
+The primary performance claim relies on the fifteen common matrix shapes, where both implementations pass their respective correctness checks. Direct-workload ratios are retained as supporting evidence, with failed PPDP exact-conformance cases clearly labeled. The architectural interpretation distinguishes observed facts from inferred causes and notes that Ara's evaluated kernel vectorizes along N.
 
 ## Fairness
 

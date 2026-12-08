@@ -9,16 +9,16 @@ S3/S5: experimental-results comparison, paper-facing OpenROAD analysis, and revi
 - Target venue: IEEE IPDPS.
 - Primary language: English; a Chinese companion version is also required.
 - Main argument: RVV-compatible high-throughput Posit/IEEE dual-format computation with low scheduling overhead.
-- Evidence boundary: four-lane RTL cycle results plus raw OpenROAD mapped-cost observations for DFPVU and Ara VMFPU4. Normalized PPA ratios remain prohibited.
+- Evidence boundary: four-lane RTL cycle results plus raw OpenROAD mapped-cost observations for PPDP and Ara VMFPU4. Normalized PPA ratios remain prohibited.
 
 ## Status
 
 - Scope and section structure confirmed by the user.
 - Experiment protocol, traceability map, table schema, and task packet created.
-- Numerical ratios recomputed from the verified DFPVU and Ara results.
+- Numerical ratios recomputed from the verified PPDP and Ara results.
 - English and Chinese comparison drafts written under `docs/result`.
 - Spec-compliance and quality reviews passed.
-- A clock-bound 45 ns OpenROAD PPA baseline is available for DFPVU. Four Ara VMFPU instances now provide a closer arithmetic-boundary mapped-cost reference under the same Nangate45/45 ns/55% policy. Both designs retain explicit stage and semantic limits, so the paper reports no normalized PPA ratio.
+- A clock-bound 45 ns OpenROAD PPA baseline is available for PPDP. Four Ara VMFPU instances now provide a closer arithmetic-boundary mapped-cost reference under the same Nangate45/45 ns/55% policy. Both designs retain explicit stage and semantic limits, so the paper reports no normalized PPA ratio.
 
 
 
@@ -26,17 +26,17 @@ S3/S5: experimental-results comparison, paper-facing OpenROAD analysis, and revi
 
 - Required skills: paper orchestration, research brainstorming, experiment-results planning, statistical analysis, writing core, and verification.
 - Skills actually used: all required skills above.
-- Inputs consumed: DFPVU direct workload results, DFPVU matrix results, Ara four-lane Markdown/CSV results, and Ara kernel structure.
+- Inputs consumed: PPDP direct workload results, PPDP matrix results, Ara four-lane Markdown/CSV results, and Ara kernel structure.
 - Inputs not used and why: host simulator wall-clock speed was excluded because it does not represent target hardware performance; stale diagnostic matrix data were excluded in favor of the corrected final run.
 - Artifacts produced: English and Chinese comparison sections, experiment protocol, traceability map, table schema, task packet, and two review records.
 - Verification run: recomputed all direct and matrix ratios; confirmed the 6.873921 matrix geometric mean; confirmed fifteen matrix rows per language; checked bilingual ratio consistency; scanned for unsupported PPA/statistical claims and mechanical Chinese transitions.
-- Remaining risk: single-run cycle data, non-identical Posit32/FP32 semantics, unresolved DFPVU MAC and Gemma Dot exact mismatches, no common-flow PPA, and no end-to-end application result.
+- Remaining risk: single-run cycle data, non-identical Posit32/FP32 semantics, unresolved PPDP MAC and Gemma Dot exact mismatches, no common-flow PPA, and no end-to-end application result.
 
-### DFPVU–Ara VMFPU4 OpenROAD documentation audit
+### PPDP–Ara VMFPU4 OpenROAD documentation audit
 
 - Required skills: paper orchestration, experiment-results planning, writing core, peer review, and verification.
 - Skills used: experiment planning defined the source/claim boundary; writing core guided paper-facing bilingual prose; peer review checked scope, numerical consistency, and scientific wording; verification required source scans before submission.
-- Inputs consumed: the DFPVU and Ara VMFPU4 Nangate45 records and the existing passing four-lane direct-workload and matrix-cycle records.
+- Inputs consumed: the PPDP and Ara VMFPU4 Nangate45 records and the existing passing four-lane direct-workload and matrix-cycle records.
 - Inputs excluded: complete-Ara OpenROAD data, trace MAC and Gemma-dot correctness-failure rows, default-activity power, physical-stage timing, and all unsupported normalized PPA claims.
 - Artifacts: bilingual OpenROAD comparison pages, protocol/traceability/schema updates, task packet, and two review records.
 - Verification: source values and deltas were literally scanned in both pages; all linked source pages exist; obsolete full-Ara result names are absent; staged diff has no whitespace errors. No Markdown-lint configuration is present, so structural review was manual.
@@ -47,9 +47,9 @@ S3/S5: experimental-results comparison, paper-facing OpenROAD analysis, and revi
 - Stage: S5, evidence-bound manuscript revision planning and submission-risk review.
 - Required skills: paper orchestration, writing core, peer review, and verification; bounded-design approval was obtained before drafting.
 - Skills actually used: paper orchestration established the task packet and review gates; writing core controlled Chinese academic phrasing and Markdown structure; peer review separated supported claims from reviewer risks; verification checked source values, local links, venue requirements, and worktree quality.
-- Inputs consumed: maintained DFPVU/Ara workload and OpenROAD summaries, the experiment protocol, traceability map, table schema, and official IPDPS 2027 CFP/reproducibility pages.
+- Inputs consumed: maintained PPDP/Ara workload and OpenROAD summaries, the experiment protocol, traceability map, table schema, and official IPDPS 2027 CFP/reproducibility pages.
 - Inputs not used and why: stale workload attempts, host simulation wall time, vectorless power ratios, and obsolete full-Ara PPA evidence do not support the allowed claims.
-- Artifacts produced: `docs/result/dfpvu_ipdps_paper_revision_guide_zh.md`, its task packet, and two review records.
+- Artifacts produced: `docs/result/ppdp_ipdps_paper_revision_guide_zh.md`, its task packet, and two review records.
 - Verification run: checked status and mismatch counts, GEMM throughput, Ara comparison values, mapped cells/area, physical limitations, local links, headings, placeholders, writing style, and whitespace.
 - Remaining risk: the manuscript has not yet been reviewed against this guide; literature novelty and citations remain outside this deliverable; ignored raw logs should be packaged before artifact release.
 
@@ -107,6 +107,25 @@ S3/S5: experimental-results comparison, paper-facing OpenROAD analysis, and revi
 - Adopted the 29-bit quotient plus exact sticky radix-4 divider. Differential replay matched all 18,432 requests and response wait cycles. Isolated core mapping compared the original, full-width recurrence and retained-bit recurrence.
 - Production RTL passed 2,296 protocol cases, both MAC/Dot fixtures, 15 original GEMM shapes, 74 expanded distribution/scheduler cases and 150 three-model trace runs. The expanded cohort checked 2,845 outputs, including K=8192.
 - Full-design 45 ns GRT setup WNS improved from −27.418711 ns to +25.484507 ns. A separate electrical repair and incremental GRT pass reported zero electrical violations. Detailed signal routing from the pre-repair checkpoint reached zero DRVs, with connectivity and antenna checks passing. Extracted 45 ns setup and hold slacks were +24.823418 ns and +0.072432 ns. Extracted electrical checks found 602 capacitance and four slew violations.
-- Ara four-lane RTL executed six 128×256 GEMV programs with 128 exact outputs per program. The FP32 reduction-axis kernels took 234,477 and 153,579 cycles for VL=4 and VL=128. The same FP32 input yielded 8,198 direct-drive DFPVU cycles and 128 exact outputs.
+- Ara four-lane RTL executed six 128×256 GEMV programs with 128 exact outputs per program. The FP32 reduction-axis kernels took 234,477 and 153,579 cycles for VL=4 and VL=128. The same FP32 input yielded 8,198 direct-drive PPDP cycles and 128 exact outputs.
 - The Add/Mul endpoint mappings use the same Nangate45 cell library and external ports. Qwen3-0.6B teacher-forced tests verified six arithmetic variants at identical projection boundaries and labels. Paper sources and the compiled eight-page draft incorporate these results and the prior-work comparison.
 - Evidence and open boundaries are in docs/result/review_followup_20261203.md. The wide-lane repair is awaiting confirmation of the runtime selector scope.
+
+### 2026-12-03 shared-system and parameter follow-up
+
+- P0 measured three signed dyadic GEMVs on the same CVA6/SRAM model. With cycle counters enclosing dispatch through output stores, Ara unordered VL 128 took 4,669, 29,299, and 95,347 cycles. PPDP took 2,330, 17,051, and 66,401 cycles. All outputs passed bitwise comparison. The measured serial-to-streamed PPDP change was 33,557 to 17,051 cycles at 128×256.
+- P1 fixed ordered Dot/MAC slices while preserving the three-bit prefix encoding. Eight and sixteen lanes each passed 16 exact and 2,048 differential cases. Sixteen lanes used diagnostic emission with optimization and module deduplication disabled. Four-lane regression and full-K trace replays passed after the source change.
+- P1 added verified active-prefix, format exchange, and single-lane quire update ablations, plus Gemma next-token and fixed MMLU sensitivity tests.
+- P2 integrated the new evaluation into the existing eight-page IPDPS draft. Evidence and implementation boundaries are recorded in `docs/result/review_system_20261203.md`.
+
+### 2026-12-03 IPDPS figure rebuild
+
+- Rebuilt all eight existing figures, including the pipelined arithmetic and shared-memory system overview. Added four manuscript figures for GEMV cycles, design ablations, task sensitivity, and physical implementation. A separate figure shows the measured quire depth comparison.
+- The updated manuscript has nine pages. Figures 7 and 8 retain their earlier numbering and scope. Rechecked figure labels, rendering on the IEEE pages, and archive input hashes. The unpacked figure bundle reproduced all 39 PDF, SVG, and 450-dpi PNG exports byte for byte.
+- Figure sources and experiment provenance are in `paper-latex/ipdps/figures/data-manifest.md`. The manuscript, figure bundle, and verification record are in `results/review_figures_20261203/`.
+
+### 2026-12-06 PPDP name
+
+The local checkout, README, build configuration and current manuscript sources use PPDP (Packed Posit Decoder Projections). The previous local path resolves to this checkout for archived absolute paths. The current OpenROAD flow uses the PPDP clock and design names. Clock guards and reference-manifest readers can consume the older archive identifiers.
+
+`make verilog` emitted `PvuTop.sv` in an isolated copy. `make config.h` and `make run` completed 2,296 Verilator protocol checks with zero mismatches. OpenROAD clock constraint and runner tests passed, as did 28 Python tests for PPA summaries, workload generation and correctness tooling. The matched-quality archive verified all 72 artifact checksums.

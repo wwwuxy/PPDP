@@ -40,19 +40,19 @@ MAC 的参考与硬件均按指定顺序累加，不能未经定位就用“不�
 
 **2. Ara 对比仍不能直接支持硬件加速结论。**
 
-[实验协议](../experiment-protocol.md) 和 [中文比较](../../docs/result/dfpvu_vs_ara_ipdps_zh.md) 第 5–7、22、28、50 行已承认：DFPVU 是 testbench 直接驱动的 Posit32 算术边界，Ara 数据来自执行 RVV kernel 的 FP32 系统。DFPVU 请求调度器直接持有操作数和中间结果，Ara kernel 则包含其指令、寄存器及访存路径的成本。同为四 lane，不能消除这些差异。
+[实验协议](../experiment-protocol.md) 和 [中文比较](../../docs/result/ppdp_vs_ara_ipdps_zh.md) 第 5–7、22、28、50 行已承认：PPDP 是 testbench 直接驱动的 Posit32 算术边界，Ara 数据来自执行 RVV kernel 的 FP32 系统。PPDP 请求调度器直接持有操作数和中间结果，Ara kernel 则包含其指令、寄存器及访存路径的成本。同为四 lane，不能消除这些差异。
 
 PDF 指出若干直接运算使用四元素向量，当前输入生成器也固定 `DOT_WIDTH=4`，Ara 配置仍为 `VLEN=4096`；但本地缺少可读的 Ara app，无法独立核验实际 RVV `vl` 或是否已有优化版本。矩阵输入全为 FP32 1.0，只能简化正确性检查，不能提供现实输入的数值对照。`GEMV_COLUMN` 的 88.42 倍还与当前文档所述的 Ara kernel 沿 N 维向量化、N=1 时并行度低有关；缺少其他向量化方向和优化 kernel 的对照，不能据此证明 Ara 的固有上限。
 
-现有资料已对“指令序列和调度可能造成差异”作出解释，但没有给出 issue、VRF、load/store、reduction 和算术空闲的周期分解。应先建立同边界的算术单元实验，或为 DFPVU 加入相当的系统开销，再用多种 VL、真实输入及优化 Ara kernel 验证，并通过周期归因解释倍率来源。
+现有资料已对“指令序列和调度可能造成差异”作出解释，但没有给出 issue、VRF、load/store、reduction 和算术空闲的周期分解。应先建立同边界的算术单元实验，或为 PPDP 加入相当的系统开销，再用多种 VL、真实输入及优化 Ara kernel 验证，并通过周期归因解释倍率来源。
 
-四个 `vmfpu` 的面积抽取确实比完整 Ara 面积更接近 `PvuTop`。但 [VMFPU4 比较](../../docs/result/dfpvu_ara_vmfpu4_openroad_comparison_45ns_zh.md) 第 5–21 行说明这仍非等操作集合；它也没有替换已有系统级性能实验，不能视为性能公平性已修复。
+四个 `vmfpu` 的面积抽取确实比完整 Ara 面积更接近 `PvuTop`。但 [VMFPU4 比较](../../docs/result/ppdp_ara_vmfpu4_openroad_comparison_45ns_zh.md) 第 5–21 行说明这仍非等操作集合；它也没有替换已有系统级性能实验，不能视为性能公平性已修复。
 
 **3. 45 ns 与物理实现状态仍限制所有性能解释。**
 
-[DFPVU 物理记录](../../docs/result/dfpvu_openroad_ppa_45ns.md) 第 20–30 行显示：45 ns 只对应约 22.22 MHz 目标；post-GRT 最小周期为 45.02 ns，WNS/TNS 为 -0.02/-0.12 ns；受限详细路由之后仍有 43,770 个 DRC。当前没有完成布线并满足时序的频率证据。
+[PPDP 物理记录](../../docs/result/ppdp_openroad_ppa_45ns.md) 第 20–30 行显示：45 ns 只对应约 22.22 MHz 目标；post-GRT 最小周期为 45.02 ns，WNS/TNS 为 -0.02/-0.12 ns；受限详细路由之后仍有 43,770 个 DRC。当前没有完成布线并满足时序的频率证据。
 
-实际时间倍率应为 `(Ara cycles / DFPVU cycles) × (DFPVU frequency / Ara frequency)`。只比较 MAC/cycle，不能回答低频实现是否更快。Ara VMFPU4 的 4.10 ns 也是带大量 hold/电容违例的筛选 CTS 诊断，不能拿来当其可用频率。
+实际时间倍率应为 `(Ara cycles / PPDP cycles) × (PPDP frequency / Ara frequency)`。只比较 MAC/cycle，不能回答低频实现是否更快。Ara VMFPU4 的 4.10 ns 也是带大量 hold/电容违例的筛选 CTS 诊断，不能拿来当其可用频率。
 
 后续需要报告关键路径、组合逻辑/流水级划分、不同周期约束下的面积与时序变化，并在可信物理阶段比较有效 MAC/s。功耗方面已有 19.8 W 与 0.381 W 的数字，但属于不同阶段的默认活动率估计，仍缺 workload VCD/SAIF 下的功耗和能耗证据。面积表也缺等操作集合的消融。没有必要把所有路线都做到芯片签核才能讨论体系结构，但当前结果不足以支持频率、能效或归一化 PPA 优势。
 
@@ -66,7 +66,7 @@ P32→P16 表中较大的相对误差还应结合绝对误差、接近零的参�
 
 **5. 创新性目前主要是功能和工程组织描述，尚缺对照证明。**
 
-三位审稿人共同要求说明相对 Crespo 等人的统一 Posit/IEEE vector MAC，以及 PERCIVAL、Big-PERCIVAL 的新增内容。当前目录未找到相应的文献对照表、BibTeX 或“已有能力 → 未解决问题 → DFPVU 新机制 → 实验验证”的完整证据链。本次未重新检索文献，不能对这些工作的实际能力作进一步断言。
+三位审稿人共同要求说明相对 Crespo 等人的统一 Posit/IEEE vector MAC，以及 PERCIVAL、Big-PERCIVAL 的新增内容。当前目录未找到相应的文献对照表、BibTeX 或“已有能力 → 未解决问题 → PPDP 新机制 → 实验验证”的完整证据链。本次未重新检索文献，不能对这些工作的实际能力作进一步断言。
 
 tagged ready/valid、tail/active-prefix、chained accumulation 本身是常见机制；把它们集成在一起，并不会自动证明研究创新。需要定位双格式与依赖链交互中具体解决了什么问题，给出相对最接近方案的设计差异及消融。建议至少量化转换、事务组织、依赖调度各自的成本与收益。旧指南中“保留限制即可形成投稿稿件”的建议不能替代这项工作。
 

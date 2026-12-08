@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integration contract for the DFPVU trace-to-ARA data generator."""
+"""Integration contract for the PPDP trace-to-ARA data generator."""
 
 import pathlib
 import subprocess

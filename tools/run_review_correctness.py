@@ -226,7 +226,7 @@ def ensure_phase_reference_manifest(output: Path, phase: str,
     if not inputs or not platform.is_file():
         raise ValueError(f"reference source inputs or platform.h missing: {reference_root}")
     inputs.append(platform)
-    marker_path = reference_root / "dfpvu-reference.json"
+    marker_path = reference_root / "ppdp-reference.json"
     marker = None
     if marker_path.exists():
         marker = json.loads(marker_path.read_text())
@@ -234,7 +234,7 @@ def ensure_phase_reference_manifest(output: Path, phase: str,
     revision = None
     git_path = reference_root / ".git"
     if git_path.exists():
-        # An explicit git directory prevents discovery of the enclosing DFPVU repo.
+        # An explicit git directory prevents discovery of the enclosing PPDP repo.
         git_dir = git_path
         if git_path.is_file():
             directive = git_path.read_text().strip()

@@ -50,7 +50,7 @@ def resolve_token():
 
 
 def _headers(url, token):
-    headers = {"Accept-Encoding": "identity", "User-Agent": "DFPVU-review-models/1.0"}
+    headers = {"Accept-Encoding": "identity", "User-Agent": "PPDP-review-models/1.0"}
     parsed = urlparse(url)
     if token and parsed.scheme == "https" and parsed.hostname == "huggingface.co" and parsed.port in (None, 443):
         headers["Authorization"] = "Bearer " + token

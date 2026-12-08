@@ -2,11 +2,11 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-dfpvu_root="$(cd "$script_dir/.." && pwd)"
+ppdp_root="$(cd "$script_dir/.." && pwd)"
 flow_home="${OPENROAD_FLOW_HOME:-/root/openroad}"
 period="${PPA_CLOCK_PERIOD_NS:-10.0}"
 cores="${NUM_CORES:-$(nproc)}"
-result_root="$dfpvu_root/openroad/results"
+result_root="$ppdp_root/openroad/results"
 
 require_file() {
   local path="$1"
@@ -57,7 +57,7 @@ python_exe="$(select_python_executable)"
 mkdir -p "$result_root"
 
 make -C "$flow_home/flow" \
-  DESIGN_CONFIG="$dfpvu_root/openroad/nangate45/config.mk" \
+  DESIGN_CONFIG="$ppdp_root/openroad/nangate45/config.mk" \
   WORK_HOME="$result_root/work" \
   PPA_CLOCK_PERIOD_NS="$period" \
   PYTHON_EXE="$python_exe" \
@@ -66,18 +66,18 @@ make -C "$flow_home/flow" \
 OPENROAD_EXE="$flow_home/tools/install/OpenROAD/bin/openroad" \
 PLATFORM_DIR="$flow_home/flow/platforms/nangate45" \
 "$python_exe" "$flow_home/flow/util/genMetrics.py" -x \
-  --platform nangate45 --design dfpvu --flowVariant base \
-  --logs "$result_root/work/logs/nangate45/dfpvu/base" \
-  --reports "$result_root/work/reports/nangate45/dfpvu/base" \
-  --results "$result_root/work/results/nangate45/dfpvu/base" \
+  --platform nangate45 --design ppdp --flowVariant base \
+  --logs "$result_root/work/logs/nangate45/ppdp/base" \
+  --reports "$result_root/work/reports/nangate45/ppdp/base" \
+  --results "$result_root/work/results/nangate45/ppdp/base" \
   --output "$result_root/metrics.json"
 
-"$python_exe" "$dfpvu_root/openroad/summarize_ppa.py" \
+"$python_exe" "$ppdp_root/openroad/summarize_ppa.py" \
   --metrics "$result_root/metrics.json" \
-  --routing-log "$result_root/work/logs/nangate45/dfpvu/base/5_1_grt.log" \
+  --routing-log "$result_root/work/logs/nangate45/ppdp/base/5_1_grt.log" \
   --output-json "$result_root/ppa-summary.json" \
   --output-md "$result_root/ppa-summary.md" \
-  --dfpvu-revision "$(git -C "$dfpvu_root" rev-parse HEAD)" \
+  --ppdp-revision "$(git -C "$ppdp_root" rev-parse HEAD)" \
   --orfs-revision "$(git -C "$flow_home" rev-parse HEAD)" \
   --openroad-revision "$(git -C "$flow_home/tools/OpenROAD" rev-parse HEAD)" \
   --target-period-ns "$period"

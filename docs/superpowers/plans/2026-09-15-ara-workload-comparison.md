@@ -1,10 +1,10 @@
-# ARA Four-Lane DFPVU Workload Comparison Implementation Plan
+# ARA Four-Lane PPDP Workload Comparison Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Produce verified four-lane ARA RTL metrics for every applicable DFPVU workload, with Posit-only operations explicitly excluded or labelled as an IEEE proxy.
+**Goal:** Produce verified four-lane ARA RTL metrics for every applicable PPDP workload, with Posit-only operations explicitly excluded or labelled as an IEEE proxy.
 
-**Architecture:** A host-side Python generator selects bounded FP32 trace operands and scalar reference results from the existing DFPVU trace format.  A self-contained ARA bare-metal app uses RVV intrinsics to run the selected workloads and emits CSV records; a host collector verifies records, captures RTL cycle evidence, and renders the comparison report.
+**Architecture:** A host-side Python generator selects bounded FP32 trace operands and scalar reference results from the existing PPDP trace format.  A self-contained ARA bare-metal app uses RVV intrinsics to run the selected workloads and emits CSV records; a host collector verifies records, captures RTL cycle evidence, and renders the comparison report.
 
 **Tech Stack:** Python 3 standard library, C99/RVV 1.0 intrinsics, ARA default configuration, Clang 20 RISC-V cross compiler, ARA Verilator RTL testbench, Bash.
 
@@ -26,10 +26,10 @@
 **Files:**
 - Create: `tools/test_generate_ara_workload_data.py`
 - Create: `tools/generate_ara_workload_data.py`
-- Create: `/root/ara/apps/dfpvu_workload_compare/generated_data.h` (generated)
+- Create: `/root/ara/apps/ppdp_workload_compare/generated_data.h` (generated)
 
 **Interfaces:**
-- Consumes: `metadata.json` plus little-endian `.f32` artifacts from a DFPVU trace directory.
+- Consumes: `metadata.json` plus little-endian `.f32` artifacts from a PPDP trace directory.
 - Produces: `generated_data.h` with `ARA_PROFILE`, `ara_case_t[]`, 32-bit FP operand arrays, IEEE FP32 reference arrays, and the case table count.
 
 - [ ] **Step 1: Write the failing generator contract test**
@@ -62,7 +62,7 @@ Expected: nonzero exit because `tools/generate_ara_workload_data.py` does not ex
 Implement only standard-library JSON, `struct`, and `array` parsing.  Validate
 each metadata shape against artifact length; reject non-finite operands; use
 the same clamped/evenly-spaced scalar sampling and four-element vector order
-documented by DFPVU.  Emit C arrays as IEEE hexadecimal bit patterns and
+documented by PPDP.  Emit C arrays as IEEE hexadecimal bit patterns and
 literal expected records for MAC, Dot, Multiply, To-Int, Add, and FP16 proxy.
 
 - [ ] **Step 4: Run the generator contract test and syntax check**
@@ -74,8 +74,8 @@ Expected: exit 0.
 ### Task 2: RVV workload application
 
 **Files:**
-- Create: `/root/ara/apps/dfpvu_workload_compare/main.c`
-- Create: `/root/ara/apps/dfpvu_workload_compare/data.S`
+- Create: `/root/ara/apps/ppdp_workload_compare/main.c`
+- Create: `/root/ara/apps/ppdp_workload_compare/data.S`
 - Create: `tools/test_ara_workload_compare.sh`
 
 **Interfaces:**
@@ -88,11 +88,11 @@ Expected: exit 0.
 python3 tools/generate_ara_workload_data.py \
   --trace test_src/qwen3-p32-fixture \
   --add-trace test_src/llm-p32-add-fixture \
-  --output /root/ara/apps/dfpvu_workload_compare/generated_data.h
-make -C /root/ara/apps --no-print-directory bin/dfpvu_workload_compare
+  --output /root/ara/apps/ppdp_workload_compare/generated_data.h
+make -C /root/ara/apps --no-print-directory bin/ppdp_workload_compare
 /root/ara/install/riscv-isa-sim/bin/spike \
   --isa=rv64gcv_zfh_zvfh_zvl4096b \
-  /root/ara/apps/bin/dfpvu_workload_compare > "$output"
+  /root/ara/apps/bin/ppdp_workload_compare > "$output"
 grep -F 'ARA_WORKLOAD_CSV,legacy-qwen3-v1,mac,rvv-fp32-direct' "$output"
 grep -F 'ARA_WORKLOAD_CSV,legacy-qwen3-v1,add,rvv-fp32-direct' "$output"
 grep -F ',PASS' "$output"
@@ -119,7 +119,7 @@ return nonzero after all records if any mismatch is found.
 
 - [ ] **Step 4: Run the integration test and inspect generated assembly**
 
-Run: `bash tools/test_ara_workload_compare.sh && /root/ara/install/riscv-llvm/bin/llvm-objdump --mattr=v -d /root/ara/apps/bin/dfpvu_workload_compare | rg 'vfmacc|vfmul|vfadd|vfcvt'`
+Run: `bash tools/test_ara_workload_compare.sh && /root/ara/install/riscv-llvm/bin/llvm-objdump --mattr=v -d /root/ara/apps/bin/ppdp_workload_compare | rg 'vfmacc|vfmul|vfadd|vfcvt'`
 
 Expected: test exit 0 and output contains RVV arithmetic/conversion instructions.
 
@@ -127,12 +127,12 @@ Expected: test exit 0 and output contains RVV arithmetic/conversion instructions
 
 **Files:**
 - Create: `tools/run_ara_workload_comparison.sh`
-- Modify: `/root/ara/apps/dfpvu_workload_compare/main.c`
+- Modify: `/root/ara/apps/ppdp_workload_compare/main.c`
 - Test: `tools/test_ara_workload_compare.sh`
 
 **Interfaces:**
 - Consumes: profile trace directories and Task 2 CSV records.
-- Produces: `docs/result/ara_4lane_workload_raw.csv` and per-profile RTL logs in `/tmp/ara-dfpvu-workload-runs/`.
+- Produces: `docs/result/ara_4lane_workload_raw.csv` and per-profile RTL logs in `/tmp/ara-ppdp-workload-runs/`.
 
 - [ ] **Step 1: Extend the failing integration test with a GEMM-tail assertion**
 
@@ -141,7 +141,7 @@ grep -F 'ARA_WORKLOAD_CSV,legacy-qwen3-v1,matrix_gemm_tail_k3,rvv-fp32-direct,M2
 grep -F 'ARA_WORKLOAD_CSV,legacy-qwen3-v1,matrix_gemm_cube_128,rvv-fp32-direct,M128N128K128' "$output"
 ```
 
-The production change that must make this fail is omission of a DFPVU Kconfig
+The production change that must make this fail is omission of a PPDP Kconfig
 matrix preset or a tail calculation with an incorrect useful-MAC count.
 
 - [ ] **Step 2: Run the extended test and confirm RED**
@@ -157,7 +157,7 @@ Encode the fifteen presets `tail_k1` through `tail_k5`, `square_16`,
 `wide`, `tall`, `cube_64`, and `cube_128` in a constant case table.  The
 runner must generate bounded profile data, build the app, invoke
 `make -C /root/ara/hardware verilate` only when the executable is absent or
-stale, then invoke `make -C /root/ara/hardware simv app=dfpvu_workload_compare`.
+stale, then invoke `make -C /root/ara/hardware simv app=ppdp_workload_compare`.
 It must parse both `ARA_WORKLOAD_CSV` records and `[hw-cycles]` from each log;
 it must stop on a non-PASS row or missing simulator completion marker.
 
@@ -178,7 +178,7 @@ a numerical timing value.
 - Test: `tools/test_ara_workload_compare.sh`
 
 **Interfaces:**
-- Consumes: raw hardware CSV, profile metadata, simulator logs, and DFPVU
+- Consumes: raw hardware CSV, profile metadata, simulator logs, and PPDP
   result documentation.
 - Produces: final CSV and Chinese Markdown report with methodology, metrics,
   case status, and semantic mapping.
@@ -216,5 +216,5 @@ mapping in the Markdown report.
 Run: `bash tools/test_ara_workload_compare.sh && python3 tools/render_ara_workload_report.py --raw docs/result/ara_4lane_workload_raw.csv --csv docs/result/ara_4lane_workload_results.csv --markdown docs/result/ara_4lane_workload_results.md && git -C /root/ara status --short && git status --short`
 
 Expected: all tests exit 0; ARA status differs from the baseline only by the
-new `apps/dfpvu_workload_compare/` directory and its associated app binary;
-DFPVU status differs only by this plan, the design, tools, and result files.
+new `apps/ppdp_workload_compare/` directory and its associated app binary;
+PPDP status differs only by this plan, the design, tools, and result files.

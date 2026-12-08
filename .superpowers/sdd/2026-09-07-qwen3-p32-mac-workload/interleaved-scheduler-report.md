@@ -24,7 +24,7 @@ the explicit scheduler clock edges.
 Command:
 
 ```bash
-cd /root/DFPVU
+cd /root/PPDP
 bash test_src/test_qwen3_p32_mac_workload.sh ./obj_dir/VPvuTop
 ```
 
@@ -46,7 +46,7 @@ requires at least 2.45x the serial baseline.
 Commands:
 
 ```bash
-cd /root/DFPVU
+cd /root/PPDP
 git diff --check
 make run
 bash test_src/test_qwen3_p32_mac_workload.sh ./obj_dir/VPvuTop

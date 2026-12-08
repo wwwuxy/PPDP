@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Generate reproducible, clock-constrained OpenROAD/Nangate45 area, timing, routing, and vectorless-power results for the upstream Ara vector accelerator at `NrLanes=4` and `VLEN=4096`, then report them beside the existing DFPVU physical-cost baseline without claiming an unfair like-for-like ratio.
+**Goal:** Generate reproducible, clock-constrained OpenROAD/Nangate45 area, timing, routing, and vectorless-power results for the upstream Ara vector accelerator at `NrLanes=4` and `VLEN=4096`, then report them beside the existing PPDP physical-cost baseline without claiming an unfair like-for-like ratio.
 
-**Architecture:** A small, versioned OpenROAD harness under `openroad/ara_4lane/` will obtain Ara's ordered RTL/dependency file list from its pinned Bender manifest, bind the top-level configuration explicitly, and use the same Nangate45 platform, 45 ns target clock, and 55% target core utilization as the DFPVU baseline. A transparent elaboration wrapper is permitted only if the native `ara` top cannot bind its typed CVA6 interfaces directly; its module instance and all parameter/type bindings must be documented. The result document will retain raw report paths and label differences in design scope.
+**Architecture:** A small, versioned OpenROAD harness under `openroad/ara_4lane/` will obtain Ara's ordered RTL/dependency file list from its pinned Bender manifest, bind the top-level configuration explicitly, and use the same Nangate45 platform, 45 ns target clock, and 55% target core utilization as the PPDP baseline. A transparent elaboration wrapper is permitted only if the native `ara` top cannot bind its typed CVA6 interfaces directly; its module instance and all parameter/type bindings must be documented. The result document will retain raw report paths and label differences in design scope.
 
 **Tech Stack:** Ara/Bender/SystemVerilog, OpenROAD-flow-scripts, Yosys/Slang, Nangate45, Tcl, POSIX shell, Python unittest.
 
@@ -84,7 +84,7 @@
 
 - [ ] **Step 2: Implement `config.mk`.**
 
-  Base it on the established DFPVU Nangate45 configuration, changing only what Ara requires. Set:
+  Base it on the established PPDP Nangate45 configuration, changing only what Ara requires. Set:
 
   ```make
   export PLATFORM = nangate45
@@ -96,7 +96,7 @@
 
 - [ ] **Step 3: Implement real-port SDC.**
 
-  In `constraint.sdc`, use `create_clock -name ara_clk -period $clk_period [get_ports clk_i]`. Add input/output delay and uncertainty only when copied from the DFPVU baseline policy; do not introduce an unmatched timing assumption.
+  In `constraint.sdc`, use `create_clock -name ara_clk -period $clk_period [get_ports clk_i]`. Add input/output delay and uncertainty only when copied from the PPDP baseline policy; do not introduce an unmatched timing assumption.
 
 - [ ] **Step 4: Re-run the configuration tests.**
 
@@ -173,8 +173,8 @@
 **Files:**
 - Create: `docs/result/ara_openroad_ppa_45ns.md`
 - Create: `docs/result/ara_openroad_ppa_45ns_zh.md`
-- Modify: `docs/result/dfpvu_openroad_ppa_45ns.md`
-- Modify: `docs/result/dfpvu_openroad_ppa_45ns_zh.md`
+- Modify: `docs/result/ppdp_openroad_ppa_45ns.md`
+- Modify: `docs/result/ppdp_openroad_ppa_45ns_zh.md`
 - Modify: `plan/experiment-protocol.md`
 - Modify: `tables/table-schema.md`
 
@@ -190,13 +190,13 @@
 
   `ara_openroad_ppa_45ns_zh.md` must provide concise IPDPS-ready wording: methodology, raw values, quality gates, and limitation statement. It must say “向量无关功耗估计” for vectorless power and avoid workload-energy claims.
 
-- [ ] **Step 4: Add a conservative DFPVU/Ara side-by-side table.**
+- [ ] **Step 4: Add a conservative PPDP/Ara side-by-side table.**
 
-  Append a matched-contract table to the DFPVU English and Chinese result documents. It may compare raw physical metrics, but must prominently state that DFPVU `PvuTop` and upstream Ara's selected accelerator/top-wrapper have different integration boundaries; therefore no area/power improvement percentage is claimed unless the top-level scope is demonstrated equivalent.
+  Append a matched-contract table to the PPDP English and Chinese result documents. It may compare raw physical metrics, but must prominently state that PPDP `PvuTop` and upstream Ara's selected accelerator/top-wrapper have different integration boundaries; therefore no area/power improvement percentage is claimed unless the top-level scope is demonstrated equivalent.
 
 - [ ] **Step 5: Update experiment/schema provenance.**
 
-  Add Ara's source revision, top identity, parameterization, physical contract, and raw report locations to the protocol/schema. Preserve the DFPVU baseline values already present.
+  Add Ara's source revision, top identity, parameterization, physical contract, and raw report locations to the protocol/schema. Preserve the PPDP baseline values already present.
 
 ## Task 6: Verify all claims and hand off auditable data
 
@@ -221,4 +221,4 @@
 
 - [ ] **Step 3: Final delivery.**
 
-  Hand off links to the English and Chinese Ara reports, the side-by-side comparison, and raw OpenROAD output directory. State whether detailed routing completed and enumerate any reasons that absolute results are not a fair normalized DFPVU-vs-Ara efficiency claim.
+  Hand off links to the English and Chinese Ara reports, the side-by-side comparison, and raw OpenROAD output directory. State whether detailed routing completed and enumerate any reasons that absolute results are not a fair normalized PPDP-vs-Ara efficiency claim.

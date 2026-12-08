@@ -2,11 +2,11 @@
 
 日期：2026-12-02。性质：实验设计及静态源码核对，**没有新增仿真、下载或性能结果**。依照 `AGENT.md`、`2026-12-02-priority-experiments` 任务包、设计与实施计划；本轮仅新增本文件。使用 experiment-results-planning、peer-review 和 verification 的证据边界；using-research-writing 明确允许被派发子代理跳过其控制器流程。
 
-核对对象为 `results/review_supplement_20261202/local/ara/` 中指定的 Ara `34bd3bc152421b4601a7bf3d6e8e91ffb545c99e` 源码，以及当前 DFPVU 源码。审查期间控制器补齐 `hardware/deps/` 八个源树；终稿已补读锁定 FPnew 的 pkg/top/FMA/rounding/operation-group、相关manifest及CVA6定义，并核对 `ara-dependencies.json` 的修订记录。**仍未执行编译闭包、实际握手/延迟或新的FP32数值仿真**。后续执行者必须保存 Ara 归档哈希、各依赖实际 revision、DFPVU 源文件与生成 RTL 哈希，不能只记录分支名称；本轮没有重新下载或独立重验归档哈希。
+核对对象为 `results/review_supplement_20261202/local/ara/` 中指定的 Ara `34bd3bc152421b4601a7bf3d6e8e91ffb545c99e` 源码，以及当前 PPDP 源码。审查期间控制器补齐 `hardware/deps/` 八个源树；终稿已补读锁定 FPnew 的 pkg/top/FMA/rounding/operation-group、相关manifest及CVA6定义，并核对 `ara-dependencies.json` 的修订记录。**仍未执行编译闭包、实际握手/延迟或新的FP32数值仿真**。后续执行者必须保存 Ara 归档哈希、各依赖实际 revision、PPDP 源文件与生成 RTL 哈希，不能只记录分支名称；本轮没有重新下载或独立重验归档哈希。
 
 ## 选择与结论
 
-最小可复现路线是：先为 DFPVU 的现有 FP32 add/mul 模式完成独立逐位正确性门，再以四个显式配置的 `fpnew_top` 32-bit scalar 实例构成 `FPnew32x4`，在两边同样的四元素、直接供数、ready/valid 边界测量。它是 **DFPVU 与锁定 FPnew 的共同 FP32 算术实验**，不能命名为“完整 Ara 加速比”，也不能宣称保留了 Ara 原始 lane 配置。若这些 FP32 门失败，先保存最小反例并按已有调试授权定位；不得只选择能通过的整数/幂次输入来产生性能主表。
+最小可复现路线是：先为 PPDP 的现有 FP32 add/mul 模式完成独立逐位正确性门，再以四个显式配置的 `fpnew_top` 32-bit scalar 实例构成 `FPnew32x4`，在两边同样的四元素、直接供数、ready/valid 边界测量。它是 **PPDP 与锁定 FPnew 的共同 FP32 算术实验**，不能命名为“完整 Ara 加速比”，也不能宣称保留了 Ara 原始 lane 配置。若这些 FP32 门失败，先保存最小反例并按已有调试授权定位；不得只选择能通过的整数/幂次输入来产生性能主表。
 
 后续用四个未经修改的 Ara `vmfpu` 做第二层实验，观察真实 Ara 单元的队列与指令成本；完整 Ara kernel 保留为第三层系统实验。这三层的数值不能合成一个“同边界 Ara 比值”。
 
@@ -16,11 +16,11 @@
 | 四个真实 `vmfpu`，`NrLanes=4, VLEN=4096` | 原有宏指令队列、结果队列、FPU、整数/固定点及局部控制；由外部队列直接供数，结果写回 grant | 去掉完整系统供数成本，保留 Ara 算术执行单元开销；操作/资源覆盖仍不同 | typed wrapper、每 lane VL/打包、valid/grant、依赖闭包；四 lane 是八 FP32 数据槽 | `Ara VMFPU4 execution boundary` |
 | 完整 Ara/CVA6 RTL kernel | RVV issue、VRF、LSU、内存及系统控制 | 独立解释应用 kernel、VL 与调度成本 | 工具链、全依赖、真实输入、汇编、优化 kernel 和停顿计数 | `Ara system kernel` |
 
-**不能把“同为四 lane”视为相同 FP32 宽度。** `vmfpu.sv:847–869` 配置 FPnew 为 `Width=64, EnableVectors=1, EnableNanBox=1`；实例 `vectorial_op_i=1`（1103），EW32 issue 每次消费两个元素（1536–1552），另见两个 32-bit sign 字段（1508–1511）。四个 VMFPU 因而有八个 FP32 SIMD 数据槽，而 DFPVU 的四 lane 是四个 32-bit 元素。此处是配置/发射宽度证据，尚不是实测 II 或峰值证明。
+**不能把“同为四 lane”视为相同 FP32 宽度。** `vmfpu.sv:847–869` 配置 FPnew 为 `Width=64, EnableVectors=1, EnableNanBox=1`；实例 `vectorial_op_i=1`（1103），EW32 issue 每次消费两个元素（1536–1552），另见两个 32-bit sign 字段（1508–1511）。四个 VMFPU 因而有八个 FP32 SIMD 数据槽，而 PPDP 的四 lane 是四个 32-bit 元素。此处是配置/发射宽度证据，尚不是实测 II 或峰值证明。
 
-第二层至少分别报告：相同外部供数上限为四元素/周期的带宽受限实验；以及各自全部数据槽均可供给的饱和实验（DFPVU 四、VMFPU4 八，明确输入/输出带宽不同）。后一实验用 elements/cycle 和各自容量利用率报告，不暗示同资源。不能把 VMFPU 高半字永久填零后得到的半载结果称为 Ara 峰值；如需四 FP32 槽对齐，可另增两个原始 64-bit FPnew 或两个 VMFPU，但必须另行标注实例数，不能冒充 VMFPU4。
+第二层至少分别报告：相同外部供数上限为四元素/周期的带宽受限实验；以及各自全部数据槽均可供给的饱和实验（PPDP 四、VMFPU4 八，明确输入/输出带宽不同）。后一实验用 elements/cycle 和各自容量利用率报告，不暗示同资源。不能把 VMFPU 高半字永久填零后得到的半载结果称为 Ara 峰值；如需四 FP32 槽对齐，可另增两个原始 64-bit FPnew 或两个 VMFPU，但必须另行标注实例数，不能冒充 VMFPU4。
 
-## 1. DFPVU FP32 当前能证明什么
+## 1. PPDP FP32 当前能证明什么
 
 现有接口允许 `Isposit=false, Outposit=false, float_mode=3`，将原始 32-bit 输入写入 `float_i/float_i2`，op1/op2/op3 分别选择 add/sub/mul；`src_posit_width=dst_posit_width=32` 固定，避免运行时选择含糊。源码 `PvuTop.scala:775–805` 将 FloatDecode 的字段送入通用 PIR 算术；`1558–1607` 经 FloatEncode 返回 float；`1688` 把结果放入流水 payload。该模式并非先调用软件 Posit 转换，实验不得在主机隐式转换输入。
 
@@ -36,7 +36,7 @@
 
 ### G0：共同数值语义门
 
-先限定主实验为独立 FP32 add 和 FP32 mul，round-to-nearest ties-to-even，普通有限正常数输入与有限正常数非零结果。比较 raw result bits；不比较不存在于 DFPVU 接口中的 fflags。记录 FPnew flags（包括 NX），但不把“结果位等价”升级为完整异常语义等价。sub、zero/subnormal/Inf/NaN 为单独 correctness 分层，未通过时不纳入主性能结论。FP32 Dot/MAC/FMA 不在最小主实验：DFPVU Posit32 op11 与 FPnew FMADD 没有由相同位宽自动建立共同累加语义。
+先限定主实验为独立 FP32 add 和 FP32 mul，round-to-nearest ties-to-even，普通有限正常数输入与有限正常数非零结果。比较 raw result bits；不比较不存在于 PPDP 接口中的 fflags。记录 FPnew flags（包括 NX），但不把“结果位等价”升级为完整异常语义等价。sub、zero/subnormal/Inf/NaN 为单独 correctness 分层，未通过时不纳入主性能结论。FP32 Dot/MAC/FMA 不在最小主实验：PPDP Posit32 op11 与 FPnew FMADD 没有由相同位宽自动建立共同累加语义。
 
 golden 建议由 raw bits 解码成有符号整数 significand 与二进制指数，用 Python 大整数完成精确加法/48-bit 精确乘积，再独立执行一次 FP32 ties-to-even 打包；生成文件保存输入、期望值及域分类。此参考按数学精确值实现，不复制 PIR/RTL 的位移路径，也不以另一个 DUT 的输出作为 golden。可再以固定版本 SoftFloat 交叉校验；该新依赖的 revision 本轮未取得，不得填造 SHA。禁止仅用当前 `pvu_float_reference.h` 的 Posit 转换辅助函数代替 FP32 add/mul oracle。
 
@@ -49,7 +49,7 @@ golden 建议由 raw bits 解码成有符号整数 significand 与二进制指�
 | add | `0x3f800001` | `0x33800000` | `0x3f800002` | odd 下界的 half-ULP tie |
 | mul | `0x3fc00000` | `0x3fc00000` | `0x40100000` | 非平凡乘积 2.25 |
 
-然后覆盖确定性 raw-bit 尾数随机、指数差、强抵消、不同符号、round-up carry；至少三个固定 seed，每操作至少 4096 个四元素请求。主域输入由 raw exponent/fraction 直接生成，例为 unbiased exponent -32…32 与全范围随机 fraction；是否属于主域依据独立 golden **预先**分类并保存所有排除项。不能根据 DFPVU 是否通过筛选输入。边界语义测试另外记录 ±0、最小正常数、subnormal、最大有限数、overflow、Inf、quiet/signaling NaN。只对主域逐位全过且后述握手全过的操作测量主表；其余结果保留 FAIL。
+然后覆盖确定性 raw-bit 尾数随机、指数差、强抵消、不同符号、round-up carry；至少三个固定 seed，每操作至少 4096 个四元素请求。主域输入由 raw exponent/fraction 直接生成，例为 unbiased exponent -32…32 与全范围随机 fraction；是否属于主域依据独立 golden **预先**分类并保存所有排除项。不能根据 PPDP 是否通过筛选输入。边界语义测试另外记录 ±0、最小正常数、subnormal、最大有限数、overflow、Inf、quiet/signaling NaN。只对主域逐位全过且后述握手全过的操作测量主表；其余结果保留 FAIL。
 
 ## 2. FPnew 实例化处已核对的契约与待核对项
 
@@ -61,17 +61,17 @@ golden 建议由 raw bits 解码成有符号整数 significand 与二进制指�
 | rounding / format | `fp_rm=vinsn_issue_q.fp_rm`（884–885）；EW32 且无 resize 时 src/dst=FP32（1052–1057） | 固定 RNE、FP32、`op_mod_i=0`；不接受当前 rounding CSR 隐含默认 |
 | 注册配置 | `PipeRegs.ADDMUL[FP32]=LatFCompEW32=4`；ADDMUL PARALLEL、PipeConfig DISTRIBUTED（856–869、`ara_pkg.sv:88–98`）；`fpnew_fma.sv:74–88`给出input/mid/output寄存器数1/2/1 | 初始scalar baseline用原生 `fpnew_pkg::RV32F` Features（pkg:249–255），ADDMUL=PARALLEL、其他opgroup=DISABLED，FP32 PipeRegs=4、DISTRIBUTED；没有测量前不写“wrapper延迟=4”或实测II=1 |
 | ready/valid | `fpnew_top.sv:83`的 `in_ready_o=in_valid_i & selected_ready`，opgroup:85同样门控；FMA:134–145、673–694为可停顿valid/tag流水 | **先呈现valid再等待ready**，不能等ready才拉valid；上升沿两者为1才计接受。阻塞时保持payload；输出检查result/tag/status稳定 |
-| tag | 原实例 `TagType=strb_t`，是8-bit byte mask/归约标记，不是 DFPVU 的32-bit事务编号（825–832、1092） | FPnew32x4 显式配置 `TagType` 为32-bit实验ID；这是wrapper配置变化，须记录。VMFPU4 的宏指令ID另用 `vid_t`（3 bit），不得把内部 tag 当事务号 |
+| tag | 原实例 `TagType=strb_t`，是8-bit byte mask/归约标记，不是 PPDP 的32-bit事务编号（825–832、1092） | FPnew32x4 显式配置 `TagType` 为32-bit实验ID；这是wrapper配置变化，须记录。VMFPU4 的宏指令ID另用 `vid_t`（3 bit），不得把内部 tag 当事务号 |
 | mask | `EnableSIMDMask=1`，`simd_mask_i=vfpu_simd_mask`（874、1080–1106） | scalar baseline 采用1个有效槽；原64-bit向量实例保留其mask打包并用不对称高低32-bit canary验证，不以字节mask直接当element mask |
 | reset/flush | 原实例 reset active-low，`flush_i=0`，`hart_id_i=0`（1096–1099） | 对两边做等价复位/清空，排除复位周期；同次试验不混入 flush 行为 |
 
-锁定FPnew的内部静态证据已补齐：`fpnew_pkg.sv:120–155`定义ADDMUL操作及RNE；`:249–255`提供原生RV32F scalar配置；`fpnew_top.sv:85–102`仅在宽度需要且scalar时检查NaN boxing，32-bit FP32没有高位boxing需求。FMA:121、145、435、660、681、691显示tag随流水传递，top:168–190用rr_arb_tree仲裁并返回result/status/tag。`fpnew_rounding.sv:82–87`的RNE规则明确使用round/sticky及结果LSB，不能把DFPVU通用截位直接视为等价。上述源码事实不替代仿真；G1仍要先编译单实例并验证raw-bit canary、tag、reset、输入/输出stall，再扩成四实例。
+锁定FPnew的内部静态证据已补齐：`fpnew_pkg.sv:120–155`定义ADDMUL操作及RNE；`:249–255`提供原生RV32F scalar配置；`fpnew_top.sv:85–102`仅在宽度需要且scalar时检查NaN boxing，32-bit FP32没有高位boxing需求。FMA:121、145、435、660、681、691显示tag随流水传递，top:168–190用rr_arb_tree仲裁并返回result/status/tag。`fpnew_rounding.sv:82–87`的RNE规则明确使用round/sticky及结果LSB，不能把PPDP通用截位直接视为等价。上述源码事实不替代仿真；G1仍要先编译单实例并验证raw-bit canary、tag、reset、输入/输出stall，再扩成四实例。
 
-四实例应是同一四元素逻辑请求，不能简单把 `all_ready` 接到广播 valid 后重复接受已 ready 的实例。实施者可采用逐 lane sent bitmap 与完成 bitmap（每 lane 保存已握手状态）或经过证明的原子 fan-out/fan-in；不添加无限队列。为对齐 DFPVU 响应，按 tag 收集四个结果并原子退休。记录 wrapper 寄存器、缓冲深度与周期；如果增加结果缓冲导致可见延迟，必须计入，另可记录内部 FPU 完成点作归因。单操作 homogeneous stream 先完成，混合 op 的乱序/仲裁另测，不依赖默认输出顺序。
+四实例应是同一四元素逻辑请求，不能简单把 `all_ready` 接到广播 valid 后重复接受已 ready 的实例。实施者可采用逐 lane sent bitmap 与完成 bitmap（每 lane 保存已握手状态）或经过证明的原子 fan-out/fan-in；不添加无限队列。为对齐 PPDP 响应，按 tag 收集四个结果并原子退休。记录 wrapper 寄存器、缓冲深度与周期；如果增加结果缓冲导致可见延迟，必须计入，另可记录内部 FPU 完成点作归因。单操作 homogeneous stream 先完成，混合 op 的乱序/仲裁另测，不依赖默认输出顺序。
 
 ## 3. VMFPU4 必须保留的真实控制契约
 
-`vmfpu.sv:10–69` 的外部接口不是一个可直接用 DFPVU request 替换的单 ready/valid 通道：它有独立 macro-op valid/ready、三个 operand valid/ready、VRF result req/grant、mask 和 reduction 通道。原指令队列深度4（`ara_pkg.sv:105`），result queue深度2（`vmfpu.sv:148`），这些成本均需保留。
+`vmfpu.sv:10–69` 的外部接口不是一个可直接用 PPDP request 替换的单 ready/valid 通道：它有独立 macro-op valid/ready、三个 operand valid/ready、VRF result req/grant、mask 和 reduction 通道。原指令队列深度4（`ara_pkg.sv:105`），result queue深度2（`vmfpu.sv:148`），这些成本均需保留。
 
 wrapper 在实验目录独立定义与 `lane.sv:157–185` **完全一致**的 `vfu_operation_t`，并保存逐字段对照。`vaddr_t` 按 `lane.sv:27–33` 用同样 VLEN/lane 参数计算，不能随意给1 bit类型。将每 lane 的 `lane_id_i` 设为0…3。对未掩码 add/mul 固定 `vfu=VFU_MFpu, vm=1, vtype.vsew=EW32, vstart=0, fp_rm=RNE, cvt_resize=ara_pkg::CVT_SAME`（`ara_pkg.sv:232–236`定义SAME为01）；`use_vd=1`，固定合法 `vd`，ID不得在退休前重复使用。
 
@@ -130,7 +130,7 @@ Ara原生Verilator target参考 `hardware/Makefile:109–114`：`NR_LANES=4,VLEN
 
 | 门 | 必要证据 | 不通过时 |
 |---|---|---|
-| G0：DFPVU common semantics | 原始bits与独立golden；所有规定normal-domain add/mul零失配；边界失败独立保留 | 不产生该操作性能优势；定位再重跑 |
+| G0：PPDP common semantics | 原始bits与独立golden；所有规定normal-domain add/mul零失配；边界失败独立保留 | 不产生该操作性能优势；定位再重跑 |
 | G1：FPnew/封装 | 锁定source闭包；canary、tag、reset、输入阻塞、输出阻塞、每项只接受/退休一次 | 修wrapper或记录dependency blocker，不能用软件FP32替代RTL |
 | G2：两边同输入同日历 | 输入/预期hash一致、相同外部事件规则、全结果逐位通过、输出计数与active work一致 | 保留失败，禁止ratio进入主表 |
 | G3：VMFPU4 | 原RTL、正确typed请求及lane打包、无空队列grant、各结果BE/ID可追溯、4/8槽容量明确 | 保留FPnew层结果，不能宣称Ara层已完成 |
@@ -140,7 +140,7 @@ Ara原生Verilator target参考 `hardware/Makefile:109–114`：`NR_LANES=4,VLEN
 
 ## 6. 后续具体文件及本轮核查记录
 
-后续实施建议把封装和运行器留在实验边界，不改DFPVU顶层接口：
+后续实施建议把封装和运行器留在实验边界，不改PPDP顶层接口：
 
 - `results/review_supplement_20261202/matched_fp32/manifest.json`：边界、参数、源码/依赖/输入hash、工具版本、命令。
 - `.../matched_fp32/rtl/fpnew32x4.sv`，后续 `.../rtl/ara_vmfpu4.sv` 与typed包；上游算术RTL不复制改写。
@@ -148,4 +148,4 @@ Ara原生Verilator target参考 `hardware/Makefile:109–114`：`NR_LANES=4,VLEN
 - `csrc/main_matched_fp32_workload.cpp` 和相应Kconfig/isolated-config选择，或保持现有main选择机制的实验目录C++驱动；通过现有Verilator+C++路径执行，不加Scala/ChiselTest。具体实现由控制器决定，不能碰用户当前`.config`。
 - `.../matched_fp32/cases.tsv`、`events/*.txt`、`stdout/*.txt`、`summary.csv`：完整成功与失败记录，`.txt`避免被`*.log`忽略。
 
-这是未来文件清单，**本轮没有创建这些实现或数据**。本轮完成的检查为读取AGENT/任务包/设计、Ara锁定manifest、VMFPU与lane/sequencer、补读并行落地的FPnew/CVA6依赖、DFPVU float路径与协议用例；只运行文件存在性、行号读取、文本定位及文档检查。尚缺实际编译闭包、共同FP32数值与握手正确性证据，未访问外部文献/网络，未运行RTL或物理流程。该方案支持下一步实现和证据门，不代表共同FP32实验已通过。
+这是未来文件清单，**本轮没有创建这些实现或数据**。本轮完成的检查为读取AGENT/任务包/设计、Ara锁定manifest、VMFPU与lane/sequencer、补读并行落地的FPnew/CVA6依赖、PPDP float路径与协议用例；只运行文件存在性、行号读取、文本定位及文档检查。尚缺实际编译闭包、共同FP32数值与握手正确性证据，未访问外部文献/网络，未运行RTL或物理流程。该方案支持下一步实现和证据门，不代表共同FP32实验已通过。

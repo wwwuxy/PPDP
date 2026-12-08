@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make Verilator write both supported VCD files under `/home/DFPVU-waveforms` by default and make `make wave` open the active waveform from that directory.
+**Goal:** Make Verilator write both supported VCD files under `/home/PPDP-waveforms` by default and make `make wave` open the active waveform from that directory.
 
 **Architecture:** Keep the C++ drivers' relative VCD filenames unchanged. The root Makefile prepares the storage directory, migrates conflict-free existing files, and exposes storage files through repository-local symbolic links before running Verilator; the selected `.config` value determines which storage file GTKWave opens.
 
@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- `/dev/sda1` is mounted at `/home`; the default output directory is exactly `/home/DFPVU-waveforms`.
+- `/dev/sda1` is mounted at `/home`; the default output directory is exactly `/home/PPDP-waveforms`.
 - `VCD_DIR` remains overrideable from the Make command line.
 - C++ drivers retain `waveform.vcd` and `pvu_top_wave.vcd` as their canonical relative output names.
 - Existing source and destination files must never be silently overwritten.
@@ -31,10 +31,10 @@
 
 - [ ] **Step 1: Establish an isolated failing preparation check**
 
-Create a unique directory with `mktemp -d /root/DFPVU/tmp/vcd-output-test.XXXXXX`, then create a `work` directory, a `store` directory, a `work/.config` link to the repository `.config`, and an empty `work/waveform.vcd`. Run:
+Create a unique directory with `mktemp -d /root/PPDP/tmp/vcd-output-test.XXXXXX`, then create a `work` directory, a `store` directory, a `work/.config` link to the repository `.config`, and an empty `work/waveform.vcd`. Run:
 
 ```bash
-make -C "$TEST_ROOT/work" -f /root/DFPVU/makefile \
+make -C "$TEST_ROOT/work" -f /root/PPDP/makefile \
   prepare-vcd VCD_DIR="$TEST_ROOT/store"
 ```
 
@@ -45,7 +45,7 @@ Expected before implementation: FAIL with `No rule to make target 'prepare-vcd'`
 Add the following near the existing source/configuration variables, with active-file selection after `include .config`:
 
 ```make
-VCD_DIR ?= /home/DFPVU-waveforms
+VCD_DIR ?= /home/PPDP-waveforms
 VCD_FILES := waveform.vcd pvu_top_wave.vcd
 
 include .config
@@ -140,8 +140,8 @@ Expected: `run` lists `prepare-vcd` commands before Verilator, `wave` references
 Before mutation, run:
 
 ```bash
-findmnt -T /home/DFPVU-waveforms
-ls -l /home/DFPVU-waveforms /home/DFPVU-waveforms/*.vcd 2>/dev/null
+findmnt -T /home/PPDP-waveforms
+ls -l /home/PPDP-waveforms /home/PPDP-waveforms/*.vcd 2>/dev/null
 ```
 
 If no same-name destination conflicts exist, run:
@@ -150,7 +150,7 @@ If no same-name destination conflicts exist, run:
 make prepare-vcd
 ```
 
-Expected: `/root/DFPVU/waveform.vcd` and `/root/DFPVU/pvu_top_wave.vcd` are symbolic links, both targets reside under `/home/DFPVU-waveforms`, and `findmnt -T` reports `/dev/sda1`. If a conflict exists, stop and report both paths without overwriting either.
+Expected: `/root/PPDP/waveform.vcd` and `/root/PPDP/pvu_top_wave.vcd` are symbolic links, both targets reside under `/home/PPDP-waveforms`, and `findmnt -T` reports `/dev/sda1`. If a conflict exists, stop and report both paths without overwriting either.
 
 - [ ] **Step 9: Remove only isolated validation artifacts and commit**
 

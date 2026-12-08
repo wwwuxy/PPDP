@@ -3,7 +3,7 @@
 ## 测试范围与口径
 
 - 配置：ARA `NR_LANES=4`、`VLEN=4096`，使用仓库 Verilator RTL testbench。
-- 范围：DFPVU Kconfig 中的 direct workload（Qwen3-0.6B、Gemma3-1B、Phi4-mini）以及 15 个 `MATRIX_GEMM_P32_BENCHMARK` 形状。
+- 范围：PPDP Kconfig 中的 direct workload（Qwen3-0.6B、Gemma3-1B、Phi4-mini）以及 15 个 `MATRIX_GEMM_P32_BENCHMARK` 形状。
 - `cycles` 是裸机程序在 ARA 硬件计数器中测得的 kernel 周期数；不包含主机 Verilator 墙钟时间。
 - `工作量/周期` 对矩阵行为 MAC/cycle；对 direct workload 为该项操作的有效元素/周期。所有数值均保留 6 位小数。
 
@@ -52,14 +52,14 @@
 
 最终矩阵运行的全部 kernel 计数区间为 2,998,346 cycles。程序全程的 RTL 仿真计数为 `0x313e13`；后者包含启动、输出和退出，不能替代表中的 kernel cycle。
 
-## 与 DFPVU 对比时的语义限制
+## 与 PPDP 对比时的语义限制
 
-ARA 的向量单元实现 IEEE-754 FP32，而 DFPVU workload 的核心算术为 Posit32。因此：
+ARA 的向量单元实现 IEEE-754 FP32，而 PPDP workload 的核心算术为 Posit32。因此：
 
-- `FP32 direct` 复用 DFPVU 捕获的输入，但在 ARA 上按 IEEE FP32 执行和校验。
+- `FP32 direct` 复用 PPDP 捕获的输入，但在 ARA 上按 IEEE FP32 执行和校验。
 - `FP16 proxy` 是 FP32 到 IEEE FP16 的代理项，不是 Posit32 到 P16 的指令级测量。
 - Posit32 conversion 在 ARA 上无对应指令，不报告为 ARA 硬件测试结果。
-- Add 的预期值按 IEEE FP32 重算；DFPVU Posit32 输出不能作为 ARA FP32 加法的正确性 oracle。
+- Add 的预期值按 IEEE FP32 重算；PPDP Posit32 输出不能作为 ARA FP32 加法的正确性 oracle。
 - 矩阵输入为 FP32 `1.0`，期望输出为 `K`，因此其结果用于比较 Kconfig 形状和周期，不用于宣称 Posit32 数值等价。
 
 ## 可复核原始数据
