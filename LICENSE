@@ -1,39 +1,68 @@
-PPDP 源码可得许可（非商业使用；商业使用需另行授权）
+License text copyright (c) 2020 MariaDB Corporation Ab, All Rights Reserved.
+"Business Source License" is a trademark of MariaDB Corporation Ab.
 
-版权所有 (c) 2026 wuxinyu。保留所有权利。
+Parameters
 
-1. 定义
+Licensor:             wuxinyu
+Licensed Work:        The PPDP project: Packed Posit Decoder Projections
+                      source code, generated RTL, simulation drivers, build
+                      definitions, tools, scripts, documentation, and
+                      experiment data as made available in the PPDP
+                      repository. The Licensed Work is (c) 2026 wuxinyu.
+Additional Use Grant: You may use the Licensed Work for non-commercial
+                      purposes, including academic research, teaching, and
+                      personal study, provided such use does not provide a
+                      commercial benefit to any person or organization. You
+                      may also use the Licensed Work within your organization
+                      to evaluate and test it in order to decide whether to
+                      obtain a commercial license.
+Change Date:          2030-12-08
+Change License:       Apache License 2.0
 
-   "本项目"指本仓库中的源代码、生成的 RTL、脚本、工具、文档与实验
-   数据，以及上述内容的修改版和衍生作品。
+For information about commercial licensing arrangements for the Licensed Work,
+please contact the maintainer of the PPDP repository.
 
-   "商业使用"指以直接或间接营利为目的的使用，包括但不限于产品开发、
-   销售、授权、提供商业服务，以及企业或其他组织内部的商业运营。
+Notice
 
-2. 非商业授权
+Business Source License 1.1
 
-   在保留本许可文件全文与版权声明的前提下，任何个人与组织可出于
-   学术研究、教学、个人学习与评估目的，免费使用、复制、修改本项目，
-   并在本许可条款约束下再分发本项目。
+Terms
 
-3. 商业授权
+The Licensor hereby grants you the right to copy, modify, create derivative
+works, redistribute, and make non-production use of the Licensed Work. The
+Licensor may make an Additional Use Grant, above, permitting limited production use.
 
-   将本项目或其任何组成部分用于商业目的之前，必须事先获得版权持有
-   人的书面商业授权。未取得书面授权的商业使用均属侵权。商业授权的
-   范围、期限与费用由双方另行签订协议约定。
+Effective on the Change Date, or the fourth anniversary of the first publicly
+available distribution of a specific version of the Licensed Work under this
+License, whichever comes first, the Licensor hereby grants you rights under
+the terms of the Change License, and the rights granted in the paragraph
+above terminate.
 
-4. 再分发
+If your use of the Licensed Work does not comply with the requirements
+currently in effect as described in this License, you must purchase a
+commercial license from the Licensor, its affiliated entities, or authorized
+resellers, or you must refrain from using the Licensed Work.
 
-   再分发本项目的全部或部分内容时，必须完整保留本许可文件，且不得
-   移除或掩盖原有版权声明。
+All copies of the original and modified Licensed Work, and derivative works
+of the Licensed Work, are subject to this License. This License applies
+separately for each version of the Licensed Work and the Change Date may vary
+for each version of the Licensed Work released by Licensor.
 
-5. 免责声明
+You must conspicuously display this License on each original or modified copy
+of the Licensed Work. If you receive the Licensed Work in original or
+modified form from a third party, the terms and conditions set forth in this
+License apply to your use of that work.
 
-   本项目按"现状"提供，不附带任何明示或默示的担保，包括但不限于
-   适销性、特定用途适用性及不侵权的担保。无论何种情形，版权持有人
-   均不对因使用或无法使用本项目而产生的任何损失承担责任。
+Any use of the Licensed Work in violation of this License will automatically
+terminate your rights under this License for the current and all other
+versions of the Licensed Work.
 
-6. 条款变更
+This License does not grant you any right in any trademark or logo of
+Licensor or its affiliates (provided that you may use a trademark or logo of
+Licensor as expressly required by this License).
 
-   版权持有人可随时修订本许可条款；修订后的条款自发布之日起适用于
-   新的分发行为。
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED WORK IS PROVIDED ON
+AN "AS IS" BASIS. LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS,
+EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION) WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND
+TITLE.

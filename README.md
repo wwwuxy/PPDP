@@ -155,6 +155,12 @@ build.sbt, build.sc   sbt 与 Mill 构建配置
 
 ## 许可证
 
-本项目采用非商业许可：学术研究、教学与个人学习可自由使用；任何商业
-使用（包括产品开发、销售、商业服务或企业内部商业运营）须事先获得
-版权持有人书面授权。完整条款见 [LICENSE](LICENSE)。
+本项目采用 [Business Source License 1.1](LICENSE)（BSL 1.1）：
+
+- 允许复制、修改、创建衍生作品与再分发；并按许可中的
+  Additional Use Grant 允许学术研究、教学与个人学习等非商业用途。
+- 商业使用（如产品化、生产环境部署、对外提供商业服务）须获得 Licensor
+  的商业授权，请联系项目维护者。
+- Change Date（2030-12-08）之后，本项目自动转为 Apache License 2.0。
+
+完整条款见 [LICENSE](LICENSE)。
